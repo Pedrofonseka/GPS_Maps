@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.90';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.90.1';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):1);
@@ -3016,7 +3016,7 @@ const AL_MODS=[['tudo','Tudo',null],['vis','Visita',['v3']],['loc','Localizaçã
 const alMod=()=>AL_MODS.find(m=>m[0]===(settings.mod==='dados'?'desc':settings.mod))||AL_MODS[0];
 const alModBar=()=>`<div class="seg modbar" style="margin:6px 0 0;display:flex;flex-wrap:wrap">${AL_MODS.map(([k,l])=>`<button class="${alMod()[0]===k?'on':''}" data-almod="${k}">${l}</button>`).join('')}</div>`;
 /* estado por módulo, para a lista: D dados · F fotos · C caracterização · A avaliação */
-const alVisitada=a=>+a.ov>0||relF(a).length>0||!!String(a.vis?.data||'').trim()||!!String(a.al?.obsNota||'').trim();
+const alVisitada=a=>+a.ov>0||relF(a).length>0||!!String(a.vis?.data||'').trim();
 function alModEst(a){const x=a.al,nCar=x.modo==='suc'?Object.values(x.suc||{}).filter(v=>String(v||'').trim()).length:Object.entries(x.car||{}).filter(([k,v])=>k[0]!=='_'&&(Array.isArray(v)?v.length:String(v??'').trim())).length;
  return {D:!!((x.designacao||a.descricao)&&x.tipo&&(a.vis?.gps||x.morada)),F:relF(a).length,C:nCar?(x.atr||x.util?2:1):0,A:alNum(x.valor)!=null?2:(alMetOn(x).length?1:0)}}
 function alModChips(a){const e=alModEst(a),c=(t,st,tt)=>`<span style="display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 5px;margin-right:3px;border:1px solid ${st===2?'#81c784':st===1?'#c9a227':'#ccc'};background:${st===2?'#e8f5e9':st===1?'#fff8e1':'#f5f5f5'};color:${st===2?'#1b5e20':st===1?'#8a6d00':'#888'}" title="${tt}">${t}</span>`;
@@ -3056,7 +3056,6 @@ function vFicha(){
  {let body='';if(!fam)body='<p class="muted">Escolha primeiro o tipo de ativo (secção 4): as perguntas de caracterização dependem dele.</p>';
   else{body=x.modo==='suc'?`<label>Modo de caracterização</label><div class="seg"><button data-alact="set" data-k="modo" data-v="det">Detalhado / por tópico</button><button class="on" data-alact="set" data-k="modo" data-v="suc">Sucinto (texto livre, modo antigo)</button></div>`:`<label>Modo de caracterização — em cada tópico escolhe-se Detalhado (caixas) ou Sucinto (texto)</label><div class="btns"><button class="secondary mini" data-alact="gmall" data-v="det">Todos detalhados</button><button class="secondary mini" data-alact="gmall" data-v="suc">Todos sucintos</button></div>`;
    const prevSame=prev&&alFam(prev)===fam&&(Object.keys(prev.al?.car||{}).length||Object.values(prev.al?.suc||{}).some(v=>String(v||'').trim()));
-   if(String(x.obsNota||'').trim())body+=`<div class="cmres" style="margin:4px 0;white-space:pre-wrap"><b>Notas de observação</b> <span class="muted">(não saem no relatório)</span>\n${esc(x.obsNota.trim())}</div>`;
    if(prevSame)body+=`<div class="btns"><button class="secondary mini" data-alact="copyCar">⧉ Copiar a caracterização da ${esc(alCode(p,prev))}</button></div>`;
    if(x.modo==='suc')body+=AL_SUC[fam].map(([k,l])=>`<label>${esc(l)}</label><textarea data-bind="als.${k}" rows="3">${esc(x.suc[k]||'')}</textarea>`).join('');
    else{let gr='',sk=false;const PK=new Set(pdmCar().map(f=>f[0]==='g'?'g:'+f[1]:f[0]));body+=AL_CAR[fam].filter(f=>!(fam==='ter'&&PK.has(f[0]==='g'?'g:'+f[1]:f[0]))&&(f[0]==='_uat'||f[0]==='infraModo'||f[0]==='idModo'||!carHide(a,f))).map((f,i,AR)=>{if(f[0]==='g'){gr=f[1];const su=(x.gm||{})[gr]==='suc';sk=su;
@@ -3064,13 +3063,10 @@ function vFicha(){
      if(!su)return `<div class="algrp">${esc(gr)}${seg}</div>`;
      const L=[];for(let j=i+1;j<AR.length&&AR[j][0]!=='g';j++)L.push(AR[j][1].replace(/\s*\(.*?\)\s*$/,''));
      return `<div class="algrp">${esc(gr)}${seg}</div><p class="muted" style="margin:2px 0 4px">O texto deve elucidar sobre: ${esc(L.join(' · '))}.</p><textarea data-sucg="${esc(gr)}" rows="4" placeholder="Descrição sucinta de «${esc(gr)}»…">${esc((x.sucG||{})[gr]||'')}</textarea>`}
-     if(vfOn&&(f[0]==='_uat'||/^infra/.test(f[0]))){if(f[0]==='_uat')return `<div class="algrp">Utilidade atual que se constata</div><p class="muted" style="margin:2px 0">${esc((x.uAt||[]).join(' · ')||'—')} <span class="muted">(em 📷 Fotos, no topo)</span></p>`;if(f[0]==='infraModo'){const iv=[x.car.infraQ,...(Array.isArray(x.car.infraCE)?x.car.infraCE:[])].filter(Boolean).map(alOpt);return `<div class="algrp">Infraestruturas existentes</div><p class="muted" style="margin:2px 0">${esc(iv.join(' · ')||'—')} <span class="muted">(em 📷 Fotos, no topo)</span></p>`}return ''}
      return f[0]==='_uat'?uAtHTML(a,1):sk?'':alField(a,f)}).join('')}
    }
   const RF=relF(a),RS=resF(a);let bf='';
-  /* 1.90: o que se observa vem no topo do bloco das fotos (mesmos campos da caracterização — preencher aqui ou lá é o mesmo) */
-  {const ctx=fam==='imo'||fam==='ter',IF=ctx?AL_CTX.filter(f=>/^infra/.test(f[0])&&(f[0]==='infraModo'||!carHide(a,f))):[];
-   bf+=`<div class="card" style="margin:0 0 10px;border-left:4px solid #2e7d32"><b>O que se observa</b><span class="muted" style="font-size:12px"> — os mesmos campos da caracterização; pode escrever ou ditar</span>${fam?uAtHTML(a,1):'<p class="muted">Escolha primeiro o tipo de ativo (4 · Tipo de ativo).</p>'}${IF.length?`<div class="algrp">Infraestruturas existentes</div>${IF.map(f=>alField(a,f)).join('')}`:''}<label>Notas de observação <span class="muted">(apoio ao trabalho — não saem no relatório)</span></label><textarea data-bind="al.obsNota" rows="4" placeholder="Escreva ou dite o que observa: acesso, estado, uso, vizinhança, anomalias…">${esc(x.obsNota||'')}</textarea></div>`}const th=(f,i,res)=>`<div class="ph ${res?'res':''}"><img src="${fdOut(f)}" data-act="zoom" data-i="${i}"><button class="secondary mini mkBtn" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button><div class="cap" data-act="zoom" data-i="${i}"><b>${res?'Reserva':imgCode(p,a,i)}</b> ${esc(f.legenda||(res?'':'— sem legenda (toque para editar)'))}</div><button class="phsel ${res?'':'on'}" data-act="selF" data-i="${i}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div>`;
+const th=(f,i,res)=>`<div class="ph ${res?'res':''}"><img src="${fdOut(f)}" data-act="zoom" data-i="${i}"><button class="secondary mini mkBtn" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button><div class="cap" data-act="zoom" data-i="${i}"><b>${res?'Reserva':imgCode(p,a,i)}</b> ${esc(f.legenda||(res?'':'— sem legenda (toque para editar)'))}</div><button class="phsel ${res?'':'on'}" data-act="selF" data-i="${i}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div>`;
   bf+=`<p class="muted" style="margin-top:0">${RF.length}/${max} no relatório${RS.length?` · ${RS.length} em reserva`:''}. As que excedem o máximo ficam em reserva.</p><div class="photos">${RF.map((f,i)=>th(f,i,false)).join('')}</div>${RS.length?`<label style="margin-top:12px">Reserva — não vai para o relatório (${RS.length})</label><div class="photos">${RS.map((f,k)=>th(f,RF.length+k,true)).join('')}</div>`:''}
    ${a.fotos.length<MAXALL?`<div class="btns"><label class="btn green">📷 Tirar fotografia<input type="file" accept="image/*" capture="environment" data-act="addCam" hidden></label><label class="btn green">🖼 Escolher da fototeca<input type="file" accept="image/*" multiple data-act="addLib" hidden></label></div>`:`<p class="muted">Máximo de ${MAXALL} fotos guardadas nesta verba.</p>`}${camUnsaved(cur()).length?`<div class="btns"><button class="secondary" data-act="saveCam">💾 Guardar ${camUnsaved(cur()).length} foto(s) tirada(s) na app na Fototeca do iPhone</button></div>`:''}`;
   const nCar=x.modo==='suc'?Object.values(x.suc).filter(v=>String(v||'').trim()).length:Object.values(x.car).filter(v=>Array.isArray(v)?v.length:String(v??'').trim()).length;
@@ -3078,7 +3074,7 @@ function vFicha(){
   h+=SM('v5','5 · Estado e características',body,{cnt:pill(String(nCar),nCar?'ok':'warn')})}
  /* 6 utilidade */
   {alCritSync(a);const at=alDestTxt(a),igtOk=fam==='ter'||fam==='imo';
-  const u1=fam==='ter'?`<div class="algrp">1 · Utilidade atual — o que o perito constata</div><p class="muted" style="margin:2px 0">Assinalada em 📷 Fotos (no topo) e em 5 · Estado e características: <b>${esc(at||'—')}</b>${x.car?.apLoc?` · apreciação: <b>? ${esc(x.car.apLoc)}</b>`:''}.</p>${terConf(a)}`:uAtHTML(a,0);
+  const u1=fam==='ter'?`<div class="algrp">1 · Utilidade atual — o que o perito constata</div><p class="muted" style="margin:2px 0">Assinalada em 5 · Estado e características: <b>${esc(at||'—')}</b>${x.car?.apLoc?` · apreciação: <b>? ${esc(x.car.apLoc)}</b>`:''}.</p>${terConf(a)}`:uAtHTML(a,0);
   const u2=`<div class="algrp">2 · Utilidade potencial</div><p class="muted" style="margin:2px 0">Resulta da convicção do perito ou da consulta e análise dos IGT.${igtOk?'':' Neste tipo de ativo não se consultam IGT: resulta da convicção do perito.'}</p>
    <label>Utilidade potencial <span class="muted">(pode assinalar várias${fam==='ter'?'; nos terrenos, em função da análise dos IGT':''})</span></label><div class="tks">${alTk(!!x.uPotEq,`Igual à atual${at?' ('+esc(at)+')':''}`,'data-alact="uEq"')}${x.uPotEq?'':uOptsPot(fam,x).map(d=>alTk((x.uPot||[]).includes(d),esc(d),`data-alact="uTog" data-k="uPot" data-v="${esc(d)}"`)).join('')}</div>${!x.uPotEq&&(x.uPot||[]).includes('Outro')?inp('al.uPotOutro','Outros — descrever (pode acrescentar vários, separados por vírgulas)',x.uPotOutro):''}
    ${txt('al.utilPot','Utilidade potencial — descrição',x.utilPot,3)}${igtOk?pdmEdcHTML(a)+(fam==='ter'&&pdmOn(x,fam)?aptHTML(a):''):''}${x.destPot?`<p class="muted" style="margin:4px 0">Utilidade potencial ${esc(alUtilBase(a))}.</p>`:''}${compHTML(a)}`;
@@ -3382,8 +3378,8 @@ const visOf=(p,a)=>visitas(p)[vnOf(p,a)-1];
 const presG=p=>visitas(p)[0].pres;
 const presTodas=p=>visitas(p).every(v=>v.todas!==false);
 function presEff(p,a){const v=visOf(p,a),G=(v.pres||[]).filter(x=>String(x.n||'').trim());if(v.todas!==false)return G;const aus=(a.vis?.presAus||[]).map(pnorm);return [...G.filter(x=>!aus.includes(pnorm(x.n))),...(a.vis?.presMais||[]).filter(x=>String(x.n||'').trim())]}
-const ovProcOf=a=>(typeof procs!=='undefined'&&procs.find(q=>(q.anomalias||[]).includes(a)))||null;
-function ovCodV(a,p){if(!(+a?.ov>0))return '';p=p||ovProcOf(a);if(!p)return ovCodV(a);const vn=vnOf(p,a),seq=p.anomalias.filter(y=>+y.ov>0&&vnOf(p,y)===vn&&+y.ov<=+a.ov).length;return `OV_${vn}${String(seq).padStart(2,'0')}`}
+const ovProcOf=a=>(typeof procs!=='undefined'&&(procs.find(q=>(q.anomalias||[]).includes(a))||(a?.id&&procs.find(q=>(q.anomalias||[]).some(y=>y.id===a.id)))))||null; /* 1.90.1: também para cópias do processo (pré-visualização da capa) */
+function ovCodV(a,p){if(!(+a?.ov>0))return '';p=p||ovProcOf(a);if(!p)return 'OV_'+String(+a.ov).padStart(3,'0');const vn=vnOf(p,a),seq=p.anomalias.filter(y=>+y.ov>0&&vnOf(p,y)===vn&&+y.ov<=+a.ov).length;return `OV_${vn}${String(seq).padStart(2,'0')}`}
 const presLn=x=>[String(x.n||'').trim(),x.q].filter(Boolean).join(' – ');
 /* base de pessoas (mandatários, topógrafos…) que se repetem entre processos */
 const pessLib=()=>{if(!Array.isArray(settings.pessoas))settings.pessoas=[];return settings.pessoas};

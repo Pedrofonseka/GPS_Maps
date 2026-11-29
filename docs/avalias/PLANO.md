@@ -203,3 +203,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 1.89.3 (2026-11-29): qualidades Herdeiro, Administrador de insolvência, Executante, Reclamante, Reclamado; área AI (implantação) a seguir à AT; fotos — deslizar o dedo para anterior/seguinte (também em ecrã inteiro), ◀ ▶ e setas no PC.
 - 1.89.4 (2026-11-29): GPS protegido — «Obter GPS» confirma no local se coincidir, avisa se estiver longe; colar sobre coordenadas guardadas pede confirmação; ↩ repor anteriores; KML com código da verba e KML de todas as verbas.
 - 1.90 (2026-11-29): bloco 📷 Fotos abre com «O que se observa» (utilidade atual, infraestruturas, notas de observação que não saem no relatório) — mesmos campos da caracterização; sem rótulos local/gabinete.
+- 1.90.1 (2026-11-29): retirado «O que se observa» das fotos; corrigido erro «Maximum call stack size exceeded» na pré-visualização das capas (numeração OV numa cópia do processo).
