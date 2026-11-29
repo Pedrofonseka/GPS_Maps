@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.89.2';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.89.3';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):1);
@@ -1488,8 +1488,9 @@ function openCalendar(cur0,onPick){
 // ---------- Editor de foto ampliado (do Exprop) ----------
 function openPhotoModal(i){const a=curA();const f=a?.fotos[i];if(!f)return;$('#pm')?.remove();
   const m=document.createElement('div');m.className='modal';m.id='pm';
-  m.innerHTML=`<div class="box pmbox"><div class="row" style="margin-top:0"><b class="grow">${inRel(f)?`${imgCode(cur(),a,i)} <span class="muted">(${i+1}/${relF(a).length})</span>`:`Reserva <span class="muted">(${i-relF(a).length+1}/${resF(a).length}) — não vai para o relatório</span>`}</b><button class="sm" data-act="pmClose">✕ Fechar</button></div>
+  m.innerHTML=`<div class="box pmbox"><div class="row" style="margin-top:0"><b class="grow">${inRel(f)?`${imgCode(cur(),a,i)} <span class="muted">(${i+1}/${relF(a).length})</span>`:`Reserva <span class="muted">(${i-relF(a).length+1}/${resF(a).length}) — não vai para o relatório</span>`}</b><button class="sm" data-act="pmGo" data-i="${i-1}" ${i>0?'':'disabled'} title="Anterior">◀</button><button class="sm" data-act="pmGo" data-i="${i+1}" ${i<a.fotos.length-1?'':'disabled'} title="Seguinte">▶</button><button class="sm" data-act="pmClose">✕ Fechar</button></div>
   <img src="${fd(f)}" class="pmimg" data-act="pmFull" data-i="${i}">
+  <div class="muted" style="font-size:12px;text-align:center;margin-top:-2px">Deslize o dedo sobre a foto para ver a anterior ou a seguinte</div>
   ${(()=>{const c=dupOf(cur(),f);return c.length?`<div class="red" style="font-size:13px;margin:6px 0">⚠︎ Esta foto parece repetida — igual a ${esc(c.join(', '))}. Pode eliminá-la ou substituí-la.</div>`:''})()}
   <label class="fld"><span>Legenda</span><textarea rows="5" data-bind="f.${i}.legenda" placeholder="Legenda da fotografia">${esc(f.legenda)}</textarea></label>
   <label>Mover para outra anomalia</label><select data-act="pmMoveTo" data-i="${i}"><option value="">— escolher —</option>${cur().anomalias.filter(x=>x!==a).map(x=>`<option value="${x.id}" ${x.fotos.length>=MAXALL?'disabled':''}>${anCode(cur(),x)} · ${esc([x.local||x.zona,x.elemento].filter(Boolean).join(' · ')||'—')} (${relF(x).length}/${maxTxt()}${relF(x).length>=maxF()?' → reserva':''})</option>`).join('')}</select>
@@ -1499,7 +1500,17 @@ function openPhotoModal(i){const a=curA();const f=a?.fotos[i];if(!f)return;$('#p
   <div class="row"><label class="btn sm">📷 Substituir — câmara<input type="file" accept="image/*" capture="environment" data-act="pmRepCam" data-i="${i}" hidden></label><label class="btn sm">🖼 Substituir — fototeca<input type="file" accept="image/*" data-act="pmRepLib" data-i="${i}" hidden></label></div>
   <div class="row"><span class="grow"></span><button class="pri" data-act="pmClose">Concluído</button></div></div>`;
   document.body.appendChild(m);m.querySelectorAll('textarea').forEach(autosize);
+  swipeNav(m.querySelector('.pmimg'),d=>{const j=i+d;if(j>=0&&j<a.fotos.length)pmGoTo(j)});
 }
+/* 1.89.3: deslizar o dedo (tipo folhear) para a foto anterior/seguinte; setas ← → no PC */
+function swipeNav(el,go){if(!el)return;let x0=null,y0=null,t0=0,moved=false;
+  el.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now();moved=false;el.style.transition='none'},{passive:true});
+  el.addEventListener('touchmove',e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){moved=true;el.style.transform=`translateX(${dx}px)`;el.style.opacity=String(Math.max(.4,1-Math.abs(dx)/600))}},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;el.style.transition='transform .18s,opacity .18s';
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){el._swiped=Date.now();el.style.transform=`translateX(${dx<0?-400:400}px)`;el.style.opacity='0';setTimeout(()=>go(dx<0?1:-1),120)}else{el.style.transform='';el.style.opacity='';if(moved)el._swiped=Date.now()}});
+}
+function pmGoTo(j){try{saveProc()}catch(_){}const y=$('#pm .box')?.scrollTop||0;document.activeElement?.blur?.();openPhotoModal(j);const b=$('#pm .box');if(b)b.scrollTop=y}
+document.addEventListener('keydown',e=>{if(!$('#pm')||document.querySelector('.modal.zoom'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;const b=$('#pm [data-act="pmGo"][title="'+(e.key==='ArrowLeft'?'Anterior':e.key==='ArrowRight'?'Seguinte':'_')+'"]');if(b&&!b.disabled){e.preventDefault();b.click()}});
 // ---------- Ações ----------
 let tplBytes=null;
 
@@ -2666,7 +2677,7 @@ const AR_SRC=[['CDP','Caderneta predial'],['CRP','Certidão de registo permanent
 const FD_ID={CDP:'Artigo matricial',CRP:'N.º de registo (descrição)',BUPI:'Código BUPi',CAD:'NIP (cadastro)',LVT:'Código do levantamento',PLT:'Código da planta',MDE:'Referência da medição',OTF:'Identificação do documento'};
 const FD_DOC={CDP:'Caderneta(s) predial(ais)',CRP:'Certidão(ões) de registo permanente',BUPI:'BUPi',CAD:'Cadastro',LVT:'Levantamento topográfico',PLT:'Plantas',OTF:'Outros (designar)'}; // MDE é do perito, não é documento fornecido
 const AR_OLD2SRC={'Caderneta predial':'CDP','Certidão de registo predial':'CRP','Certidão de registo permanente':'CRP','BUPi':'BUPI','Levantamento topográfico':'LVT','Planta':'OTF','Outro documento':'OTF'};
-const AR_DEF=[['at','AT','Área de terreno'],['abp','Abp','Área bruta privativa'],['abd','Abd','Área bruta dependente'],['abc','Abc','Área bruta de construção'],['sc','SC','Superfície coberta'],['sd','SD','Superfície descoberta'],['ao','OTA','Outras áreas']];
+const AR_DEF=[['at','AT','Área de terreno'],['ai','AI','Área de implantação'],['abp','Abp','Área bruta privativa'],['abd','Abd','Área bruta dependente'],['abc','Abc','Área bruta de construção'],['sc','SC','Superfície coberta'],['sd','SD','Superfície descoberta'],['ao','OTA','Outras áreas']];
 const arKs=a=>{const x=a.al||{};return [...AR_DEF.map(([k,s,l])=>k==='ao'?[k,'OTA',String(x.ar?.ao?.lbl||x.fdOtaD||'').trim()||l]:[k,s,l]),...(x.arX||[]).map(r=>[r.k,String(r.s||'').trim()||'Outra','Área acrescentada'])]};
 const arCad=(x,k)=>{const L=(x.artigos||[]).map(r=>alNum(r[k])).filter(v=>v!=null);return L.length?L.reduce((t,v)=>t+v,0):null};
 function fdMig(a){const x=a.al;if(!x||x._fd)return;x._fd=1;const L=x.fd=x.fd||[];const by={};const get=t=>by[t]||(by[t]=(L.push({t,id:'',ar:{}}),L[L.length-1]));
@@ -2688,7 +2699,7 @@ const arSrc=(a,k)=>{const sk=arSrcK(a,k),g=arGet(a,k);if(sk==='OUT')return 'outr
 function arLinhas(a){const x=a.al,L=[];for(const [k,s] of arKs(a)){const v=arVal(a,k);if(v==null)continue;const cad=arCell(a,k,'CDP');const dif=cad&&arSrcK(a,k)!=='CDP'&&Math.abs(v-cad)/cad>0.005?` (caderneta predial: ${CULT.fmt(cad,2)} m², ${v>cad?'+':''}${CULT.fmt((v-cad)/cad*100,1)} %)`:'';L.push(`${s} ${CULT.fmt(v,2)} m² — ${arSrc(a,k)}${dif}`)}
  if(String(x.arCrit||'').trim())L.push('Critério: '+x.arCrit.trim());{const D=(x.fd||[]).filter(d=>Object.values(d.ar||{}).some(v=>alNum(v)!=null));if(D.length)L.push('Documentos: '+D.map(d=>`${(AR_SRC.find(r=>r[0]===d.t)||[,d.t])[1]}${String(d.id||'').trim()?' '+d.id.trim():''} (${AR_DEF.filter(([k])=>alNum(d.ar?.[k])!=null).map(([k,sg])=>`${sg} ${CULT.fmt(alNum(d.ar[k]),2)} m²`).join(', ')})`).join('; '))}if(x.arPE)L.push('Construção ou ampliação não declarada — pressuposto especial (PE1)');if(String(x.arNota||'').trim())L.push(x.arNota.trim());return L}
 const arEst=a=>arKs(a).some(([k])=>arSrcK(a,k)==='MDE'&&arVal(a,k)!=null);
-const FD_COLS=[['at','AT'],['abp','Abp'],['abd','Abd'],['abc','Abc'],['ao','OTA']];
+const FD_COLS=[['at','AT'],['ai','AI'],['abp','Abp'],['abd','Abd'],['abc','Abc'],['ao','OTA']];
 function fdHTML(a){const x=a.al,A=x.artigos||[],L=x.fd||[],I=(bd,v)=>`<input data-bind="${bd}" inputmode="decimal" value="${esc(v||'')}" style="width:100%;padding:5px 4px;text-align:center">`;
  const cols=(pre,o)=>FD_COLS.map(([k,sg])=>`<div class="fdc"><span>${sg}</span>${I(pre+k,o[k])}</div>`).join('');
  const rowsA=A.map((r,i)=>`<div class="fdrow"><div class="fdid"><span class="fdt" title="Caderneta predial">CDP</span><input data-bind="alart.${i}.art" value="${esc(r.art||'')}" placeholder="Artigo (ex.: U-123456)"><button class="del mini" data-alact="artDel" data-i="${i}" title="Retirar artigo">✕</button></div><div class="fdar">${cols(`alart.${i}.`,r)}</div></div>`).join('');
@@ -2771,7 +2782,7 @@ function areaUso(a){const x=a.al,fam=alFam(a),U=[],add=(k,m,v,man)=>U.push({k,m,
  if(on.includes('Comparativo de mercado')&&x.mer){const q=alNum(x.mer.q);if(q==null){const k=fam==='imo'?(AV.abc!=null?'abc':'abp'):'at';add(k,'MER',AV[k])}else{const k=kOf(q);add(k||'?','MER',q,!k)}}
  if(alCultOk(a))add('at','RND',alTofArea(a));if(on.includes(AL_MET_PRT))add('at','PRT',AV.at);
  return U}
-function areaAvisos(a){const x=a.al;if(!['imo','ter'].includes(alFam(a))||!alMetOn(x).length&&!pmOn(a))return [];const U=areaUso(a),W=[],f=v=>CULT.fmt(v,2);const used=new Set(U.map(u=>u.k));if(used.has('abc')){used.add('abp');used.add('abd')}if(used.has('abp')&&used.has('abd'))used.add('abc');
+function areaAvisos(a){const x=a.al;if(!['imo','ter'].includes(alFam(a))||!alMetOn(x).length&&!pmOn(a))return [];const U=areaUso(a),W=[],f=v=>CULT.fmt(v,2);const used=new Set(U.map(u=>u.k));if(used.has('abc')){used.add('abp');used.add('abd')}if(used.has('abp')&&used.has('abd'))used.add('abc');if(used.has('at'))used.add('ai');/* 1.89.3: a AI está contida na AT */
  for(const [k,sg] of arKs(a)){const v=arVal(a,k);if(v!=null&&v>0&&!used.has(k)&&!(x.arInc||{})[k])W.push({k,t:`${sg} ${f(v)} m² considerada mas não entra em nenhum método — pode haver área a escapar`})}
  for(const u of U.filter(u=>u.man))W.push({t:`${u.m} usa ${f(u.v)} m² escritos à mão, que não correspondem a nenhuma área considerada`});return W}
 function areaUsoHTML(a){const x=a.al;if(!['imo','ter'].includes(alFam(a)))return '';const L=arKs(a).map(([k,sg])=>[sg,arVal(a,k),k]).filter(([,v])=>v!=null),U=areaUso(a),W=areaAvisos(a),f=v=>CULT.fmt(v,2);
@@ -3331,7 +3342,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-alrv]'))
  const done=rvRun(alRvItems(p),r.rvKeep);await saveProc();rvModal(done,r.rvKeep,async()=>{await saveProc();S.scrollTop=window.scrollY;render()})},true);
 /* presenças iguais em todas as verbas (todos visitaram todos os locais): um só parágrafo em «Da visita aos locais» e não se repete em cada verba */
 /* 1.78: presenças em tabela — nome e qualidade em que intervém; a.vis.presencas (texto «Nome – Qualidade», uma por linha) mantém-se para as saídas */
-const PRES_Q=['Autor','Réu','Mandatário','Representante','Parte 1','Parte 2','Solicitante','Interessado','Topógrafo','Perito','Juiz','Funcionário judicial','Auxiliar','Construtor','Outra'];
+const PRES_Q=['Autor','Réu','Mandatário','Representante','Parte 1','Parte 2','Solicitante','Interessado','Topógrafo','Perito','Juiz','Funcionário judicial','Auxiliar','Construtor','Herdeiro','Administrador de insolvência','Executante','Reclamante','Reclamado','Outra'];
 const PRES_AUX=['Topógrafo','Construtor','Auxiliar'];
 const presQual=x=>{const q=x.q==='Outra'?String(x.qo||'').trim():x.q;if(!q)return '';return PRES_AUX.includes(x.q)?`interveniente auxiliar${x.q==='Auxiliar'?(String(x.qo||'').trim()?' - '+x.qo.trim():''):' - '+x.q}`:q};
 const presFrase=x=>{const q=presQual(x);return `${String(x.n||'').trim()}${q?', na qualidade de '+q.charAt(0).toLowerCase()+q.slice(1):''}`};
@@ -4221,12 +4232,13 @@ document.addEventListener('click',async e=>{
     case 'mvF':{const i=+el.dataset.i,j=i+ +el.dataset.d;if(!a.fotos[j]||inRel(a.fotos[i])!==inRel(a.fotos[j]))return;[a.fotos[i],a.fotos[j]]=[a.fotos[j],a.fotos[i]];S.scrollTop=window.scrollY;await saveProc();break}
     case 'delF':{removeFotoUndo(p,a,+el.dataset.i);S.scrollTop=window.scrollY;await saveProc();break}
     case 'zoom':openPhotoModal(+el.dataset.i);return;
+    case 'pmGo':pmGoTo(+el.dataset.i);return;
     case 'markF':{const f=a.fotos[+el.dataset.i];if(f){await loadFotos(cur());openMarker(a,f,'')}return}
     case 'pmClose':{$('#pm')?.remove();await saveProc();S.scrollTop=window.scrollY;break}
     case 'pmRot':{const i=+el.dataset.i;await rotateFoto(a.fotos[i]);await saveProc();openPhotoModal(i);return}
     case 'pmMv':{const i=+el.dataset.i,j=i+ +el.dataset.d;if(!a.fotos[j])return;[a.fotos[i],a.fotos[j]]=[a.fotos[j],a.fotos[i]];await saveProc();openPhotoModal(j);return}
     case 'pmDel':{const i=+el.dataset.i;removeFotoUndo(p,a,i);$('#pm')?.remove();await saveProc();S.scrollTop=window.scrollY;break}
-    case 'pmFull':{const m=document.createElement('div');m.className='modal zoom';m.style.zIndex=70;m.innerHTML=`<img src="${fd(a.fotos[+el.dataset.i])}">`;m.onclick=()=>m.remove();document.body.appendChild(m);return}
+    case 'pmFull':{if(el._swiped&&Date.now()-el._swiped<400)return;let k=+el.dataset.i;const m=document.createElement('div');m.className='modal zoom';m.style.zIndex=70;m.innerHTML=`<img src="${fd(a.fotos[k])}">`;const im=m.querySelector('img');m.onclick=()=>{if(im._swiped&&Date.now()-im._swiped<400)return;m.remove();if(k!==+el.dataset.i)pmGoTo(k)};document.body.appendChild(m);swipeNav(im,d=>{const j=k+d;if(j<0||j>=a.fotos.length){im.style.transform='';im.style.opacity='';return}k=j;im.src=fd(a.fotos[k]);im.style.transition='none';im.style.transform=`translateX(${d>0?300:-300}px)`;im.style.opacity='0';requestAnimationFrame(()=>{im.style.transition='transform .18s,opacity .18s';im.style.transform='';im.style.opacity=''})});return}
     case 'tplDel':{if(!await ask(`Retirar o modelo "${settings.tplName}"? O Word volta a ser gerado com o formato próprio da app.`,['Cancelar','Retirar'],1))return;tplBytes=null;settings.tplName='';settings.useTpl=false;await kvSet('tpl',null);await saveSettings();break}
     case 'saveCam':{await camSave(p);S.scrollTop=window.scrollY;break}
     case 'goImport':S.imp=null;{const fr=p.partes.filter(x=>x.n!=(p.parteLocal??4)).find(x=>!p.anomalias.some(a=>parteOf(p,a)==x.n));S.impParte=fr?fr.n:(p.partes[0]?.n??1)}S.view='anom';S.sub='imp';S.scrollTop=0;break;
