@@ -20,6 +20,10 @@ Testes mínimos: abrir a 2.ª foto → deslizar para a 3.ª e voltar; ✏️ Mar
 | FullTopics | 1.06–1.07 | assinaturas guardadas no registo da foto (store 'fotos') |
 | AvaLias | 1.9 | aviso ao juntar/substituir (do relat); **verificação antes de gerar** e **«🔍 Procurar fotografias repetidas»** (todo o processo, reserva incluída) com eliminação; **Fototeca**: fotos tiradas na app marcadas (`fromCamera`, `libSaved`) até se guardarem no iPhone (partilha › «Guardar imagens»), com aviso na verificação |
 | AvaLias (janela única) | 1.89.3 · 1.90.3 | deslizar/◀ ▶ (1.89.3); marcação integrada na janela da foto, regressa à mesma foto (1.90.3) |
+| periText (janela única) | 1.35 | igual à AvaLias 1.90.3 (deslizar, ◀ ▶, setas, ✏️ Marcar na janela com regresso à mesma foto; janelas com altura máxima) |
+| Regi Anomalias (janela única) | 0.18.3 | igual ao periText 1.35 |
+| FullTopics (janela única) | 1.09 | a marcação já era dentro da janela (modo de desenho); acrescentado folhear (deslizar, ◀ ▶, setas) fora do modo de desenho e fora das revisões |
+| ExPropria (janela única) | 0.19.2 | folhear nas fotos das parcelas (deslizar, ◀ ▶, setas); **marcar fotos das parcelas ainda não existe** (só extratos/anexos) — por decidir |
 | AVA_Input | 2.88 | portada da FullTopics 1.07 (mesma base de código); fichas Word por verba e capa-mosaico usam só as fotos do relatório |
 
 ## 1. Fotografias em reserva

@@ -841,7 +841,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 <script>
 'use strict';
-const VERSION='0.19.1';const VERSION_DATA='2026-11-25';/* data da release: atualizar sempre com VERSION */
+const VERSION='0.19.2';const VERSION_DATA='2026-11-30';/* data da release: atualizar sempre com VERSION */
 function growFit(t){if(!t||!t.classList?.contains('grow')||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function growAll(root){(root||document).querySelectorAll('textarea.grow').forEach(growFit)}
 document.addEventListener('input',e=>growFit(e.target),true);
@@ -3544,15 +3544,23 @@ async function offerLibrarySave(){const pend=(curParcela?.fotos||[]).filter(f=>f
   navigator.share({files}).then(async()=>{pend.forEach(f=>f.libSaved=true);await saveCur();if(view==='parcela')render()}).catch(()=>{})}catch(e){}}
 async function rotatePhoto(id){busy(true,'A rodar fotografia…');try{const r=await get('fotos',id),u=URL.createObjectURL(r.blob),im=await new Promise((ok,no)=>{const x=new Image;x.onload=()=>ok(x);x.onerror=no;x.src=u});const c=document.createElement('canvas');c.width=im.naturalHeight;c.height=im.naturalWidth;const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(Math.PI/2);g.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2);URL.revokeObjectURL(u);
  r.blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.84));await put('fotos',r);const f=curParcela.fotos.find(x=>x.id===id);[f.w,f.h]=[f.h,f.w];revoke(id);await saveCur()}catch(e){alert('Erro ao rodar: '+e.message)}finally{busy(false)}render()}
+/* janela única de foto (docs/regras/fotos.md v1.2): deslizar o dedo (tipo folhear) para a foto anterior/seguinte */
+function swipeNav(el,go){if(!el)return;let x0=null,y0=null,moved=false;
+  el.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false;el.style.transition='none'},{passive:true});
+  el.addEventListener('touchmove',e=>{if(x0==null)return;const dx=e.touches[0].clientX-x0,dy=e.touches[0].clientY-y0;if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){moved=true;el.style.transform=`translateX(${dx}px)`;el.style.opacity=String(Math.max(.4,1-Math.abs(dx)/600))}},{passive:true});
+  el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;el.style.transition='transform .18s,opacity .18s';
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){el._swiped=Date.now();el.style.transform=`translateX(${dx<0?-400:400}px)`;el.style.opacity='0';setTimeout(()=>go(dx<0?1:-1),120)}else{el.style.transform='';el.style.opacity='';if(moved)el._swiped=Date.now()}});
+}
+let pmGoX=null;document.addEventListener('keydown',e=>{if(!pmGoX||!document.getElementById('pmImg')||$('#modal').classList.contains('hidden'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pmGoX(e.key==='ArrowLeft'?-1:1)}});
 async function openPhotoModal(id){const p=curParcela,i=p.fotos.findIndex(f=>f.id===id),f=p.fotos[i];if(!f)return;const asp=settings.aspetos;const dc=dupOf(f);
- openModal(`<div class="code" style="font-weight:700;margin-bottom:6px">${esc(fotoLbl(p,i))}${inRel(f)?'':' <span class="muted">– em reserva, não vai para o relatório</span>'}</div><img id="pmImg">
+ openModal(`<div class="code" style="font-weight:700;margin-bottom:6px;display:flex;gap:6px;align-items:center"><span style="flex:1">${esc(fotoLbl(p,i))}${inRel(f)?'':' <span class="muted">– em reserva, não vai para o relatório</span>'}</span>${p.fotos.length>1?`<button class="secondary" data-pmgo="-1" ${i>0?'':'disabled'} title="Anterior">◀</button><button class="secondary" data-pmgo="1" ${i<p.fotos.length-1?'':'disabled'} title="Seguinte">▶</button>`:''}</div><img id="pmImg">${p.fotos.length>1?'<div class="muted" style="font-size:12px;text-align:center">Deslize o dedo sobre a foto para ver a anterior ou a seguinte</div>':''}
  ${dc.length?`<div class="warnbox" style="margin:6px 0">⚠ Esta fotografia parece repetida – igual a ${esc(dc.join(', '))}. Pode eliminá-la, pô-la em reserva ou substituí-la.</div>`:''}
  <div class="btns"><button class="${inRel(f)?'green':'secondary'}" id="pmSel">${inRel(f)?'✓ No relatório – tocar para pôr em reserva':'＋ Usar no relatório'}</button></div>
  <label>Aspeto</label><select id="pmAsp">${asp.map(a=>`<option ${a===(f.aspeto||'Geral')?'selected':''}>${esc(a)}</option>`).join('')}</select><label>Legenda</label><textarea id="pmCap" style="min-height:120px">${esc(f.caption||'')}</textarea>
  <div class="muted" style="margin-top:8px">Substituir esta fotografia (mantém ${inRel(f)?'o número '+esc(codePhoto(i))+', ':''}o aspeto e a legenda):</div>
  <div class="btns"><button class="secondary" id="pmRepCam">📷 Substituir – câmara</button><button class="secondary" id="pmRepLib">🖼 Substituir – fototeca</button></div>
  <div class="btns"><button id="pmOk">Fechar</button></div>`);
- $('#pmImg').src=await imgUrl(id);$('#pmCap').oninput=e=>{f.caption=e.target.value;saveSoon()};$('#pmAsp').onchange=e=>{f.aspeto=e.target.value;saveSoon()};$('#pmOk').onclick=()=>{closeModal();render()};
+ $('#pmImg').src=await imgUrl(id);{const go=async d=>{const j=i+d;if(j<0||j>=p.fotos.length)return;await saveCur();openPhotoModal(p.fotos[j].id)};$$('[data-pmgo]').forEach(b=>b.onclick=()=>go(+b.dataset.pmgo));swipeNav($('#pmImg'),go);pmGoX=go}$('#pmCap').oninput=e=>{f.caption=e.target.value;saveSoon()};$('#pmAsp').onchange=e=>{f.aspeto=e.target.value;saveSoon()};$('#pmOk').onclick=()=>{closeModal();render()};
  $('#pmSel').onclick=async()=>{if(inRel(f)){f.sel=false;f.capa=false}else{if(cheio(p)){alert(`O relatório desta parcela já tem ${maxF()} fotografias (máximo). Retire primeiro uma para pôr esta.`);return}delete f.sel}normFotos(p);await saveCur();closeModal();render();openPhotoModal(id)};
  const repl=cam=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(cam)inp.capture='environment';inp.onchange=async()=>{const file=inp.files[0];if(!file)return;busy(true,'A substituir a fotografia…');
    try{const r=await normalizarImagem(file),nid=uid();let ph='';try{ph=await phashBlob(r.blob)}catch(e){}await put('fotos',{id:nid,processoId:cur.id,parcelaId:p.id,blob:r.blob});const k=p.fotos.indexOf(f);const nf={...f,id:nid,w:r.w,h:r.h,ph,createdAt:stamp(),...(cam?{fromCamera:true,libSaved:false}:{fromCamera:false})};p.fotos[k]=nf;
