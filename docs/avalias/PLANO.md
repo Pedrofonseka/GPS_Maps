@@ -205,3 +205,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 1.90 (2026-11-29): bloco 📷 Fotos abre com «O que se observa» (utilidade atual, infraestruturas, notas de observação que não saem no relatório) — mesmos campos da caracterização; sem rótulos local/gabinete.
 - 1.90.1 (2026-11-29): retirado «O que se observa» das fotos; corrigido erro «Maximum call stack size exceeded» na pré-visualização das capas (numeração OV numa cópia do processo).
 - 1.90.2 (2026-11-29): eliminar processos e verbas — confirmação (com código se tiver dados), Desfazer imediato e «🗑 Eliminados» durante 30 dias (repor / apagar de vez).
+- 1.90.3 (2026-11-30): janela única de foto — ✏️ Marcar dentro da janela (deslizar desligado ao marcar), Concluir volta à mesma foto; foto mostrada com marcas; atalho da grelha também regressa. Regra em docs/regras/fotos.md v1.2.

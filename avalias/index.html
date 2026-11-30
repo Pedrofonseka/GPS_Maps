@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.90.2';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.90.3';const VERSION_DATA='2026-11-29';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):1);
@@ -853,7 +853,7 @@ async function markedDataURL(f){const src=fd(f);if(!src)return '';const im=await
  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);drawMarkerLayer(g,w,h,f.marks||[]);return c.toDataURL('image/jpeg',.86)}
 async function prepMark(f){if(!f||f.marksHidden||!(f.marks&&f.marks.length)||MKC.has(mkKey(f)))return;try{MKC.set(mkKey(f),await markedDataURL(f))}catch(e){}}
 async function prepMarks(p){if(!p)return;for(const a of p.anomalias||[])for(const f of a.fotos||[])await prepMark(f)}
-let annotColor='yellow';
+let annotColor='yellow';let mkBack=null; /* 1.90.3: ao concluir a marcação, volta à janela da foto */
 function openMarker(a,f,selId=''){f.marks=f.marks||[];if(selId&&!f.marks.some(m=>m.id===selId))selId='';const sel=f.marks.find(m=>m.id===selId);
  let ov=document.getElementById('mkOv');if(!ov){ov=document.createElement('div');ov.id='mkOv';document.body.appendChild(ov)}
  const again=id=>openMarker(a,f,id),save=()=>saveProc();
@@ -877,7 +877,7 @@ function openMarker(a,f,selId=''){f.marks=f.marks||[];if(selId&&!f.marks.some(m=
  $o('#mkRotL').onclick=()=>rot(-Math.PI/12);$o('#mkRotR').onclick=()=>rot(Math.PI/12);
  const editText=async()=>{if(!sel||(sel.type!=='text'&&sel.type!=='label'))return;const t=prompt(sel.type==='label'?'Texto do balão:':'Texto:',sel.text||'');if(t===null)return;if(!t.trim())f.marks=f.marks.filter(m=>m.id!==selId);else sel.text=t.trim();await save();again(t.trim()?selId:'')};
  $o('#mkEditText').onclick=editText;
- $o('#mkDone').onclick=async()=>{await save();ov.remove();await prepMark(f);S.scrollTop=window.scrollY;render()};
+ $o('#mkDone').onclick=async()=>{await save();ov.remove();await prepMark(f);S.scrollTop=window.scrollY;render();if(mkBack){const b=mkBack;mkBack=null;b()}};
  const svg=$o('.annotSvg');let drag=null;const block=e=>{if(drag&&e.cancelable)e.preventDefault()};
  const pt=e=>{const r=svg.getBoundingClientRect();return {x:markClamp((e.clientX-r.left)/r.width),y:markClamp((e.clientY-r.top)/r.height)}};
  svg.querySelectorAll('[data-mark]').forEach(g=>{g.addEventListener('pointerdown',e=>{e.preventDefault();const mid=g.dataset.mark,m=f.marks.find(x=>x.id===mid);if(!m)return;if(mid!==selId){again(mid);return}
@@ -1521,8 +1521,9 @@ function openCalendar(cur0,onPick){
 function openPhotoModal(i){const a=curA();const f=a?.fotos[i];if(!f)return;$('#pm')?.remove();
   const m=document.createElement('div');m.className='modal';m.id='pm';
   m.innerHTML=`<div class="box pmbox"><div class="row" style="margin-top:0"><b class="grow">${inRel(f)?`${imgCode(cur(),a,i)} <span class="muted">(${i+1}/${relF(a).length})</span>`:`Reserva <span class="muted">(${i-relF(a).length+1}/${resF(a).length}) — não vai para o relatório</span>`}</b><button class="sm" data-act="pmGo" data-i="${i-1}" ${i>0?'':'disabled'} title="Anterior">◀</button><button class="sm" data-act="pmGo" data-i="${i+1}" ${i<a.fotos.length-1?'':'disabled'} title="Seguinte">▶</button><button class="sm" data-act="pmClose">✕ Fechar</button></div>
-  <img src="${fd(f)}" class="pmimg" data-act="pmFull" data-i="${i}">
-  <div class="muted" style="font-size:12px;text-align:center;margin-top:-2px">Deslize o dedo sobre a foto para ver a anterior ou a seguinte</div>
+  <img src="${fdOut(f)}" class="pmimg" data-act="pmFull" data-i="${i}">
+  <div class="row" style="margin:2px 0"><button class="green sm" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button>${f.marks?.length?`<span class="muted" style="font-size:12px">${f.marksHidden?'marcas ocultas no relatório':'a foto vai para o relatório com as marcas'}</span>`:''}</div>
+  <div class="muted" style="font-size:12px;text-align:center;margin-top:-2px">Deslize o dedo sobre a foto para ver a anterior ou a seguinte · toque para ecrã inteiro</div>
   ${(()=>{const c=dupOf(cur(),f);return c.length?`<div class="red" style="font-size:13px;margin:6px 0">⚠︎ Esta foto parece repetida — igual a ${esc(c.join(', '))}. Pode eliminá-la ou substituí-la.</div>`:''})()}
   <label class="fld"><span>Legenda</span><textarea rows="5" data-bind="f.${i}.legenda" placeholder="Legenda da fotografia">${esc(f.legenda)}</textarea></label>
   <label>Mover para outra anomalia</label><select data-act="pmMoveTo" data-i="${i}"><option value="">— escolher —</option>${cur().anomalias.filter(x=>x!==a).map(x=>`<option value="${x.id}" ${x.fotos.length>=MAXALL?'disabled':''}>${anCode(cur(),x)} · ${esc([x.local||x.zona,x.elemento].filter(Boolean).join(' · ')||'—')} (${relF(x).length}/${maxTxt()}${relF(x).length>=maxF()?' → reserva':''})</option>`).join('')}</select>
@@ -1533,6 +1534,7 @@ function openPhotoModal(i){const a=curA();const f=a?.fotos[i];if(!f)return;$('#p
   <div class="row"><span class="grow"></span><button class="pri" data-act="pmClose">Concluído</button></div></div>`;
   document.body.appendChild(m);m.querySelectorAll('textarea').forEach(autosize);
   swipeNav(m.querySelector('.pmimg'),d=>{const j=i+d;if(j>=0&&j<a.fotos.length)pmGoTo(j)});
+  if(f.marks?.length&&!f.marksHidden)prepMark(f).then(()=>{const im=m.querySelector('.pmimg');if(im)im.src=fdOut(f)});
 }
 /* 1.89.3: deslizar o dedo (tipo folhear) para a foto anterior/seguinte; setas ← → no PC */
 function swipeNav(el,go){if(!el)return;let x0=null,y0=null,t0=0,moved=false;
@@ -4276,12 +4278,12 @@ document.addEventListener('click',async e=>{
     case 'delF':{removeFotoUndo(p,a,+el.dataset.i);S.scrollTop=window.scrollY;await saveProc();break}
     case 'zoom':openPhotoModal(+el.dataset.i);return;
     case 'pmGo':pmGoTo(+el.dataset.i);return;
-    case 'markF':{const f=a.fotos[+el.dataset.i];if(f){await loadFotos(cur());openMarker(a,f,'')}return}
+    case 'markF':{const f=a.fotos[+el.dataset.i];if(f){await loadFotos(cur());const y=$('#pm .box')?.scrollTop||0;$('#pm')?.remove();mkBack=()=>{const k=a.fotos.findIndex(x=>x.id===f.id);if(k>=0){openPhotoModal(k);const b=$('#pm .box');if(b)b.scrollTop=y}};openMarker(a,f,'')}return}
     case 'pmClose':{$('#pm')?.remove();await saveProc();S.scrollTop=window.scrollY;break}
     case 'pmRot':{const i=+el.dataset.i;await rotateFoto(a.fotos[i]);await saveProc();openPhotoModal(i);return}
     case 'pmMv':{const i=+el.dataset.i,j=i+ +el.dataset.d;if(!a.fotos[j])return;[a.fotos[i],a.fotos[j]]=[a.fotos[j],a.fotos[i]];await saveProc();openPhotoModal(j);return}
     case 'pmDel':{const i=+el.dataset.i;removeFotoUndo(p,a,i);$('#pm')?.remove();await saveProc();S.scrollTop=window.scrollY;break}
-    case 'pmFull':{if(el._swiped&&Date.now()-el._swiped<400)return;let k=+el.dataset.i;const m=document.createElement('div');m.className='modal zoom';m.style.zIndex=70;m.innerHTML=`<img src="${fd(a.fotos[k])}">`;const im=m.querySelector('img');m.onclick=()=>{if(im._swiped&&Date.now()-im._swiped<400)return;m.remove();if(k!==+el.dataset.i)pmGoTo(k)};document.body.appendChild(m);swipeNav(im,d=>{const j=k+d;if(j<0||j>=a.fotos.length){im.style.transform='';im.style.opacity='';return}k=j;im.src=fd(a.fotos[k]);im.style.transition='none';im.style.transform=`translateX(${d>0?300:-300}px)`;im.style.opacity='0';requestAnimationFrame(()=>{im.style.transition='transform .18s,opacity .18s';im.style.transform='';im.style.opacity=''})});return}
+    case 'pmFull':{if(el._swiped&&Date.now()-el._swiped<400)return;let k=+el.dataset.i;const m=document.createElement('div');m.className='modal zoom';m.style.zIndex=70;m.innerHTML=`<img src="${fdOut(a.fotos[k])}">`;const im=m.querySelector('img');m.onclick=()=>{if(im._swiped&&Date.now()-im._swiped<400)return;m.remove();if(k!==+el.dataset.i)pmGoTo(k)};document.body.appendChild(m);swipeNav(im,d=>{const j=k+d;if(j<0||j>=a.fotos.length){im.style.transform='';im.style.opacity='';return}k=j;im.src=fdOut(a.fotos[k]);im.style.transition='none';im.style.transform=`translateX(${d>0?300:-300}px)`;im.style.opacity='0';requestAnimationFrame(()=>{im.style.transition='transform .18s,opacity .18s';im.style.transform='';im.style.opacity=''})});return}
     case 'tplDel':{if(!await ask(`Retirar o modelo "${settings.tplName}"? O Word volta a ser gerado com o formato próprio da app.`,['Cancelar','Retirar'],1))return;tplBytes=null;settings.tplName='';settings.useTpl=false;await kvSet('tpl',null);await saveSettings();break}
     case 'saveCam':{await camSave(p);S.scrollTop=window.scrollY;break}
     case 'goImport':S.imp=null;{const fr=p.partes.filter(x=>x.n!=(p.parteLocal??4)).find(x=>!p.anomalias.some(a=>parteOf(p,a)==x.n));S.impParte=fr?fr.n:(p.partes[0]?.n??1)}S.view='anom';S.sub='imp';S.scrollTop=0;break;

@@ -8,7 +8,7 @@ Regras próprias de uma só app ficam na pasta da app (ex.: AvaLias — [../aval
 
 | Rotina | Ficheiro | Versão |
 |---|---|---|
-| Fotografias (reserva, substituir, repetidas) | [fotos.md](fotos.md) | 1.0 |
+| Fotografias (reserva, substituir, repetidas, janela única: folhear + marcar) | [fotos.md](fotos.md) | 1.2 |
 | Backup e troca entre aparelhos em 3 níveis (geral / processo / unidade) | [sync.md](sync.md) | 1.0 |
 | Máximo de fotos e tamanho previsto / resolução de saída | [tamanho.md](tamanho.md) | 1.0 |
 | Imagens no Word: controlo de conteúdo «Imagem» (troca com um clique) | ver abaixo | 1.0 |

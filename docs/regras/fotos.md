@@ -1,6 +1,14 @@
-# Rotina de fotografias — v1.1 (2026-11-22)
+# Rotina de fotografias — v1.2 (2026-11-30)
 
 **REGRA (22/11/2026): em TODAS as apps a rotina de fotos verifica se há fotografias repetidas** (ao juntar, no editor, na verificação antes de exportar e numa procura manual «Procurar fotografias repetidas» com eliminação das que sobram, ficando sempre pelo menos uma por grupo).
+
+**REGRA (30/11/2026): uma só janela de foto em TODAS as apps** — tudo o que é sobre fotografias faz-se na janela que abre ao tocar numa foto:
+- **folhear**: deslizar o dedo sobre a foto (esquerda = seguinte, direita = anterior), botões ◀ ▶ no topo e setas ← → no PC (fora das caixas de texto); também em ecrã inteiro; percorre relatório e reserva; a legenda grava-se ao mudar de foto;
+- **legenda**, **✏️ Marcar (n)**, No relatório / Reserva, Rodar, Mover, Substituir, Eliminar;
+- a foto mostra-se **com as marcas** (`fdOut`), como sai no relatório;
+- **✏️ Marcar** passa a mesma foto a modo de desenho (rotina [marcas_fotos.md](marcas_fotos.md)): **o deslizar fica desligado** enquanto se marca (o dedo desenha); **✓ Concluir volta à janela da foto, na mesma foto** (variável `mkBack`), para continuar a folhear e marcar;
+- o botão «✏️ Marcar» das miniaturas é um atalho: abre o modo de desenho e, ao concluir, também volta à janela da foto.
+Testes mínimos: abrir a 2.ª foto → deslizar para a 3.ª e voltar; ✏️ Marcar → acrescentar seta → Concluir → volta à 2.ª com «Marcar (1)» e a imagem com a marca; atalho da grelha → Concluir → abre a janela dessa foto.
 
 ## Onde está aplicada
 | App | Versão | Notas |
@@ -11,6 +19,7 @@
 | Relatório de Peritagem (relat) | 1.19.0 | também nas «Imagens de contextualização» do processo (ponto 3.5), como assunto próprio `p.ctxA` (código IMG C.n); repetidas comparadas em todo o processo |
 | FullTopics | 1.06–1.07 | assinaturas guardadas no registo da foto (store 'fotos') |
 | AvaLias | 1.9 | aviso ao juntar/substituir (do relat); **verificação antes de gerar** e **«🔍 Procurar fotografias repetidas»** (todo o processo, reserva incluída) com eliminação; **Fototeca**: fotos tiradas na app marcadas (`fromCamera`, `libSaved`) até se guardarem no iPhone (partilha › «Guardar imagens»), com aviso na verificação |
+| AvaLias (janela única) | 1.89.3 · 1.90.3 | deslizar/◀ ▶ (1.89.3); marcação integrada na janela da foto, regressa à mesma foto (1.90.3) |
 | AVA_Input | 2.88 | portada da FullTopics 1.07 (mesma base de código); fichas Word por verba e capa-mosaico usam só as fotos do relatório |
 
 ## 1. Fotografias em reserva
