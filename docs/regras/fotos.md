@@ -23,7 +23,7 @@ Testes mínimos: abrir a 2.ª foto → deslizar para a 3.ª e voltar; ✏️ Mar
 | periText (janela única) | 1.35 | igual à AvaLias 1.90.3 (deslizar, ◀ ▶, setas, ✏️ Marcar na janela com regresso à mesma foto; janelas com altura máxima) |
 | Regi Anomalias (janela única) | 0.18.3 | igual ao periText 1.35 |
 | FullTopics (janela única) | 1.09 | a marcação já era dentro da janela (modo de desenho); acrescentado folhear (deslizar, ◀ ▶, setas) fora do modo de desenho e fora das revisões |
-| ExPropria (janela única) | 0.19.2 | folhear nas fotos das parcelas (deslizar, ◀ ▶, setas); **marcar fotos das parcelas ainda não existe** (só extratos/anexos) — por decidir |
+| ExPropria (janela única) | 0.19.2 · 0.20 | folhear nas fotos das parcelas (0.19.2); **✏️ Marcar nas fotos das parcelas** (0.20): marcas sobre o blob guardado (`fotoBlobM`, cache por marcas), saem no Word (fichas e capa) e nas pastas ZIP; rodar roda as marcas; substituir pergunta se mantém as marcas; miniatura com «✏️ n»; Concluir volta à janela da foto |
 | AVA_Input | 2.88 | portada da FullTopics 1.07 (mesma base de código); fichas Word por verba e capa-mosaico usam só as fotos do relatório |
 
 ## 1. Fotografias em reserva

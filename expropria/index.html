@@ -841,7 +841,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 <script>
 'use strict';
-const VERSION='0.19.2';const VERSION_DATA='2026-11-30';/* data da release: atualizar sempre com VERSION */
+const VERSION='0.20';const VERSION_DATA='2026-11-30';/* data da release: atualizar sempre com VERSION */
 function growFit(t){if(!t||!t.classList?.contains('grow')||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function growAll(root){(root||document).querySelectorAll('textarea.grow').forEach(growFit)}
 document.addEventListener('input',e=>growFit(e.target),true);
@@ -969,7 +969,7 @@ async function anexFromFile(file){const isPdf=/pdf$/i.test(file.type)||/\.pdf$/i
   const cv=document.createElement('canvas');cv.width=Math.round(vp.width);cv.height=Math.round(vp.height);const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);await pg.render({canvasContext:g,viewport:vp}).promise;x.pages.push({data:cv.toDataURL('image/jpeg',0.8),w:cv.width,h:cv.height})}
  x.src=await blobToDataURL(file);x.npdf=pdf.numPages;return x}
 /* @marcas — rotina comum de marcas (docs/regras/marcas_fotos.md; igual ao periText e à AvaLias). Aqui as imagens anexadas guardam os dados no próprio objeto (x.data). */
-const mkSrc=f=>(f&&f.data)||'';
+const mkSrc=f=>(f&&(f.data||f._src))||'';
 const markClamp=v=>Math.max(0.02,Math.min(.98,+v||0));
 const MARK_COLORS={white:'#ffffff',black:'#111111',blue:'#1687d9',green:'#1fa952',yellow:'#ffd400',red:'#ef2b2d'};
 const markColorOf=m=>MARK_COLORS[m.color]||MARK_COLORS.yellow;
@@ -995,7 +995,13 @@ async function markedDataURL(f){const src=mkSrc(f);if(!src)return '';const im=aw
  const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);drawMarkerLayer(g,w,h,f.marks||[]);return c.toDataURL('image/jpeg',.86)}
 async function prepMark(f){if(!f||f.marksHidden||!(f.marks&&f.marks.length)||MKC.has(mkKey(f)))return;try{MKC.set(mkKey(f),await markedDataURL(f))}catch(e){}}
 async function prepMarks(p){if(!p)return;for(const a of p.anomalias||[])for(const f of a.fotos||[])await prepMark(f)}
-let annotColor='yellow';
+let annotColor='yellow';let mkBack=null; /* 0.20: ao concluir a marcação de uma foto de parcela, volta à janela da foto */
+/* 0.20: fotos das parcelas com marcas — f.marks (0–1) sobre o blob guardado; a foto original não é alterada */
+const mkSig=f=>(f&&!f.marksHidden&&f.marks&&f.marks.length)?'|mk'+JSON.stringify(f.marks).length+':'+[...JSON.stringify(f.marks)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,0):'';
+const MKB=new Map();
+async function fotoBlobM(f,blob){if(!blob||!f||f.marksHidden||!(f.marks&&f.marks.length))return blob;const k=f.id+'|'+(f.rev||0)+mkSig(f);if(MKB.has(k))return MKB.get(k);
+ const u=URL.createObjectURL(blob);try{const im=await new Promise((ok,no)=>{const x=new Image;x.onload=()=>ok(x);x.onerror=()=>no(new Error('Fotografia ilegível'));x.src=u});const w=im.naturalWidth,h=im.naturalHeight,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(im,0,0,w,h);drawMarkerLayer(g,w,h,f.marks);const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.86));MKB.set(k,b);return b}finally{URL.revokeObjectURL(u)}}
+async function fotoSrcFor(f){if(f._src)return;const r=await get('fotos',f.id);if(!r?.blob)throw new Error('Fotografia em falta na base de dados.');Object.defineProperty(f,'_src',{value:await blobToDataURL(r.blob),enumerable:false,writable:true,configurable:true})}
 function openMarker(a,f,selId=''){f.marks=f.marks||[];if(selId&&!f.marks.some(m=>m.id===selId))selId='';const sel=f.marks.find(m=>m.id===selId);
  let ov=document.getElementById('mkOv');if(!ov){ov=document.createElement('div');ov.id='mkOv';document.body.appendChild(ov)}
  const again=id=>openMarker(a,f,id),save=()=>saveCur();
@@ -1019,7 +1025,7 @@ function openMarker(a,f,selId=''){f.marks=f.marks||[];if(selId&&!f.marks.some(m=
  $o('#mkRotL').onclick=()=>rot(-Math.PI/12);$o('#mkRotR').onclick=()=>rot(Math.PI/12);
  const editText=async()=>{if(!sel||(sel.type!=='text'&&sel.type!=='label'))return;const t=prompt(sel.type==='label'?'Texto do balão:':'Texto:',sel.text||'');if(t===null)return;if(!t.trim())f.marks=f.marks.filter(m=>m.id!==selId);else sel.text=t.trim();await save();again(t.trim()?selId:'')};
  $o('#mkEditText').onclick=editText;
- $o('#mkDone').onclick=async()=>{await save();ov.remove();await prepMark(f);render()};
+ $o('#mkDone').onclick=async()=>{await save();ov.remove();await prepMark(f);render();if(mkBack){const b=mkBack;mkBack=null;b()}};
  const svg=$o('.annotSvg');let drag=null;const block=e=>{if(drag&&e.cancelable)e.preventDefault()};
  const pt=e=>{const r=svg.getBoundingClientRect();return {x:markClamp((e.clientX-r.left)/r.width),y:markClamp((e.clientY-r.top)/r.height)}};
  svg.querySelectorAll('[data-mark]').forEach(g=>{g.addEventListener('pointerdown',e=>{e.preventDefault();const mid=g.dataset.mark,m=f.marks.find(x=>x.id===mid);if(!m)return;if(mid!==selId){again(mid);return}
@@ -1129,7 +1135,7 @@ async function fotosNoDoc(doc,zip,rels,ctDoc,p,o={}){
     const t=base.cloneNode(false);kids(base,'tblPr').forEach(x=>t.appendChild(x.cloneNode(true)));t.appendChild(gridN());
     for(let k=0;k<g.list.length;k+=cols){const ri=rowImgN.cloneNode(true),rc=rowCapN.cloneNode(true);const ics=W_(ri,'tc'),ccs=W_(rc,'tc');W_(ri,'sdt').concat(W_(rc,'sdt')).forEach(sd=>{const idn=sd.getElementsByTagNameNS(WNS,'id')[0];if(idn)idn.setAttributeNS(WNS,'w:val',String(Math.floor(Math.random()*2e9)))});
      for(let j=0;j<cols;j++){const it=g.list[k+j];const dr=ics[j]&&ics[j].getElementsByTagNameNS(WNS,'drawing')[0];
-      if(it){n++;const rec=await get('fotos',it.f.id);if(rec?.blob&&dr){const sdt=ics[j].parentNode&&ics[j].parentNode.parentNode;if(sdt&&sdt.localName==='sdt'){const ph=sdt.getElementsByTagNameNS(WNS,'showingPlcHdr')[0];ph&&ph.parentNode.removeChild(ph)}const dims=it.f.w&&it.f.h?{w:it.f.w,h:it.f.h}:await blobDims(rec.blob);const id=addImagePart(zip,rels,ctDoc,await outBlob(rec.blob,'foto',it.f.id+'|'+(it.f.rev||0)),'jpg');fitDrawing(dr,id,dims.w,dims.h,++dp)}
+      if(it){n++;const rec=await get('fotos',it.f.id);if(rec?.blob&&dr){const sdt=ics[j].parentNode&&ics[j].parentNode.parentNode;if(sdt&&sdt.localName==='sdt'){const ph=sdt.getElementsByTagNameNS(WNS,'showingPlcHdr')[0];ph&&ph.parentNode.removeChild(ph)}const dims=it.f.w&&it.f.h?{w:it.f.w,h:it.f.h}:await blobDims(rec.blob);const id=addImagePart(zip,rels,ctDoc,await outBlob(await fotoBlobM(it.f,rec.blob),'foto',it.f.id+'|'+(it.f.rev||0)+mkSig(it.f)),'jpg');fitDrawing(dr,id,dims.w,dims.h,++dp)}
        if(ccs[j]){setCellText(ccs[j],`F${n} - ${codePhoto(it.i,p)}${it.f.caption?' – '+it.f.caption:''}`);capSz(ccs[j])}}
       else{if(ccs[j])setCellText(ccs[j],'');const dr2=ics[j]&&ics[j].getElementsByTagNameNS(WNS,'drawing')[0];if(dr2){const run=dr2.parentNode;remove(run)}const sd=ics[j]&&ics[j].parentNode&&ics[j].parentNode.parentNode;if(sd&&sd.localName==='sdt'){sd.parentNode.insertBefore(ics[j],sd);remove(sd)}}}
      t.appendChild(ri);t.appendChild(rc)}
@@ -1267,7 +1273,7 @@ async function capaImagem(p,v,mode,warns){if(!mode||mode==='nada')return null;
  /* primeiro as fotografias marcadas «Capa» na parcela; se faltarem, completa com outras ao acaso */
  const esc_=relFotos(p).filter(f=>f.capa),fs=relFotos(p).filter(f=>!f.capa);for(let i=fs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[fs[i],fs[j]]=[fs[j],fs[i]]}fs.unshift(...esc_);
  if(mode==='loc')return mb?{blob:mb,w:1800,h:1000}:null;
- const pics=[];for(const f of fs.slice(0,2)){const r=await get('fotos',f.id);const im=r?.blob&&await blobImg(r.blob);if(im)pics.push(im)}
+ const pics=[];for(const f of fs.slice(0,2)){const r=await get('fotos',f.id);const im=r?.blob&&await blobImg(await fotoBlobM(f,r.blob));if(im)pics.push(im)}
  if(!mb&&!pics.length)return null;if(mode==='loc2'&&pics.length<2)warns.push('Capa: a parcela tem menos de 2 fotografias.');
  const W=1600,G=12,MH=890,PH=Math.round((W-G)/2*0.75),H=(mb?MH:0)+(pics.length?(mb?G:0)+PH:0),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
  if(mb){const im=await blobImg(mb);if(im)g.drawImage(im,0,0,W,MH)}
@@ -1587,7 +1593,7 @@ async function capaEstilo(zip,doc,rels,ctDoc){const est=cur?.layout?.capaEst||'m
  const pz=sp&&kids(sp,'pgSz')[0],pm=sp&&kids(sp,'pgMar')[0];const TW=gi(pz,'w',11906)-gi(pm,'left',1418)-gi(pm,'right',851);
  const HH=Math.max(9000,gi(pz,'h',16838)-gi(pm,'top',1985)-gi(pm,'bottom',851)-Math.round(1.3*567)-300);
  /* imagens: as fotografias marcadas «Capa» primeiro, depois as outras; sem fotografias, o mapa */
- const fs0=p?relFotos(p):[];const fs=[...fs0.filter(f=>f.capa),...fs0.filter(f=>!f.capa)];const blobs=[];for(const f of fs.slice(0,6)){const r=await get('fotos',f.id);if(r?.blob)blobs.push(r.blob)}
+ const fs0=p?relFotos(p):[];const fs=[...fs0.filter(f=>f.capa),...fs0.filter(f=>!f.capa)];const blobs=[];for(const f of fs.slice(0,6)){const r=await get('fotos',f.id);if(r?.blob)blobs.push(await fotoBlobM(f,r.blob))}
  let mapB=null;if(!blobs.length&&v?.gps)mapB=await mapImage(v.gps,v.mapMode==='street'?'street':'satellite',1800,1200);
  let dp=9300;const E=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const R=(t,o={})=>String(t??'').split('\n').map((ln,i)=>`${i?'<w:r><w:br/></w:r>':''}<w:r><w:rPr>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.color?`<w:color w:val="${o.color}"/>`:''}<w:sz w:val="${Math.round((o.sz||10)*2)}"/><w:szCs w:val="${Math.round((o.sz||10)*2)}"/></w:rPr><w:t xml:space="preserve">${E(ln)}</w:t></w:r>`).join('');
@@ -2151,7 +2157,7 @@ async function pastaFinal(p,files){const P=cur.v;const fs=[...files];const dx=fs
   const g=parseGps(p.rel?.v?.gps);if(g)docs.file(`${base}_Localizacao.kml`,kmlContent(g.lat,g.lng,`${P.nref||P.proc||'Processo'} – ${p.nome}`));await anexosNaPasta(root,base,p.rel?.v);for(const [k,n] of [['pdmOrdImg','Extrato_Ordenamento'],['pdmCondImg','Extrato_Condicionantes'],['pdmImg3','Extrato_3'],['pdmImg4','Extrato_4']]){const im=p.rel?.v?.[k];if(im&&im.data)docs.file(`${base}_${n}.jpg`,await outBlob(await dataURLToBlob(await mkOut(im)),'doc'),{compression:'STORE'})}if(p.rel?.v){migImgsForn(p.rel.v);for(const [i,x] of imgsF(p.rel.v).entries())docs.file(`${base}_Imagem_${String(i+1).padStart(2,'0')}_${winName(imgfCap(p.rel.v,x))}.jpg`,await outBlob(await dataURLToBlob(x.data),'doc'),{compression:'STORE'})}
   const order=[...settings.aspetos,...new Set(relFotos(p).map(f=>f.aspeto||'Geral').filter(a=>!settings.aspetos.includes(a)))];const lines=['Código;Aspeto;Legenda;Ficheiro'];let gi=0;
   for(const a of order){const list=relFotos(p).map((f,i)=>({f,i})).filter(x=>(x.f.aspeto||'Geral')===a);if(!list.length)continue;gi++;const fd=fot.folder(`${pad(gi)}_${safeName(a)}`);
-   for(const {f,i} of list){const rec=await get('fotos',f.id);if(!rec?.blob)continue;const fn=`${codePhoto(i,p)}.jpg`;fd.file(fn,await (await outBlob(rec.blob,'foto',f.id+'|'+(f.rev||0))).arrayBuffer(),{compression:'STORE'});lines.push([codePhoto(i,p),a,(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/${pad(gi)}_${safeName(a)}/${fn}`].join(';'))}}
+   for(const {f,i} of list){const rec=await get('fotos',f.id);if(!rec?.blob)continue;const fn=`${codePhoto(i,p)}.jpg`;fd.file(fn,await (await outBlob(await fotoBlobM(f,rec.blob),'foto',f.id+'|'+(f.rev||0)+mkSig(f))).arrayBuffer(),{compression:'STORE'});lines.push([codePhoto(i,p),a,(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/${pad(gi)}_${safeName(a)}/${fn}`].join(';'))}}
   docs.file(`${base}_Lista_Fotos.csv`,'\ufeff'+lines.join('\r\n'));
   const blob=await zip.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',compressionOptions:{level:6}});busy(false);await deliverFile(new File([blob],`${pasta}.zip`,{type:'application/zip'}))}
  catch(e){busy(false);alert('Não foi possível construir a Pasta final: '+(e.message||e))}}
@@ -2164,8 +2170,8 @@ async function exportPastaARB(pp,opt={}){const r=await buildWordARB(!pp,pp,opt);
   busy(true,'A juntar as fotografias…');const order=[...settings.aspetos,...new Set(relFotos(p).map(f=>f.aspeto||'Geral').filter(a=>!settings.aspetos.includes(a)))];
   const lines=['Código;Aspeto;Legenda;Ficheiro'];let gi=0;
   for(const a of order){const list=relFotos(p).map((f,i)=>({f,i})).filter(x=>(x.f.aspeto||'Geral')===a);if(!list.length)continue;gi++;const fd=fot.folder(`${pad(gi)}_${safeName(a)}`);
-   for(const {f,i} of list){const rec=await get('fotos',f.id);if(!rec?.blob)throw new Error(`${codePhoto(i,p)} — fotografia em falta na base de dados.`);const fn=`${codePhoto(i,p)}.jpg`;fd.file(fn,await (await outBlob(rec.blob,'foto',f.id+'|'+(f.rev||0))).arrayBuffer(),{compression:'STORE'});lines.push([codePhoto(i,p),a,(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/${pad(gi)}_${safeName(a)}/${fn}`].join(';'))}}
-  {const RS=resFotos(p);if(RS.length){const rf=fot.folder('Reserva');for(const [k,f] of RS.entries()){const rec=await get('fotos',f.id);if(!rec?.blob)continue;const fn=`Reserva_${pad(k+1,3)}.jpg`;rf.file(fn,await (await outBlob(rec.blob,'foto',f.id+'|'+(f.rev||0))).arrayBuffer(),{compression:'STORE'});lines.push([`Reserva ${k+1}`,f.aspeto||'Geral',(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/Reserva/${fn}`].join(';'))}}}
+   for(const {f,i} of list){const rec=await get('fotos',f.id);if(!rec?.blob)throw new Error(`${codePhoto(i,p)} — fotografia em falta na base de dados.`);const fn=`${codePhoto(i,p)}.jpg`;fd.file(fn,await (await outBlob(await fotoBlobM(f,rec.blob),'foto',f.id+'|'+(f.rev||0)+mkSig(f))).arrayBuffer(),{compression:'STORE'});lines.push([codePhoto(i,p),a,(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/${pad(gi)}_${safeName(a)}/${fn}`].join(';'))}}
+  {const RS=resFotos(p);if(RS.length){const rf=fot.folder('Reserva');for(const [k,f] of RS.entries()){const rec=await get('fotos',f.id);if(!rec?.blob)continue;const fn=`Reserva_${pad(k+1,3)}.jpg`;rf.file(fn,await (await outBlob(await fotoBlobM(f,rec.blob),'foto',f.id+'|'+(f.rev||0)+mkSig(f))).arrayBuffer(),{compression:'STORE'});lines.push([`Reserva ${k+1}`,f.aspeto||'Geral',(f.caption||'').replace(/[;\n\r]+/g,' '),`Fotografias/Reserva/${fn}`].join(';'))}}}
   docs.file(`${base}_Lista_Fotos.csv`,'﻿'+lines.join('\r\n'));
   if(opt.zipInto)return r.warns.map(w=>`${p.nome}: ${w}`);
   busy(true,'A construir a Pasta da parcela…');const blob=await zip.generateAsync({type:'blob',mimeType:'application/zip',compression:'DEFLATE',compressionOptions:{level:6}});busy(false);
@@ -3500,7 +3506,7 @@ let hashing=false;
 function photosHTML(){const p=curParcela;normFotos(p);const fotos=p.fotos||[];const asp=settings.aspetos;const counts=a=>fotos.filter(f=>(f.aspeto||'Geral')===a).length;
  const nR=relFotos(p).length,nS=resFotos(p).length;
  const shown=fotos.map((f,i)=>({f,i})).filter(x=>photoFilter==='Todos'||(x.f.aspeto||'Geral')===photoFilter);
- const card=({f,i})=>{const res=!inRel(f),dup=dupOf(f);return `<article class="photo ${res?'res':''}" data-card="${f.id}"><div class="thumb" data-zoom="${f.id}"><img data-img="${f.id}" alt="${esc(fotoLbl(p,i))}"><button class="phsel ${res?'':'on'}" data-sel="${f.id}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div><div class="code">${esc(fotoLbl(p,i))}${f.fromCamera&&!f.libSaved?' <span class="pill warn">só na app</span>':''}${dup.length?` <span class="pill bad" title="Igual a ${esc(dup.join(', '))}">⚠ repetida</span>`:''}</div>
+ const card=({f,i})=>{const res=!inRel(f),dup=dupOf(f);return `<article class="photo ${res?'res':''}" data-card="${f.id}"><div class="thumb" data-zoom="${f.id}"><img data-img="${f.id}" alt="${esc(fotoLbl(p,i))}">${f.marks?.length?`<span style="position:absolute;left:4px;bottom:4px;background:#000a;color:#fff;font-size:11px;border-radius:6px;padding:1px 5px">✏️ ${f.marks.length}${f.marksHidden?' (ocultas)':''}</span>`:''}<button class="phsel ${res?'':'on'}" data-sel="${f.id}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div><div class="code">${esc(fotoLbl(p,i))}${f.fromCamera&&!f.libSaved?' <span class="pill warn">só na app</span>':''}${dup.length?` <span class="pill bad" title="Igual a ${esc(dup.join(', '))}">⚠ repetida</span>`:''}</div>
  <select data-asp="${f.id}">${asp.concat((f.aspeto&&!asp.includes(f.aspeto))?[f.aspeto]:[]).map(a=>`<option ${a===(f.aspeto||'Geral')?'selected':''}>${esc(a)}</option>`).join('')}</select>
  <textarea data-cap="${f.id}" placeholder="Legenda">${esc(f.caption||'')}</textarea>
  <div class="acts"><button class="pri" data-edit="${f.id}">✏️ Editar</button><button class="secondary" data-mv="${f.id}" data-d="-1">▲</button><button class="secondary" data-mv="${f.id}" data-d="1">▼</button><button class="secondary" data-rot="${f.id}">⟳</button><button class="del" data-delf="${f.id}">🗑</button></div>${res?'':`<label class="chk" style="margin-top:4px"><input type="checkbox" data-capa="${f.id}" ${f.capa?'checked':''}> Capa</label>`}</article>`};
@@ -3543,7 +3549,7 @@ async function offerLibrarySave(){const pend=(curParcela?.fotos||[]).filter(f=>f
  try{const files=[];for(const f of pend){const r=await get('fotos',f.id);files.push(new File([r.blob],`${f.id}.jpg`,{type:'image/jpeg'}))}if(!navigator.canShare({files}))return;
   navigator.share({files}).then(async()=>{pend.forEach(f=>f.libSaved=true);await saveCur();if(view==='parcela')render()}).catch(()=>{})}catch(e){}}
 async function rotatePhoto(id){busy(true,'A rodar fotografia…');try{const r=await get('fotos',id),u=URL.createObjectURL(r.blob),im=await new Promise((ok,no)=>{const x=new Image;x.onload=()=>ok(x);x.onerror=no;x.src=u});const c=document.createElement('canvas');c.width=im.naturalHeight;c.height=im.naturalWidth;const g=c.getContext('2d',{alpha:false});g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.translate(c.width/2,c.height/2);g.rotate(Math.PI/2);g.drawImage(im,-im.naturalWidth/2,-im.naturalHeight/2);URL.revokeObjectURL(u);
- r.blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.84));await put('fotos',r);const f=curParcela.fotos.find(x=>x.id===id);[f.w,f.h]=[f.h,f.w];revoke(id);await saveCur()}catch(e){alert('Erro ao rodar: '+e.message)}finally{busy(false)}render()}
+ r.blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.84));await put('fotos',r);const f=curParcela.fotos.find(x=>x.id===id);[f.w,f.h]=[f.h,f.w];{const cl=v=>Math.max(0.02,Math.min(.98,+v||0));(f.marks||[]).forEach(m=>{[m.x,m.y]=[cl(1-m.y),cl(m.x)];if(m.x2!=null)[m.x2,m.y2]=[cl(1-m.y2),cl(m.x2)]})}f.rev=(f.rev||0)+1;if(f._src)f._src='';revoke(id);await saveCur()}catch(e){alert('Erro ao rodar: '+e.message)}finally{busy(false)}render()}
 /* janela única de foto (docs/regras/fotos.md v1.2): deslizar o dedo (tipo folhear) para a foto anterior/seguinte */
 function swipeNav(el,go){if(!el)return;let x0=null,y0=null,moved=false;
   el.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false;el.style.transition='none'},{passive:true});
@@ -3553,17 +3559,18 @@ function swipeNav(el,go){if(!el)return;let x0=null,y0=null,moved=false;
 }
 let pmGoX=null;document.addEventListener('keydown',e=>{if(!pmGoX||!document.getElementById('pmImg')||$('#modal').classList.contains('hidden'))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();pmGoX(e.key==='ArrowLeft'?-1:1)}});
 async function openPhotoModal(id){const p=curParcela,i=p.fotos.findIndex(f=>f.id===id),f=p.fotos[i];if(!f)return;const asp=settings.aspetos;const dc=dupOf(f);
- openModal(`<div class="code" style="font-weight:700;margin-bottom:6px;display:flex;gap:6px;align-items:center"><span style="flex:1">${esc(fotoLbl(p,i))}${inRel(f)?'':' <span class="muted">– em reserva, não vai para o relatório</span>'}</span>${p.fotos.length>1?`<button class="secondary" data-pmgo="-1" ${i>0?'':'disabled'} title="Anterior">◀</button><button class="secondary" data-pmgo="1" ${i<p.fotos.length-1?'':'disabled'} title="Seguinte">▶</button>`:''}</div><img id="pmImg">${p.fotos.length>1?'<div class="muted" style="font-size:12px;text-align:center">Deslize o dedo sobre a foto para ver a anterior ou a seguinte</div>':''}
+ openModal(`<div class="code" style="font-weight:700;margin-bottom:6px;display:flex;gap:6px;align-items:center"><span style="flex:1">${esc(fotoLbl(p,i))}${inRel(f)?'':' <span class="muted">– em reserva, não vai para o relatório</span>'}</span>${p.fotos.length>1?`<button class="secondary" data-pmgo="-1" ${i>0?'':'disabled'} title="Anterior">◀</button><button class="secondary" data-pmgo="1" ${i<p.fotos.length-1?'':'disabled'} title="Seguinte">▶</button>`:''}</div><img id="pmImg"><div class="btns" style="margin:4px 0"><button class="green" id="pmMark">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button>${f.marks?.length?`<span class="muted" style="font-size:12px;align-self:center">${f.marksHidden?'marcas ocultas no relatório':'vai para o relatório com as marcas'}</span>`:''}</div>${p.fotos.length>1?'<div class="muted" style="font-size:12px;text-align:center">Deslize o dedo sobre a foto para ver a anterior ou a seguinte</div>':''}
  ${dc.length?`<div class="warnbox" style="margin:6px 0">⚠ Esta fotografia parece repetida – igual a ${esc(dc.join(', '))}. Pode eliminá-la, pô-la em reserva ou substituí-la.</div>`:''}
  <div class="btns"><button class="${inRel(f)?'green':'secondary'}" id="pmSel">${inRel(f)?'✓ No relatório – tocar para pôr em reserva':'＋ Usar no relatório'}</button></div>
  <label>Aspeto</label><select id="pmAsp">${asp.map(a=>`<option ${a===(f.aspeto||'Geral')?'selected':''}>${esc(a)}</option>`).join('')}</select><label>Legenda</label><textarea id="pmCap" style="min-height:120px">${esc(f.caption||'')}</textarea>
  <div class="muted" style="margin-top:8px">Substituir esta fotografia (mantém ${inRel(f)?'o número '+esc(codePhoto(i))+', ':''}o aspeto e a legenda):</div>
  <div class="btns"><button class="secondary" id="pmRepCam">📷 Substituir – câmara</button><button class="secondary" id="pmRepLib">🖼 Substituir – fototeca</button></div>
  <div class="btns"><button id="pmOk">Fechar</button></div>`);
- $('#pmImg').src=await imgUrl(id);{const go=async d=>{const j=i+d;if(j<0||j>=p.fotos.length)return;await saveCur();openPhotoModal(p.fotos[j].id)};$$('[data-pmgo]').forEach(b=>b.onclick=()=>go(+b.dataset.pmgo));swipeNav($('#pmImg'),go);pmGoX=go}$('#pmCap').oninput=e=>{f.caption=e.target.value;saveSoon()};$('#pmAsp').onchange=e=>{f.aspeto=e.target.value;saveSoon()};$('#pmOk').onclick=()=>{closeModal();render()};
+ $('#pmImg').src=await imgUrl(id);if(f.marks?.length&&!f.marksHidden){try{const r0=await get('fotos',id);const mb=await fotoBlobM(f,r0.blob);const im0=$('#pmImg');if(im0&&mb){const u0=URL.createObjectURL(mb);im0.onload=()=>URL.revokeObjectURL(u0);im0.src=u0}}catch(_){}}
+ $('#pmMark').onclick=async()=>{try{busy(true,'A preparar a fotografia…');await fotoSrcFor(f);f.marks=f.marks||[]}catch(e){busy(false);return alert(e.message)}busy(false);closeModal();mkBack=()=>openPhotoModal(f.id);openMarker(null,f,'')};{const go=async d=>{const j=i+d;if(j<0||j>=p.fotos.length)return;await saveCur();openPhotoModal(p.fotos[j].id)};$$('[data-pmgo]').forEach(b=>b.onclick=()=>go(+b.dataset.pmgo));swipeNav($('#pmImg'),go);pmGoX=go}$('#pmCap').oninput=e=>{f.caption=e.target.value;saveSoon()};$('#pmAsp').onchange=e=>{f.aspeto=e.target.value;saveSoon()};$('#pmOk').onclick=()=>{closeModal();render()};
  $('#pmSel').onclick=async()=>{if(inRel(f)){f.sel=false;f.capa=false}else{if(cheio(p)){alert(`O relatório desta parcela já tem ${maxF()} fotografias (máximo). Retire primeiro uma para pôr esta.`);return}delete f.sel}normFotos(p);await saveCur();closeModal();render();openPhotoModal(id)};
  const repl=cam=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';if(cam)inp.capture='environment';inp.onchange=async()=>{const file=inp.files[0];if(!file)return;busy(true,'A substituir a fotografia…');
-   try{const r=await normalizarImagem(file),nid=uid();let ph='';try{ph=await phashBlob(r.blob)}catch(e){}await put('fotos',{id:nid,processoId:cur.id,parcelaId:p.id,blob:r.blob});const k=p.fotos.indexOf(f);const nf={...f,id:nid,w:r.w,h:r.h,ph,createdAt:stamp(),...(cam?{fromCamera:true,libSaved:false}:{fromCamera:false})};p.fotos[k]=nf;
+   try{const r=await normalizarImagem(file),nid=uid();let ph='';try{ph=await phashBlob(r.blob)}catch(e){}await put('fotos',{id:nid,processoId:cur.id,parcelaId:p.id,blob:r.blob});const k=p.fotos.indexOf(f);const keepM=!(f.marks||[]).length||confirm(`Esta fotografia tem ${f.marks.length} marca(s). Manter as marcas na nova fotografia? (Cancelar = retirar)`);const nf={...f,...(keepM?{}:{marks:[],marksHidden:false}),id:nid,w:r.w,h:r.h,ph,createdAt:stamp(),...(cam?{fromCamera:true,libSaved:false}:{fromCamera:false})};p.fotos[k]=nf;
     await del('fotos',f.id);revoke(f.id);await saveCur();busy(false);closeModal();render();const d2=dupOf(nf);if(d2.length)alert(`Fotografia substituída. ⚠ Parece igual a ${d2.join(', ')}.`);openPhotoModal(nid);if(cam){offerLibrarySave();gpsAutoFromCamera(p)}}
    catch(e){busy(false);alert('Não foi possível substituir: '+(e.message||e))}};inp.click()};
  $('#pmRepCam').onclick=()=>repl(true);$('#pmRepLib').onclick=()=>repl(false)}
