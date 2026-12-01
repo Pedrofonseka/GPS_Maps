@@ -32,3 +32,10 @@
 - Todas as folhas do Word com a mesma largura (a da página, 84 car.): a folga vai para as colunas descritivas.
 - Colunas estreitas (≤ 12 car.): cabeçalho e conteúdo centrados; colunas largas (descritivas): à esquerda.
 - No ecrã (tabelas HTML): cada coluna com a largura do texto + 2 carateres (identificadores curtos: ~10 carateres), colunas redimensionáveis pelo utilizador (limite do cabeçalho arrastável ou campo esticável); colunas estreitas com cabeçalho e dados centrados; no telemóvel, se não couber, a identificação passa para a 1.ª linha e os valores por baixo.
+
+
+## Quadros de resumo (regra de 01/12/2026 — periText 1.36)
+- A coluna de contagens chama-se **QTD** (quantidade), nunca «N.º».
+- Colunas estreitas (QTD, %, G × U × T, gravidade, urgência): texto **centrado** no cabeçalho e nos dados.
+- Linhas finas (topo e base cinzento A6A6A6, divisórias D9D9D9), cabeçalho com fundo F2F2F2 sem negrito, letra do texto geral; só totais a negrito.
+- Subtópicos de cada situação («Descrição sumária:», «dd/mm/aaaa - Análise:», «Causas hipotéticas:») a **negrito sublinhado**; a situação é título de nível 3 (5.1.1 S.001), sem entrar no índice.

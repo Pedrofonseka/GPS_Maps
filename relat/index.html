@@ -346,7 +346,7 @@ async function readDocx(u8){
 // ---------- DOCX ----------
 const JMIN=170; // texto com menos caracteres (≈ 2 linhas) fica alinhado à esquerda
 const jcFor=t=>String(t||'').length>=JMIN?'both':'left';
-const lblD=p=>(String(p?.lblDesc||'').trim()||'Situação').replace(/:+$/,''),lblC=p=>(String(p?.lblCom||'').trim()||'Análise').replace(/:+$/,'');
+const lblD=p=>(String(p?.lblDesc||'').trim()||(p?.rel?.ambito==='particular'?'Descrição sumária':'Situação')).replace(/:+$/,''),lblC=p=>(String(p?.lblCom||'').trim()||'Análise').replace(/:+$/,'');
 function b64ToU8(d){const b=atob(d.slice(d.indexOf(',')+1));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function optText(o,style){const [c,t]=o;if(!c||c===t||style==='text')return t||c;if(style==='code')return c;return `${c} (${t})`}
 // ---- Prioridade GUT (Gravidade × Urgência × Tendência, 1–5 cada; produto 1–125) ----
@@ -371,7 +371,7 @@ function printFields(proc,settings){return settings.fields.filter(f=>proc.use?.[
 const CAL_W={"r":[226,326,401,498,507,715,682,221,303,303,498,498,250,306,252,386,507,507,507,507,507,507,507,507,507,507,268,268,498,498,498,463,894,579,544,533,615,488,459,631,623,252,319,520,420,855,646,662,517,673,543,459,487,642,567,890,519,487,468,307,386,307,498,498,291,479,525,423,525,498,305,471,525,229,239,455,229,799,525,527,525,525,349,391,335,525,452,715,433,453,395,314,460,314,498,500,507,500,250,498,418,690,498,498,395,1038,459,339,867,500,468,500,500,250,250,418,418,498,498,905,450,705,391,339,850,500,395,487,226,326,498,507,498,507,498,498,393,834,402,512,498,500,507,394,339,498,336,334,292,550,586,252,307,246,422,512,636,671,675,463,579,579,579,579,579,579,763,533,488,488,488,488,252,252,252,252,625,646,662,662,662,662,662,498,664,642,642,642,642,487,517,527,479,479,479,479,479,479,773,423,498,498,498,498,229,229,229,229,525,525,527,527,527,527,527,498,529,525,525,525,525,453,525,453],"b":[226,326,438,498,507,729,705,233,312,312,498,498,258,306,267,430,507,507,507,507,507,507,507,507,507,507,276,276,498,498,498,463,898,606,561,529,630,488,459,637,631,267,331,547,423,874,659,676,532,686,563,473,495,653,591,906,551,520,478,325,430,325,498,498,300,494,537,418,537,503,316,474,537,246,255,480,246,813,537,538,537,537,355,399,347,537,473,745,459,474,397,344,475,344,498,500,507,500,258,498,435,711,498,498,401,1062,473,344,874,500,478,500,500,258,258,435,435,498,498,905,444,720,399,344,843,500,397,520,226,326,498,507,498,507,498,498,415,834,416,539,498,500,507,390,342,498,338,336,301,563,598,268,303,252,435,539,658,691,702,463,606,606,606,606,606,606,775,529,488,488,488,488,267,267,267,267,639,659,676,676,676,676,676,498,681,653,653,653,653,520,532,555,494,494,494,494,494,494,775,418,503,503,503,503,246,246,246,246,537,537,538,538,538,538,538,498,544,537,537,537,537,474,537,474],"i":[226,326,401,498,507,715,682,221,303,303,498,498,250,306,252,388,507,507,507,507,507,507,507,507,507,507,268,268,498,498,498,463,894,579,544,522,615,488,459,631,623,252,319,520,420,855,645,654,517,664,543,452,487,642,567,890,519,487,468,307,384,307,498,498,291,514,514,416,514,478,305,514,514,229,239,455,229,791,514,513,514,514,343,389,335,514,446,715,433,447,395,314,460,314,498,500,507,500,250,498,418,690,498,498,395,1038,452,339,867,500,468,500,500,250,250,418,418,498,498,905,450,705,389,339,814,500,395,487,226,326,498,507,498,507,498,498,393,834,431,512,498,500,507,394,339,498,336,334,292,538,586,252,307,246,422,512,636,671,675,463,579,579,579,579,579,579,763,522,488,488,488,488,252,252,252,252,625,645,654,654,654,654,654,498,658,642,642,642,642,487,517,527,514,514,514,514,514,514,754,416,478,478,478,478,229,229,229,229,525,514,513,513,513,513,513,498,529,514,514,514,514,447,514,447]};
 function cwW(t,f,sz){let w=0;for(const ch of String(t)){const c=ch.codePointAt(0);const k=c<256?c:(typeof PDF_CP!=='undefined'&&PDF_CP[c])||0x41;w+=k>=32?CAL_W[f][k-32]||500:500}return w*sz/1000}
 function cwLines(t,f,sz,w){t=String(t??'');if(!t.trim())return 1;let n=1,l='';for(const wd of t.split(/ +/)){const c=l?l+' '+wd:wd;if(cwW(c,f,sz)<=w||!l)l=c;else{n++;l=wd}}return n}
-function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyOnly,photoCols,fitPage,dateCom,stats,mapImg,layout,withPhotos,withIndex,fileName}){
+function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyOnly,photoCols,fitPage,dateCom,stats,mapImg,layout,withPhotos,withIndex,fileName,hd:HX}){
   const TXT=layout==='texto';const PH=withPhotos!==false;
   const FONT='Calibri';
   const media=[];let imgN=0;
@@ -382,7 +382,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
   const cols=[1,2,3].includes(+photoCols)?+photoCols:2;
   const MAX0={1:[16.0,10.7],2:[7.9,5.9],3:[5.1,3.9]}[cols].map(v=>v*360000);let MAX=MAX0;
   const PCELLS={1:[[0,6]],2:[[0,4],[4,2]],3:[[0,3],[3,2],[5,1]]}[cols];
-  const rPr=o=>{let s='';if(o.b)s+='<w:b/>';if(o.i)s+='<w:i/>';if(o.color)s+=`<w:color w:val="${o.color}"/>`;if(o.sz)s+=`<w:sz w:val="${o.sz*2}"/><w:szCs w:val="${o.sz*2}"/>`;return s?`<w:rPr>${s}</w:rPr>`:''};
+  const rPr=o=>{let s='';if(o.b)s+='<w:b/>';if(o.i)s+='<w:i/>';if(o.u)s+='<w:u w:val="single"/>';if(o.color)s+=`<w:color w:val="${o.color}"/>`;if(o.sz)s+=`<w:sz w:val="${o.sz*2}"/><w:szCs w:val="${o.sz*2}"/>`;return s?`<w:rPr>${s}</w:rPr>`:''};
   const run=(text,o={})=>String(text??'').split('\n').map((ln,i)=>`<w:r>${rPr(o)}${i?'<w:br/>':''}<w:t xml:space="preserve">${xesc(ln)}</w:t></w:r>`).join('');
   const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.bdrB?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="808080"/></w:pBdr>':''}${o.tabs||''}<w:spacing w:before="${o.before||0}" w:after="${o.after||0}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''}/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${o.ol!=null?`<w:outlineLvl w:val="${o.ol}"/>`:''}</w:pPr>${runs}</w:p>`;
   const cell=(content,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${o.w}" w:type="dxa"/>${o.span>1?`<w:gridSpan w:val="${o.span}"/>`:''}${o.fill?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>`:''}<w:vAlign w:val="${o.v||'center'}"/></w:tcPr>${content||'<w:p/>'}</w:tc>`;
@@ -440,7 +440,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
   }
   anoms.forEach((a,ix)=>{
     if(IDX&&ix===0){}else if(ix>0||(ix===0&&body&&onePerPage))body+=onePerPage?'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r></w:p>':para('',{after:200});
-    if(gStart[ix])body+=GH(a._grp,ix);
+    if(gStart[ix])body+=HX&&TXT?HX.h2(a._grp):GH(a._grp,ix);
     let rows='';
     const zona=[a.zona,a.piso,a.local].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(' · ');
     const hd={b:true,color:'FFFFFF',sz:9};
@@ -505,9 +505,10 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
     const tblWrap=r=>`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:jc w:val="center"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${G.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${r}</w:tbl>`;
     if(TXT){ // ---- layout em texto corrido: sem grelha nem sombreados ----
       const parteTxt=(a._parte||'').replace(/\s*\(.*\)$/,'');
-      let tb=para(mark(run(code,{b:true,sz:12,color:'000000'}))+run(`    ${[parteTxt,a.ref?'Item '+a.ref:''].filter(Boolean).join(' · ')}`,{sz:9,color:'606060'}),{keep:1,after:20});
-      const loc=[zona,a.elemento].filter(Boolean).join(' — ');if(loc)tb+=para(run(loc,{i:true,sz:10,color:'404040'}),{keep:1,after:160});
-      const TT=t=>run(t,{b:true,sz:10,color:'000000'});
+      let tb=HX?HX.h3(code+(a.ref?'  ·  Item '+a.ref:'')):para(mark(run(code,{b:true,sz:12,color:'000000'}))+run(`    ${[parteTxt,a.ref?'Item '+a.ref:''].filter(Boolean).join(' · ')}`,{sz:9,color:'606060'}),{keep:1,after:20});
+      const loc=[zona,a.elemento].filter(Boolean).join(' — ');if(loc)tb+=para(run(loc,HX?{sz:10}:{i:true,sz:10,color:'404040'}),{keep:1,after:160});
+      /* 1.36: nos relatórios (hd) os subtópicos saem a negrito sublinhado, como no modelo */
+      const TT=t=>run(t,HX?{b:true,u:true,sz:10,color:'000000'}:{b:true,sz:10,color:'000000'});
       tb+=para(TT(lblD(proc)+':'),{keep:1,after:40})+tpara(a.descricao||'',{sz:10},{keep:1,after:180});
       if(a.origem==='local')tb+=para(run('Situação acrescentada no local pelo perito.',{i:true,sz:9,color:'606060'}),{keep:1,after:60});
       tb+=para(TT((dateCom&&proc.visita?.data?proc.visita.data+' - ':'')+lblC(proc)+':'),{keep:1,after:60});
@@ -528,7 +529,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
     for(const t of stats){
       if(t.noTable)continue;
       if(t.chart){body+=para(run(t.title,{b:true,sz:10,color:'404040'}),{keep:1,after:60,bdrB:1})+para(img({...t.chart,id:'__ch'+stats.indexOf(t),_max:[(t.chart.wcm||15)*360000,t.chart.hcm*360000]}),{after:220});continue}
-      let rs=row(cell(para(run(t.title,{b:true,color:'FFFFFF',sz:9}),{keep:1}),{w:SW[0],fill:'404040'})+cell(para(run('N.º',{b:true,color:'FFFFFF',sz:9}),{jc:'right',keep:1}),{w:SW[1],fill:'404040'}));
+      let rs=row(cell(para(run(t.title,{b:true,color:'FFFFFF',sz:9}),{keep:1}),{w:SW[0],fill:'404040'})+cell(para(run('QTD',{b:true,color:'FFFFFF',sz:9}),{jc:'right',keep:1}),{w:SW[1],fill:'404040'}));
       t.rows.forEach(([l,n],i)=>{rs+=row(cell(para(run(String(l),{sz:9}),{keep:i<t.rows.length-1?1:0}),{w:SW[0],fill:i%2?'F5F5F5':''})+cell(para(run(String(n),{sz:9}),{jc:'right'}),{w:SW[1],fill:i%2?'F5F5F5':''}))});
       body+=`<w:tbl><w:tblPr><w:tblW w:w="${SW[0]+SW[1]}" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="30" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${SW[0]}"/><w:gridCol w:w="${SW[1]}"/></w:tblGrid>${rs}</w:tbl>`+para('',{after:160});
     }
@@ -734,7 +735,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
         for(const [l,n] of R){need(rh);let L=String(l);while(tw(L,'r',9)>lw-10&&L.length>3)L=L.slice(0,-2);if(L!==String(l))L+='…';text(L,X0+lw-6-tw(L,'r',9),y+10.5,'r',9,'202020');
           const w=Math.max(1.5,bw*n/mx);rect(X0+lw,y+3,w,rh-6,'E4E4E4');op(`0.54 0.54 0.54 RG 0.6 w [] 0 d ${(X0+lw+0.3).toFixed(2)} ${(PHt-y-rh+3+0.3).toFixed(2)} ${(w-0.6).toFixed(2)} ${(rh-6-0.6).toFixed(2)} re S`);text(String(n),X0+lw+w+4,y+10.5,'r',9,'262626');y+=rh}
         y+=14;continue}
-      need(LH(9)*3);rect(X0,y,240,16,'404040');text(t.title,X0+4,y+11,'b',9,'FFFFFF');text('N.º',X0+240-4-tw('N.º','b',9),y+11,'b',9,'FFFFFF');y+=16;
+      need(LH(9)*3);rect(X0,y,240,16,'404040');text(t.title,X0+4,y+11,'b',9,'FFFFFF');text('QTD',X0+240-4-tw('QTD','b',9),y+11,'b',9,'FFFFFF');y+=16;
       t.rows.forEach(([l,n],i)=>{need(14);if(i%2)rect(X0,y,240,14,'F5F5F5');text(String(l),X0+4,y+10,'r',9);text(String(n),X0+236-tw(String(n),'r',9),y+10,'r',9);y+=14});y+=12}}
   if(hasR){if(onePerPage!==false)newPage();else y+=16;if(IDX)H1('Resumo de apreciação geral');else{text('Resumo de apreciação geral',X0,y+11,'b',11,'404040');y+=20}paraT(proc.resumo,'r',10,'000000',{after:6})}
   // ---------- preencher o índice ----------
@@ -768,7 +769,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.35';const VERSION_DATA='2026-11-30';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -821,7 +822,7 @@ const DEF_LOCAL_ESC=['Gabinete 1', 'Gabinete 2', 'Gabinete 3', 'Sala de reuniõe
 const USOS=[['hab','Habitação','catLocal'],['esc','Escritório','catLocalEsc']];const usoOf=(p,a)=>USOS.find(u=>u[0]===((a&&a.uso)||(p&&p.uso)||'hab'))||USOS[0];
 const CATS=[['catZona','NUF – Núcleo Funcional','zona'],['catPiso','Piso','piso'],['catLocal','Local – habitação (compartimento)','local'],['catLocalEsc','Local – escritório (compartimento)','local'],['catElem','Elemento','elemento'],['catalog','Tipo de anomalia',null]];
 const COMP_SINGULAR_DEF='Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.';
-const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:0,peritoNome:'Pedro Fonseca, Eng.',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:true,layout:'grelha',txtPhotos:true};
+const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:200,_okb:1,peritoNome:'Pedro Fonseca, Eng.',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:true,layout:'grelha',txtPhotos:true};
 
 let db,settings,procs=[];
 const S={view:'home',open:{},sub:null,filt:{st:'all',zona:''},openId:false,gpsMsg:'',pid:null,aid:null,imp:null,camShots:[],openCfg:false};
@@ -1029,7 +1030,7 @@ function normFotos(a){a.fotos=[...relF(a),...resF(a)]}
 // ---------- ordenação da saída (Word, PDF, pré-visualização) ----------
 const ORDENS=[['lista','Por blocos — parte que coloca as questões (ordem da lista)'],['visita','Ordem de visita (OV) — as por visitar ficam no fim'],['hier','NUF › Piso › Local › Elemento'],['zona','NUF – Núcleo Funcional'],['local','Local (compartimento)'],['elemento','Elemento'],['tipo','Tipo de anomalia'],['grav','Gravidade'],['urg','Urgência'],['gut','Prioridade (maior primeiro)'],];
 // bloco de cada parte: as questões são tratadas por blocos (como no tribunal), com o título no início de cada bloco
-function blocoNome(p,n){const sg=parteSig(p,n),nm=String(parteNome(p,n)||'').replace(/\s*\(.*\)$/,'');if(p.rel?.ambito==='particular'&&sg!=='P')return 'Questões do solicitante';return sg==='A'?'Questões do Autor':sg==='R'?'Questões do Réu':sg==='T'?'Questões do Tribunal':sg==='S'?'Questões do Solicitante':sg==='P'?'Situações constatadas no local pelo Perito':`Questões — ${nm||'Parte '+n}`}
+function blocoNome(p,n){const sg=parteSig(p,n),nm=String(parteNome(p,n)||'').replace(/\s*\(.*\)$/,'');if(p.rel?.ambito==='particular'&&sg!=='P')return 'Situações';return sg==='A'?'Questões do Autor':sg==='R'?'Questões do Réu':sg==='T'?'Questões do Tribunal':sg==='S'?'Questões do Solicitante':sg==='P'?'Situações constatadas no local pelo Perito':`Questões — ${nm||'Parte '+n}`}
 function ordAnoms(p,L){let o=p.ordem||'lista';if(o==='parte')o='lista';
   if(o==='visita')return L.map((a,i)=>({a,i})).sort((x,y)=>((+x.a.ov||1e9)-(+y.a.ov||1e9))||(x.i-y.i)).map(x=>({...x.a,_grp:''}));
   if(o==='lista')return L.map((a,i)=>({a,i,n:parteOf(p,a)})).sort((x,y)=>{const ix=(p.partes||[]).findIndex(q=>q.n==x.n),iy=(p.partes||[]).findIndex(q=>q.n==y.n);return (ix-iy)||((x.a._n||0)-(y.a._n||0))||(x.i-y.i)}).map(x=>({...x.a,_grp:blocoNome(p,x.n)}));
@@ -1056,6 +1057,7 @@ function migrateSettings(s){
   if(!s.migFracao){if(Array.isArray(s.catZona)&&!s.catZona.includes('Fração'))s.catZona.splice(1,0,'Fração');s.migFracao=true}
   for(const df of DEF_FIELDS)if(!s.fields.find(f=>f.id===df.id)&&!(s.removed||[]).includes(df.id))s.fields.push(clone(df));
   {const g=s.fields.find(f=>f.id==='gut');if(g&&g.label==='Prioridade GUT')g.label='Prioridade'}
+  if(!s._okb){if(!+s.outKB)s.outKB=200;s._okb=1} /* 1.36: o Word comprime as fotos por defeito (200 KB por foto); «Como gravadas» continua disponível */
   {const m=s.fields.find(f=>f.id==='medidas');if(m&&m.label==='Medidas de reparação propostas'){m.label='Solução proposta';m.on=true}
    const sd=s.fields.find(f=>f.id==='sondagens'),mi=s.fields.findIndex(f=>f.id==='medidas');if(sd&&mi>=0){const si=s.fields.indexOf(sd);if(si>mi){s.fields.splice(si,1);s.fields.splice(mi,0,sd)}}}
   if(!s.mig0110){s.catalog=clone(DEF_CATALOG);s.catZona=clone(DEF_ZONA);s.catPiso=clone(DEF_PISO);s.catLocal=clone(DEF_LOCAL);s.catElem=clone(DEF_ELEM);s.mig0110=true}
@@ -1244,7 +1246,7 @@ function secPartes(p){return `${sec('p6','Partes — prefixo da numeração',`<p
     <div class="btns"><button class="secondary mini" data-act="addParte">+ Acrescentar parte</button></div>
     <label>Situações constatadas pelo perito ficam na parte</label><select data-act="parteLocal">${p.partes.map(x=>`<option value="${x.n}" ${x.n==(p.parteLocal??4)?'selected':''}>${parteSig(p,x.n)} – ${esc(x.nome)}</option>`).join('')}</select>`,{cnt:pill(p.partes.map(x=>parteSig(p,x.n)).join(' · ')),def:false})}`}
 function secLogica(p){return `${sec('p5','Lógica da análise',`<p class="muted">Escolha o par de títulos que sai em cada ficha do Word.</p>
-    <div class="seg">${[['Situação','Análise'],['Questão','Resposta']].map(([d,c])=>`<button class="${lblD(p)===d&&lblC(p)===c?'on':''}" data-act="setPair" data-d="${d}" data-c="${c}">${d} / ${c}</button>`).join('')}</div>
+    <div class="seg">${[['Descrição sumária','Análise'],['Situação','Análise'],['Questão','Resposta']].map(([d,c])=>`<button class="${lblD(p)===d&&lblC(p)===c?'on':''}" data-act="setPair" data-d="${d}" data-c="${c}">${d} / ${c}</button>`).join('')}</div>
     <p class="muted">Personalizar (opcional):</p><div class="grid2"><div><label>1.º título</label><input data-bind="p.lblDesc" ${avA(p.lblDesc,lblD(p))}></div><div><label>2.º título</label><input data-bind="p.lblCom" ${avA(p.lblCom,lblC(p))}></div></div>`,{cnt:pill(lblD(p)+' / '+lblC(p)),def:false})}`}
 function secCampos(p){const nUse=settings.fields.filter(f=>fieldOn(p,f)).length;return `${sec('p3','Campos a atender na análise',`<p class="muted">Marque os campos sobre os quais se vai pronunciar. Só esses aparecem em cada ficha. "Imprimir" decide se saem no Word.</p>
     <table class="tb"><tr><th>Campo</th><th class="c">Atender</th><th class="c">Imprimir</th></tr>${settings.fields.map(f=>`<tr><td>${esc(f.label)}</td><td class="c"><input type="checkbox" data-act="tickUse" data-f="${f.id}" ${p.use?.[f.id]?'checked':''}></td><td class="c"><input type="checkbox" data-act="tickPrint" data-f="${f.id}" ${p.print?.[f.id]?'checked':''} ${p.use?.[f.id]?'':'disabled'}></td></tr>`).join('')}</table>
@@ -1556,7 +1558,7 @@ function bkBarHTML(){const t=settings.lastBackup;const alt=procs.filter(x=>(x.up
   const txt=!t?(procs.length?'Ainda não foi feito nenhum backup neste aparelho.':'Sem dados para guardar.'):`Último backup: ${new Date(t).toLocaleString('pt-PT')}${alt?` · ${alt} processo(s) alterado(s) desde então`:' · sem alterações desde então'}`;
   const warn=procs.length&&(!t||alt);
   return `<div class="bkbar ${warn?'warn':''}"><div class="bktxt"><b>Cópia de segurança</b><span>${esc(txt)}</span></div><div class="btns"><button class="green" data-act="backupOut">⬇ Backup OUT</button><label class="btn secondary">⬆ Backup IN<input type="file" accept=".json,application/json" data-act="backupIn" hidden></label><label class="btn secondary">📥 Receber processo<input type="file" accept=".json,application/json" data-act="backupIn" hidden></label></div></div>`}
-function relDefsHTML(){return sec('d_relat','Relatório — perito (singular)',`<p class="muted">Usado no compromisso de honra das peritagens institucionais singulares e na assinatura do termo de encerramento. Fica só neste aparelho.</p><label>Nome do perito (assinatura)</label><input data-bind="s.peritoNome" value="${esc(settings.peritoNome||'')}" placeholder="Nome"><label>Compromisso de honra — perícia singular</label><textarea data-bind="s.compSingular" rows="7" placeholder="Nome, profissão, perito-avaliador da Lista Oficial…, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.">${esc(settings.compSingular||'')}</textarea><p class="muted">Perícia colegial: «${esc(COMP_COLEGIAL)}» · Particular: sem compromisso.</p>`,{cnt:settings.compSingular?pill('✓','ok'):pill('por preencher','warn'),def:false})}
+function relDefsHTML(){return sec('d_relat','Relatório — perito (singular)',`<p class="muted">Usado no compromisso de honra das peritagens institucionais singulares e na assinatura do termo de encerramento. Fica só neste aparelho.</p><label>Nome do perito (assinatura)</label><input data-bind="s.peritoNome" value="${esc(settings.peritoNome||'')}" placeholder="Nome"><label>Títulos por baixo do nome — relatórios particulares <span class="muted">(uma linha por título; saem em itálico)</span></label><textarea data-bind="s.peritoTit" rows="3" placeholder="ex.: Perito-averiguador de danos reais">${esc(settings.peritoTit||'')}</textarea><label>Compromisso de honra — perícia singular</label><textarea data-bind="s.compSingular" rows="7" placeholder="Nome, profissão, perito-avaliador da Lista Oficial…, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.">${esc(settings.compSingular||'')}</textarea><p class="muted">Perícia colegial: «${esc(COMP_COLEGIAL)}» · Particular: sem compromisso.</p>`,{cnt:settings.compSingular?pill('✓','ok'):pill('por preencher','warn'),def:false})}
 function vDefs(){
   const TY={choice:'Escolha única',multi:'Escolha múltipla',catalog:'Catálogo',text:'Texto curto',long:'Texto longo'};
   const catSec=([ck,lab],n)=>sec('dc_'+ck,`${n} · ${esc(lab)}`,`<div class="rows">${settings[ck].map((c,i)=>`<div class="rw"><input data-catedit="${ck}" data-i="${i}" value="${esc(c)}"><button class="del" data-act="delCat" data-k="${ck}" data-i="${i}" aria-label="Retirar">✕</button></div>`).join('')}</div>
@@ -1751,6 +1753,8 @@ const CONSEQ_INTRO='Sem prejuízo de outras considerações subsequentes a esta 
 const CONSEQ_INTRO_OLD=['Sob pena de outras considerações que possam vir a suceder na sequência desta análise ou subsequentes trabalhos de reparação, as situações agora constatadas, configuram:'];
 // textos introdutórios por defeito (verde no modelo): sem «:» no fim, continuam na mesma frase o texto livre que se segue
 const OBJ_INTRO='Em função do que é solicitado, o presente relatório pretende';
+/* 1.36: texto do objeto nos relatórios particulares (por defeito; editável em «Objeto da análise») */
+const objPartDef=p=>`Em função do que é solicitado, o presente relatório pretende analisar um conjunto de situações de engenharia e construção, que se manifestam ${(p&&p.uso)==='esc'?'numa fração destinada a escritórios':'numa habitação'}.\nA análise pretende interpretar o tipo de problemas, bem como, as suas causas prováveis, à luz do conhecimento técnico na área de patologia de edifícios e regras de construção.`;
 const DECURSO_INTRO='Para efeitos de análise e caraterização, foi percorrido';
 const DECURSO_DEF='o interior da fração e o exterior do edifício';
 const CTX_INTRO='Trata-se de';
@@ -2171,8 +2175,8 @@ function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPa
     ${RL('versao','Versão do relatório',r.versao,'ex.: 1.01VF ou Draft00')}<p class="muted">Nome do ficheiro (e rodapé): <b>${esc(relFileName(p))}</b></p>`;
   const nq=r.quesitos.length;
   const QW=part?['queixa','queixas','Queixa']:['quesito','quesitos','Quesito'];
-  const t3=`${part?'<p class="muted">Particular: em princípio não há quesitos, mas uma lista de queixas sobre determinadas situações. O perito pode encontrar outras na inspeção: registe-as em 2 · Situações › «+ Constatada no local».</p>':''}${ZM('objetivo',r.objetivo,'Objeto da análise')}
-    ${FZH(part?capN(p,'obj')+'.1 Pelo solicitante':'Questões / matéria a responder')}<div class="muted" style="font-size:11px;margin:-2px 0 4px">${part?'🟫 Cada queixa como foi apresentada (sai numerada «1- …»). Sem queixas escritas, sai a lista das situações alegadas.':''}</div><div class="rows">${r.quesitos.map((q,i)=>`<div class="qbox"><div class="qhd"><b>${qCode(i)}</b><span class="grow"></span><button class="secondary mini" data-act="rMvQ" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="secondary mini" data-act="rMvQ" data-i="${i}" data-d="1" ${i<nq-1?'':'disabled'}>▼</button><button class="del" data-act="rDelQ" data-i="${i}">✕</button></div><input data-bind="q.${i}.autor" value="${esc(q.autor||'')}" placeholder="Autor da questão (vazio = ${part?'pelo solicitante':'sem autor'}); ex.: pelo Autor, pela Ré, pelo Tribunal" style="margin-bottom:4px"><textarea data-bind="q.${i}.txt" rows="3">${esc(q.txt||'')}</textarea></div>`).join('')||`<p class="muted">Ainda sem ${QW[1]}.</p>`}</div>
+  const t3=`${part?'<p class="muted">Particular: em princípio não há quesitos, mas uma lista de queixas sobre determinadas situações. O perito pode encontrar outras na inspeção: registe-as em 2 · Situações › «+ Constatada no local».</p>':''}${ZM('objetivo',r.objetivo,'Objeto da análise')}${part&&!mtxt(r,'objetivo')&&!String(r.contexto||'').trim()?`<p class="muted" style="white-space:pre-wrap;margin:2px 0 8px">Vazio = sai no relatório:\n«${esc(objPartDef(p))}»</p>`:''}
+    ${FZH(part?capN(p,'obj')+'.1 Situações':'Questões / matéria a responder')}<div class="muted" style="font-size:11px;margin:-2px 0 4px">${part?'🟫 Cada queixa como foi apresentada (sai numerada «1- …»). Sem queixas escritas, sai a lista das situações alegadas.':''}</div><div class="rows">${r.quesitos.map((q,i)=>`<div class="qbox"><div class="qhd"><b>${qCode(i)}</b><span class="grow"></span><button class="secondary mini" data-act="rMvQ" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="secondary mini" data-act="rMvQ" data-i="${i}" data-d="1" ${i<nq-1?'':'disabled'}>▼</button><button class="del" data-act="rDelQ" data-i="${i}">✕</button></div><input data-bind="q.${i}.autor" value="${esc(q.autor||'')}" placeholder="Autor da questão (vazio = ${part?'pelo solicitante':'sem autor'}); ex.: pelo Autor, pela Ré, pelo Tribunal" style="margin-bottom:4px"><textarea data-bind="q.${i}.txt" rows="3">${esc(q.txt||'')}</textarea></div>`).join('')||`<p class="muted">Ainda sem ${QW[1]}.</p>`}</div>
     <div class="btns"><button class="secondary mini" data-act="rAddQ">+ ${QW[2]}</button><label class="btn secondary mini">📄 Do Word<input type="file" accept=".docx" data-act="rImpQ" data-k="docx" hidden></label><label class="btn secondary mini">📊 Do Excel<input type="file" accept=".xlsx" data-act="rImpQ" data-k="xlsx" hidden></label><button class="secondary mini" data-act="rPasteQ">📋 Colar texto</button></div>${qModHTML()}
     <p class="muted">Word: cada alínea (a), b)…, 1., 2.…) ou parágrafo passa a um quesito. Excel: 1.ª coluna da 1.ª folha (ignora a linha de títulos se disser «quesito»). Pode editar e reordenar depois.</p>${part?FZH(capN(p,'obj')+'.2 Por outros')+ZB('outrasTxt',r.outrasTxt,'Texto quando não há situações constatadas pelo perito (as que registar com origem P saem aqui, em lista)',2,'Nada a acrescentar.'):''}`;
   const nd=DOCS_R.filter(d=>r.docs[d]).length;
@@ -2199,7 +2203,7 @@ function relRelHTML(p,which='rel'){const r=ensureRel(p),col=isCol(r);
   const oldR=isPart(r)&&r.quesitos.some(q=>String(q.resp||'').trim()||Object.values(q.rp||{}).some(t=>String(t||'').trim()));
   const ANAL=`${isPart(r)&&!oldR?'':sec('rr1',isPart(r)?'Apreciação das queixas — já não sai no relatório':'Resposta ao solicitado (quesitos)',(isPart(r)?'<p class="warn" style="margin-top:0">⚠ Nos relatórios particulares este capítulo deixou de sair (as situações já são comentadas na Análise específica). Passe estes textos para o comentário da situação ou para a Apreciação geral e apague-os aqui.</p>':'')+qs,{cnt:pill(`${nr}/${r.quesitos.length}`,nr&&nr===r.quesitos.length?'ok':'warn')})}
   ${isPart(r)?'':sec('rrC',isPart(r)?'Contextualizando e outras questões':'Nota de contextualização (antes da análise específica)',RT('ctxNota',isPart(r)?'Contextualizando — sai em «Apreciação geral»':'Sai em «Situações a analisar», antes dos tópicos e da análise específica',r.ctxNota,5,'Enquadramento do imóvel, do pedido e das circunstâncias relevantes para a análise…')+(isPart(r)?RTa('outrasTxt','«1.2 Outras questões ou situações» — texto quando o perito não acrescentou situações',r.outrasTxt,2,'Nada a acrescentar.'):''),{cnt:mtxt(r,'ctxNota')?pill('✓','ok'):pill('por preencher','warn'),def:false})}
-  ${sec('rrA','Apreciação geral (contextualização · causas · consequências)',`<p class="muted">Sai como capítulo próprio, a seguir ao «Resumo de análise». Só saem os subtítulos preenchidos.</p>${FZLEG}
+  ${sec('rrA','Apreciação geral (contextualização · causas · consequências)',`<p class="muted">Sai como capítulo próprio, a seguir ao «Resumo de análise». Os três subtópicos são opcionais: só saem os assinalados e preenchidos.</p><div class="tks">${part?tickBox('',r.incCtx!==false,'Contextualização','data-act="rTk" data-k="incCtx"'):''}${tickBox('',r.incCau!==false,'Possíveis causas','data-act="rTk" data-k="incCau"')}${tickBox('',r.incCon!==false,'Consequências','data-act="rTk" data-k="incCon"')}</div>${FZLEG}
     ${isPart(r)?FZH('Contextualização')+ZM('ctxNota',r.ctxNota,'Contextualização',5):''}
     ${FZH('Possíveis causas')}${ZM('causasG',r.causasG,'Possíveis causas',4)}
     ${FZH('Consequências')}${ZG('conseqIntro',r.conseqIntro,CONSEQ_INTRO)}
@@ -2246,6 +2250,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   const BL='<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/></w:pPr></w:p>';
   const HIND='<w:tabs><w:tab w:val="left" w:pos="567"/></w:tabs><w:ind w:left="0" w:firstLine="0"/>'; // títulos de nível 1–3 sem avanço (regra)
   const H1=t=>{n1++;n2=0;const nm='_Rel'+(++bmi);toc.push([1,`${n1}.`,t,nm]);return BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho1"/>${HIND}</w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${R(t)}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
+  const H3=t=>BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho3"/><w:keepNext/>${HIND}</w:pPr>${R(t)}</w:p>`; /* 1.36: 5.1.1 S.001 (numeração do estilo; não entra no índice) */
   const H2=t=>{n2++;const nm='_Rel'+(++bmi);toc.push([2,`${n1}.${n2}`,t,nm]);return BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho2"/>${HIND}</w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${R(t)}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
   /* anexos em ficheiro (PDF de 1 ou várias páginas, imagens): cada página numa página do relatório, dentro da paginação geral.
      a.onde: '' = no fim (Em anexo) · 'loc' = depois da Localização · 'ins' = depois da Inspeção · 'res' = depois do Resumo de análise · 'resp' = depois da Resposta ao solicitado */
@@ -2395,15 +2400,15 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   // corpo das situações (Regi) preparado antes, para o ponto 1 do particular poder listar as situações por ordem
   const anLay=r.anLay==='grelha'?'grelha':'texto'; // análise no relatório: texto corrido ou fichas (grelha)
   const o=await docOpts(p,anLay,'.docx');
-  const A=buildDocx({...o,bodyOnly:true,withIndex:false,stats:null,withResumo:false,withVistoria:false,mapImg:null,onePerPage:anLay==='grelha'&&!!r.anOnePage,layout:anLay});
+  const A=buildDocx({...o,hd:part&&anLay!=='grelha'?{h2:t=>`@@H2@@${xesc(t)}@@/H@@`,h3:t=>`@@H3@@${xesc(t)}@@/H@@`}:null,bodyOnly:true,withIndex:false,stats:null,withResumo:false,withVistoria:false,mapImg:null,onePerPage:anLay==='grelha'&&!!r.anOnePage,layout:anLay});
   const topLine=x=>{const z=zonaTxt(x);return P(R(`${x._code}  –  ${[x.ref?'Item '+x.ref:'',z,x.elemento].filter(Boolean).join(' · ')}`),{sp:[20,20]})};
   const B0=body.length; // início do texto (1.ª página a seguir ao índice, com o título do trabalho)
   body+=H1(part?'Objeto de análise':'Objeto da perícia')+E();
-  {const ob=mtxt(r,'objetivo');if(ob)body+=T(ob,{jc:'both'})+E();else if(String(r.contexto||'').trim())body+=GT(OBJ_INTRO,r.contexto)+E()}
+  {const ob=mtxt(r,'objetivo');if(ob)body+=T(ob,{jc:'both'})+E();else if(String(r.contexto||'').trim())body+=GT(OBJ_INTRO,r.contexto)+E();else if(part)body+=objPartDef(p).split('\n').map(t=>T(t,{jc:'both'})).join('')+E()}
   if(part){const AL=o.anoms.filter(x=>x.origem!=='local'),OU=o.anoms.filter(x=>x.origem==='local'),QT=r.quesitos.map(q=>String(q.txt||'').trim()).filter(Boolean);
     // «Pelo solicitante»: as questões tal como foram escritas (numeradas «1- …»); sem elas, a lista das situações alegadas
-    const ps=H2('Pelo solicitante')+(QT.length?QT.map((t,k)=>T(/^\s*(\d+\s*[-.)–]|[-–•])/.test(t)?t:`${k+1}- ${t}`,{jc:'both'})).join(''):(AL.map(topLine).join('')||T('Não foram apresentadas.')))+E()
-      +H2('Por outros')+(OU.length?T('Constatadas no local pelo perito:')+OU.map(topLine).join(''):T(String(r.outrasTxt||'').trim()||'Nada a acrescentar.'))+E();
+    const ps=H2('Situações')+(QT.length?QT.map((t,k)=>T(/^\s*(\d+\s*[-.)–]|[-–•])/.test(t)?t:`${k+1}- ${t}`,{jc:'both'})).join(''):(AL.map(topLine).join('')||T('Não foram apresentadas.')))+E()
+      +H2('Outras situações')+(OU.length?T('Constatadas no local pelo perito:')+OU.map(topLine).join(''):T(String(r.outrasTxt||'').trim()||'Nada a acrescentar.'))+E();
     body+=ps} // particular: 1.1 situações colocadas pelo solicitante · 1.2 outras questões (preenchido mais abaixo)
   else{const AU=[];for(const q of r.quesitos){const a=String(q.autor||'').trim();if(!AU.includes(a))AU.push(a)}
    for(const a of AU){const tit=a?`Questões colocadas ${/^(pel[oa]s?|por) /i.test(a)?a:'por '+a}`:part?'Questões colocadas pelo solicitante':'Matéria a que é preciso dar resposta';
@@ -2438,7 +2443,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   // 3.5 imagens de contextualização (2 por linha, 4:3, com código e legenda)
   {const CF=relF(p.ctxA||{fotos:[]}).filter(f=>fd(f));if(CF.length){body+=H2('Imagens de contextualização');const W2=Math.floor(TW/2),pw=8.3,ph=6.22;
     const cell=c=>`<w:tc><w:tcPr><w:tcW w:w="${W2}" w:type="dxa"/></w:tcPr>${c}</w:tc>`,cp=(runs,o='')=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="${o?60:0}"/><w:jc w:val="left"/></w:pPr>${runs}</w:p>`;
-    let rows='';for(let k=0;k<CF.length;k+=2){let im='',cap='';for(let c=0;c<2;c++){const f=CF[k+c],i=k+c;im+=cell(cp(f?imgRun(await cropTo(fdOut(f),4/3,1200),pw,ph,'Contexto'):''));cap+=cell(cp(f?R(imgCode(p,p.ctxA,i),{b:true,sz:8})+(String(f.legenda||'').trim()?R(' – '+String(f.legenda).trim(),{sz:8}):''):'','a'))}
+    let rows='';for(let k=0;k<CF.length;k+=2){let im='',cap='';for(let c=0;c<2;c++){const f=CF[k+c],i=k+c;im+=cell(cp(f?imgRun(await outData(await cropTo(fdOut(f),4/3,1200),'foto','ctx|'+f.id+'|'+(f.marks||[]).length),pw,ph,'Contexto'):''));cap+=cell(cp(f?R(imgCode(p,p.ctxA,i),{b:true,sz:8})+(String(f.legenda||'').trim()?R(' – '+String(f.legenda).trim(),{sz:8}):''):'','a'))}
       rows+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${im}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${cap}</w:tr>`}
     const noB2=['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="nil"/>`).join('');
     body+=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${noB2}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${W2}"/><w:gridCol w:w="${W2}"/></w:tblGrid>${rows}</w:tbl>`+E()}}
@@ -2447,35 +2452,33 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
     body+=await anexIn('ins',2);body+=H1('Situações a analisar')+H2('Nota de contextualização')+E()+(mtxt(r,'ctxNota')?T(mtxt(r,'ctxNota'),{jc:'both'}):T('[Nota de contextualização por preencher — separador Relatório]',{i:true,color:'C00000'}))+E()+H2('Tópicos')+E()+T('A análise segue os seguintes tópicos:');
     let gPrev=null;for(const x of o.anoms){if(x._grp&&x._grp!==gPrev){gPrev=x._grp;body+=P(R(x._grp,{b:true}),{sp:[120,40],keep:1})}body+=topLine(x)}body+=E();
   }
-  body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1(part?'Análise':'Análise específica')+gabStyle(A.body);media.push(...A.media);
+  body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1(part?'Análise':'Análise específica')+gabStyle(A.body.replace(/@@H2@@([\s\S]*?)@@\/H@@/g,(m,t)=>H2(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))).replace(/@@H3@@([\s\S]*?)@@\/H@@/g,(m,t)=>H3(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))));media.push(...A.media);
   // 6 — resumo
   {const hasS=!!(p.printStats&&o.stats),hasN=!!String(r.nota||'').trim();
    if(hasS||hasN){body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1('Resumo de análise')+E(); // o ponto «Resumo de análise» começa em página nova
     if(hasS){body+=T(String(r.resumoIntro||'').trim()||RESUMO_INTRO)+E();
      // quadro simples (sistematização tipo «tabela dinâmica»): linhas finas, cabeçalho cinzento claro, fonte do gabinete
      const TB=(cols,rows)=>{const W=cols.reduce((a,c)=>a+c[1],0);const bd='<w:tblBorders><w:top w:val="single" w:sz="4" w:space="0" w:color="A6A6A6"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="A6A6A6"/><w:insideH w:val="single" w:sz="2" w:space="0" w:color="D9D9D9"/></w:tblBorders>';
-       const cell=(t,w,al,b,sh)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sh?`<w:shd w:val="clear" w:color="auto" w:fill="${sh}"/>`:''}</w:tcPr><w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:shd w:val="clear" w:color="auto" w:fill="auto"/><w:spacing w:before="20" w:after="20"/>${al?`<w:jc w:val="${al}"/>`:''}</w:pPr>${R(t,{b,sz:9})}</w:p></w:tc>`;
-       return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cols.map(c=>`<w:gridCol w:w="${c[1]}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${cols.map(c=>cell(c[0],c[1],c[2],true,'F2F2F2')).join('')}</w:tr>${rows.map(x=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${x.c.map((t,i)=>cell(t,cols[i][1],cols[i][2],!!x.b,(x.shc&&x.shc[i])||x.sh)).join('')}</w:tr>`).join('')}</w:tbl>`};
+       const cell=(t,w,al,b,sh)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${sh?`<w:shd w:val="clear" w:color="auto" w:fill="${sh}"/>`:''}</w:tcPr><w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:shd w:val="clear" w:color="auto" w:fill="auto"/><w:spacing w:before="20" w:after="20"/>${al?`<w:jc w:val="${al}"/>`:''}</w:pPr>${R(t,b?{b}:{})}</w:p></w:tc>`; /* 1.36: como no modelo — letra do texto geral, só os totais a negrito */
+       return `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cols.map(c=>`<w:gridCol w:w="${c[1]}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${cols.map(c=>cell(c[0],c[1],c[3]??c[2],false,'F2F2F2')).join('')}</w:tr>${rows.map(x=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${x.c.map((t,i)=>cell(t,cols[i][1],cols[i][2],!!x.b,(x.shc&&x.shc[i])||x.sh)).join('')}</w:tr>`).join('')}</w:tbl>`};
      const sub=t=>P(R(t,{b:true}),{sp:[200,80],keep:1});
      const Q={};/* blocos do resumo, juntos no fim pela ordem definida */const AN=o.anoms,AL=AN.filter(x=>x.origem!=='local'),LC=AN.filter(x=>x.origem==='local');const fC=settings.fields.find(f=>f.id==='conf');const useC=!!(fC&&p.use?.conf);
      // 1) quantidade de situações → confirmadas
-     if(statOn(p,'qtd')){const rows=[{c:['Analisadas',String(AN.length)],b:1}];
-       if(useC){const cfm=AL.filter(x=>/^CF/i.test(x.vals?.conf||'')).length;rows.push({c:['Confirmadas',String(cfm+LC.length)],b:1});
-         if(AL.length)rows.push({c:['   – alegadas e confirmadas no local',`${cfm} de ${AL.length}`]});if(LC.length)rows.push({c:['   – constatadas no local pelo perito',String(LC.length)]});
+     if(statOn(p,'qtd')){const rows=[];if(AL.length)rows.push({c:['Alegadas',String(AL.length)]});if(LC.length)rows.push({c:['Constatadas no local pelo perito',String(LC.length)]});if(!AL.length&&!LC.length)rows.push({c:['Analisadas','0']});
+       if(useC){const cfm=AL.filter(x=>/^CF/i.test(x.vals?.conf||'')).length;rows.push({c:['Confirmadas',String(cfm+LC.length)]});
          for(const op of (fC.opts||[]))if(!/^CF/i.test(op[0])){const n=AL.filter(x=>x.vals?.conf===op[0]).length;if(n)rows.push({c:[`   – ${optText(op,settings.printStyle)}`,String(n)]})}
          const sn=AL.filter(x=>!x.vals?.conf).length;if(sn)rows.push({c:['   – alegadas sem status atribuído',String(sn)]})}
-       else{if(AL.length)rows.push({c:['   – alegadas (lista fornecida)',String(AL.length)]});if(LC.length)rows.push({c:['   – constatadas no local pelo perito',String(LC.length)]})}
-       Q.qtd=sub('Quantidade de situações')+TB([['',7637,''],['N.º',2000,'right']],rows)+E()}
+       Q.qtd=sub('Quantidade de situações')+TB([['',7637,''],['QTD',2000,'center']],rows)+E()}
      // 1b) quadro-resumo de prioridades («flash»): importância (GUT), consequência (gravidade) e urgência de intervenção, por situação, da mais prioritária para a menos
      if(statOn(p,'flash')&&AN.length){const uG=!!p.use?.gut&&AN.some(x=>gutScore(x.vals?.gut)),uC=!!p.use?.cons,uU=!!p.use?.urg;
        if(uG||uC||uU){const UR=['Baixa','Média','Alta','Imediata'],GR=['1-ENR','2-EPR','3-ERV','6-FNR','7-FPR','8-FRV'];
         const gmax=x=>Math.max(-1,...(x.vals?.cons||[]).map(c=>GR.indexOf(c)));const ur=x=>UR.indexOf(x.vals?.urg||'');
         const L=[...AN].sort((a,b)=>(gutScore(b.vals?.gut)-gutScore(a.vals?.gut))||(ur(b)-ur(a))||(gmax(b)-gmax(a)));
         const SHU={Imediata:'F4CCCC',Alta:'FBE3D6','Média':'FFF2CC',Baixa:'E2EFDA'},SHG={'muito alta':'F4CCCC',alta:'FBE3D6','média':'FFF2CC',baixa:'E2EFDA'},SHC=c=>c>=5?'FBE3D6':c===4||c===2?'FFF2CC':'';
-        const cols=[['Situação',900,''],['Localização',uG?3437:5337,'']];if(uG)cols.push(['Importância (prioridade)',1900,'']);if(uC)cols.push(['Consequência (gravidade)',2100,'']);if(uU)cols.push(['Urgência',1300,'']);
+        const cols=[['Situação',900,''],['Localização',uG?3437:5337,'']];if(uG)cols.push(['Importância (prioridade)',1900,'','center']);if(uC)cols.push(['Consequência (gravidade)',2100,'center']);if(uU)cols.push(['Urgência',1300,'center']);
         const tot=cols.reduce((a,c)=>a+c[1],0);cols[1][1]+=9637-tot;
         const rows=L.map(x=>{const n=gutScore(x.vals?.gut);const c=[x._code,[x.zona,x.piso,x.local,x.elemento].filter(Boolean).join(' / ')||'—'],sh=['',''];
-          if(uG){c.push(n?`${n} – ${gutClass(n)}`:'—');sh.push(n?SHG[gutClass(n)]:'')}
+          if(uG){c.push(n?`${n} – ${gutClass(n).replace(/^./,m=>m.toUpperCase())}`:'—');sh.push(n?SHG[gutClass(n)]:'')}
           if(uC){const cs=(x.vals?.cons||[]).filter(v=>v!=='OUT');c.push(cs.length?cs.join(', '):(x.vals?.cons||[]).includes('OUT')?(x.vals.cons__txt||'Outras'):'—');sh.push(SHC(gmax(x)))}
           if(uU){c.push(x.vals?.urg||'—');sh.push(SHU[x.vals?.urg]||'')}return {c,shc:sh}});
         const usedG=[...new Set(L.flatMap(x=>(x.vals?.cons||[]).filter(v=>v!=='OUT')))].sort((a,b)=>GR.indexOf(b)-GR.indexOf(a));const fCo=settings.fields.find(f=>f.id==='cons');
@@ -2487,26 +2490,26 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
        G.forEach((g,i)=>{const show=g.k.map((v,l)=>g.k.slice(0,l+1).join('|')===prev.slice(0,l+1).join('|')?'':v);rows.push({c:[...show,String(g.n),g.cod.join(', ')]});prev=g.k;
          const nx=G[i+1];if(nufs.length>1&&(!nx||nx.k[0]!==g.k[0])&&G.filter(z=>z.k[0]===g.k[0]).length>1)rows.push({c:[`Subtotal ${g.k[0]}`,'','','',String(byNuf[g.k[0]]),''],b:1,sh:'F7F7F7'})});
        rows.push({c:['Total','','','',String(AN.length),''],b:1,sh:'F2F2F2'});
-       Q.hier=sub('Local (NUF / Piso / Local / Elemento)')+TB([['NUF',1450,''],['Piso',1000,''],['Local',1850,''],['Elemento',1850,''],['N.º',550,'right'],['Situações',2937,'']],rows)+E()}
+       Q.hier=sub('Local (NUF / Piso / Local / Elemento)')+TB([['NUF',1450,''],['Piso',1000,''],['Local',1850,''],['Elemento',2363,''],['QTD',850,'center'],['Situações',2124,'']],rows)+E()}
      // 3) por tipo, gravidade e urgência (e prioridade GUT, se usada) — gráficos de barras ou quadros
      const ST=(o.stats||[]).filter(t=>['tipo','cons','urg','gut'].includes(t.key)&&!t.noTable).sort((a,b)=>['tipo','cons','urg','gut'].indexOf(a.key)-['tipo','cons','urg','gut'].indexOf(b.key)).map(t=>({...t,title:t.key==='tipo'?'Tipo de situações':t.key==='cons'?'Gravidade':t.key==='urg'?'Urgência':t.title}));
      // mesmo grafismo dos quadros anteriores (sem gráficos de barras)
      const SEV={urg:['Imediata','Alta','Média','Baixa'],cons:['8-FRV','7-FPR','6-FNR','3-ERV','2-EPR','1-ENR']};
      for(const t of ST){const R2=t.rows.filter(x=>typeof x[1]==='number'&&x[1]>0);if(!R2.length)continue;
        if(SEV[t.key]){const rk=l=>{const i=SEV[t.key].findIndex(v=>String(l).startsWith(v));return i<0?99:i};R2.sort((a,b)=>rk(a[0])-rk(b[0]))} // do mais grave/urgente para o menos
-       if(t.key==='gut')Q.gut=sub('Prioridade')+TB([['Situação',7637,''],['G × U × T',2000,'right']],R2.map(x=>({c:[String(x[0]),String(x[1])]})))+E();
-       else Q[t.key]=sub(t.title)+TB([['',6637,''],['N.º',1500,'right'],['%',1500,'right']],R2.map(x=>({c:[String(x[0]),String(x[1]),AN.length?Math.round(100*x[1]/AN.length)+' %':'']})))+E()}
+       if(t.key==='gut')Q.gut=sub('Prioridade')+TB([['Situação',7637,''],['G × U × T',2000,'center']],R2.map(x=>({c:[String(x[0]),String(x[1])]})))+E();
+       else Q[t.key]=sub(t.title)+TB([['',6637,''],['QTD',1500,'center'],['%',1500,'center']],R2.map(x=>({c:[String(x[0]),String(x[1]),AN.length?Math.round(100*x[1]/AN.length)+' %':'']})))+E()}
      body+=RESUMO_ORD.map(k=>Q[k]||'').join('')}
     if(hasN)body+=E()+P(R('Nota:',{b:true}),{bdrT:1})+T(r.nota)}}
   // Apreciação geral (H1): contextualizando · possíveis causas · consequências · outras considerações
-  {const ctx=part?mtxt(r,'ctxNota'):'',cau=mtxt(r,'causasG'),apr=r.incApr===true?String(r.apreciacao||'').trim():'';
+  {const ctx=part&&r.incCtx!==false?mtxt(r,'ctxNota'):'',cau=r.incCau!==false?mtxt(r,'causasG'):'',apr=r.incApr===true?String(r.apreciacao||'').trim():'';const iCo=r.incCon!==false;
    const co=String(r.conseqOutros||'').split('\n').map(x=>x.trim()).filter(Boolean);
-   const cs=conseqList().filter(x=>x!=='Outros prejuízos'&&r.conseq?.[x]).concat(r.conseq?.['Outros prejuízos']?(co.length?co:['Outros prejuízos']):[]);
-   const ct=String(r.conseqTxt||'').trim();const ad=r.incApr===true?(r.anexF||[]).map((x,i)=>[x,i]).filter(([x])=>(r.aprDocs||{})[x.id]):[];
-   body+=await anexIn('res',2);if(ctx||cau||ct||cs.length||apr||ad.length||String(r.conseqComp||'').trim()){body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1('Apreciação geral');
+   const cs=iCo?conseqList().filter(x=>x!=='Outros prejuízos'&&r.conseq?.[x]).concat(r.conseq?.['Outros prejuízos']?(co.length?co:['Outros prejuízos']):[]):[];
+   const ct=iCo?String(r.conseqTxt||'').trim():'';const ad=r.incApr===true?(r.anexF||[]).map((x,i)=>[x,i]).filter(([x])=>(r.aprDocs||{})[x.id]):[];
+   body+=await anexIn('res',2);if(ctx||cau||ct||cs.length||apr||ad.length||(iCo&&String(r.conseqComp||'').trim())){body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1('Apreciação geral');
     if(ctx)body+=H2('Contextualização')+T(ctx,{jc:'both'})+E();
     if(cau)body+=H2('Possíveis causas')+T(cau,{jc:'both'})+E();
-    {const cc=[ct,String(r.conseqComp||'').trim()].filter(Boolean).join('\n');if(cs.length||cc){body+=H2('Consequências');if(cs.length)body+=(String(r.conseqIntro||'').trim()?T(r.conseqIntro,{jc:'both'}):'')+cs.map((x,k)=>T(`- ${x}${k<cs.length-1?';':'.'}`)).join('');if(cc)body+=(cs.length?E():'')+T(cc,{jc:'both'});body+=E()}} // tópicos marcados primeiro; o texto complementar vem sempre depois
+    {const cc=iCo?[ct,String(r.conseqComp||'').trim()].filter(Boolean).join('\n'):'';if(cs.length||cc){body+=H2('Consequências');if(cs.length)body+=(String(r.conseqIntro||'').trim()?T(r.conseqIntro,{jc:'both'}):'')+cs.map((x,k)=>T(`- ${x}${k<cs.length-1?';':'.'}`)).join('');if(cc)body+=(cs.length?E():'')+T(cc,{jc:'both'});body+=E()}} // tópicos marcados primeiro; o texto complementar vem sempre depois
     if(apr)body+=H2(ctx||cau||ct||cs.length?'Outras considerações':'Comentários e conclusões')+T(apr,{jc:'both'})+E();
     if(ad.length)body+=P(R('Documentos juntos (em anexo):',{b:true}))+ad.map(([x,i])=>CHK(true,anexLbl(x,i))).join('')+E()}}
   // 7 — resposta ao solicitado (particular: só se houver alguma apreciação escrita)
@@ -2519,7 +2522,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   if(!r.quesitos.length)body+=T('—')}
   body+=await anexIn('resp',2);if(r.incPassos!==false){body+=E()+H1('Passos seguintes')+E()+(mtxt(r,'passos')?T(mtxt(r,'passos'),{jc:'both'}):T('[Passos seguintes por preencher — ou retire o capítulo no separador Relatório]',{i:true,color:'C00000'}))+E()}
   // particular: termo de encerramento antes das reservas, com o texto «do conteúdo»
-  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true}));
+  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_____________________________'))+(part?P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true,i:true}),{sp:[0,0]})+String(settings.peritoTit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>P(R(x,{i:true,sz:9}),{sp:[0,0]})).join(''):P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true})));
   const dEnc=(()=>{const d=String(r.dataEnc||'').trim()||mesAno();return d.charAt(0).toUpperCase()+d.slice(1)})();
   // medições e orçamento (estimativa de custos): quadro de artigos por capítulo + resumo por capítulos + IVA
   const orcXml=()=>{const o=orcE(p),OT=orcTot(p),MED=(o.modo||'orc')==='med',W=MED?[850,6450,900,1438]:[850,4700,600,950,1200,1338];const fx=(t,o2={})=>`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/>${o2.jc?`<w:jc w:val="${o2.jc}"/>`:''}</w:pPr>${R(t,{sz:8.5,b:o2.b})}</w:p>`;
