@@ -769,7 +769,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.36';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36.1';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -822,7 +822,9 @@ const DEF_LOCAL_ESC=['Gabinete 1', 'Gabinete 2', 'Gabinete 3', 'Sala de reuniõe
 const USOS=[['hab','Habitação','catLocal'],['esc','Escritório','catLocalEsc']];const usoOf=(p,a)=>USOS.find(u=>u[0]===((a&&a.uso)||(p&&p.uso)||'hab'))||USOS[0];
 const CATS=[['catZona','NUF – Núcleo Funcional','zona'],['catPiso','Piso','piso'],['catLocal','Local – habitação (compartimento)','local'],['catLocalEsc','Local – escritório (compartimento)','local'],['catElem','Elemento','elemento'],['catalog','Tipo de anomalia',null]];
 const COMP_SINGULAR_DEF='Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.';
-const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:200,_okb:1,peritoNome:'Pedro Fonseca, Eng.',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:true,layout:'grelha',txtPhotos:true};
+/* 1.36.1: títulos por baixo do nome nos relatórios particulares (por defeito; editáveis em Definições) */
+const PERITO_TIT_DEF='Perito-averiguador de danos reais\nPós graduação em Ciências da Construção';
+const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:200,_okb:1,peritoTit:PERITO_TIT_DEF,_ptit:1,peritoNome:'Pedro Fonseca, Eng.º',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:true,layout:'grelha',txtPhotos:true};
 
 let db,settings,procs=[];
 const S={view:'home',open:{},sub:null,filt:{st:'all',zona:''},openId:false,gpsMsg:'',pid:null,aid:null,imp:null,camShots:[],openCfg:false};
@@ -1057,7 +1059,8 @@ function migrateSettings(s){
   if(!s.migFracao){if(Array.isArray(s.catZona)&&!s.catZona.includes('Fração'))s.catZona.splice(1,0,'Fração');s.migFracao=true}
   for(const df of DEF_FIELDS)if(!s.fields.find(f=>f.id===df.id)&&!(s.removed||[]).includes(df.id))s.fields.push(clone(df));
   {const g=s.fields.find(f=>f.id==='gut');if(g&&g.label==='Prioridade GUT')g.label='Prioridade'}
-  if(!s._okb){if(!+s.outKB)s.outKB=200;s._okb=1} /* 1.36: o Word comprime as fotos por defeito (200 KB por foto); «Como gravadas» continua disponível */
+  if(!s._okb){if(!+s.outKB)s.outKB=200;s._okb=1}
+  if(!s._ptit){if(!String(s.peritoTit||'').trim())s.peritoTit=PERITO_TIT_DEF;if(s.peritoNome==='Pedro Fonseca, Eng.')s.peritoNome='Pedro Fonseca, Eng.º';s._ptit=1} /* 1.36: o Word comprime as fotos por defeito (200 KB por foto); «Como gravadas» continua disponível */
   {const m=s.fields.find(f=>f.id==='medidas');if(m&&m.label==='Medidas de reparação propostas'){m.label='Solução proposta';m.on=true}
    const sd=s.fields.find(f=>f.id==='sondagens'),mi=s.fields.findIndex(f=>f.id==='medidas');if(sd&&mi>=0){const si=s.fields.indexOf(sd);if(si>mi){s.fields.splice(si,1);s.fields.splice(mi,0,sd)}}}
   if(!s.mig0110){s.catalog=clone(DEF_CATALOG);s.catZona=clone(DEF_ZONA);s.catPiso=clone(DEF_PISO);s.catLocal=clone(DEF_LOCAL);s.catElem=clone(DEF_ELEM);s.mig0110=true}
@@ -2522,7 +2525,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   if(!r.quesitos.length)body+=T('—')}
   body+=await anexIn('resp',2);if(r.incPassos!==false){body+=E()+H1('Passos seguintes')+E()+(mtxt(r,'passos')?T(mtxt(r,'passos'),{jc:'both'}):T('[Passos seguintes por preencher — ou retire o capítulo no separador Relatório]',{i:true,color:'C00000'}))+E()}
   // particular: termo de encerramento antes das reservas, com o texto «do conteúdo»
-  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_____________________________'))+(part?P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true,i:true}),{sp:[0,0]})+String(settings.peritoTit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>P(R(x,{i:true,sz:9}),{sp:[0,0]})).join(''):P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true})));
+  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_____________________________'))+(part?P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.º',{b:true,i:true}),{sp:[0,0]})+String(settings.peritoTit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>P(R(x,{i:true,sz:9}),{sp:[0,0]})).join(''):P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true})));
   const dEnc=(()=>{const d=String(r.dataEnc||'').trim()||mesAno();return d.charAt(0).toUpperCase()+d.slice(1)})();
   // medições e orçamento (estimativa de custos): quadro de artigos por capítulo + resumo por capítulos + IVA
   const orcXml=()=>{const o=orcE(p),OT=orcTot(p),MED=(o.modo||'orc')==='med',W=MED?[850,6450,900,1438]:[850,4700,600,950,1200,1338];const fx=(t,o2={})=>`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/>${o2.jc?`<w:jc w:val="${o2.jc}"/>`:''}</w:pPr>${R(t,{sz:8.5,b:o2.b})}</w:p>`;

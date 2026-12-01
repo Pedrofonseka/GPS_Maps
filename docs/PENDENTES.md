@@ -19,3 +19,5 @@ Lista do que ficou combinado para depois. Quando um item for feito, sai daqui e 
 - **Fichas EDC por uso; fichas VEI, MOB e MEQ; importação AVA_Input.**
 - **Diagnóstico do teclado no iPhone real** (registo).
 - **Identidades visuais dos gabinetes** (Proficis, Peritava, PFK, NID) — mais tarde.
+
+- periText 1.36.1: títulos profissionais da assinatura (particulares) por defeito no código (PERITO_TIT_DEF), a pedido do utilizador — rever com os restantes dados pessoais.
