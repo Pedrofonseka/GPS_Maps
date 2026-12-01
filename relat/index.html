@@ -769,7 +769,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.36.1';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36.2';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -2525,7 +2525,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   if(!r.quesitos.length)body+=T('—')}
   body+=await anexIn('resp',2);if(r.incPassos!==false){body+=E()+H1('Passos seguintes')+E()+(mtxt(r,'passos')?T(mtxt(r,'passos'),{jc:'both'}):T('[Passos seguintes por preencher — ou retire o capítulo no separador Relatório]',{i:true,color:'C00000'}))+E()}
   // particular: termo de encerramento antes das reservas, com o texto «do conteúdo»
-  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_____________________________'))+(part?P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.º',{b:true,i:true}),{sp:[0,0]})+String(settings.peritoTit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>P(R(x,{i:true,sz:9}),{sp:[0,0]})).join(''):P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true})));
+  const sign=()=>col?r.peritos.map(pe=>P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))).join(''):P('',{sp:[360,0]})+P(R('_____________________________'))+(part?/* 1.36.2: carimbo como no modelo — nome em Times New Roman negrito itálico (tamanho do texto geral); títulos em itálico 8 pt, no mesmo parágrafo */`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:jc w:val="left"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:i/></w:rPr><w:t xml:space="preserve">${xesc(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.º')}</w:t></w:r>${String(settings.peritoTit||'').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>`<w:r><w:rPr><w:i/><w:sz w:val="16"/><w:szCs w:val="16"/></w:rPr><w:br/><w:t xml:space="preserve">${xesc(x)}</w:t></w:r>`).join('')}</w:p>`:P(R(String(settings.peritoNome||'').trim()||'Pedro Fonseca, Eng.',{b:true})));
   const dEnc=(()=>{const d=String(r.dataEnc||'').trim()||mesAno();return d.charAt(0).toUpperCase()+d.slice(1)})();
   // medições e orçamento (estimativa de custos): quadro de artigos por capítulo + resumo por capítulos + IVA
   const orcXml=()=>{const o=orcE(p),OT=orcTot(p),MED=(o.modo||'orc')==='med',W=MED?[850,6450,900,1438]:[850,4700,600,950,1200,1338];const fx=(t,o2={})=>`<w:p><w:pPr><w:spacing w:before="20" w:after="20"/>${o2.jc?`<w:jc w:val="${o2.jc}"/>`:''}</w:pPr>${R(t,{sz:8.5,b:o2.b})}</w:p>`;
