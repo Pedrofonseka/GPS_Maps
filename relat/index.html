@@ -769,7 +769,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.36.3';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36.4';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -1460,6 +1460,7 @@ function vRel(){const p=cur();const nf=p.anomalias.reduce((s,a)=>s+relF(a).lengt
   const chk=W.length||RC.length?`<div class="card chkcard"><b>Antes de gerar, confirme:</b>${W.map(([t,act,sub])=>{const [ac,id]=act.split(':');return `<div class="chkrow"><span>⚠︎ ${esc(t)}${sub?`<br><small>${esc(sub)}</small>`:''}</span><button class="secondary mini" data-act="${ac}" ${id?`data-id="${id}"`:''}>Ver ›</button></div>`}).join('')}${RC.map(t=>`<div class="chkrow"><span>⚠︎ ${esc(t)}</span></div>`).join('')}${S.imgOk?`<div class="muted" style="margin-top:6px">${esc(S.imgOk)}</div>`:''}</div>`:`<div class="card chkcard ok">✓ Tudo analisado e preenchido.${S.imgOk?'<br>'+esc(S.imgOk):''}</div>`;
   const r=ensureRel(p);
   return `<h2>6 · Relatório</h2>${blk('Resultado da análise',`${an.length} situaç${an.length===1?'ão':'ões'} · ${done} analisada${done===1?'':'s'} · ${nf} foto${nf===1?'':'s'}`)}${chk}
+  ${relCapaHTML(p)}
   ${sec('r5','Resumo de análise',`${tickBox('',!!p.printStats,'Incluir o «Resumo de análise» no relatório','data-act="tkStats"')}
       ${p.printStats?`<label>Quadros que saem (pela ordem do relatório)</label><div class="tks col">${(()=>{const av=computeStats(p).map(t=>t.key),N={qtd:'Quantidade de situações → confirmadas',tipo:'Tipo de situações',flash:'Relevância (quadro-resumo de prioridades: importância, consequência, urgência)',gut:'Prioridade',cons:'Gravidade',urg:'Urgência',hier:'Local (NUF / Piso / Local / Elemento)'};return RESUMO_ORD.filter(k=>['qtd','flash','hier'].includes(k)||av.includes(k)).map(k=>[k,N[k]])})().map(([k,t])=>tickBox('',statOn(p,k),t,`data-act="tkStat" data-k="${k}"`)).join('')}</div>
       ${RLa('resumoIntro','Frase de abertura',r.resumoIntro,RESUMO_INTRO)}`:''}${RT('nota','Nota (sai a seguir aos quadros)',r.nota,3)}
@@ -2161,6 +2162,13 @@ const PAGE_HU=23.7; // altura útil de texto estimada (cm): 29,7 − 3,5 − 1,5
 const relTitulo=r=>r.titulo==='Outro'?(String(r.tituloOutro||'').trim()||'Relatório'):(r.titulo||'Relatório de Peritagem');
 function hdrDefaults(p){const r=p.rel;return {h1:relTitulo(r),h3:r.objeto||'',h4a:r.procJud?`Proc. ${r.procJud}`:'',h4b:p.codigo?` - ${p.codigo}`:''}}
 // ---------- Separador Processo: blocos do relatório ----------
+/* 1.36.4: a capa escolhe-se no fim, em 6 · Relatório (como na AvaLias); os dados que usa continuam em 1 · Processo */
+function relCapaHTML(p){const r=ensureRel(p),part=isPart(r);const nm=(CAPAS.find(c=>c[0]===(r.capa||'fotosLoc'))||['','—'])[1];
+  return sec('rcapa','Capa',`<p class="muted" style="margin-top:0">Escolha o tipo de capa; «👁 Ver» mostra-a com os dados e as fotografias deste processo. Os dados (solicitante, objeto, contexto…) estão em 1 · Processo.</p>
+    ${capaFotosHTML(p)}<label>Tipo de capa <span class="muted">(imagens de contextualização; se não houver, usa as das situações)</span></label>${(()=>{const one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
+     /* 1.36.3: capas por âmbito — particulares 4, 5, 6, 11, 12 (a 4 é comum); as restantes, em princípio, para relatórios institucionais / outras finalidades */
+     const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),IN=CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma');const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',CAPAS.filter(c=>!CAPA_PART.includes(c[0]))]]:[['Capas para relatórios institucionais',IN],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
+     return G.map(([h,L])=>`<div class="muted" style="margin:8px 0 4px;font-weight:600">${h}</div><div class="capas">${L.map(one).join('')}</div>`).join('')})()}`,{cnt:pill(nm,'ok'),def:false})}
 function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPart(r),hd=hdrDefaults(p);
   const rec=AMB_GAB[r.ambito]||[];
   const t1=`<label>Âmbito</label>${segR('rAmb',[['institucional','Institucional (judicial)'],['particular','Particular']],r.ambito)}
@@ -2175,10 +2183,7 @@ function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPa
     ${RL('objeto','Objeto de análise',r.objeto,'ex.: Moradia – Rua X, n.º 10 (habitação e logradouro)')}
     ${RL('contexto','Contexto/ finalidade',r.contexto,'ex.: Ação de despejo')}
     ${part?'':`${RL('parte1','Parte 1',r.parte1)}${RL('parte2','Parte 2',r.parte2)}`}
-    ${capaFotosHTML(p)}<label>Tipo de capa <span class="muted">(imagens de contextualização; se não houver, usa as das situações)</span></label>${(()=>{const one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
-     /* 1.36.3: capas por âmbito — particulares 4, 5, 6, 11, 12 (a 4 é comum); as restantes, em princípio, para relatórios institucionais / outras finalidades */
-     const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),IN=CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma');const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',CAPAS.filter(c=>!CAPA_PART.includes(c[0]))]]:[['Capas para relatórios institucionais',IN],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
-     return G.map(([h,L])=>`<div class="muted" style="margin:8px 0 4px;font-weight:600">${h}</div><div class="capas">${L.map(one).join('')}</div>`).join('')})()}
+    <p class="muted">🖼 A capa escolhe-se em <b>6 · Relatório › Capa</b>, já com as fotografias e os dados do processo.</p>
     ${RL('versao','Versão do relatório',r.versao,'ex.: 1.01VF ou Draft00')}<p class="muted">Nome do ficheiro (e rodapé): <b>${esc(relFileName(p))}</b></p>`;
   const nq=r.quesitos.length;
   const QW=part?['queixa','queixas','Queixa']:['quesito','quesitos','Quesito'];
@@ -2196,11 +2201,11 @@ ${FZH(capN(p,'insp')+'.4 Constrangimentos, impedimentos ou dúvidas relevantes')
   if(which==='insp')return `${FZLEG}${sec('rp5',`${capN(p,'insp')} · Inspeção (${capN(p,'insp')}.1–${capN(p,'insp')}.4)`,t5,{def:true})}`;
   return `${blk('Relatório — identificação','Tipo de peritagem, capa, objeto e documentos')}
   ${sec('rp1','R1 · Tipo de relatório e gabinete',t1,{cnt:pill((r.ambito==='particular'?'Particular':'Institucional')+' · '+(col?'Colegial':'Singular')+' · '+(GABS_R.find(g=>g[0]===r.gab)||['',''])[1].split(' ')[0])})}
-  ${sec('rp2','R2 · Capa — identificação',t2,{cnt:falta([r.entidade,r.parte1].filter(x=>!String(x||'').trim()).length),def:false})}
+  ${sec('rp2','R2 · Identificação (dados da capa)',t2,{cnt:falta([r.entidade,r.parte1].filter(x=>!String(x||'').trim()).length),def:false})}
   ${FZLEG}${sec('rp3',`R3 · ${capN(p,'obj')}. ${part?'Objeto de análise':'Objeto da perícia — '+QW[1]}`,t3,{cnt:pill(nq+' '+(nq===1?QW[0]:QW[1]),nq?'ok':'warn'),def:false})}
   ${sec('rp4',`R4 · ${capN(p,'ele')}. Elementos de apoio e fundamentação`,t4,{cnt:pill(nd+' ✓'),def:false})}`}
 // ---------- Separador Relatório ----------
-function relRelHTML(p,which='rel'){const r=ensureRel(p),col=isCol(r);
+function relRelHTML(p,which='rel'){const r=ensureRel(p),col=isCol(r),part=isPart(r);
   const qs=r.quesitos.map((q,i)=>{const resp=col?`${r.peritos.map((pe,j)=>`<label>${esc(pe.nome||('Perito '+(j+1)))} <span class="muted">(${esc(pe.qual||'')})</span></label><textarea data-bind="qp.${i}.${j}" rows="3">${esc(q.rp?.[j]||'')}</textarea><div class="btns" style="margin-top:2px"><button class="secondary mini" data-act="rUseCons" data-i="${i}" data-j="${j}">⤵ Usar como consenso</button></div>`).join('')||'<p class="muted">Acrescente os peritos em 1 · Processo › R1.</p>'}<label>Resposta de consenso <span class="muted">(se preenchida, é a que sai no relatório)</span></label><textarea data-bind="q.${i}.resp" rows="3">${esc(q.resp||'')}</textarea>${rModHTML(i)}`:`<label>Resposta</label><textarea data-bind="q.${i}.resp" rows="4">${esc(q.resp||'')}</textarea>${rModHTML(i)}`;
     return `<div class="qbox"><div class="qhd"><b>${isPart(r)?'Queixa':'Quesito'} ${qCode(i)}</b></div><div class="muted qtxt">${esc(q.txt||'')}</div>${resp}</div>`}).join('')||'<p class="muted">Sem quesitos — acrescente-os em 1 · Processo › R3.</p>';
   const nr=r.quesitos.filter(q=>String(q.resp||'').trim()).length;
