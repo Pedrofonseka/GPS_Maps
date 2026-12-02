@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.97.1';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.97.2';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):1);
@@ -3442,7 +3442,7 @@ const CAPA_PART=['nenhuma','titulo','colunas','tipo','classica'];
 const CAP_UI=r=>{const part=isPart(r),one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
  const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),OU=CAPAS.filter(c=>!CAPA_PART.includes(c[0]));
  const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',OU]]:[['Capas para relatórios institucionais',CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma')],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
- return `<label>Tipo de capa <span class="muted">(fotografias das verbas; o âmbito — particular ou institucional — escolhe-se em Processo › Tipo de relatório)</span></label>${G.map(([h,L])=>`<div class="muted" style="margin:8px 0 4px;font-weight:600">${h}</div><div class="capas">${L.map(one).join('')}</div>`).join('')}`};
+ return `<label>Tipo de capa <span class="muted">(fotografias das verbas; o âmbito — particular ou institucional — escolhe-se em Processo › Tipo de relatório)</span></label>${G.map(([h,L],gi)=>{const sel=L.find(c=>(r.capa||'fotosLoc')===c[0]);return `<details class="capg" data-cg="${gi}" ${(S.capG||{})[gi]?'open':''} style="margin:8px 0 4px"><summary style="font-weight:600;cursor:pointer">${h} <span class="muted" style="font-weight:400">(${L.length})${sel?' · escolhida: '+sel[1]:''}</span></summary><div class="capas" style="margin-top:6px">${L.map(one).join('')}</div></details>`}).join('')}`};
 /* textos do processo e das verbas para a revisão (regra docs/regras/revisao.md) */
 function alRvItems(p){const r=ensureRel(p),L=[];const add=(sec,lbl,key,o,k)=>L.push({sec,lbl,key,get:()=>o[k]||'',set:v=>{o[k]=v}});
  [['objeto','Objeto de análise'],['contexto','Contexto processual'],['docsOutros','Outros elementos'],['docsCom','Comentários aos elementos'],['interv','Outros intervenientes'],['decurso','Decurso'],['constrang','Constrangimentos'],['nota','Nota'],['reservas','Reservas'],['ambiente','Ambiente'],['discord','Posições discordantes']].forEach(([k,l])=>add('Processo',l,'r.'+k,r,k));
@@ -4537,6 +4537,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    setTimeout(()=>{if(D!==d||document.activeElement!==el)return;const b=box(el);if(b.hid||d.mx-d.mn>250){try{if(typeof diagPush==='function')diagPush('teclado',`${d.b} · scroll ${d.y0}→${Math.round(scrollY)} (mín ${Math.round(d.mn)}, máx ${Math.round(d.mx)}) · ecrã visível ${d.h0}→${Math.round(vv.height)} desl. ${d.o0}→${Math.round(vv.offsetTop)} · caixa ${Math.round(b.r.top)}–${Math.round(b.r.bottom)} ${b.hid?'TAPADA':'visível'}`)}catch(_){}}D=null},2500)})}
  document.addEventListener('focusout',()=>setTimeout(()=>{if((pend||window.KBD_PEND)&&!txtEl(document.activeElement)){pend=false;window.KBD_PEND=false;try{if(typeof S==='object'&&S)S.scrollTop=window.scrollY}catch(_){}render()}},300))})();
 /* @fim:teclado */
+/* 1.97.2: grupos de capas (institucionais / particulares) fechados por defeito; desdobram ao tocar */
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.cg!=null){(S.capG||(S.capG={}))[d.dataset.cg]=d.open}},true);
 </script>
 </body>
 </html>

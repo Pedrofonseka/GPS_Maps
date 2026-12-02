@@ -769,7 +769,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.36.5';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36.6';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -2169,7 +2169,7 @@ function relCapaHTML(p){const r=ensureRel(p),part=isPart(r);const nm=(CAPAS.find
     ${capaFotosHTML(p)}<label>Tipo de capa <span class="muted">(imagens de contextualização; se não houver, usa as das situações)</span></label>${(()=>{const one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
      /* 1.36.3: capas por âmbito — particulares 4, 5, 6, 11, 12 (a 4 é comum); as restantes, em princípio, para relatórios institucionais / outras finalidades */
      const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),IN=CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma');const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',CAPAS.filter(c=>!CAPA_PART.includes(c[0]))]]:[['Capas para relatórios institucionais',IN],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
-     return G.map(([h,L])=>`<div class="muted" style="margin:8px 0 4px;font-weight:600">${h}</div><div class="capas">${L.map(one).join('')}</div>`).join('')})()}`,{cnt:pill(nm,'ok'),def:false})}
+     return G.map(([h,L],gi)=>{const sel=L.find(c=>(r.capa||'fotosLoc')===c[0]);return `<details class="capg" data-cg="${gi}" ${(S.capG||{})[gi]?'open':''} style="margin:8px 0 4px"><summary style="font-weight:600;cursor:pointer">${h} <span class="muted" style="font-weight:400">(${L.length})${sel?' · escolhida: '+sel[1]:''}</span></summary><div class="capas" style="margin-top:6px">${L.map(one).join('')}</div></details>`}).join('')})()}`,{cnt:pill(nm,'ok'),def:false})}
 function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPart(r),hd=hdrDefaults(p);
   const rec=AMB_GAB[r.ambito]||[];
   const t1=`<label>Âmbito</label>${segR('rAmb',[['institucional','Institucional (judicial)'],['particular','Particular']],r.ambito)}
@@ -3235,6 +3235,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
    setTimeout(()=>{if(D!==d||document.activeElement!==el)return;const b=box(el);if(b.hid||d.mx-d.mn>250){try{if(typeof diagPush==='function')diagPush('teclado',`${d.b} · scroll ${d.y0}→${Math.round(scrollY)} (mín ${Math.round(d.mn)}, máx ${Math.round(d.mx)}) · ecrã visível ${d.h0}→${Math.round(vv.height)} desl. ${d.o0}→${Math.round(vv.offsetTop)} · caixa ${Math.round(b.r.top)}–${Math.round(b.r.bottom)} ${b.hid?'TAPADA':'visível'}`)}catch(_){}}D=null},2500)})}
  document.addEventListener('focusout',()=>setTimeout(()=>{if((pend||window.KBD_PEND)&&!txtEl(document.activeElement)){pend=false;window.KBD_PEND=false;try{if(typeof S==='object'&&S)S.scrollTop=window.scrollY}catch(_){}render()}},300))})();
 /* @fim:teclado */
+/* 1.97.2: grupos de capas (institucionais / particulares) fechados por defeito; desdobram ao tocar */
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.cg!=null){(S.capG||(S.capG={}))[d.dataset.cg]=d.open}},true);
 </script>
 </body>
 </html>
