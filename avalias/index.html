@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.94';const VERSION_DATA='2026-12-01';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.94.1';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):1);
@@ -3413,7 +3413,12 @@ function capaFotosHTML(p){const r=ensureRel(p),N=CAPA_N[r.capa||'fotosLoc']??6;i
 function capaPick(p){return new Promise(ok=>{const m=document.createElement('div');m.className='modal';
  m.innerHTML=`<div class="box"><b style="font-size:17px">Escolher fotografia para a capa</b>${p.anomalias.map(a=>{const L=relF(a);return L.length?`<div class="muted" style="margin:8px 0 4px">${esc(alCode(p,a))} ${esc(a.al?.designacao||'')}</div><div class="capf">${L.map(f=>`<button class="capfp" data-id="${f.id}">${fd(f)?`<img src="${fd(f)}">`:'📷'}</button>`).join('')}</div>`:''}).join('')}<div class="btns"><button class="secondary" data-no>Cancelar</button></div></div>`;
  m.onclick=e=>{const b=e.target.closest('[data-id]');if(b){m.remove();ok(b.dataset.id)}else if(e.target.closest('[data-no]')){m.remove();ok(null)}};document.body.appendChild(m)})}
-const CAP_UI=r=>`<label>Tipo de capa <span class="muted">(fotografias das verbas)</span></label><div class="capas">${CAPAS.map(([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`).join('')}</div>`;
+/* 1.94.1: capas por âmbito (como no periText) — particulares 4, 5, 6, 11, 12 primeiro (a 4 é comum); as restantes, em princípio, para relatórios institucionais / outras finalidades */
+const CAPA_PART=['nenhuma','titulo','colunas','tipo','classica'];
+const CAP_UI=r=>{const part=isPart(r),one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
+ const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),OU=CAPAS.filter(c=>!CAPA_PART.includes(c[0]));
+ const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',OU]]:[['Capas para relatórios institucionais',CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma')],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
+ return `<label>Tipo de capa <span class="muted">(fotografias das verbas; o âmbito — particular ou institucional — escolhe-se em Processo › Tipo de relatório)</span></label>${G.map(([h,L])=>`<div class="muted" style="margin:8px 0 4px;font-weight:600">${h}</div><div class="capas">${L.map(one).join('')}</div>`).join('')}`};
 /* textos do processo e das verbas para a revisão (regra docs/regras/revisao.md) */
 function alRvItems(p){const r=ensureRel(p),L=[];const add=(sec,lbl,key,o,k)=>L.push({sec,lbl,key,get:()=>o[k]||'',set:v=>{o[k]=v}});
  [['objeto','Objeto de análise'],['contexto','Contexto processual'],['docsOutros','Outros elementos'],['docsCom','Comentários aos elementos'],['interv','Outros intervenientes'],['decurso','Decurso'],['constrang','Constrangimentos'],['nota','Nota'],['reservas','Reservas'],['ambiente','Ambiente'],['discord','Posições discordantes']].forEach(([k,l])=>add('Processo',l,'r.'+k,r,k));
