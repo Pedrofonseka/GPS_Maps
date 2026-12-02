@@ -769,7 +769,11 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.36.7';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.36.8';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+/* regra geral (02/12/2026): data da última edição de cada unidade (verba, situação, anomalia, tópico, parcela) */
+const uHash=o=>{const s=JSON.stringify(o,(k,v)=>k&&(k==='updatedAt'||k[0]==='_')?undefined:v)||'';let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const uStamp=(L,prev)=>{for(const it of L||[]){if(!it||typeof it!=='object')continue;const h=uHash(it);if(it._dh!==h){it.updatedAt=it._dh!==undefined||!it.updatedAt?(it._dh===undefined&&prev?prev:Date.now()):it.updatedAt;it._dh=h}}};
+const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
 const parteOf=(p,a)=>a.parte??(a.origem==='local'?(p.parteLocal??4):parteLista(p));
@@ -1105,7 +1109,7 @@ document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||!/^[zy]$/i.t
   e.preventDefault();doUndo(e.key.toLowerCase()==='y'||e.shiftKey?1:-1)});
 async function saveProc(){clearTimeout(saveT);S.prevStale=true;const p=cur();if(!p){dirty=false;return}
   if(!S.noHist){const h=hk(p),j=snap(p);if(j!==h.last){if(S.histBreak||!h.u.length||Date.now()-h.t>1500){h.u.push(h.last);if(h.u.length>60)h.u.shift()}h.r=[];h.last=j;h.t=S.histBreak?0:Date.now();S.histBreak=false;setTimeout(histBtns,0)}}
-  p.updatedAt=Date.now();
+  try{uStamp(p.anomalias,p.updatedAt)}catch(_){}p.updatedAt=Date.now();
   try{await dbPut(p);dirty=false}
   catch(e){dirty=true;if(Date.now()-lastErrShown>8000){lastErrShown=Date.now();toast('Não foi possível gravar ('+errTxt(e)+'). Os dados continuam no ecrã; volte a tentar ou faça "Guardar cópia".',1)}}}
 const cur=()=>procs.find(p=>p.id===S.pid);
@@ -1320,7 +1324,7 @@ document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset?.o
 function anomCard(a,i,n,mode){
   const p=cur();const st=isDone(a)?pill('✓ analisada','ok'):pill('por analisar','warn');
   const vals=[];if(useK(p,'conf')&&a.vals?.conf)vals.push(esc(a.vals.conf));if(useK(p,'cons')&&a.vals?.cons?.length)vals.push(esc(a.vals.cons.filter(x=>x!=='OUT').join(', ')));if(useK(p,'tipo')&&a.vals?.tipo?.length)vals.push(esc(a.vals.tipo.join(', ')));
-  return `<div class="card ${a.id===S.aid?'active':''}"><div class="cardrow"><div class="grow" data-act="openAnom" data-id="${a.id}">${ovChip(a)}<b>${anCode(p,a)}</b> <span class="muted">${esc((parteNome(p,parteOf(p,a))||'').replace(/\s*\(.*\)$/,''))}${a.ref?' · Item '+esc(a.ref):''}</span> · ${esc(zonaTxt(a))} · <i>${esc(a.elemento||'')}</i>
+  return `<div class="card ${a.id===S.aid?'active':''}"><div class="cardrow"><div class="grow" data-act="openAnom" data-id="${a.id}">${ovChip(a)}<b>${anCode(p,a)}</b> <span class="muted">${esc((parteNome(p,parteOf(p,a))||'').replace(/\s*\(.*\)$/,''))}${a.ref?' · Item '+esc(a.ref):''}</span> · ${esc(zonaTxt(a))} · <i>${esc(a.elemento||'')}</i>${uEd(a.updatedAt)}
   <div class="muted clamp">${esc(a.descricao||'')}</div><div style="margin-top:4px">${mode==='analise'?st:''}${a.origem==='local'?pill('constatada pelo perito','bad'):''}${vals.length?pill(vals.join(' · ')):''}${pill('📷 '+relF(a).length+(resF(a).length?` (+${resF(a).length})`:''))}</div></div>
   ${S.view==='anom'&&!settings.listOv?`<div class="mv"><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="1" ${i<n-1?'':'disabled'}>▼</button><button class="del" data-act="delA" data-id="${a.id}">🗑</button></div>`:''}</div></div>`;
 }
