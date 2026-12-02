@@ -222,3 +222,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 1.97.4 (2026-12-02): cartão de cada verba/ativo mostra a data da última edição (regra geral v1.1, também em periText, Regi, FullTopics e ExPropria).
 - 1.97.5 (2026-12-02): retirado da lista de verbas o menu de separadores (Tudo / Vistoria / … / Avaliação) — fica só dentro de cada verba; data de edição no cartão sem o ponto inicial.
 - 1.97.6 (2026-12-02): botão «Verificar coerência» deixa de aparecer duplicado no topo do Processo.
+- 1.98 (2026-12-02): importar a lista de verbas/ativos — Do Word (parágrafos «Verba n.º 1 …», «VB_001 …», «1. …» ou a maior tabela), Do Excel (reconhece colunas Verba/N.º, Designação, Descrição) ou Colar texto; pré-visualização com designação e tipo sugeridos, preenche primeiro as fichas vazias; botões em A · Processo e na lista de verbas.
