@@ -12,4 +12,5 @@
 |---|---|---|
 | Relatório de Peritagem | 1.24+ | Relatório › Revisão do texto (com ortografia); `fixMech` é a origem do bloco comum |
 | AvaLias | 1.8.1 | Relatório › «🔍 Rever o texto» (processo, questões, verbas, características de texto, legendas) |
-| ExPropria · AVA_Input · Regi · FullTopics · Revip | — | por aplicar (cada uma precisa da lista dos seus textos) |
+| ExPropria | 0.21 | Relatório › 2 · Verificação › separador «Gralhas» (processo, textos de cada parcela, legendas das fotografias) |
+| AVA_Input · Regi · FullTopics · Revip | — | por aplicar (cada uma precisa da lista dos seus textos) |
