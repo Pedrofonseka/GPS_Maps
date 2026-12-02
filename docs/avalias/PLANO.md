@@ -218,3 +218,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 1.97.1 (2026-12-02): repostos no fim de D · Relatório os cartões «Verificar e gerar» (revisão de gralhas, coerência, verificação antes de gerar, pré-visualizar / Word / PDF / pasta completa) e o botão de coerência no topo do Processo — tinham ficado de fora na reorganização da 1.96.
 - 1.97.2 (2026-12-02): capas em dois grupos fechados por defeito (institucionais / particulares), com a capa escolhida no título do grupo; desdobram ao tocar (igual no periText 1.36.6).
 - 1.97.3 (2026-12-02): cartão do processo, na lista, mostra a data e hora da última edição; contagem com a designação do processo (verbas, ativos, parcelas…).
+- 1.97.3: regra geral registada em docs/regras/README.md (cartão do processo com a última edição), aplicada também a periText 1.36.7, Regi 0.18.4, FullTopics 1.10, ExPropria 0.20.1.
