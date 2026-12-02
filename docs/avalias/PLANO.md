@@ -220,3 +220,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 1.97.3 (2026-12-02): cartão do processo, na lista, mostra a data e hora da última edição; contagem com a designação do processo (verbas, ativos, parcelas…).
 - 1.97.3: regra geral registada em docs/regras/README.md (cartão do processo com a última edição), aplicada também a periText 1.36.7, Regi 0.18.4, FullTopics 1.10, ExPropria 0.20.1.
 - 1.97.4 (2026-12-02): cartão de cada verba/ativo mostra a data da última edição (regra geral v1.1, também em periText, Regi, FullTopics e ExPropria).
+- 1.97.5 (2026-12-02): retirado da lista de verbas o menu de separadores (Tudo / Vistoria / … / Avaliação) — fica só dentro de cada verba; data de edição no cartão sem o ponto inicial.
