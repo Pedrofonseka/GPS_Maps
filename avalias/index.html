@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='1.97.5';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.97.6';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3222,7 +3222,7 @@ let L0;function vAnoms(){const p=cur();alP(p);L0=p.anomalias;L0.forEach(alA);con
 const secPick=(html)=>{const d=document.createElement('div');d.innerHTML=html;const M={};d.querySelectorAll('details.sec[data-key]').forEach(e=>{if(!e.parentElement.closest('details.sec'))M[e.dataset.key]=e.outerHTML});return M};
 function vProc(){const p=cur(),r=ensureRel(p);const M=secPick(vProc_raw()+relFimHTML(p));const g=(...k)=>k.map(x=>M[x]||'').join('');
  const amb=`<div class="card" style="margin:6px 0"><label style="margin-top:0">O que se analisa — designação e prefixo dos códigos</label>${segR('objT',Object.keys(OBJ_T).map(k=>[k,`${OBJ_NOME[k]} (${OBJ_T[k].pf}_xxx)`]),p.objT||'VB')}<label>Tipo de relatório — âmbito</label>${segR('rAmb',[['institucional','Institucional (judicial)'],['particular','Particular']],r.ambito)}<p class="muted" style="margin:4px 0 0">Muda as perguntas do processo (tribunal ou solicitante, partes, n.º do processo) e a lista de capas. O gabinete e o tipo de peritagem (singular / colegial) escolhem-se em D · Relatório.</p></div>`;
- const chkB=(()=>{const d=document.createElement('div');d.innerHTML=vProc_raw();return [...d.children].find(e=>e.matches('.btns')&&/coerência/i.test(e.textContent))?.outerHTML||''})();return `<h2>Processo</h2>${chkB}<div class="btns" style="margin:0 0 6px"><button class="secondary mini" data-coer="1">🔎 Verificar coerência do relatório</button></div>
+ const chkB=(()=>{const d=document.createElement('div');d.innerHTML=vProc_raw();return [...d.children].find(e=>e.matches('.btns')&&/coerência/i.test(e.textContent))?.outerHTML||''})();return `<h2>Processo</h2><div class="btns" style="margin:0 0 6px"><button class="secondary mini" data-coer="1">🔎 Verificar coerência do relatório</button></div>
  ${blk('A · Processo','Dados do processo, solicitante, questões colocadas e documentos')}${amb}${g('p1','rp2','rp3a','rp3','rp4','pcron')}
  ${blk('B · Tipo de análise','Contexto de análise, princípios de análise e registos de visita')}${g('pctx','rpri','rres','ramb','rconf','rambito')}<div class="algrp" style="margin-top:10px">Registos de visita</div>${g('ppres','rp5')}
  ${blk('C · Caracterização de ativos',`${p.anomalias.length} verba(s) — análise específica (fichas)`)}<div class="btns"><button class="green" data-act="go" data-v="anom">Ir para as verbas ▶</button></div>
