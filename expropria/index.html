@@ -842,7 +842,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 <script>
 'use strict';
-const VERSION='0.23';const VERSION_DATA='2026-12-03';/* data da release: atualizar sempre com VERSION */
+const VERSION='0.23.1';const VERSION_DATA='2026-12-03';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 function growFit(t){if(!t||!t.classList?.contains('grow')||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function growAll(root){(root||document).querySelectorAll('textarea.grow').forEach(growFit)}
@@ -2171,7 +2171,7 @@ function nvDocx(tit,items){const X=t=>String(t??'').replace(/&/g,'&amp;').replac
  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1134" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
  return {'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':doc}}
 const nvNome=c=>`${String(c||'Processo').replace(/[^\w.-]+/g,'_')}_Notas_de_Vistoria.docx`;
-const xpNv=(L)=>nvDocx(cur.v?.nref||cur.v?.proc||'Processo',L.map(p=>{const vs=visOf(p);return {h:p.nome||'Parcela',sub:vs?.data?('Visita: '+[vs.data,vs.hora].filter(Boolean).join(' ')):'',txt:p.rel?.v?.notasVis}}));
+const xpNv=(L)=>nvDocx(cur.v?.nref||cur.v?.proc||'Processo',L.map(p=>{const vs=visOf(p);const v=p.rel?.v||{},ev=EVENTOS[cur.fase]||{equipa:[]};const pr=[...(v.presencas||[]).map(i=>String(cur.equipa?.[i]?.nome||'').trim()||ev.equipa[i]).filter(Boolean),...presLinhas(v)];return {h:p.nome||'Parcela',sub:[vs?.data?'Visita: '+[vs.data,vs.hora].filter(Boolean).join(' '):'',pr.length?'Presentes: '+pr.join('; '):''].filter(Boolean).join(' · '),txt:v.notasVis}}));
 const xpNvAdd=(folder,L)=>{const F=xpNv(L);if(!F)return;const z=new JSZip();Object.entries(F).forEach(([n,d])=>z.file(n,d));return z.generateAsync({type:'uint8array'}).then(u=>folder.file(nvNome(cur.v?.nref||cur.v?.proc),u,{compression:'STORE'}))};
 async function exportPastaARB(pp,opt={}){const r=await buildWordARB(!pp,pp,opt);if(!r)return;const p=pp||curParcela,P=cur.v;
  try{const base=relBase(p),pasta=pastaNome(P,p),zip=opt.zipInto||new JSZip(),root=zip.folder(pasta),docs=root.folder('Documentos'),fot=root.folder('Fotografias');
