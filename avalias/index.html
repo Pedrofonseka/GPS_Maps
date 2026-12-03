@@ -750,7 +750,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.3.1';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.3.2';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3124,9 +3124,9 @@ document.addEventListener('change',async e=>{const el=e.target.closest('select[d
 document.addEventListener('change',async e=>{const el=e.target.closest('select[data-ploc]');if(!el)return;e.stopImmediatePropagation();const p=cur();if(!p)return;const k=el.dataset.ploc;let v=el.value;
  if(k==='freguesia'&&v==='_outra'){const n=(prompt('Nome da freguesia (fica guardada para este concelho):','')||'').trim();if(!n)return render();settings.fregExtra=settings.fregExtra||{};const L=settings.fregExtra[p.concelho]=settings.fregExtra[p.concelho]||[];if(!L.includes(n))L.push(n);try{await saveSettings()}catch(_){}v=n}
  const old={c:p.concelho||'',f:p.freguesia||''};p[k]=v;if(k==='concelho'&&p.freguesia&&!fregOf(p.concelho).includes(p.freguesia))p.freguesia='';
- for(const a of p.anomalias||[]){alA(a);const x=a.al;if(k==='concelho'&&(!x.concelho||x.concelho===old.c)){x.concelho=p.concelho;if(x.freguesia&&!fregOf(x.concelho).includes(x.freguesia))x.freguesia=''}if(k==='freguesia'&&x.concelho===p.concelho&&(!x.freguesia||x.freguesia===old.f))x.freguesia=p.freguesia}
+ for(const a of p.anomalias||[]){alA(a);const x=a.al;if(k==='concelho'&&(!x.concelho||x.concelho===old.c)){if(!x.concelho||x.locSug)x.locSug=1;x.concelho=p.concelho;if(x.freguesia&&!fregOf(x.concelho).includes(x.freguesia))x.freguesia=''}if(k==='freguesia'&&x.concelho===p.concelho&&(!x.freguesia||x.freguesia===old.f))x.locSug=x.locSug||(!x.freguesia?1:0),x.freguesia=p.freguesia}
  await saveProc();S.scrollTop=window.scrollY;render()},true);
-document.addEventListener('change',async e=>{const el=e.target.closest('select[data-alloc]');if(!el)return;e.stopImmediatePropagation();const a=curA();if(!a)return;alA(a);const x=a.al,k=el.dataset.alloc;
+document.addEventListener('change',async e=>{const el=e.target.closest('select[data-alloc]');if(!el)return;e.stopImmediatePropagation();const a=curA();if(!a)return;alA(a);const x=a.al,k=el.dataset.alloc;x.locSug=0;
  if(k==='freguesia'&&el.value==='_outra'){const n=(prompt('Nome da freguesia (fica guardada para este concelho):','')||'').trim();if(n){settings.fregExtra=settings.fregExtra||{};const L=settings.fregExtra[x.concelho]=settings.fregExtra[x.concelho]||[];if(!L.includes(n))L.push(n);try{await saveSettings()}catch(_){}x.freguesia=n}}
  else{x[k]=el.value;if(k==='concelho'&&x.freguesia&&!fregOf(x.concelho).includes(x.freguesia))x.freguesia=''}
  await saveProc();S.scrollTop=window.scrollY;render()},true);
@@ -3151,7 +3151,7 @@ function objSetT(p,t){const old=objT(p).pf;p.objT=t;const nw=objT(p).pf;if(old==
 function alCode(p,a){const c=String(a?.al?.codigo||'').trim();if(c)return c;return alCodeAuto(p,a)}
 /* numeração sequencial por defeito: continua a da verba anterior (VB_010 → VB_011); aceitar ou corrigir */
 function alCodeAuto(p,a){const L=p?.anomalias||[],i=L.indexOf(a);if(i>0){const pc=alCode(p,L[i-1]),m=pc.match(/^(.*?)(\d+)(\D*)$/);if(m)return m[1]+String(+m[2]+1).padStart(m[2].length,'0')+m[3]}return objT(p).pf+'_'+String((i<0?0:i)+1).padStart(3,'0')}
-function alNew(p){const a=newAnom('local',1);alA(a);if(p?.concelho&&!a.al.concelho){a.al.concelho=p.concelho;a.al.freguesia=p.freguesia||''}return a}
+function alNew(p){const a=newAnom('local',1);alA(a);if(p?.concelho&&!a.al.concelho){a.al.concelho=p.concelho;a.al.freguesia=p.freguesia||'';a.al.locSug=1}return a}
 function alTemDados(a){const x=a.al||{};return !!(a.fotos?.length||String(a.descricao||'').trim()||x.tipo||x.valor||x.designacao||Object.keys(x.ids||{}).length||x.morada||a.vis?.gps||Object.values(x.car||{}).some(v=>Array.isArray(v)?v.length:String(v||'').trim())||Object.values(x.suc||{}).some(v=>String(v||'').trim()))}
 function alFeita(a){const x=a.al||{};return !!(x.tipo&&(a.fotos?.length||alNum(x.valor)!=null))}
 
@@ -3191,7 +3191,7 @@ function vFicha(){
   ${txt('a.descricao','Descrição sumária',a.descricao,3)}${fam==='imo'||fam==='ter'?alPredioHTML(a):''}`,{cnt:ok(x.designacao||a.descricao)});
  /* 2 localização */
  const prevLoc=prev&&(prev.vis?.gps||prev.al?.morada);
- h+=SM('v2','2 · Localização',`${prevLoc?`<div class="btns" style="margin-top:0"><button class="secondary mini" data-alact="copyLoc">⧉ Igual à ${esc(alCode(p,prev))}</button></div>`:''}${alLocSel(x)}${inp('al.morada','Endereço',x.morada,'Rua, n.º, lugar / localidade — ou cemitério, parque…')}${gpsBlock(p)}`,{cnt:ok(a.vis.gps||(x.morada&&x.concelho))});
+ h+=SM('v2','2 · Localização',`${prevLoc?`<div class="btns" style="margin-top:0"><button class="secondary mini" data-alact="copyLoc">⧉ Igual à ${esc(alCode(p,prev))}</button></div>`:''}${x.locSug&&x.concelho?`<div class="cmres" style="margin:4px 0;background:#fff8e1;border-color:#e0a800">Concelho e freguesia <b>por defeito do processo</b>: ${esc(x.concelho)}${x.freguesia?' · '+esc(x.freguesia):''}. <button class="green mini" data-alact="locOk">✓ Aceitar</button> <span class="muted">ou corrija abaixo</span></div>`:''}${alLocSel(x)}${inp('al.morada','Endereço',x.morada,'Rua, n.º, lugar / localidade — ou cemitério, parque…')}${gpsBlock(p)}`,{cnt:ok(a.vis.gps||(x.morada&&x.concelho))});
  /* 3 visita */
  const prevVis=prev&&(prev.vis?.data||prev.vis?.presencas);
  h+=SM('v3','3 · Vistoria (data e hora)',`${prevVis?`<div class="btns" style="margin-top:0"><button class="secondary mini" data-alact="copyVis">⧉ Igual à ${esc(alCode(p,prev))}</button></div>`:''}${ovHTML(p,a)}<label>Data da visita</label><div class="inrow"><input data-bind="vis.data" value="${esc(a.vis.data||'')}" placeholder="dd/mm/aaaa"><button class="secondary" data-act="visCal">📅</button><input data-bind="vis.hora" value="${esc(a.vis.hora||'')}" placeholder="hh:mm" inputmode="numeric" style="width:72px;flex:0 0 72px"><button class="secondary" data-alact="dhNow" title="Regista a data e a hora de agora e sugere a ordem de visita">🕘 Data-hora</button></div>${a.vis.dhSug?`<div class="cmres" style="margin-top:6px">Registado ${esc(a.vis.data||'')} ${esc(a.vis.hora||'')}${+a.ov>0?` · ${ovCodV(a)}`:''} — confirme. <button class="green mini" data-alact="dhOk">✓ Aceitar</button> <button class="secondary mini" data-alact="dhNo">✕ Anular — não era esta verba</button><br><span class="muted">Pode corrigir a data, a hora ou o n.º de visita nas caixas acima.</span></div>`:''}${presVerbaHTML(p,a)}`,{cnt:ok(a.vis.data)});
@@ -3248,7 +3248,7 @@ function alFalta(a){alA(a);const x=a.al,F=[];
  if(!(x.atr||String(x.util||'').trim()))F.push('atratividade / descrição da utilidade');
  alCritSync(a);if(!x.crit)F.push('utilidade potencial / critério');if(!alMetOn(x).length)F.push('métodos');else if(pmOn(a)?pmTot(a)==null:!x.mAdot&&!(x.mAcum==='1'&&alMetOn(x).length>1))F.push(pmOn(a)?'método adotado em cada parte':'método adotado');
  if(alNum(x.valor)==null)F.push('valor');
- return F}
+ if(x.locSug&&x.concelho)F.push('aceitar concelho/freguesia');return F}
 const alCompleta=a=>!alFalta(a).length;
 /* 1.98.1: avisos de valor — benfeitorias contadas duas vezes; valor escrito à mão muito diferente do método adotado */
 function alAvisoVal(a){const x=a.al,W=[];try{
@@ -3364,6 +3364,7 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-ala
   case 'uTog':{alA(a);const k=el.dataset.k,v=el.dataset.v,L=Array.isArray(a.al[k])?a.al[k]:[];a.al[k]=L.includes(v)?L.filter(y=>y!==v):[...L,v];if(k==='uPot')a.al.uPotEq=false;uSync(a);alCritSync(a);return keep()}
   case 'maxFa':{alA(a);const v=el.dataset.v;a.maxF=v===''?null:+v;const m=maxFa(a),R=relF(a);if(R.length>m){R.slice(m).forEach(f=>f.sel=false);a.fotos=[...a.fotos.filter(inRel),...a.fotos.filter(f=>!inRel(f))];toast(`${R.length-m} foto(s) passaram para a reserva.`)}else{const RS=resF(a),k=Math.min(RS.length,(Number.isFinite(m)?m:999)-R.length);if(k>0&&await ask(`Passar ${k} foto(s) da reserva para o relatório?`,['Não','Passar'])){RS.slice(0,k).forEach(f=>f.sel=true);a.fotos=[...a.fotos.filter(inRel),...a.fotos.filter(f=>!inRel(f))]}}return keep()}
   case 'ordZona':{const Z=zonasF(),ix=f=>{const L=fZonas(f);if(!L.length)return Z.length+1;const k=Math.min(...L.map(z=>{const j=Z.indexOf(z);return j<0?Z.length:j}));return k};const R=relF(a).map((f,i)=>[f,i]).sort((x,y)=>ix(x[0])-ix(y[0])||x[1]-y[1]).map(x=>x[0]);a.fotos=[...R,...resF(a)];toast('Fotos ordenadas por piso / zona (as sem zona ficam no fim).');return keep()}
+  case 'locOk':{alA(a);a.al.locSug=0;return keep()}
   case 'upB':{alA(a);const v=el.dataset.v;a.al.pdmOn='0';a.al.upB=v;if(v==='na'&&!a.al.uPotEq){a.al.uPotEq=true;a.al.uPot=[];uSync(a)}alCritSync(a);return keep()}
   case 'uEq':{alA(a);a.al.uPotEq=!a.al.uPotEq;if(a.al.uPotEq)a.al.uPot=[];uSync(a);alCritSync(a);return keep()}
   case 'gmode':{const x=a.al;x.gm=x.gm||{};x.gm[el.dataset.g]=el.dataset.v;return keep()}
