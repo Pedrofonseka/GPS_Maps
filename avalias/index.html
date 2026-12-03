@@ -750,7 +750,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.0.2';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.1';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3522,6 +3522,33 @@ function alRvItems(p){const r=ensureRel(p),L=[];const add=(sec,lbl,key,o,k)=>L.p
   for(const fam of [alFam(a)].filter(Boolean))for(const fd0 of AL_CAR[fam]||[])if(fd0[2]==='t')add(c,fd0[1],a.id+'#car.'+fd0[0],x.car,fd0[0]);
   (a.fotos||[]).forEach((f,i)=>add(c,`Legenda ${i+1}`,a.id+'#f'+i,f,'legenda'))});
  return L}
+/* 2.1: ortografia (dicionário pt-PT, AO90 — o mesmo do periText, em ../relat/spell/) sobre os textos do processo e das verbas */
+let SPELL=null,SPELLP=null;
+function loadSpell(){if(SPELL)return Promise.resolve(SPELL);if(SPELLP)return SPELLP;const B='../relat/spell/';
+ SPELLP=(async()=>{if(!window.SpellPT)await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=B+'spell.js';sc.onload=res;sc.onerror=()=>rej(new Error('dicionário indisponível'));document.head.appendChild(sc)});
+  const [a,d]=await Promise.all([B+'pt_PT.aff',B+'pt_PT.dic'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error('dicionário indisponível');return r.arrayBuffer()}).then(b=>new Uint8Array(b))));
+  SPELL=await window.SpellPT.init(a,d);return SPELL})().catch(e=>{SPELLP=null;throw e});return SPELLP}
+const SPELL_AV='verba verbas matricial matriciais logradouro logradouros alpendre anexo anexos rústico rústica urbano urbana cadastral benfeitoria benfeitorias homogeneização reabilitação edificabilidade edificável edificáveis agroflorestal agroflorestais afloramentos expropriação expropriada sobrante loteamento PDM IGT RAN REN BUPi CRP CDP CDT LVT PLT MDE OTF TAC TOF EDC CST RES MER RND DCF VRF BFT BAD OV OL AT AI Abc Abd Abp OTA IUS ILZ AVA VAV VEI MOB EQP EVS CMVM AT IMI CIMI NUF Proficis Peritava pfk eucaliptal pinhal olival souto montado sobreiral';
+async function alSpellRun(p){let sp;try{sp=await loadSpell()}catch(e){toast('Sem dicionário neste momento (abra a app uma vez com internet). A ortografia não foi verificada.',1);return}
+ const ok=new Set(),addW=t=>String(t||'').split(/[^\p{L}'’-]+/u).forEach(w=>{if(w)ok.add(w.toLowerCase())});addW(SPELL_AV);(settings.spellOk||[]).forEach(addW);addW(p.codigo);addW(p.designacao);addW(p.local);addW(p.concelho);addW(p.freguesia);addW(ensureRel(p).entidade);
+ p.anomalias.forEach(a=>{addW(a.al?.concelho);addW(a.al?.freguesia);addW(a.al?.morada);(a.vis?.presencas?addW(a.vis.presencas):0)});
+ const out=[];for(const it of alRvItems(p)){const t=String(it.get()||'');if(!t.trim())continue;const rx=/[\p{L}]+(?:[-'’][\p{L}]+)*/gu;let m;
+  while((m=rx.exec(t))){const w=m[0],lw=w.toLowerCase();if(w.length<2||ok.has(lw)||/\d/.test(w))continue;if(w===w.toUpperCase())continue;
+   const start=/(^|[.!?:\n]\s*|^\s*[-–•]\s*)$/.test(t.slice(0,m.index));if(/^\p{Lu}/u.test(w)&&!start)continue;
+   if(sp.spell(w)||sp.spell(lw)||(w.includes('-')&&w.split('-').every(z=>!z||sp.spell(z)||ok.has(z.toLowerCase()))))continue;
+   const a0=Math.max(0,m.index-30),b0=Math.min(t.length,m.index+w.length+30);out.push({it,w,ctx:(a0?'…':'')+t.slice(a0,b0).replace(/\s+/g,' ')+(b0<t.length?'…':''),sug:(sp.suggest(w)||[]).slice(0,4)})}}
+ alSpellModal(p,out)}
+function alSpellModal(p,L){const m=document.createElement('div');m.className='modal';m.id='spModal';
+ const draw=()=>{const V=L.filter(x=>!x.done);m.innerHTML=`<div class="box" style="max-width:680px"><b style="font-size:17px">🔤 Ortografia</b><p class="muted">${V.length?`${V.length} palavra(s) que o dicionário não conhece. Toque numa sugestão para corrigir, ou em «Está certa» para a acrescentar ao seu dicionário (fica para os próximos processos).`:'✓ Sem palavras desconhecidas.'}</p>
+  <div style="max-height:60vh;overflow:auto">${L.map((x,i)=>x.done?'':`<div class="card" style="margin:6px 0;padding:8px"><div class="muted" style="font-size:12px">${esc(x.it.sec)} › ${esc(x.it.lbl)}</div><div style="margin:2px 0">${esc(x.ctx).replace(esc(x.w),`<b style="color:#c62828;text-decoration:underline wavy">${esc(x.w)}</b>`)}</div>
+   <div class="btns" style="margin-top:4px">${x.sug.map((g,k)=>`<button class="green mini" data-spfix="${i}" data-k="${k}">${esc(g)}</button>`).join('')}<button class="secondary mini" data-spok="${i}">Está certa</button><button class="secondary mini" data-spskip="${i}">Ignorar aqui</button></div></div>`).join('')}</div>
+  <div class="btns" style="margin-top:10px"><button class="secondary" data-spclose="1">Fechar</button></div></div>`};
+ m.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===m||b?.dataset.spclose){m.remove();S.scrollTop=window.scrollY;render();return}if(!b)return;e.stopPropagation();
+  if(b.dataset.spfix!=null){const x=L[+b.dataset.spfix],g=x.sug[+b.dataset.k],t=String(x.it.get()||'');const re=new RegExp(`(?<![\\p{L}])${x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?![\\p{L}])`,'u');x.it.set(t.replace(re,g));x.done=1;await saveProc()}
+  if(b.dataset.spok!=null){const w=L[+b.dataset.spok].w;settings.spellOk=[...new Set([...(settings.spellOk||[]),w])];await saveSettings();L.forEach(y=>{if(y.w.toLowerCase()===w.toLowerCase())y.done=1})}
+  if(b.dataset.spskip!=null)L[+b.dataset.spskip].done=1;draw()});
+ draw();document.body.appendChild(m)}
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-alsp]'))return;e.preventDefault();e.stopImmediatePropagation();const p=cur();if(!p)return;toast('A verificar a ortografia…');await alSpellRun(p)},true);
 document.addEventListener('click',async e=>{if(!e.target.closest('[data-alrv]'))return;e.preventDefault();e.stopImmediatePropagation();const p=cur();if(!p)return;const r=ensureRel(p);r.rvKeep=r.rvKeep||{};
  const done=rvRun(alRvItems(p),r.rvKeep);await saveProc();rvModal(done,r.rvKeep,async()=>{await saveProc();S.scrollTop=window.scrollY;render()})},true);
 /* presenças iguais em todas as verbas (todos visitaram todos os locais): um só parágrafo em «Da visita aos locais» e não se repete em cada verba */
@@ -3575,7 +3602,7 @@ function vRel(){const p=cur();const box=document.createElement('div');box.innerH
  box.querySelectorAll('.card.chk,details[data-key="r1"],details[data-key="r5"],details[data-key="r2"],details[data-key="r3"],details[data-key="r4"],details[data-key="rr2"]').forEach(e=>e.remove());
  const V=p.anomalias,tot=V.reduce((s,a)=>s+(alNum(a.al?.valor)||0),0),nf=V.reduce((s,a)=>s+relF(a).length,0);
  const b=box.querySelector('.blk');if(b)b.insertAdjacentHTML('afterend',capaSecHTML(p)+ordSecHTML(p)+fichaFmtHTML(p)+resAprHTML(p));if(b)b.outerHTML=blk('Resultado',`${V.length} verba(s) · ${V.filter(alCompleta).length} completa(s) · ${nf} foto(s)${tot?' · total '+alEur(tot):''}`);
- {const c=box.querySelector('.blk');if(c)c.insertAdjacentHTML('afterend',`<div class="card"><b>🔍 Revisão do texto</b><p class="muted">Corrige automaticamente as gralhas mecânicas (espaços, pontuação, maiúscula no início da frase, ponto final) em todos os textos do processo e das verbas; depois pode aceitar cada correção ou manter o original.</p><div class="btns"><button class="green" data-alrv="1">🔍 Rever o texto</button></div></div>`)}
+ {const c=box.querySelector('.blk');if(c)c.insertAdjacentHTML('afterend',`<div class="card"><b>🔍 Revisão do texto</b><p class="muted">Corrige automaticamente as gralhas mecânicas (espaços, pontuação, maiúscula no início da frase, ponto final) em todos os textos do processo e das verbas; depois pode aceitar cada correção ou manter o original.</p><div class="btns"><button class="green" data-alrv="1">🔍 Rever o texto</button><button class="secondary" data-alsp="1">🔤 Verificar a ortografia</button></div><p class="muted" style="font-size:12px;margin:4px 0 0">Ortografia: dicionário de português europeu (Acordo Ortográfico de 1990), o mesmo do periText; na primeira vez é preciso internet para o descarregar.</p></div>`)}
  box.insertAdjacentHTML('beforeend',sec('rf','Fotografias e tamanho dos documentos',`<div class="btns"><button class="secondary" data-dupscan="1">🔍 Procurar fotografias repetidas</button>${camUnsaved(p).length?`<button class="secondary" data-act="saveCam">💾 Guardar ${camUnsaved(p).length} foto(s) tirada(s) na app na Fototeca</button>`:''}</div>`+maxUI().replace('cada anomalia','cada verba')+tamHTML(p)));
  /* 1.96: D · Relatório — tipo de relatório e gabinete, capa, ordem de visualização, layout, campos a incluir; depois os textos do relatório */
  {const M=secPick(box.innerHTML+relProcHTML(p));const g=(...k)=>k.map(x=>M[x]||'').join('');const rvEl=box.querySelector('.card .btns [data-alrv]')?.closest('.card'),rv=rvEl?.outerHTML||'';const ch=[...box.children].filter(e=>!e.matches('details.sec,h2,.blk,.algrp')&&e!==rvEl),coE=ch.find(e=>/Coerência do relatório/.test(e.textContent)),veE=ch.find(e=>/Verificação antes de gerar/.test(e.textContent)),fim=ch.filter(e=>e!==coE&&e!==veE).map(e=>e.outerHTML).join('');
