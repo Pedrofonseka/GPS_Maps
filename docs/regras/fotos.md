@@ -74,3 +74,12 @@ Testes mínimos: abrir a 2.ª foto → deslizar para a 3.ª e voltar; ✏️ Mar
 4. Word: nº de imagens em `word/media` = fotos do relatório (+ imagens fixas do modelo).
 5. ZIP com `Reserva/`.
 6. Substituir pela fototeca → rev+1, mesmo id; Desfazer → meta original.
+
+
+## v1.4 — piso/zona, máximo por unidade e colunas (03/12/2026)
+- **Piso / zona** em cada fotografia, em visto(s) (pode marcar várias), com «＋ Outra – definir» que acrescenta à lista. Lista por defeito: Localização, Vista geral, Frente, Frente/esquerda, Esquerda, Esquerda/posterior, Posterior, Posterior/direito, Direito/frente, Cave, RCh, 1 andar, 2 andar, 3 andar, Sótão, Varanda, Terraço.
+- As zonas entram na **legenda** (Word, PDF, pasta): «IMG … – Frente, RCh – legenda»; a janela da foto mostra a legenda tal como sai.
+- **↕ Ordenar as fotos por piso / zona** (pela ordem da lista; sem zona no fim; a reserva não mexe).
+- **Máximo no relatório por unidade** (verba / situação / parcela): Padrão (o das Definições) ou outro valor; ao baixar, as excedentes passam à reserva; ao subir, propõe trazê-las da reserva.
+- **Colunas da grelha no relatório: 1, 2, 3 ou 4**, escolhidas na própria secção das fotografias (ao lado de «Ordenar»).
+- Onde está aplicada: AvaLias 2.4.1 · periText 1.38 · ExPropria 0.22 (no ExPropria o Word continua a agrupar por aspeto; a ordenação por zona vale dentro de cada aspeto).
