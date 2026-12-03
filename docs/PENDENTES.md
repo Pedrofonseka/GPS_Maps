@@ -21,3 +21,14 @@ Lista do que ficou combinado para depois. Quando um item for feito, sai daqui e 
 - **Identidades visuais dos gabinetes** (Proficis, Peritava, PFK, NID) — mais tarde.
 
 - periText 1.36.1: títulos profissionais da assinatura (particulares) por defeito no código (PERITO_TIT_DEF), a pedido do utilizador — rever com os restantes dados pessoais.
+
+## AvaLias — prospeção de mercado (pedido de 03/12/2026)
+- Ligar o AvaLias à rotina de prospeção de mercado que o utilizador criou num projeto Claude (descarrega os dados para uma folha Excel).
+- Falta: o nome do projeto/conversa onde está a rotina, ou um Excel que ela tenha produzido (para saber colunas e formato).
+- Proposta: (1) na secção 7 (método de mercado), botão «Pedir prospeção» que monta o pedido com os dados da verba (localização, tipo, áreas, tipologia, estado, data de referência) para colar no projeto Claude; (2) botão «Importar amostra (Excel)» que lê a folha devolvida e preenche a amostra de mercado e matriz de homogeneização da verba.
+
+## Outros pendentes (03/12/2026)
+- periText: os processos eliminados («🗑 Processos eliminados») ainda não entram no backup geral.
+- AvaLias: verba com duas ou mais partes EDC — o livro Excel por verba só mostra o cálculo da última parte em que se mexeu (ecrã e Word já mostram todas).
+- AvaLias: folha Best Value (variáveis e pesos para VRF × coeficientes) e listas de variáveis TAC/TOF — a fornecer pelo utilizador.
+- Comparar a saída Word do AvaLias com o Word de referência que o utilizador vai enviar.
