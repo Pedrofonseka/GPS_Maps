@@ -238,3 +238,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.3.1 (2026-12-03): régua da verba (topo) mostra a designação e a área principal (terrenos: AT; edifícios: Abp, Abc, AI ou AT — a considerada na matriz de áreas).
 - 2.3.2 (2026-12-03): concelho e freguesia do processo (A · 1 · Dados do processo) passam por defeito às verbas ainda sem eles e às novas, marcados «por defeito do processo» — em cada verba (Localização) «✓ Aceitar» ou corrigir; até lá conta como em falta.
 - 2.4 (2026-12-03): copiar de outra verba (localização, vistoria, caracterização) — botões ◀ anterior e ▶ seguinte (pela ordem de edição: OL ou OV) e seletor «Outra verba…» com todas as restantes do mesmo tipo.
+- 2.4.1 (2026-12-03): n.º de colunas da grelha de fotografias (1, 2, 3 ou 4) escolhe-se em 4A · Fotografias, ao lado de «Ordenar por piso / zona»; o Word passa a seguir a escolha (antes era sempre 2 × 3): 1 col. = 2 por página, 2 = 6, 3 = 12, 4 = 20.
