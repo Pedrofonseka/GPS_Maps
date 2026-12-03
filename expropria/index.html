@@ -807,6 +807,7 @@ details.sec>summary::-webkit-details-marker{display:none}
 #mkOv .mkBox{background:#fff;max-width:780px;margin:0 auto;min-height:100%;padding:10px 12px;box-sizing:border-box}
 #mkOv .mkHead{display:flex;align-items:center;gap:8px}
 .ph .mkBtn{position:absolute;left:6px;top:114px;margin:0;padding:3px 8px;min-height:0;font-size:12px;background:#fffe}
+.mrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:2px 0}.mrow::-webkit-scrollbar{display:none}.mrow .lb{font-size:12px;color:#666;white-space:nowrap}.mrow button{padding:2px 9px!important;min-height:26px!important;height:26px;font-size:12.5px!important;border-radius:6px;white-space:nowrap;flex:0 0 auto;margin:0!important}
 </style>
 </head>
 <body>
@@ -841,7 +842,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 <script>
 'use strict';
-const VERSION='0.22';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
+const VERSION='0.22.1';const VERSION_DATA='2026-12-02';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 function growFit(t){if(!t||!t.classList?.contains('grow')||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function growAll(root){(root||document).querySelectorAll('textarea.grow').forEach(growFit)}
@@ -3597,8 +3598,8 @@ function photosHTML(){const p=curParcela;normFotos(p);const fotos=p.fotos||[];co
  return `<div class="fotoHead"><div class="fhTop"><b>📷 Fotografias — ${esc(p.nome||'')}</b><span class="fhCnt ${maxFp(p)&&nR>=maxFp(p)?'full':''}">${nR}${maxFp(p)?` de ${maxFp(p)}`:''} no relatório${nS?` · ${nS} em reserva`:''}</span></div>
  <div class="fhStep"><span class="fhN">1</span> Aspeto das próximas fotografias <select id="newAsp">${asp.map(a=>`<option ${a===(photoFilter!=='Todos'?photoFilter:'Geral')?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
  <div class="fhStep"><span class="fhN">2</span> Carregar</div><div class="btns"><button class="green" id="takePhoto">📷 Tirar fotografia</button><button class="green" id="choosePhotos">🖼 Escolher da fototeca</button></div>
- <div style="margin:6px 0 2px"><span class="muted" style="font-size:12.5px">Máximo no relatório (esta parcela):</span> <span class="chips" style="display:inline-flex;flex-wrap:wrap">${[['','Padrão ('+maxTxt(maxF())+')'],...MAX_OPTS.map(k=>[String(k),maxTxt(k)])].map(([v,t])=>`<button data-xmax="${v}" class="${String(p.maxF??'')===v?'on':''}">${t}</button>`).join('')}</span></div>
- <div class="btns" style="align-items:center;flex-wrap:wrap">${nR>1?`<button class="secondary" data-xord="1">↕ Ordenar as fotos por piso / zona</button>`:''}<span class="muted" style="font-size:12.5px;margin-left:auto">Colunas no relatório</span><span class="chips" style="display:inline-flex">${[1,2,3,4].map(n=>`<button data-xcols="${n}" class="${+(cur.layout?.fotoCols||2)===n?'on':''}" style="min-width:40px">${n}</button>`).join('')}</span></div>
+ <div class="mrow"><span class="lb">Máx. no relatório</span><span style="display:contents">${[['','Padrão '+maxTxt(maxF())],...MAX_OPTS.map(k=>[String(k),maxTxt(k)])].map(([v,t])=>`<button data-xmax="${v}" class="${String(p.maxF??'')===v?'green':'secondary'}">${t}</button>`).join('')}</span></div>
+ <div class="mrow">${nR>1?`<button class="secondary" data-xord="1">↕ Ordenar por piso / zona</button>`:''}<span class="lb" style="margin-left:auto">Colunas</span><span style="display:contents">${[1,2,3,4].map(n=>`<button data-xcols="${n}" class="${+(cur.layout?.fotoCols||2)===n?'green':'secondary'}">${n}</button>`).join('')}</span></div>
  <div class="fhStep"><span class="fhN">3</span><span style="flex:1 1 0">Editar: toque na fotografia ou em «✏️ Editar» — legenda, aspeto, substituir, rodar, capa, reserva.</span></div>
  <div class="muted">${maxFp(p)?`O relatório leva até ${maxFp(p)} fotografias${p.maxF!=null&&p.maxF!==''?' (escolhido nesta parcela)':' (Definições › 4)'}. `:''}As que passar disso ficam na reserva: guardadas, mas fora do relatório. «✓ No relatório» põe uma em reserva; «＋ Usar» trá-la de volta.</div></div>
  <div class="muted" style="margin-top:8px">Mostrar:</div><div class="chips"><button data-flt="Todos" class="${photoFilter==='Todos'?'on':''}">Todos (${fotos.length})</button>${asp.map(a=>`<button data-flt="${esc(a)}" class="${photoFilter===a?'on':''}">${esc(a)} (${counts(a)})</button>`).join('')}</div>
