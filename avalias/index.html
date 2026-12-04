@@ -375,8 +375,10 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
   // Grelha com divisões que servem ao cabeçalho (código | Item | Zona | Elemento) e às fotos em 1, 2 ou 3 colunas.
   const G=[1124,1124,964,1607,1607,3211];const AVH=23.3;const TW=G.reduce((x,y)=>x+y,0);const sum=(i,n)=>G.slice(i,i+n).reduce((x,y)=>x+y,0);
   const cols=[1,2,3,4].includes(+photoCols)?+photoCols:2;
-  const MAX0={1:[16.0,10.7],2:[7.9,5.9],3:[5.1,3.9]}[cols].map(v=>v*360000);let MAX=MAX0;
-  const PCELLS={1:[[0,6]],2:[[0,4],[4,2]],3:[[0,3],[3,2],[5,1]]}[cols];
+  const MAX0={1:[16.0,10.7],2:[7.9,5.9],3:[5.1,3.9],4:[3.9,2.9]}[cols].map(v=>v*360000);let MAX=MAX0;
+  const PCELLS={1:[[0,6]],2:[[0,4],[4,2]],3:[[0,3],[3,2],[5,1]],4:[[0,1],[1,1],[2,1],[3,1]]}[cols];
+  /* 4 colunas não cabem nas divisões da grelha: as fotos vão numa tabela própria, com 4 colunas iguais */
+  const G4=[2409,2409,2409,TW-3*2409],pw=k=>cols===4?G4[k]:sum(...PCELLS[k]),pspan=k=>cols===4?1:PCELLS[k][1];
   const rPr=o=>{let s='';if(o.b)s+='<w:b/>';if(o.i)s+='<w:i/>';if(o.color)s+=`<w:color w:val="${o.color}"/>`;if(o.sz)s+=`<w:sz w:val="${o.sz*2}"/><w:szCs w:val="${o.sz*2}"/>`;return s?`<w:rPr>${s}</w:rPr>`:''};
   const run=(text,o={})=>String(text??'').split('\n').map((ln,i)=>`<w:r>${rPr(o)}${i?'<w:br/>':''}<w:t xml:space="preserve">${xesc(ln)}</w:t></w:r>`).join('');
   const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.bdrB?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="808080"/></w:pBdr>':''}${o.tabs||''}<w:spacing w:before="${o.before||0}" w:after="${o.after||0}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''}/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${o.ol!=null?`<w:outlineLvl w:val="${o.ol}"/>`:''}</w:pPr>${runs}</w:p>`;
@@ -482,7 +484,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
       }
       const pagePt=(16838-1984-1100)/20-(IDX&&ix===0?LH(13)+10:0)-(gStart[ix]?LH(11)+6+3:0);
       const avail=(fitPage?pagePt-tx:pagePt)-9; // margem de segurança mínima (9 pt)
-      const nr=Math.ceil(fotos.length/cols);const capW=(PCELLS[0]?sum(...PCELLS[0]):TW)/20-8.5;
+      const nr=Math.ceil(fotos.length/cols);const capW=pw(0)/20-8.5;
       const rowsNat=[],rowsOv=[];for(let r=0;r<nr;r++){const g=fotos.slice(r*cols,r*cols+cols);
         rowsNat.push(Math.max(...g.map(f=>{const w=f.w||4,h=f.h||3;return Math.min(MAX0[0]/w,MAX0[1]/h)*h/12700})));
         rowsOv.push(1.5+Math.max(...g.map((f,k)=>cwLines(`IMG ${code}.${r*cols+k+1}`+(fCap(f)?` – ${fCap(f)}`:''),'i',8,capW)))*LH(8)+(r<nr-1?5:0)+4)}
@@ -495,9 +497,9 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
     for(let i=0;i<fotos.length;i+=cols){
       const grp=PCELLS.map((_,k)=>fotos[i+k]);const last=i+cols>=fotos.length;
       // foto e legenda na mesma célula: a legenda nunca se separa da imagem; a linha não se parte entre páginas
-      prow+=row(grp.map((f,k)=>cell(f?para(img(f),{jc:'left',keep:1,after:30})+para(run(`IMG ${code}.${i+k+1}`+(fCap(f)?` – ${fCap(f)}`:''),{i:true,sz:8}),{jc:'left',keep:last?0:1,after:last?0:100}):para('',{keep:last?0:1}),{w:sum(...PCELLS[k]),span:PCELLS[k][1],v:'top'})).join(''));
+      prow+=row(grp.map((f,k)=>cell(f?para(img(f),{jc:'left',keep:1,after:30})+para(run(`IMG ${code}.${i+k+1}`+(fCap(f)?` – ${fCap(f)}`:''),{i:true,sz:8}),{jc:'left',keep:last?0:1,after:last?0:100}):para('',{keep:last?0:1}),{w:pw(k),span:pspan(k),v:'top'})).join(''));
     }
-    const tblWrap=r=>`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:jc w:val="center"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${G.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${r}</w:tbl>`;
+    const tblWrap=(r,GG=G)=>`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:jc w:val="center"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="nil"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="40" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${GG.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${r}</w:tbl>`;const pWrap=r=>cols===4?tblWrap(r,G4):tblWrap(r);
     if(TXT){ // ---- layout em texto corrido: sem grelha nem sombreados ----
       const parteTxt=(a._parte||'').replace(/\s*\(.*\)$/,'');
       let tb=para(mark(run(code,{b:true,sz:12,color:'000000'}))+run(`    ${[parteTxt,a.ref?'Item '+a.ref:''].filter(Boolean).join(' · ')}`,{sz:9,color:'606060'}),{keep:1,after:20});
@@ -509,11 +511,11 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
       for(let i=0;i<items.length;i+=3)tb+=para(items.slice(i,i+3).map(([l,t])=>run(l+': ',{b:true,sz:9,color:'404040'})+run(t,{sz:9.5})).join(run('    ·    ',{sz:9,color:'909090'})),{keep:1,after:i+3>=items.length?120:30});
       for(const f of longF){const t=fieldValueText(f,a.vals?.[f.id],settings,a.vals);if(!t)continue;tb+=para(TT(f.label+':'),{keep:1,after:40})+tpara(t,{sz:10},{keep:1,after:160})}
       tb+=String(a.comentario||'').trim()?tpara(a.comentario,{sz:10},{keep:1,after:180}):para('',{after:items.length?60:300});
-      body+=tb+(prow?tblWrap(prow):'');
+      body+=tb+(prow?pWrap(prow):'');
       return;
     }
-    rows+=prow;
-    body+=tblWrap(rows);
+    if(cols!==4)rows+=prow;
+    body+=tblWrap(rows)+(cols===4&&prow?para('',{keep:1,after:0,sz:2})+pWrap(prow):'');
   });
   if(stats&&stats.length){
     body+=onePerPage?'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r></w:p>':para('',{after:240});
@@ -640,7 +642,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
   const paraT=(t,f,s,c,o={})=>{const x=X0+(o.ind||0),mw=W-(o.ind||0);const ls=wrap(t,f,s,mw);for(const l of ls){need(LH(s));if(l.t){let wsp=0;if(!l.last&&(l.plen||0)>=170){const n=(l.t.match(/ /g)||[]).length;if(n)wsp=(mw-tw(l.t,f,s))/n}text(l.t,x,y+s*0.9,f,s,c,wsp)}y+=LH(s)+(l.last?(o.after??4):0)}};
   const hgt=(t,f,s,mw,after=4)=>{const ls=wrap(t,f,s,mw);return ls.length*LH(s)+ls.filter(l=>l.last).length*after};
   const cols=[1,2,3,4].includes(+photoCols)?+photoCols:2;const GAP=8;const cw=(W-(cols-1)*GAP)/cols;
-  const MAXH={1:10.7,2:5.9,3:3.9}[cols]*CM,MAXW={1:16.0,2:7.9,3:5.1}[cols]*CM;
+  const MAXH={1:10.7,2:5.9,3:3.9,4:2.9}[cols]*CM,MAXW={1:16.0,2:7.9,3:5.1,4:3.9}[cols]*CM;
   const secT=/^quest/i.test(lblD(proc))?'Questões a responder':'Situações a analisar';
   const pf=printFields(proc,settings);const shortF=pf.filter(f=>f.type!=='long'),longF=pf.filter(f=>f.type==='long');
   const zonaOf=a=>[a.zona,a.piso,a.local].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(' · ');
@@ -751,7 +753,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.5.2';const VERSION_DATA='2026-12-03';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.5.3';const VERSION_DATA='2026-12-04';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
