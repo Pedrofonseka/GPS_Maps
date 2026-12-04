@@ -1,6 +1,6 @@
 # Rotina de fotografias — v1.2 (2026-11-30)
 
-**REGRA (22/11/2026): em TODAS as apps a rotina de fotos verifica se há fotografias repetidas** (ao juntar, no editor, na verificação antes de exportar e numa procura manual «Procurar fotografias repetidas» com eliminação das que sobram, ficando sempre pelo menos uma por grupo).
+**REGRA (22/11/2026): em TODAS as apps a rotina de fotos verifica se há fotografias repetidas** (ao juntar, no editor, na verificação antes de exportar e numa procura manual «Procurar fotografias repetidas» com eliminação das que sobram, ficando sempre pelo menos uma por grupo). **Melhoria (04/12/2026, AvaLias 2.5.4):** a repetição fica assinalada na própria miniatura (moldura e faixa vermelha «Repetida — igual a …» com «🗑 Apagar» e «✓ Aceitar»); a cópia é a que surge depois na ordem do processo; uma foto aceite deixa de ser assinalada e de contar nos avisos.
 
 **REGRA (30/11/2026): uma só janela de foto em TODAS as apps** — tudo o que é sobre fotografias faz-se na janela que abre ao tocar numa foto:
 - **folhear**: deslizar o dedo sobre a foto (esquerda = seguinte, direita = anterior), botões ◀ ▶ no topo e setas ← → no PC (fora das caixas de texto); também em ecrã inteiro; percorre relatório e reserva; a legenda grava-se ao mudar de foto;

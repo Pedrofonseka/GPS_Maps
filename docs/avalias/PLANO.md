@@ -243,3 +243,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.5.1 (2026-12-03): notas de vistoria sem botão «Ditar» (usa-se o microfone do teclado).
 - 2.5.2 (2026-12-03): «Notas de vistoria» — ficheiro único Word gerado automaticamente na pasta .zip do processo (junta as notas de todas as verbas, pela ordem OL/OV, com código, OV, artigo, designação, data e quem acompanhou); retirado o botão da verba.
 - 2.5.3 (2026-12-04): fichas Word/PDF (pasta completa .zip e exportações de fichas) passam a aceitar 4 colunas de fotos — antes falhavam com 4; o relatório já respeitava 1 a 4 colunas.
+- 2.5.4 (2026-12-04): fotografias repetidas assinaladas na própria miniatura (moldura e faixa vermelha «Repetida — igual a …» com 🗑 Apagar e ✓ Aceitar); a cópia é a que aparece depois na ordem do processo; «Aceitar» deixa de a assinalar e de a contar nos avisos.
