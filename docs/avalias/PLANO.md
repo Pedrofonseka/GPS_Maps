@@ -260,3 +260,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.5.18 (2026-12-05): visita — «Ambos acompanharam a inspeção subsequente» (ou «a inspeção à verba …» quando não foram todas); as limitações da vistoria deixam de se repetir no texto da visita (ficam só em Constrangimentos); qualidade «Parte 1/2» passa a «Interveniente processual - parte 1/2» (valores antigos convertidos).
 - 2.5.19 (2026-12-05): capítulo da visita com 3.1 Presenças e 3.2 Constrangimentos, impedimentos ou dúvidas relevantes.
 - 2.5.20 (2026-12-05): «Utilidade atual que se constata» passa da caracterização para 8.1 (substitui o resumo que lá estava); 8.2 Utilidade potencial; bloco «Encargos / benfeitorias (BFT)» recolhível, com o n.º de linhas e o total no título (fechado por defeito quando vazio; fica como o deixar).
+- 2.5.21 (2026-12-05): bloco de benfeitorias com botão visível «▾ Esconder» / «▸ Mostrar» no título.

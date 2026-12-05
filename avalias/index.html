@@ -174,7 +174,8 @@ input.auto,textarea.auto{color:#1565c0;font-style:italic;background:#eef5ff}
 #mkOv{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);overflow:auto;overscroll-behavior:contain}
 #mkOv .mkBox{background:#fff;max-width:780px;margin:0 auto;min-height:100%;padding:10px 12px;box-sizing:border-box}
 #mkOv .mkHead{display:flex;align-items:center;gap:8px}
-.ph.dup{border:2px solid #c62828;background:#fdecea}.ph.dup img{outline:4px solid rgba(198,40,40,.55);outline-offset:-4px}.dupbar{background:#c62828;color:#fff;font-size:12px;font-weight:600;padding:5px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.dupbar span{display:flex;gap:6px}.dupbar button{margin:0;min-height:0;padding:3px 8px;font-size:12px}
+.ph.dup{border:2px solid #c62828;background:#fdecea}.ph.dup img{outline:4px solid rgba(198,40,40,.55);outline-offset:-4px}details[data-bftbox]>summary.bftSum{display:flex;flex-wrap:wrap;align-items:center;gap:6px;cursor:pointer;list-style:none}details[data-bftbox]>summary.bftSum::-webkit-details-marker{display:none}.bftTg{margin-left:auto;border:1px solid #c9a96a;background:#fff8ea;color:#8a5a00;border-radius:14px;padding:3px 12px;font-size:12.5px;font-weight:600}details[data-bftbox] .bftTg::after{content:'▸ Mostrar'}details[data-bftbox][open] .bftTg::after{content:'▾ Esconder'}
+.dupbar{background:#c62828;color:#fff;font-size:12px;font-weight:600;padding:5px 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}.dupbar span{display:flex;gap:6px}.dupbar button{margin:0;min-height:0;padding:3px 8px;font-size:12px}
 .ph .mkBtn{position:absolute;left:6px;top:114px;margin:0;padding:3px 8px;min-height:0;font-size:12px;background:#fffe}
 .imgt{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .capf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.capfi{width:104px;border:2px solid #ddd;border-radius:8px;padding:4px;background:#fff}.capfi.on{border-color:#2e7d32}.capfi img,.capfp img{width:100%;height:70px;object-fit:cover;border-radius:5px;display:block}.capfi small{display:block;font-size:11px;color:#666;margin:2px 0}.capfi .btns{margin:2px 0 0;gap:4px}.capfp{width:96px;padding:2px;border:1px solid #ccc;border-radius:6px;background:#fff}
@@ -754,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.5.20';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.5.21';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -4267,7 +4268,7 @@ function vaSheet(a){const R=vaRun(a);if(!R)return null;const rows=[[{v:'Valor at
 function bftRun(a){const L=(a.al.bftL||[]).map(r=>{const n=v=>cstNum(v),vun=(n(r.vref)??0)*(n(r.k1)??1)*(n(r.k2)??1),par=Math.round((n(r.qtd)??1)*vun/100)*100;return {...r,vun,par}});return {L,tot:L.reduce((s1,r)=>s1+r.par,0)}}
 const alBft=a=>(a.al.bftL||[]).length?bftRun(a).tot:null;
 /* 2.5.20: bloco de encargos / benfeitorias recolhível — fica como o utilizador o deixou; fechado por defeito quando vazio */
-function bftBox(a){const n=(a.al.bftL||[]).length,R=n?bftRun(a):null,op=(S.bftOpen||{})[a.id]??!!n;return `<details data-bftbox="1"${op?' open':''} style="margin-top:8px"><summary class="algrp" style="cursor:pointer;list-style:revert">Encargos / benfeitorias (BFT) <span class="muted" style="font-weight:400">— ${n?`${n} linha(s) · total ${esc(CULT.fmt(R.tot))} €`:'nenhuma'}</span></summary>${bftHTML(a)}</details>`}
+function bftBox(a){const n=(a.al.bftL||[]).length,R=n?bftRun(a):null,op=(S.bftOpen||{})[a.id]??!!n;return `<details data-bftbox="1"${op?' open':''} style="margin-top:8px"><summary class="algrp bftSum">Encargos / benfeitorias (BFT) <span class="muted" style="font-weight:400">— ${n?`${n} linha(s) · total ${esc(CULT.fmt(R.tot))} €`:'nenhuma'}</span><span class="bftTg"></span></summary>${bftHTML(a)}</details>`}
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches?.('details[data-bftbox]'))return;const a=curA();if(!a)return;S.bftOpen=S.bftOpen||{};S.bftOpen[a.id]=d.open},true);
 function bftHTML(a){const R=bftRun(a),F=(v,d=0)=>esc(CULT.fmt(v,d)),I=(b,v,w=64)=>`<input data-bind="${b}" inputmode="decimal" value="${esc(v??'')}" style="width:${w}px">`;
  return `<div class="cstx"><table><tr><th>Encargos / benfeitorias</th><th title="Valor de referência por unidade">Vref €</th><th>K1</th><th>K2</th><th>QTD</th><th>Vun €</th><th>Parciais €</th><th></th></tr>
