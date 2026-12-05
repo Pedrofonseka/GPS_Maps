@@ -278,3 +278,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.6.13 (2026-12-05): carimbo final como o modelo — «Data de referência:» / «Relatório 01, concluído em Dezembro de 2026»; «Elaborado por:» em itálico; nome grande com a qualificação em itálico na mesma linha; credenciais em itálico, uma por linha; sem traço de assinatura.
 - 2.6.14 (2026-12-05): título «Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes»; vistoria condicionada em duas linhas (estado / motivo); motivo livre começado por «porque…» já não leva «por».
 - 2.6.15 (2026-12-05): na capa, a versão sai só com mês e ano («Versão 1.00 – Dezembro de 2026»).
+- 2.6.16 (2026-12-05): base de mandatários visível — em Definições («📇 Mandatários (advogados)»: importar Excel, colar tabela, pesquisar, retirar) e no processo («📇 Base de mandatários (n)»: pesquisar e juntar ao processo como mandatário da parte 1, 2 ou outra).
