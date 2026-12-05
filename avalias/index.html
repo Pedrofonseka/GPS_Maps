@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.6.23';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.6.24';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -1014,7 +1014,25 @@ function migrateSettings(s){
   if(!s.mig060){const c=s.fields.find(f=>f.id==='conf');if(c&&c.opts&&c.opts.map(o=>o[0]).join()==='CON,NID'){c.opts=clone(DEF_FIELDS[0].opts);if(c.label==='Confirmação')c.label='Status'}if(s.maxFotos===4)s.maxFotos=9;s.mig060=true}
   return s;
 }
-const saveSettings=()=>{S.prevStale=true;return kvSet('settings',settings)};
+/* 2.6.24: BASES DE DADOS SINCRONIZÁVEIS ENTRE APARELHOS — mandatários, benfeitorias, valores de referência (VRF) e referências TOF.
+   Cada registo tem a data da última alteração (settings.basesMeta[base][id]={t,h}); ao gravar, o que mudou leva a data de agora e o que foi
+   retirado fica marcado como retirado. Ao importar (ficheiro «Bases_…json» ou backup geral), fica sempre a versão MAIS RECENTE de cada registo. */
+const BASES=[['mand','Mandatários',()=>settings.mandatarios,v=>settings.mandatarios=v,y=>'n:'+pnorm(y.n||'')],['bf','Benfeitorias',()=>settings.bfBase,v=>settings.bfBase=v,y=>'d:'+String(y.d||'').trim().toLowerCase()],['vrf','Valores de referência (VRF)',()=>settings.vrfLib,v=>settings.vrfLib=v,y=>y._id||(y._id='k:'+[y.u,y.v,y.un,y.d,y.c].map(v=>String(v||'').trim().toLowerCase()).join('|'))],['ref','Referências TOF',()=>settings.calcRefs,v=>settings.calcRefs=v,null]];
+const bHash=y=>{const o={};for(const k of Object.keys(y||{}).sort())if(k!=='_t'&&k!=='_id')o[k]=y[k];return JSON.stringify(o)};
+const bItems=(L,idf)=>{const M=new Map();if(!L)return M;if(idf){for(const y of L){const id=idf(y);if(id&&id!=='n:'&&id!=='d:')M.set(id,y)}}else for(const [k,y] of Object.entries(L))M.set(k,y);return M};
+function basesStamp(){const now=Date.now(),Mt=settings.basesMeta=settings.basesMeta||{};for(const [b,,get,,idf] of BASES){const m=Mt[b]=Mt[b]||{},I=bItems(get(),idf);for(const [id,y] of I){const h=bHash(y),o=m[id];if(!o)m[id]={t:0,h};else if(o.del||o.h!==h)m[id]={t:now,h}}for(const id of Object.keys(m))if(!I.has(id)&&!m[id].del)m[id]={t:now,del:1}}}
+const saveSettings=()=>{S.prevStale=true;try{basesStamp()}catch(_){}return kvSet('settings',settings)};
+function basesPayload(){basesStamp();const o={kind:'AVALIAS_BASES',app:'AvaLias',v:1,data:new Date().toISOString(),meta:settings.basesMeta||{}};for(const [b,,get] of BASES)o[b]=get()||null;return o}
+function basesMerge(d){basesStamp();const Mt=settings.basesMeta,R={};for(const [b,lbl,get,set,idf] of BASES){const inc=d[b];if(inc==null)continue;const mi=(d.meta||{})[b]||{},ml=Mt[b]=Mt[b]||{},I=bItems(inc,idf),L=bItems(get(),idf),r=R[b]={lbl,nv:0,up:0,del:0,keep:0};
+  const ids=new Set([...I.keys(),...Object.keys(mi)]);for(const id of ids){const ti=(mi[id]||{}).t||0,tl=(ml[id]||{}).t||0,y=I.get(id),has=L.has(id);
+   if((mi[id]||{}).del){if(has&&ti>tl){L.delete(id);ml[id]={t:ti,del:1};r.del++}continue}if(!y)continue;
+   if(!has){if((ml[id]||{}).del&&tl>=ti){r.keep++;continue}L.set(id,JSON.parse(JSON.stringify(y)));ml[id]={t:ti,h:bHash(y)};r.nv++}else if(ti>tl){L.set(id,JSON.parse(JSON.stringify(y)));ml[id]={t:ti,h:bHash(y)};r.up++}else if(bHash(L.get(id))!==bHash(y))r.keep++}
+  set(idf?[...L.values()]:Object.fromEntries(L))}return R}
+const basesResumo=R=>Object.values(R).map(r=>`${r.lbl}: ${r.nv} novo(s), ${r.up} atualizado(s)${r.del?`, ${r.del} retirado(s)`:''}${r.keep?`, ${r.keep} mantido(s) por serem mais recentes neste aparelho`:''}`).join('\n');
+function basesExport(){const o=basesPayload();const b=new Blob([JSON.stringify(o)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Bases_AvaLias_${new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);settings.basesExpAt=Date.now();kvSet('settings',settings)}
+async function basesImport(f){if(!f)return;try{const d=JSON.parse(await f.text());const src=d.kind==='AVALIAS_BASES'?d:d.settings?{...Object.fromEntries(BASES.map(([b,,,,]) =>[b,null])),mand:d.settings.mandatarios,bf:d.settings.bfBase,vrf:d.settings.vrfLib,ref:d.settings.calcRefs,meta:d.settings.basesMeta||{}}:null;if(!src)throw new Error('não é um ficheiro de bases do AvaLias');const R=basesMerge(src);await kvSet('settings',settings);alert('Bases de dados sincronizadas (fica sempre a versão mais recente de cada registo):\n\n'+basesResumo(R));render()}catch(err){alert('Não foi possível importar: '+err.message)}}
+const basesDefsHTML=()=>{const Mt=settings.basesMeta||{},last=b=>{const t=Math.max(0,...Object.values(Mt[b]||{}).map(o=>o.t||0));return t?new Date(t).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):'—'},n=(get)=>{const v=get();return Array.isArray(v)?v.length:v?Object.keys(v).length:0};
+ return sec('d_bases','🔄 Sincronizar bases de dados entre aparelhos',`<p class="muted" style="margin-top:0">Mandatários, benfeitorias, valores de referência (VRF) e referências TOF ficam guardados neste aparelho. Para passar para outro: <b>⬇ Exportar</b> aqui, abrir o ficheiro no outro aparelho com <b>⬆ Importar</b>. Não há regressão: cada registo traz a data da última alteração e fica sempre a versão mais recente (o que foi retirado num aparelho também sai no outro). Pode fazer nos dois sentidos.</p><table class="cstx"><tr><th>Base</th><th>Registos</th><th>Última alteração</th></tr>${BASES.map(([b,l,get])=>`<tr><td>${esc(l)}</td><td class="c">${n(get)}</td><td>${last(b)}</td></tr>`).join('')}</table><div class="btns"><button class="green mini" data-act="basesExp">⬇ Exportar bases</button><label class="btn secondary mini">⬆ Importar bases (fica o mais recente)<input type="file" accept=".json,application/json" data-act="basesImp" hidden></label></div><p class="muted" style="font-size:12px">Também serve um Backup geral (BK1_…) de outro aparelho. ${settings.basesExpAt?'Última exportação: '+new Date(settings.basesExpAt).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})+'.':''}</p>`,{def:false})};
 let saveT=null,dirty=false,lastErrShown=0;
 function saveProcSoon(){dirty=true;clearTimeout(saveT);saveT=setTimeout(saveProc,500)}
 // ---------- desfazer / refazer (por processo; passos de edição juntam-se quando seguidos, < 1,5 s) ----------
@@ -1420,7 +1438,7 @@ function vDefs(){
     <div class="tks">${tickBox('',f.on,'Atender por defeito',`data-sf="${i}" data-k="on"`)}${tickBox('',f.print,'Imprimir por defeito',`data-sf="${i}" data-k="print"`)}</div>
     <div class="btns"><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲ Subir</button><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="1" ${i<settings.fields.length-1?'':'disabled'}>▼ Descer</button><span class="grow"></span><button class="del" data-act="delField" data-i="${i}">Eliminar campo</button></div>`,{cnt:pill(TY[f.type]||f.type),def:false});
   return `<h2>Definições</h2>
-  ${blk('Relatório','Dados do perito, modelos e mapa da capa')}${relDefsHTML()}${mandDefsHTML()}${pdmLinksDefsHTML()}${perDefsHTML()}${diagDefsHTML()}${modDefsHTML()}${gmapsDefsHTML()}
+  ${blk('Relatório','Dados do perito, modelos e mapa da capa')}${relDefsHTML()}${mandDefsHTML()}${basesDefsHTML()}${pdmLinksDefsHTML()}${perDefsHTML()}${diagDefsHTML()}${modDefsHTML()}${gmapsDefsHTML()}
   ${''/* 1.68: «Bases de dados», «Campos da pronúncia» e «Relatório (Word) — fichas» vêm do periText (anomalias) e não se usam no AvaLias — escondidos */}
   ${false?`${CATS.map((c,k)=>catSec(c,k+1)).join('')}${settings.fields.map(fieldSec).join('')}`:''}
   ${blk('Fotografias')}
@@ -4600,6 +4618,7 @@ case 'pxAdd':{const r=ensureRel(p);(r.partesX=r.partesX||[]).push('');await save
 case 'pxDel':{const r=ensureRel(p);(r.partesX||[]).splice(+el.dataset.i,1);await saveProc();S.scrollTop=window.scrollY;break}
 case 'mandLibEd':{const bi=+el.dataset.bi;S.mandEdit=S.mandEdit===bi?null:bi;S.scrollTop=window.scrollY;break}
 case 'mandLibEdOk':{S.mandEdit=null;saveSettings();S.scrollTop=window.scrollY;break}
+case 'basesExp':{basesExport();toast('Ficheiro das bases de dados exportado.');break}
 case 'mandLibTg':{S.mandLibOpen=!S.mandLibOpen;S.scrollTop=window.scrollY;break}
 case 'mandLibUse':{const r=ensureRel(p),y=mandLib().find(z=>z.n===el.dataset.n);if(y){r.mand=r.mand||[];if(r.mand.some(m=>pnorm(m.n)===pnorm(y.n))){toast('Esse mandatário já está neste processo.');break}const m={n:y.n,q:el.dataset.pt?`Mandatário da parte ${el.dataset.pt}`:''};for(const k of ['tel','tmv','email'])if(y[k])m[k]=y[k];if(y.t!==undefined){m.t=y.t;m.tMan=1}r.mand.push(m);await saveProc();toast(`${y.n} juntado ao processo${m.q?' — '+m.q:''}.`)}S.scrollTop=window.scrollY;break}
 case 'mandLibDel':{const B=mandLib(),i=B.findIndex(z=>z.n===el.dataset.n);if(i>=0&&confirm(`Retirar «${B[i].n}» da base de dados de mandatários?`)){B.splice(i,1);saveSettings()}S.scrollTop=window.scrollY;break}
@@ -4818,6 +4837,7 @@ document.addEventListener('change',async e=>{
   if(act==='rGmZoom'){settings.gmapsZoom=+el.value;await saveSettings();return}
   if(act==='rQual'){ensureRel(p).peritos[+el.dataset.i].qual=el.value;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='vbImp'){const f=el.files[0];el.value='';if(!f)return;try{const it=await vbiRead(el.dataset.k,f);if(!it.length)return toast('Não encontrei verbas no ficheiro.',1);vbiModal(p,it,f.name)}catch(err){toast('Não foi possível ler: '+err.message,1)}return}
+  if(act==='basesImp'){const f=el.files[0];el.value='';await basesImport(f);return}
   if(act==='mandImp'){const f=el.files[0];el.value='';if(!f)return;try{const sh=await readXlsx(new Uint8Array(await f.arrayBuffer()));const L=mandFromRows(sh[0]?.rows||[]);if(!L.length)return toast('Não encontrei mandatários na 1.ª folha.',1);const R=mandImport(L);toast(`Base de mandatários: ${R.nv} novo(s), ${R.up} completado(s) — total ${mandLib().length}.`)}catch(err){toast('Não foi possível ler: '+err.message,1)}S.scrollTop=window.scrollY;render();return}
   if(act==='rImpQ'){const f=el.files[0];el.value='';if(!f)return;try{const n=await importQuesitos(p,el.dataset.k,f);await saveProc();toast(n?n+' quesito(s) importado(s) — confirme o texto.':'Não encontrei quesitos no ficheiro.',!n)}catch(err){toast('Não foi possível ler: '+err.message,1)}S.scrollTop=window.scrollY;render();return}
   if(act==='parteLocal'){p.parteLocal=+el.value;for(const x of p.anomalias)x.origem=parteOf(p,x)==p.parteLocal?'local':'lista';await saveProc();return}
@@ -4864,7 +4884,7 @@ document.addEventListener('change',async e=>{
       migrateProc(pp);await migrateFotos(pp);await dbPut(pp);const k=procs.findIndex(x=>x.id===pp.id);k>=0?procs[k]=pp:procs.push(pp);S.prevNode=null;
       toast(`Processo ${pp.codigo||''} recebido (${pp.anomalias.length} anomalias).`);render();return}
     const ch=await ask(`Cópia de ${String(d.date||'').slice(0,10)} com ${d.procs.length} processo(s).\nAcrescentar aos atuais (processos com o mesmo identificador são atualizados) ou substituir tudo?`,['Cancelar','Substituir tudo','Acrescentar']);if(!ch)return;
-    if(ch===1){for(const p0 of procs){for(const a of p0.anomalias)for(const f of a.fotos)await fotoDel(f.id);await dbDel(p0.id)}procs=[];settings=migrateSettings(d.settings);await saveSettings()}
+    if(ch===1){for(const p0 of procs){for(const a of p0.anomalias)for(const f of a.fotos)await fotoDel(f.id);await dbDel(p0.id)}procs=[];const oldB=basesPayload();settings=migrateSettings(d.settings);try{basesMerge(oldB)}catch(_){}await saveSettings()}
     for(const pp of d.procs){migrateProc(pp);await migrateFotos(pp);if(pp.lixoV?.length)await migrateFotos({anomalias:pp.lixoV.map(r=>r.a)});await dbPut(pp);const k=procs.findIndex(x=>x.id===pp.id);k>=0?procs[k]=pp:procs.push(pp)}
     if(Array.isArray(d.lixoP)&&d.lixoP.length){for(const r of d.lixoP){if(!r?.p?.id||procs.some(x=>x.id===r.p.id)||lixoP.some(x=>x.p.id===r.p.id))continue;await migrateFotos(r.p);if(r.p.lixoV?.length)await migrateFotos({anomalias:r.p.lixoV.map(z=>z.a)});lixoP.push(r)}await lixoPSave()}
     toast('Cópia reposta.');render()}catch(err){toast('Erro: '+err.message,1)}return}
