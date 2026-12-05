@@ -85,3 +85,5 @@ Testes mínimos: abrir a 2.ª foto → deslizar para a 3.ª e voltar; ✏️ Mar
 - **Máximo no relatório por unidade** (verba / situação / parcela): Padrão (o das Definições) ou outro valor; ao baixar, as excedentes passam à reserva; ao subir, propõe trazê-las da reserva.
 - **Colunas da grelha no relatório: 1, 2, 3 ou 4**, escolhidas na própria secção das fotografias (ao lado de «Ordenar»).
 - Onde está aplicada: AvaLias 2.4.1 · periText 1.38 · ExPropria 0.22 (no ExPropria o Word continua a agrupar por aspeto; a ordenação por zona vale dentro de cada aspeto).
+
+**Etiquetas de zona (05/12/2026):** «Exterior» em 3.º lugar (a seguir a Vista geral) e «Interior» antes dos pisos; entram também nas listas personalizadas, salvo se o utilizador as retirou. Aplicado: AvaLias 2.5.7, periText 1.42, ExPropria 0.26.

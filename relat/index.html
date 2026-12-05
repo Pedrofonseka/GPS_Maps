@@ -773,7 +773,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.41';const VERSION_DATA='2026-12-04';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.42';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 /* regra geral (02/12/2026): data da última edição de cada unidade (verba, situação, anomalia, tópico, parcela) */
 const uHash=o=>{const s=JSON.stringify(o,(k,v)=>k&&(k==='updatedAt'||k[0]==='_')?undefined:v)||'';let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
 const uStamp=(L,prev)=>{for(const it of L||[]){if(!it||typeof it!=='object')continue;const h=uHash(it);if(it._dh!==h){it.updatedAt=it._dh!==undefined||!it.updatedAt?(it._dh===undefined&&prev?prev:Date.now()):it.updatedAt;it._dh=h}}};
@@ -1039,8 +1039,8 @@ const inRel=f=>f.sel!==false;const relF=a=>a.fotos.filter(inRel);const resF=a=>a
 /* 2.2: máximo de fotos no relatório também por situação (a.maxF: número, 0 = sem limite; vazio = o das Definições) */
 const maxFa=a=>a&&a.maxF!=null&&a.maxF!==''?(+a.maxF===0?Infinity:+a.maxF):maxF();const maxTxtA=a=>Number.isFinite(maxFa(a))?String(maxFa(a)):'sem limite';
 /* 2.2: piso / zona da fotografia — lista por defeito (editável nas Definições) e ordenação das fotos por zona */
-const ZONAS_DEF=['Localização','Vista geral','Frente','Frente/esquerda','Esquerda','Esquerda/posterior','Posterior','Posterior/direito','Direito/frente','Cave','RCh','1 andar','2 andar','3 andar','Sótão','Varanda','Terraço'];
-const zonasF=()=>{const L=String(settings.zonasFoto||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return ZONAS_DEF;const nov=['Localização','Vista geral'].filter(z=>!L.includes(z)&&!(settings.zonasRem||[]).includes(z));return nov.length?[...nov,...L]:L};
+const ZONAS_DEF=['Localização','Vista geral','Exterior','Frente','Frente/esquerda','Esquerda','Esquerda/posterior','Posterior','Posterior/direito','Direito/frente','Interior','Cave','RCh','1 andar','2 andar','3 andar','Sótão','Varanda','Terraço'];
+const zonasF=()=>{const L=String(settings.zonasFoto||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return ZONAS_DEF;{const R=settings.zonasRem||[];if(!L.includes('Exterior')&&!R.includes('Exterior')){const i=L.indexOf('Vista geral');L.splice(i>=0?i+1:0,0,'Exterior')}if(!L.includes('Interior')&&!R.includes('Interior')){const i=L.findIndex(z=>/^(cave|rch|r\/?ch|1 andar)$/i.test(z));L.splice(i>=0?i:L.length,0,'Interior')}}const nov=['Localização','Vista geral'].filter(z=>!L.includes(z)&&!(settings.zonasRem||[]).includes(z));return nov.length?[...nov,...L]:L};
 const fZonas=f=>Array.isArray(f.zonas)?f.zonas:String(f.zona||'').split(/\s*,\s*/).filter(Boolean);
 const fCap=f=>[fZonas(f).join(', '),String(f.legenda||'').trim()].filter(Boolean).join(' – ');
 function normFotos(a){a.fotos=[...relF(a),...resF(a)]}
