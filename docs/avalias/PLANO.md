@@ -290,3 +290,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.6.25 (2026-12-05): finalidade «Divisão de coisa comum» acrescentada (Contexto de análise › Finalidade).
 - 2.6.26 (2026-12-05): na visita, o tick passa a «Nesta visita não foi possível prosseguir (esclarecer os motivos)», com o campo dos motivos.
 - 2.6.27 (2026-12-05): retirada do formulário a secção «Da visita aos locais (texto do relatório)»; ficam em «Datas - Presenças» o texto das condições de vistoria (suficientes / nada a relevar) e «Outros constrangimentos…»; o tick de inclusão está em C · Relatório › Campos a incluir.
+- 2.6.28 (2026-12-05): condições de vistoria decididas só em cada verba (Vistoria); «Datas - Presenças» fica só com visitas e presenças; em C · Relatório › Textos, «Condições de vistoria, constrangimentos… (resumo)» mostra as linhas que saem, o texto para as verbas normais e outros constrangimentos gerais.
