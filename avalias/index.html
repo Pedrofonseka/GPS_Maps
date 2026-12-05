@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.6.24';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.6.25';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3115,7 +3115,7 @@ const DH={
 /* @fim:datahora */
 const AL_BASE_EVS={'Valor de mercado':'EVS 1 — valor de mercado','Valor de renda de mercado':'EVS 1 — renda de mercado','Justo Valor':'EVS 2 — justo valor (fair value)','Valor Especial':'EVS 2 — valor especial','Valor de Investimento':'EVS 2 — valor de investimento','Valor Hipotecário':'EVS 2 — valor hipotecário (mortgage lending value)','Valor Seguro':'EVS 2 — valor seguro (insurable value)','Valor de uso alternativo':'EVS 1 — pressuposto especial: uso alternativo (não é uma base autónoma; acompanha o valor de mercado)','Valor de Liquidação (venda forçada)':'EVS 1 — pressuposto especial: venda forçada (não é uma base autónoma; acompanha o valor de mercado)'};
 const AL_BASE_OLD={'Valor de Liquidação':'Valor de Liquidação (venda forçada)'};
-AL_LISTS.proc_finalidade=['A que vem processualmente definida','Compra/venda','Hipotética aquisição','Hipotética venda','Arrendamento','Interesse particular','Partilha','Hipoteca','Outra'];
+AL_LISTS.proc_finalidade=['A que vem processualmente definida','Compra/venda','Hipotética aquisição','Hipotética venda','Arrendamento','Interesse particular','Partilha','Divisão de coisa comum','Hipoteca','Outra'];
 const AL_TRIBUNAIS=(L=>L.sort((a,b)=>a.replace(/^Tribunal Judicial d[aeo]s? /,'').localeCompare(b.replace(/^Tribunal Judicial d[aeo]s? /,''),'pt')))(['Tribunal Judicial de Viseu','Tribunal Judicial de Coimbra','Tribunal Judicial de Oliveira do Hospital','Tribunal Judicial de Santa Comba Dão','Tribunal Judicial de São Pedro do Sul','Tribunal Judicial de Arganil','Tribunal Judicial de Tábua','Tribunal Judicial de Nelas','Tribunal Judicial de Seia','Tribunal Judicial da Lousã','Tribunal Judicial de Aveiro','Tribunal Judicial da Mealhada','Tribunal Judicial de Gouveia','Tribunal Judicial de Celorico da Beira','Tribunal Judicial da Guarda','Tribunal Judicial de Fornos de Algodres']);
 const AL_CONTEXTO=ABC(['Inventário','Ação de Processo comum','Autorização','Atribuição da Casa de Morada da Família','Divisão de coisa comum','Arbitramento','Ação de Despejo','Execução comum','Execução de sentença','Execução sumária','Penhora','Incidente de liquidação','Anulação de deliberações']);
 const AL_LIST_OLD={sist:{},exec:{'Por concluir':'Em construção','Em ruína':''},estado:{'0-Nap — Não aplicável':'NAP - Não aplicável'},energ:{'Não fornecida':'NFN - Não fornecido'}};

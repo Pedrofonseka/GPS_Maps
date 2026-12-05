@@ -287,3 +287,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.6.22 (2026-12-05): «Tipo de relatório e gabinete» passa para o topo de A · Processo, junto ao âmbito (institucional / particular).
 - 2.6.23 (2026-12-05): C · Relatório › nova secção «Posição do resumo de valores («Valor estimado»)» — antes ou depois da análise específica (a mesma opção que estava escondida em «Campos a incluir»).
 - 2.6.24 (2026-12-05): Definições › «🔄 Sincronizar bases de dados entre aparelhos» — mandatários, benfeitorias, valores de referência (VRF) e referências TOF com data da última alteração por registo; exportar/importar ficheiro «Bases_AvaLias_…json» (ou backup geral) fica sempre com a versão mais recente de cada registo, propaga o que foi retirado e não regride; restauro «Substituir tudo» também já não faz regredir as bases.
+- 2.6.25 (2026-12-05): finalidade «Divisão de coisa comum» acrescentada (Contexto de análise › Finalidade).
