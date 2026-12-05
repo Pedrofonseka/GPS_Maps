@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.6.5';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.6.6';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2355,9 +2355,9 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
    L.forEach(([k,l,d],n)=>{body+=H2(l).slice(BL.length);for(const ln of sgTxt(p,String((r.res||{})[k]??'').trim()||d).split('\n'))body+=/^[a-z]\)\s/.test(ln)?`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:ind w:left="425" w:hanging="425"/><w:jc w:val="both"/></w:pPr>${R(ln.slice(0,2))}<w:r><w:tab/></w:r>${R(ln.slice(2).trim())}</w:p>`:T(ln,{jc:'both'})})}}
   if(r.incAmbiente!==false){body+=E()+H1('Ambiente, sustentabilidade e conformidade de licenciamento');for(const ln of String(r.ambiente||AMBIENTE_R).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
   if(r.incConf!==false){body+=H1('Declaração sobre confidencialidade e conflito de interesse');for(const ln of sgTxt(p,String(r.conf||CONF_R)).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
-  if(r.incAmbito!==false){body+=H1('Âmbito de utilização');for(const ln of sgTxt(p,String(r.ambito2||AMBITO_R)).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
-  // 10 termo
-  body+=H1('Termo de encerramento')+T('Relatório concluído em:')+T(String(r.dataEnc||'').trim()||mesAno())+E();
+  // 10 termo de encerramento e âmbito de utilização — tópico único (2.6.6)
+  {const amb=r.incAmbito!==false;body+=H1(amb?'Termo de encerramento e âmbito de utilização':'Termo de encerramento');if(amb){for(const ln of sgTxt(p,String(r.ambito2||AMBITO_R)).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
+  body+=T('Data de conclusão:')+T(String(r.dataEnc||'').trim()||mesAno())+E();}
   if(col){body+=T(r.unan?'O presente relatório foi elaborado por unanimidade dos peritos.':'O presente relatório não reúne unanimidade, manifestando-se as seguintes posições discordantes:',{jc:'both'});if(!r.unan&&String(r.discord||'').trim())body+=T(r.discord,{jc:'both'});body+=E();
     for(const pe of r.peritos)body+=P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))}
   else{/* carimbo de assinatura: espaço para assinar, traço, nome a negrito e as credenciais em itálico, uma por linha */
