@@ -252,3 +252,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.5.10 (2026-12-05): nas presenças de cada visita, a Parte 1 e a Parte 2 (já identificadas no processo) marcam-se com um toque — nome, tratamento e qualidade entram sozinhos; corrigido: os ticks «Verbas visitadas nesta visita» não reagiam ao toque.
 - 2.5.11 (2026-12-05): na visita, cada interveniente tem os ticks das vistorias que acompanhou (por defeito todas); na vistoria de cada verba aparecem por defeito todos os que compareceram, com tick para desconsiderar quem não foi; «apareceu mais alguém» passa a fazer-se na visita (botão «↗ Ir à visita»).
 - 2.5.12 (2026-12-05): caracterização — «Contexto» passa a «Contexto de localização urbana» e «Construção» a «Morfologia e tipo de construção» (textos sucintos e modos já gravados acompanham a mudança).
+- 2.5.13 (2026-12-05): caracterização — retirado o título «Utilidade atual», repetido logo antes de «Utilidade atual que se constata».
