@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.6.4';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.6.5';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2162,8 +2162,10 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
         mos=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="single" w:sz="8" w:space="0" w:color="${LN}"/><w:bottom w:val="single" w:sz="18" w:space="0" w:color="${LN}"/><w:right w:val="single" w:sz="8" w:space="0" w:color="${LN}"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="12" w:space="0" w:color="FFFFFF"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${C3.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`}}
       X=frame(box+(mos?`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`+mos:''),CM==='esqf'?'center':'bottom')}
     if(CM==='ficha'){const FM=200,FW=TW-2*FM,W2=Math.floor(FW/2),CF=Math.floor(FW/3),pw=(CF-40)/567,ph=pw*3/4;let F='';
-      F+=tb([1700,FW-1700],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(1700,cp2(R(String(p.codigo||''),{b:true,sz:10,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-1700,cp2(R(titulo,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
-      const lb2=(d)=>d[0]?lbv(d[0],d[1]):'<w:p/>';let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',ver),{bd:1})}</w:tr>`}
+      /* 2.6.5: célula azul mais larga com o n.º do relatório (da versão: 1.00 → Relatório_01) */const HW=3000,nRelT=`Relatório_${String(parseInt(String(r.versao||'1'))||1).padStart(2,'0')}`;
+      F+=tb([HW,FW-HW],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(HW,cp2(R(nRelT,{b:true,sz:15,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-HW,cp2(R(titulo,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
+      /* entidade (ou solicitante) na 1.ª linha e o n.º do processo na 2.ª */const ENT=[r.entidade,r.procJud?`Proc. ${r.procJud}`:''].filter(x=>String(x||'').trim());
+      const lb2=(d)=>!d[0]?'<w:p/>':(d===D[0]&&ENT.length>1?cp2(R(d[0].toUpperCase(),{sz:7,color:'808080'}),{b:60})+ENT.map((t,k)=>cp2(R(t,{sz:10.5}),{a:k===ENT.length-1?40:0})).join(''):lbv(d[0],d[1]));let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',ver),{bd:1})}</w:tr>`}
       if(D2.length%2===0)rr+=`<w:tr>${tc(FW,lbv('Versão',ver),{bd:1,span:2})}</w:tr>`;F+=tb([W2,FW-W2],rr,{m:80,w:FW});
       const sel=allF.slice(0,3);if(sel.length){let cells='';for(let c=0;c<3;c++){const f=sel[c];cells+=tc(c<2?CF:FW-2*CF,cp2(f?imgRun(await cropTo(fdOut(f),4/3,900),pw,ph,'Foto'):'',{jc:'center'}))}F+=cp2('',{a:160})+tb([CF,CF,FW-2*CF],`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`,{m:20,w:FW})}
       // caixilho a envolver todo o bloco
