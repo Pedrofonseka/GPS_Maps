@@ -270,3 +270,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.6.5 (2026-12-05): capa «7 · Ficha técnica» (com e sem fotos) — célula azul do cabeçalho mais larga com o n.º do relatório («Relatório_01», da versão); na célula Entidade, a entidade na 1.ª linha e «Proc. n.º» na 2.ª.
 - 2.6.6 (2026-12-05): «Âmbito de utilização» e «Termo de encerramento» juntos num tópico único «Termo de encerramento e âmbito de utilização» (texto do âmbito, «Data de conclusão:» e assinatura).
 - 2.6.7 (2026-12-05): data de conclusão com maiúscula inicial («Dezembro de 2026»).
+- 2.6.8 (2026-12-05): benfeitorias com base de dados própria (descrição, unidade, preço de referência), comum a todos os processos; em cada verba aparece a base toda com interruptor ☑/☐ (desligada vale 0, guarda quantidade e preço), vista «só selecionadas / toda a base», quantidade liga a linha, K vet e K div; benfeitorias novas e preços em falta ficam gravados na base.
