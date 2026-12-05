@@ -254,3 +254,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.5.12 (2026-12-05): caracterização — «Contexto» passa a «Contexto de localização urbana» e «Construção» a «Morfologia e tipo de construção» (textos sucintos e modos já gravados acompanham a mudança).
 - 2.5.13 (2026-12-05): caracterização — retirado o título «Utilidade atual», repetido logo antes de «Utilidade atual que se constata».
 - 2.5.14 (2026-12-05): 6 · Utilidade — a seguir a «2 · Utilidade potencial» vêm as alíneas a) / b), depois o tick «Igual à atual» com o critério (→ Uso continuado / alternativo) na mesma linha, a descrição e a Atratividade; retirada a faixa «3 · Critério que daí resulta».
+- 2.5.15 (2026-12-05): retirado o campo «Inspeção» da caracterização (redundante com as condições da vistoria em 3 · Vistoria); o grupo passa a «Energia»; valores antigos convertidos (pelo exterior → só exterior; pelo interior → foi possível).
