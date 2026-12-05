@@ -754,7 +754,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.5.18';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.5.19';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2201,7 +2201,7 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
    const KV=(l,v)=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:tabs><w:tab w:val="left" w:pos="2268"/></w:tabs></w:pPr>${R(l,{b:true})}<w:r><w:tab/></w:r>${R(v||'—')}</w:p>`;
    // contexto da avaliação
    // visitas (capítulo opcional — por decidir se fica aqui ou só nas fichas)
-   if(r.incVisita!==false){body+=E()+H1(V.length===1?'Da visita ao local':'Da visita aos locais')+E();const LIM=[];
+   if(r.incVisita!==false){body+=E()+H1(V.length===1?'Da visita ao local':'Da visita aos locais')+H2('Presenças');const LIM=[];
    presSyncAll(p);{const VV=visitas(p),IND=709;const ref=x=>x.q==='Mandatário'?'o Ex.mo mandatário':presNome(x);const lst=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
     const verbo=n=>n===1?'acompanhou':'acompanharam',suj=(G,all)=>all?(G.length===1?'':G.length===2?'Ambos ':'Todos ')+'':'';
     VV.forEach((v,vi)=>{const vb=V.filter(a=>vnOf(p,a)===vi+1);if(!vb.length)return;const G=(v.pres||[]).filter(x=>String(x.n||'').trim());const dt=String(String(v.d||'').trim()||vb.map(a=>a.vis?.data).find(Boolean)||'').replace(/\//g,'-');
