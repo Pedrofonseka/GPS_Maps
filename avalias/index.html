@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.8.10';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.8.11';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3245,7 +3245,7 @@ function cgIdade(a){const t=cgTopics(cgFamOf(a)).find(t=>/estado f[ií]sico/i.te
 const cgFL=(a,f)=>{const c=cgX(a);let v=c.v[f.id];v=Array.isArray(v)?v.join(', '):String(v??'').trim();const cm=String(c.c[f.id]||'').trim();return [v,cm].filter(Boolean).join(' — ')};
 function cgTopicTxt(a,t){const m=cgMode(a,t);if(m==='NAP')return '';if(m==='NAN')return 'Não analisado.';if(m==='DSU')return String(cgX(a).s[t.id]||'').trim();return t.fields.map(f=>{const v=cgFL(a,f);return v?`${cgLbl(f.l)}: ${v}`:''}).filter(Boolean).join('\n')}
 function cgPick(a,tRe,fRe){if(fRe==='IDADE')return cgIdade(a);const T=cgTopics(cgFamOf(a)).filter(t=>tRe.test(t.t));const O=[];for(const t of T){const m=cgMode(a,t);if(m==='NAP')continue;if(m==='NAN'){O.push('Não analisado.');continue}if(m==='DSU'){if(!fRe){const s=String(cgX(a).s[t.id]||'').trim();if(s)O.push(s)}continue}const Q=[];for(const f of t.fields){if(fRe&&!fRe.test(f.l))continue;const v=cgFL(a,f);if(v)Q.push([f.l,v])}if(fRe&&Q.length===1)O.push(Q[0][1]);else for(const [l,v] of Q)O.push(`${cgLbl(l)}:\t${v}`)}return O.join('\n')}
-const AE_SIT=[['Utilidade que se constata',/^utilidade$/i,/utilidade atual/i],['Idade',/estado f[ií]sico/i,'IDADE'],['Nível de qualidade',/estado f[ií]sico/i,/n[ií]vel de qualidade/i],['Elementos de conforto',/conforto/i,null],['Estado de conservação',/estado f[ií]sico/i,/conserva|^estado da constru|anomalias/i],['Estado funcional',/estado funcional/i,null],['Aptidão para o uso previsto',/^utilidade$/i,/aptid/i]];
+const AE_SIT=[['Utilidade que se constata',/^utilidade$/i,/utilidade atual/i],['Idade',/estado f[ií]sico/i,'IDADE'],['Elementos de conforto',/conforto/i,null],['Estado de conservação',/estado f[ií]sico/i,/conserva|^estado da constru|anomalias/i],['Estado funcional',/estado funcional/i,null],['Nível de qualidade',/estado f[ií]sico/i,/n[ií]vel de qualidade/i],['Aptidão para o uso previsto',/^utilidade$/i,/aptid/i]];/* 2.8.11: ordem do Word revisto (leitura integrada) */
 const AE_USED=/^(utilidade|estado f[ií]sico|estado funcional|elementos de conforto)/i;
 const AR_FONTES=['Descrição na CDP','Descrição na CRP','Descrição no CDT','Medição expedita','Levantamento topográfico','Outras fontes'];
 const cgCount=a=>{const c=cgX(a);return Object.values(c.v).filter(v=>Array.isArray(v)?v.length:String(v??'').trim()).length+Object.values(c.s).filter(v=>String(v||'').trim()).length};
