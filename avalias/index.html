@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.7.9';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.7.10';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3119,7 +3119,9 @@ function gridHTML(p,a){const fc=cgFamOf(a),F=cgFams().find(f=>f.c===fc)||{c:fc,n
  return top+T.map(t=>{const m=cgMode(a,t);const seg=`<span class="seg" style="float:right;font-weight:400">${CG_MODOS.map(([v,l])=>`<button class="${m===v?'on':''}" data-alact="cgM" data-t="${t.id}" data-v="${v}" style="padding:2px 7px;font-size:11.5px">${l}</button>`).join('')}</span>`;
   let b='';if(m==='DSU')b=`<textarea data-cg="s.${t.id}" rows="5" placeholder="Descrição sucinta — ${esc(t.fields.map(f=>f.l).slice(0,8).join(', '))}…">${esc(c.s[t.id]||'')}</textarea>`;
   else if(m==='DDT')b=t.fields.map(f=>{const v=c.v[f.id];let h=`<label>${esc(f.l)}</label>`;
-   if(f.k==='uni')h+=`<div class="tks sm">${f.o.map(o=>alTk(v===o,esc(o),`data-alact="cgV" data-f="${f.id}" data-v="${esc(o)}"`)).join('')}</div>`;
+   /* 2.7.10: escolhas com muitas opções (ex.: escalões de idade) numa roda / lista, em vez de caixas */
+   if(f.k==='uni'&&f.o.length>12)h+=`<select data-cgsel="${f.id}" style="max-width:260px"><option value="">— escolher —</option>${f.o.map(o=>`<option${v===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+   else if(f.k==='uni')h+=`<div class="tks sm">${f.o.map(o=>alTk(v===o,esc(o),`data-alact="cgV" data-f="${f.id}" data-v="${esc(o)}"`)).join('')}</div>`;
    else if(f.k==='mul')h+=`<div class="tks sm">${f.o.map(o=>alTk(Array.isArray(v)&&v.includes(o),esc(o),`data-alact="cgV" data-f="${f.id}" data-m="1" data-v="${esc(o)}"`)).join('')}</div>`;
    else if(f.k==='lst')h+=`<textarea data-cg="v.${f.id}" rows="6" placeholder="${esc((f.h||[]).map((x,i)=>`${i+1} – ${x.replace(/^\(descrever\)\s*-?\s*/i,'')}`).join('\n'))}">${esc(v||'')}</textarea>`;
    else if(f.k==='txt'&&/composi|descri|constitui/i.test(f.l))h+=`<textarea data-cg="v.${f.id}" rows="8" placeholder="${esc(f.ph||'')}">${esc(v||'')}</textarea>`;
@@ -3127,6 +3129,7 @@ function gridHTML(p,a){const fc=cgFamOf(a),F=cgFams().find(f=>f.c===fc)||{c:fc,n
    if(f.com)h+=`<input data-cg="c.${f.id}" value="${esc(c.c[f.id]||'')}" placeholder="Comentário / outro (descrever)" style="margin-top:3px;font-size:13px">`;return h}).join('');
   else b=`<p class="muted" style="margin:2px 0 6px;font-size:12.5px">${m==='NAN'?'No relatório: «Não analisado.»':'Não aparece no relatório.'}</p>`;
   return `<div class="algrp">${esc(t.t)}${seg}</div>${b}`}).join('')}
+document.addEventListener('change',e=>{const el=e.target;if(!el?.dataset?.cgsel)return;const a=curA();if(!a)return;cgX(a).v[el.dataset.cgsel]=el.value;if(cur())saveProcSoon()},true);
 document.addEventListener('input',e=>{const el=e.target;if(!el?.dataset?.cg)return;const a=curA();if(!a)return;const [k,id]=el.dataset.cg.split('.');const c=cgX(a);c[k][id]=el.value;const p=cur();if(p)saveProcSoon()},true);
 const cgCount=a=>{const c=cgX(a);return Object.values(c.v).filter(v=>Array.isArray(v)?v.length:String(v??'').trim()).length+Object.values(c.s).filter(v=>String(v||'').trim()).length};
 /* --- relatório --- */
