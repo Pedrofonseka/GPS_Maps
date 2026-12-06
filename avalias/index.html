@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.7.2';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.7.3';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2231,16 +2231,28 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
    presSyncAll(p);{const VV=visitas(p),IND=709;const ref=x=>x.q==='Mandatário'?'o Ex.mo mandatário':presNome(x);const lst=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
     const verbo=n=>n===1?'acompanhou':'acompanharam',suj=(G,all)=>all?(G.length===1?'':G.length===2?'Ambos ':'Todos ')+'':'';
     VV.forEach((v,vi)=>{const vb=V.filter(a=>vnOf(p,a)===vi+1);if(!vb.length&&!v.semVist)return;const G=(v.pres||[]).filter(x=>String(x.n||'').trim());const dt=String(String(v.d||'').trim()||vb.map(a=>a.vis?.data).find(Boolean)||'').replace(/\//g,'-');
-     const cmp=G.length===1?'compareceu':'compareceram';body+=T(`${VV.length>1&&dt?`Na visita de ${dt}${String(v.h||'').trim()?', às '+v.h.trim():''}, ${cmp} no local de encontro`:`${cmp.charAt(0).toUpperCase()+cmp.slice(1)} no local de encontro`}${G.length?':':' — ninguém além do perito.'}`,{jc:'both'});{/* 2.6.4: mandatário seguido do seu representado, quando ambos compareceram */
-      const pN=x=>{const m=/parte\s*(\d+)/i.exec(String(x.q||''));return m?+m[1]:0},isM=x=>/mandat/i.test(String(x.q||'')),isP=x=>!isM(x)&&/parte\s*\d/i.test(String(x.q||''));const used=new Set();
-       const gM=x=>{const t=tratOf(x)||'';return /Exmas/.test(t)?'Mandatárias':/Exmos/.test(t)?'Mandatários':/Exma/.test(t)?'Mandatária':'Mandatário'},gR=x=>{const t=tratOf(x)||'';return /Exmas/.test(t)?'As suas representadas':/Exmos/.test(t)?'Os seus representados':/Exma/.test(t)?'A sua representada':'O seu representado'};
-       /* 2.6.12: universo do processo — cada mandatário (presente ou «Não compareceu») com o seu representado por baixo («– parte n», «– Não compareceu»); partes sem mandatário e outros presentes em linha própria; nada se repete */
-       const isIn=(n)=>G.some(y=>pnorm(y.n)===pnorm(n)),U=presPartes(p).map(([q,n,t])=>({q,n,t})),UM=U.filter(x=>isM(x)&&pN(x)),UP=U.filter(isP),NC=' – Não compareceu';
-       const gRp=pt=>{const t=tratOf(pt)||'';return /Exmas/.test(t)?'As suas representadas':/Exmos/.test(t)?'Os seus representados':/Exma/.test(t)?'A sua representada':/Exmo/.test(t)?'O seu representado':'O seu representado(a)'};
-       const done=new Set(),pres=x=>G.find(y=>pnorm(y.n)===pnorm(x.n));
-       for(const m of UM){const pr=pres(m),mx=pr||m;done.add(pnorm(m.n));body+=P(R('•  '+presNome(mx)+(pr?', '+gM(mx):NC)),{jc:'both',ind:IND});const pt=UP.find(y=>pN(y)===pN(m));if(pt){done.add(pnorm(pt.n));const pp=pres(pt);body+=P(R(`${gRp(pp||pt)} – parte ${pN(m)}${pp?'':NC}`),{jc:'both',ind:IND+567})}}
-       for(const pt of UP){if(done.has(pnorm(pt.n)))continue;done.add(pnorm(pt.n));const pp=pres(pt);body+=P(R('•  '+(pp?presFrase(pp):presNome(pt)+`, parte ${pN(pt)}`+NC)),{jc:'both',ind:IND})}
-       for(const x of G){if(done.has(pnorm(x.n)))continue;done.add(pnorm(x.n));body+=P(R('•  '+(isM(x)?presNome(x)+', '+gM(x)+(pN(x)?' da parte '+pN(x):''):presFrase(x))),{jc:'both',ind:IND})}}
+     {/* 2.7.3: presenças inteligíveis — «Compareceram no local de encontro:» (cada parte com o mandatário que a acompanhou) e «Não compareceram:» (os restantes intervenientes processuais) */
+      const pN=x=>{const m=/parte\s*(\d+)/i.exec(String(x.q||''));return m?+m[1]:0},isM=x=>/mandat/i.test(String(x.q||'')),isP=x=>!isM(x)&&/parte\s*\d/i.test(String(x.q||''));
+      const gM=x=>{const t=tratOf(x)||'';return /Exmas/.test(t)?'Mandatárias':/Exmos/.test(t)?'Mandatários':/Exma/.test(t)?'Mandatária':'Mandatário'};
+      const ac=x=>{const t=tratOf(x)||'';return /Exmas/.test(t)?'acompanhadas':/Exmos/.test(t)?'acompanhados':/Exma/.test(t)?'acompanhada':/Exmo/.test(t)?'acompanhado':'acompanhado(a)'};
+      const pelo=m=>gM(m)==='Mandatária'?'pela sua Mandatária':gM(m)==='Mandatárias'?'pelas suas Mandatárias':gM(m)==='Mandatários'?'pelos seus Mandatários':'pelo seu Mandatário';
+      const eo=m=>gM(m)==='Mandatária'?'e a sua Mandatária':gM(m)==='Mandatárias'?'e as suas Mandatárias':gM(m)==='Mandatários'?'e os seus Mandatários':'e o seu Mandatário';
+      const nm=L=>L.length>1?L.slice(0,-1).join(', ')+' e '+L[L.length-1]:L[0]||'';
+      const U=presPartes(p).map(([q,n,t])=>({q,n,t})).filter(x=>String(x.n||'').trim()),UM=U.filter(isM),UP=U.filter(isP),UO=U.filter(x=>!isM(x)&&!isP(x));
+      const pres=x=>G.find(y=>pnorm(y.n)===pnorm(x.n)),done=new Set(),PR=[],AU=[];let nAU=0;
+      for(const pt of UP){const n=pN(pt),Ms=UM.filter(m=>pN(m)===n),pp=pres(pt),pm=Ms.filter(pres).map(pres),am=Ms.filter(m=>!pres(m));done.add(pnorm(pt.n));Ms.forEach(m=>done.add(pnorm(m.n)));
+       const pl=x=>`${presNome(x)} (parte ${n})`;
+       if(pp)PR.push(pl(pp)+(pm.length?`, ${ac(pp)} ${pelo(pm[0])}, ${nm(pm.map(presNome))}`:''));
+       else if(pm.length)PR.push(`${nm(pm.map(presNome))}, ${gM(pm[0])} da parte ${n}`);
+       if(!pp){AU.push(pl(pt)+(am.length&&!pm.length?` ${eo(am[0])}, ${nm(am.map(presNome))}`:''));nAU+=1+(am.length&&!pm.length?am.length:0)}
+       if(am.length&&(pp||pm.length)){AU.push(`${nm(am.map(presNome))}, ${gM(am[0])} da parte ${n}`);nAU+=am.length}}
+      for(const m of UM){if(done.has(pnorm(m.n)))continue;done.add(pnorm(m.n));const pm=pres(m);if(!pm)nAU++;(pm?PR:AU).push(`${presNome(pm||m)}, ${gM(pm||m)}${pN(m)?' da parte '+pN(m):''}`)}
+      for(const o of UO){if(done.has(pnorm(o.n)))continue;done.add(pnorm(o.n));const po=pres(o);if(po)PR.push(presFrase(po));else{nAU++;AU.push(`${presNome(o)}${String(o.q||'').trim()?' ('+o.q.trim()+')':''}`)}}
+      for(const x of G){if(done.has(pnorm(x.n)))continue;done.add(pnorm(x.n));PR.push(isM(x)?`${presNome(x)}, ${gM(x)}${pN(x)?' da parte '+pN(x):''}`:presFrase(x))}
+      const vlab=VV.length>1&&dt?`Na visita de ${dt}${String(v.h||'').trim()?', às '+v.h.trim():''}, `:'';const cap=t=>vlab?t:t.charAt(0).toUpperCase()+t.slice(1);
+      if(PR.length){body+=T(vlab+cap(`${PR.length===1&&G.length<=1?'compareceu':'compareceram'} no local de encontro:`),{jc:'both'});for(const t of PR)body+=P(R('•  '+t+'.'),{jc:'both',ind:IND})}
+      else body+=T(vlab+cap('não compareceu ninguém além do perito.'),{jc:'both'});
+      if(AU.length){body+=T(`${nAU===1?'Não compareceu':'Não compareceram'}:`,{jc:'both'});for(const t of AU)body+=P(R('•  '+t+'.'),{jc:'both',ind:IND})}}
      /* 2.6.4: visita em que não foi possível fazer a vistoria */
      if(v.semVist){const m=String(v.semMot||'').trim().replace(/\.$/,'');body+=E()+T(m?m.charAt(0).toUpperCase()+m.slice(1)+'.':'Nesta visita não foi possível prosseguir.',{jc:'both'});LIM.push(`Na visita de ${dt||'—'}: ${m?m.charAt(0).toLowerCase()+m.slice(1)+'.':'não foi possível prosseguir.'}`);body+=E();return}
      if(G.length){body+=E();const key=L=>L.map(x=>pnorm(x.n)).sort().join('|'),full=key(G);const grp=[];for(const a of vb){const L=presEff(p,a),k=key(L);let g=grp.find(y=>y.k===k);if(!g)grp.push(g={k,L,vb:[]});g.vb.push(alCode(p,a))}
