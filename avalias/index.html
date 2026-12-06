@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.7.4';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.7.5';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2246,7 +2246,7 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
        if(pp)B.push([`${presNome(pp)} (parte ${n})`,pm.length?`${resp(pm[0])}, ${nm(pm.map(presNome))}.`:'']);else if(pm.length)B.push([`${nm(pm.map(presNome))}, ${gM(pm[0])} da parte ${n}`,''])}
       for(const x of G){if(done.has(pnorm(x.n)))continue;done.add(pnorm(x.n));B.push([isM(x)?`${presNome(x)}, ${gM(x)}${pN(x)?' da parte '+pN(x):''}`:presFrase(x),''])}
       const vlab=VV.length>1&&dt?`Na visita de ${dt}${String(v.h||'').trim()?', às '+v.h.trim():''}, `:'';const cap=t=>vlab?t:t.charAt(0).toUpperCase()+t.slice(1);
-      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('•  '+a1),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
+      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('• '+a1),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
       else body+=T(vlab+cap('não compareceu ninguém além do perito.'),{jc:'both'})}
      /* 2.6.4: visita em que não foi possível fazer a vistoria */
      if(v.semVist){const m=String(v.semMot||'').trim().replace(/\.$/,'');body+=E()+T(m?m.charAt(0).toUpperCase()+m.slice(1)+'.':'Nesta visita não foi possível prosseguir.',{jc:'both'});LIM.push(`Na visita de ${dt||'—'}: ${m?m.charAt(0).toLowerCase()+m.slice(1)+'.':'não foi possível prosseguir.'}`);body+=E();return}
