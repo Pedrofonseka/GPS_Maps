@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.8.11';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.8.12';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -1905,7 +1905,7 @@ function relCoer(p){const r=ensureRel(p),part=isPart(r),V=alAtivas(p),AP=alP(p),
   const on=alMetOn(x);if(on.length&&!(x.mAdot&&x.met[x.mAdot]))add(AE,'aviso',`${cd}: há métodos aplicados, mas nenhum adotado.`,go('v7'));
   if(x.mAdot&&x.met[x.mAdot]&&(x.valAuto===''||x.valAuto==null)){const mv=alMetVal(a,x.mAdot),vv=alNum(x.valor);if(mv!=null&&vv!=null&&Math.abs(vv-(mv+(alBft(a)||0)))>Math.max(1,0.01*mv))add(AE,'aviso',`${cd}: valor estimado escrito à mão (${alEur(vv)}) difere do método adotado (${alEur(Math.round(mv+(alBft(a)||0)))}).`,go('v8'))}
   if(veOn(a)&&(!String(x.veComp||'').trim()||!String(x.veFund||'').trim()))add(AE,'aviso',`${cd}: valor especial sem comprador especial ou sem fundamento da sinergia (EVS 2).`,go('v8'));
-  if(['imo','ter'].includes(alFam(a))&&arKs(a).some(([k])=>arVal(a,k)!=null)&&!arValida(a))add(AE,'aviso',`${cd}: áreas consideradas por validar (3 · Áreas e quantidades › Matriz de áreas).`,go('va'));
+  if(['imo','ter'].includes(alFam(a))&&arKs(a).some(([k])=>arVal(a,k)!=null)&&!arValida(a))add(AE,'aviso',`${cd}: falta o critério de aceitação das áreas (3 · Áreas e quantidades).`,go('va'));
   for(const w of areaAvisos(a))add(AE,'erro',`${cd}: ${w.t}.`,go('v7'));const rs=alResSug(a);if(rs&&!(x.met?.['Residual']&&x.va?.on))add(AE,'aviso',`${cd}: ${rs} — sugere-se o método residual (RES).`,go('v7'));
   if(['imo','ter'].includes(alFam(a))){{const dif=arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL});if(dif&&!String(x.arCrit||'').trim())add(AE,'aviso',`${cd}: as fontes das áreas não coincidem — indique o critério da área considerada.`,go('va'))}
   {const c=arVal(a,'abc'),p2=arVal(a,'abp'),d=arVal(a,'abd');if(c!=null&&p2!=null&&Math.abs(c-(p2+(d||0)))>Math.max(0.5,c*0.005))add(AE,'aviso',`${cd}: Abc (${CULT.fmt(c,2)} m²) ≠ Abp + Abd (${CULT.fmt(p2+(d||0),2)} m²).`,go('va'))}
@@ -2972,9 +2972,11 @@ function fdHTML_old(a){const x=a.al,A=x.artigos||[],L=x.fd||[],I=(bd,v)=>`<input
 
 /* 1.91: validação das áreas consideradas — a soma documentada é aceite ou corrigida pelo utilizador; só depois o enquadramento nas utilidades (6) */
 const arSig=a=>arKs(a).map(([k])=>k+':'+(arVal(a,k)??'')).join('|');
-const arValida=a=>{const o=a.al?.arOK;return !!(o&&o.s===arSig(a))};
+/* 2.8.12: as áreas ficam validadas sozinhas — há área considerada e, se os documentos não batem certo (ou houve correção), está escrito o critério */
+const arDifs=a=>arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL})||arKs(a).some(([k])=>arSrcK(a,k)==='OUT'&&arVal(a,k)!=null);
+const arValida=a=>{if(!a?.al||!arKs(a).some(([k])=>arVal(a,k)!=null))return false;return !arDifs(a)||!!String(a.al.arCrit||'').trim()};
 const arIdsOf=a=>{const x=a.al||{},I=[];(x.artigos||[]).forEach(r=>{const t=String(r.art||'').trim();if(t)I.push(t)});(x.fd||[]).forEach(d=>{const t=String(d.id||'').trim();if(t&&Object.values(d.ar||{}).some(v=>alNum(v)!=null))I.push(d.t+' '+t)});return [...new Set(I)]};
-function arValHTML(a){const x=a.al,o=x.arOK,ok=arValida(a);if(!arKs(a).some(([k])=>arVal(a,k)!=null))return '';
+function arValHTML(a){return '';const x=a.al,o=x.arOK,ok=arValida(a);
  if(ok)return `<div class="cmres" style="margin:6px 0;border-left:4px solid #2e7d32">✓ <b>Áreas consideradas validadas</b> em ${new Date(o.at).toLocaleDateString('pt-PT')} — segue-se o enquadramento nas utilidades (8 · Utilidade). <button class="secondary mini" data-alact="arOK" data-v="0">Rever</button></div>`;
  return `<div class="cmres" style="margin:6px 0;border-left:4px solid #e65100">${o?'⚠ <b>As áreas mudaram depois de validadas</b> — confirme-as de novo.':'Confirme que as áreas consideradas — aceites da documentação ou corrigidas — são as desta verba. Só depois se faz o enquadramento nas utilidades (6).'} <button class="green mini" data-alact="arOK" data-v="1">✓ Validar áreas consideradas</button></div>`}
 /* 1.92: matriz de descarga de áreas — linhas = documentos (tipo + ID), colunas = tipos de área; totais por tipo de documento; linha «Considerada» (aceita os totais ou corrige); critério; validação */
@@ -3009,9 +3011,7 @@ function arHTML(a){const x=a.al,f=v=>CULT.fmt(v,2);ar2Mig(a);fdMig(a);const A=x.
  <div class="btns"><button class="secondary mini" data-alact="artAdd">+ Artigo matricial</button><button class="secondary mini" data-alact="fdAdd" data-t="CRP">+ Registo</button><button class="secondary mini" data-alact="fdAdd" data-t="CAD">+ Outro documento</button></div>
  ${AR_COLS.some(([k])=>k==='ao'&&arVal(a,k)!=null)?`<input data-bind="alar.ao.lbl" value="${esc(x.ar?.ao?.lbl||'')}" placeholder="OTA — descrever (ex.: logradouro, eira, anexo)" style="margin-top:4px">`:''}
  ${(()=>{const c=arVal(a,'abc'),p2=arVal(a,'abp'),d=arVal(a,'abd');if(c==null||p2==null)return '';const sm=p2+(d||0),ok=Math.abs(c-sm)<=Math.max(0.5,c*0.005);return `<p class="muted" style="margin:4px 0;color:${ok?'#2e7d32':'#c62828'}">${ok?'✓':'⚠'} Abc = Abp + Abd → ${f(c)} ${ok?'=':'≠'} ${f(p2)} + ${f(d||0)} = ${f(sm)} m²</p>`})()}
- <label>Critério de aceitação das áreas${difs?' <span style="color:#c62828">(obrigatório — há documentos com áreas diferentes ou áreas corrigidas)</span>':''}</label><textarea data-bind="al.arCrit" rows="2" placeholder="ex.: Aceitou-se a AT do levantamento topográfico, mais rigorosa; a caderneta não inclui o anexo clandestino.">${esc(x.arCrit||'')}</textarea>${arValHTML(a)}
- ${arEst(a)?`<div class="tks col">${tickBox('',!!x.arPE,'Construção ou ampliação não declarada — pressuposto especial (PE1)',`data-alact="arpe"`)}</div>`:''}
- ${inp0('al.arNota','Nota sobre as áreas (opcional — sai na ficha)',x.arNota,'ex.: medição expedita no local; o anexo não consta da caderneta')}`}
+ <label>Critério de aceitação das áreas${difs?' <span style="color:#c62828">(obrigatório — há documentos com áreas diferentes ou áreas corrigidas)</span>':''}</label><textarea data-bind="al.arCrit" rows="2" placeholder="ex.: A área considerada foi atribuída por medição expedita, uma vez que a realidade não corresponde com exatidão à caderneta predial nem à certidão de registo.">${esc(x.arCrit||'')}</textarea>${arValHTML(a)}`}
 
 function arSync(a){const x=a.al;if(!x||!['imo','ter'].includes(alFam(a)))return;x.car=x.car||{};for(const [k] of arKs(a)){const v=arVal(a,k);if(v!=null){const t=String(Math.round(v*100)/100);if(x.car[k]!==t)x.car[k]=t}}}
 function alAreaChk(a){const x=a.al,fam=alFam(a);if(fam!=='imo'&&fam!=='ter')return [];return arKs(a).map(([k,s,l])=>({k,l:`${s} — ${l}`,d:arCell(a,k,'CDP'),v:arVal(a,k),g:arGet(a,k)})).filter(r=>r.d!=null&&r.v!=null).map(r=>({...r,dif:(r.v-r.d)/r.d,ok:Math.abs(r.v-r.d)/r.d<=AREA_TOL}))}
@@ -3482,7 +3482,7 @@ function vFicha(){
  HS.v1=SM('v1','1 · Identificação',`<div class="row2"><label>Código da verba <span class="muted">(sequencial — aceite ou corrija)</span></label><input data-bind="al.codigo" ${avA(x.codigo,alCodeAuto(p,a))}>${inp('al.designacao','Designação (curta — sai no quadro-resumo)',x.designacao,'ex.: Moradia T3, Ligeiro Renault Clio…')}</div>
   ${fam==='imo'||fam==='ter'?'':`<label>Documentos de identificação <span class="muted">(pode assinalar vários documentos, cada um com o seu número)</span></label><div class="tks sm">${idOpts.map(o=>alTk(o in (x.ids||{}),esc(AL_IDLBL[o]||o),`data-alact="idtog" data-v="${esc(o)}"`)).join('')}</div>${idOpts.map((o,i)=>o in (x.ids||{})?`<div class="inrow" style="margin-top:4px"><b style="min-width:52px">${esc(o.length>8?o.slice(0,8)+'…':o)}</b><input data-bind="alid.${i}" value="${esc(x.ids[o]||'')}" placeholder="${esc(AL_IDPH(o,x))}"></div>`:'').join('')}`}
   ${txt('a.descricao','Descrição sumária',a.descricao,3)}`,{cnt:ok(x.designacao||a.descricao)});
-  if(fam==='imo'||fam==='ter')HS.va=SM('va','3 · Áreas e quantidades — documentos',alPredioHTML(a)+`<label style="margin-top:10px">Fontes de validação — as áreas adotadas correspondem:</label><div class="tks sm">${AR_FONTES.map(o=>alTk((x.arFon||[]).includes(o),esc(o),`data-alact="arFon" data-v="${esc(o)}"`)).join('')}</div><input data-bind="al.arFonC" value="${esc(x.arFonC||'')}" placeholder="Comentário (ex.: outras fontes, diferenças)">`);
+  if(fam==='imo'||fam==='ter')HS.va=SM('va','3 · Áreas e quantidades — documentos',alPredioHTML(a));
  /* 2 localização */
  const prevLoc=prev&&(prev.vis?.gps||prev.al?.morada);
  HS.v2=SM('v2','4 · Localização',`${cpBar(p,a,'copyLoc',y=>y.vis?.gps||y.al?.morada,'⧉ Localização igual à')}${x.locSug&&x.concelho?`<div class="cmres" style="margin:4px 0;background:#fff8e1;border-color:#e0a800">Concelho e freguesia <b>por defeito do processo</b>: ${esc(x.concelho)}${x.freguesia?' · '+esc(x.freguesia):''}. <button class="green mini" data-alact="locOk">✓ Aceitar</button> <span class="muted">ou corrija abaixo</span></div>`:''}${alLocSel(x)}${inp('al.morada','Endereço',x.morada,'Rua, n.º, lugar / localidade — ou cemitério, parque…')}${gpsBlock(p)}`,{cnt:ok(a.vis.gps||(x.morada&&x.concelho))});
@@ -4739,7 +4739,7 @@ const atvK=a=>{if(!atvOn(a))return 1;const T=atvT(a);return T>0?1/Math.pow(1+atv
 function vSet(a,raw){const x=a.al;x.valAdot=String(Math.round(raw));alSetVal(a,String(Math.round(raw*atvK(a))))}
 function alSetVal(a,nv){const x=a.al;if(veOn(a)){x.veVM=nv;const pc=alNum(x.vePct);const ve=pc!=null?String(Math.round(+nv*(1+pc/100))):nv;x.veAutoVal=ve;if(x.valor!==ve)x.valor=ve}else if(x.valor!==nv)x.valor=nv}
 function veSync(a){const x=a.al;if(!veOn(a))return;const vm=alNum(x.veVM),pc=alNum(x.vePct);if(vm==null||pc==null)return;const ve=String(Math.round(vm*(1+pc/100)));if(!String(x.valor||'').trim()||x.valor===x.veAutoVal){x.valor=ve;x.veAutoVal=ve}}
-function alValSync(a){const x=a?.al;if(!x)return;try{arSync(a)}catch(_){}const at=alTofArea(a);
+function alValSync(a){const x=a?.al;if(!x)return;if(!x._ar2812){x._ar2812=1;/* 2.8.12 */if(x.arPE){const t='Construção ou ampliação não declarada';x.pes=x.pes||[];if(!x.pes.some(y=>String(y.t||'').trim().toLowerCase()===t.toLowerCase()))x.pes.push({t,d:'Considera-se a construção ou ampliação existente no local, ainda que não declarada na documentação fornecida, nos termos da medição efetuada.'});x.arPE=false}const nt=String(x.arNota||'').trim();if(nt){const c=String(x.arCrit||'').trim();if(!c.includes(nt))x.arCrit=c?c.replace(/[.\s]*$/,'.')+' '+nt:nt;x.arNota=''}}try{arSync(a)}catch(_){}const at=alTofArea(a);
  if(x.valAuto==='')x.valAdot='';
  if(pmOn(a)&&x.valAuto!==''){const t=pmTot(a);if(t!=null){x.valAuto='met';vSet(a,t+(alBft(a)||0))}return}
  if(x.mAdot&&!x.met?.[x.mAdot])x.mAdot='';
