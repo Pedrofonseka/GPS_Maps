@@ -298,3 +298,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.7.4 (2026-12-06): presenças em texto simples, como o modelo do utilizador — «Compareceram:» só com quem compareceu; a parte e, na linha seguinte, «O respetivo Mandatário, …» / «A respetiva Mandatária, …»; sem lista de ausentes; frase final «A vistoria foi realizada com os presentes.»
 - 2.7.5 (2026-12-06): presenças — um só espaço depois do «•», como no modelo.
 - 2.7.6 (2026-12-06): «A vistoria foi realizada com os presentes.» como parágrafo normal (sem recuo), como no modelo.
+- 2.7.7 (2026-12-06): frase final das presenças: «A vistoria foi realizada com o acompanhamento dos presentes.»

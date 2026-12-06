@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.7.6';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.7.7';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2251,7 +2251,7 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
      /* 2.6.4: visita em que não foi possível fazer a vistoria */
      if(v.semVist){const m=String(v.semMot||'').trim().replace(/\.$/,'');body+=E()+T(m?m.charAt(0).toUpperCase()+m.slice(1)+'.':'Nesta visita não foi possível prosseguir.',{jc:'both'});LIM.push(`Na visita de ${dt||'—'}: ${m?m.charAt(0).toLowerCase()+m.slice(1)+'.':'não foi possível prosseguir.'}`);body+=E();return}
      if(G.length){body+=E();const key=L=>L.map(x=>pnorm(x.n)).sort().join('|'),full=key(G);const grp=[];for(const a of vb){const L=presEff(p,a),k=key(L);let g=grp.find(y=>y.k===k);if(!g)grp.push(g={k,L,vb:[]});g.vb.push(alCode(p,a))}
-      const frase=(L,all,vbs,todas)=>{const n=L.length,sj=all?(n===1?'':n===2?'Ambos ':'Todos '):'Apenas '+lst(L.map(ref))+' ';const alvo=todas&&vb.length>1?'a todas as verbas':todas?`à verba ${alCode(p,vb[0])}`:vbs.length>1?`às verbas ${lst(vbs)}`:`à verba ${vbs[0]}`;const t=todas?(all?'A vistoria foi realizada com os presentes.':`${sj}${verbo(n)} a vistoria.`):`${sj}${verbo(n)} a vistoria ${alvo}.`;return t.charAt(0).toUpperCase()+t.slice(1)};
+      const frase=(L,all,vbs,todas)=>{const n=L.length,sj=all?(n===1?'':n===2?'Ambos ':'Todos '):'Apenas '+lst(L.map(ref))+' ';const alvo=todas&&vb.length>1?'a todas as verbas':todas?`à verba ${alCode(p,vb[0])}`:vbs.length>1?`às verbas ${lst(vbs)}`:`à verba ${vbs[0]}`;const t=todas?(all?'A vistoria foi realizada com o acompanhamento dos presentes.':`${sj}${verbo(n)} a vistoria.`):`${sj}${verbo(n)} a vistoria ${alvo}.`;return t.charAt(0).toUpperCase()+t.slice(1)};
       if(grp.length===1&&grp[0].k===full)body+=T(frase(G,true,[],true),{jc:'both'});
       else for(const g of grp)if(g.L.length)body+=P(R(frase(g.L,g.k===full,g.vb,false)),{jc:'both',ind:IND});else body+=P(R(`${g.vb.length>1?'As verbas '+lst(g.vb)+' foram visitadas':'A verba '+g.vb[0]+' foi visitada'} sem a presença de nenhum dos intervenientes.`),{jc:'both',ind:IND})}
      body+=E()})}
