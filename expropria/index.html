@@ -843,7 +843,9 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 
 <script>
 'use strict';
-const VERSION='0.26';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+/* data do relatório só com mês e ano */
+const mesAnoRel=x=>{const t=String(x||'').trim(),M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],U=v=>v.replace(/^./,c=>c.toUpperCase()),d=new Date();let m=t.match(/(\d{4})-(\d{2})-\d{2}/);if(m)return U(`${M[+m[2]-1]} de ${m[1]}`);m=t.match(/\d{1,2}[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return U(`${M[+m[1]-1]} de ${m[2]}`);return U(t||`${M[d.getMonth()]} de ${d.getFullYear()}`)};/* data do relatório só com mês e ano */
+const VERSION='0.27';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 function growFit(t){if(!t||!t.classList?.contains('grow')||!t.offsetParent)return;t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
 function growAll(root){(root||document).querySelectorAll('textarea.grow').forEach(growFit)}
@@ -1175,7 +1177,7 @@ function fillVAP(doc,v,c,p,P,team){
  {const qs=[['Pela Expropriante',v.qExp],['Pelo Expropriado e demais interessados',v.qExpd]].map(([l,a])=>[l,(Array.isArray(a)?a:[]).filter(x=>x&&String(x.q||'').trim())]).filter(([,a])=>a.length);const rec=v.qRec==='Sim'||qs.length?'Sim':'Não';
   val('Quesitos recebidos',rec==='Sim'?'Quesitos recebidos: Sim':'Não foram recebidos quesitos.');const hR=findHeading(doc,'Respostas');
   if(rec==='Não'){if(hR){(sec('Respostas')||[]).forEach(remove);remove(hR)}}else val('Respostas',qs.length?qs.map(([l,a])=>`${l}:\n${a.map((x,i)=>`${x.n||i+1}. ${String(x.q).trim()}\nR: ${String(x.r||'').trim()||'—'}`).join('\n')}`).join('\n'):'A matéria dos quesitos foi respondida ao longo do texto que antecede.')}
- {const pT=findPara(doc,t=>norm(t).startsWith('terminado em'));if(pT)setParaText(pT,`Terminado em: ${v.acData&&isDate(v.acData)?fmtDate(v.acData):new Date().toLocaleDateString('pt-PT')}`);
+ {const pT=findPara(doc,t=>norm(t).startsWith('terminado em'));if(pT)setParaText(pT,`Terminado em: ${mesAnoRel(v.acData&&isDate(v.acData)?fmtDate(v.acData):'')}`);
   const pS=findPara(doc,t=>norm(t).startsWith('o perito, nomeado'));if(pS){const m=team[0]||{};const nx=[];let e=pS.nextSibling;while(e&&nx.length<2){if(e.nodeType===1&&e.localName==='p'&&txt(e).trim())nx.push(e);e=e.nextSibling}
    const tt=cur.titPrint?String(m.titulo||'').trim():'';if(nx[0]&&!/^em anexo/i.test(txt(nx[0]).trim())){setParaText(nx[0],m.nome||'[Nome]');if(tt)addSmallRun(nx[0],`, ${tt}`)}if(nx[1]&&!/^em anexo/i.test(txt(nx[1]).trim()))remove(nx[1])}}
 }
