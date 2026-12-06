@@ -299,3 +299,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.7.5 (2026-12-06): presenças — um só espaço depois do «•», como no modelo.
 - 2.7.6 (2026-12-06): «A vistoria foi realizada com os presentes.» como parágrafo normal (sem recuo), como no modelo.
 - 2.7.7 (2026-12-06): frase final das presenças: «A vistoria foi realizada com o acompanhamento dos presentes.»
+- 2.7.8 (2026-12-06): ordem de vistoria OV_<visita>.<ordem sequencial no processo> (visita 1: OV_1.001–1.003; visita 3: OV_3.004, OV_3.005); questões colocadas com «O que se pretende»: Determinar o valor de (por defeito) / Determinar o valor de renda de / Apurar o valor real de / Estimar o valor de / Outro — combinado com o objeto («determinar o valor de uma moradia»).
