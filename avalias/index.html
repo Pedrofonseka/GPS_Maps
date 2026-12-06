@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.8.3';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.8.4';const VERSION_DATA='2026-12-06';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -3090,7 +3090,9 @@ const CG_DEFAULT={"v":1,"at":1796580225402,"fams":[{"c":"TRR","n":"Terrenos","ex
 const cgGrid=()=>{if(settings.carGridOff)return null;const u=settings.carGrid&&Array.isArray(settings.carGrid.topics)?settings.carGrid:null;return u&&(u.at||0)>=CG_DEFAULT.at?u:CG_DEFAULT};
 const cgFams=()=>(cgGrid()?.fams?.length?cgGrid().fams:CG_FAM0.map(([c,n,ex])=>({c,n,ex})));
 const cgFamOf=a=>{const t=a?.al?.tipo;if(!t)return '';const M={...CG_MAP0,...(settings.carFamMap||{})};return M[t]||''};
-const cgTopics=fc=>(cgGrid()?.topics||[]).filter(t=>t.fields.some(f=>f.fam.includes(fc))||(t.fam||[]).includes(fc)).map(t=>({...t,fields:t.fields.filter(f=>f.fam.includes(fc))}));
+/* 2.8.4: «Revestimentos» fica alojado no tópico «Sistema construtivo» (mesmo tipo de assunto); os ids dos campos mantêm-se */
+const cgMerge=T=>{const i=T.findIndex(t=>/^sistema construtivo/i.test(t.t)),j=T.findIndex(t=>/^revestimentos?$/i.test(t.t));if(i<0||j<0)return T;const R=T[j],S2={...T[i],fam:[...new Set([...(T[i].fam||[]),...(R.fam||[])])],fields:[...T[i].fields,...R.fields.map(f=>({...f,l:/^revestimento/i.test(f.l)?f.l:'Revestimentos — '+f.l}))]};return T.map((t,k)=>k===i?S2:t).filter((t,k)=>k!==j)};
+const cgTopics=fc=>cgMerge(cgGrid()?.topics||[]).filter(t=>t.fields.some(f=>f.fam.includes(fc))||(t.fam||[]).includes(fc)).map(t=>({...t,fields:t.fields.filter(f=>f.fam.includes(fc))}));
 const gridOn=a=>{if(!cgGrid()||a?.al?.cgOff)return false;const fc=cgFamOf(a);return !!fc&&fc!=='TRR'&&cgTopics(fc).length>0};
 const cgX=a=>{const x=a.al;x.cg=x.cg||{};const c=x.cg;c.m=c.m||{};c.s=c.s||{};c.v=c.v||{};c.c=c.c||{};return c};
 const cgMode=(a,t)=>cgX(a).m[t.id]||'DDT';
