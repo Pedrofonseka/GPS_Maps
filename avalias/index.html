@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.6.28';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.7.0';const VERSION_DATA='2026-12-05';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -1017,7 +1017,7 @@ function migrateSettings(s){
 /* 2.6.24: BASES DE DADOS SINCRONIZÁVEIS ENTRE APARELHOS — mandatários, benfeitorias, valores de referência (VRF) e referências TOF.
    Cada registo tem a data da última alteração (settings.basesMeta[base][id]={t,h}); ao gravar, o que mudou leva a data de agora e o que foi
    retirado fica marcado como retirado. Ao importar (ficheiro «Bases_…json» ou backup geral), fica sempre a versão MAIS RECENTE de cada registo. */
-const BASES=[['mand','Mandatários',()=>settings.mandatarios,v=>settings.mandatarios=v,y=>'n:'+pnorm(y.n||'')],['bf','Benfeitorias',()=>settings.bfBase,v=>settings.bfBase=v,y=>'d:'+String(y.d||'').trim().toLowerCase()],['vrf','Valores de referência (VRF)',()=>settings.vrfLib,v=>settings.vrfLib=v,y=>y._id||(y._id='k:'+[y.u,y.v,y.un,y.d,y.c].map(v=>String(v||'').trim().toLowerCase()).join('|'))],['ref','Referências TOF',()=>settings.calcRefs,v=>settings.calcRefs=v,null]];
+const BASES=[['mand','Mandatários',()=>settings.mandatarios,v=>settings.mandatarios=v,y=>'n:'+pnorm(y.n||'')],['bf','Benfeitorias',()=>settings.bfBase,v=>settings.bfBase=v,y=>'d:'+String(y.d||'').trim().toLowerCase()],['vrf','Valores de referência (VRF)',()=>settings.vrfLib,v=>settings.vrfLib=v,y=>y._id||(y._id='k:'+[y.u,y.v,y.un,y.d,y.c].map(v=>String(v||'').trim().toLowerCase()).join('|'))],['ref','Referências TOF',()=>settings.calcRefs,v=>settings.calcRefs=v,null],['grid','Grelha de caracterização',()=>settings.carGrid?{g:settings.carGrid}:null,v=>{settings.carGrid=(v&&v.g)||null},null],['fmap','Famílias dos tipos de ativo',()=>settings.carFamMap||null,v=>{settings.carFamMap=v},null]];
 const bHash=y=>{const o={};for(const k of Object.keys(y||{}).sort())if(k!=='_t'&&k!=='_id')o[k]=y[k];return JSON.stringify(o)};
 const bItems=(L,idf)=>{const M=new Map();if(!L)return M;if(idf){for(const y of L){const id=idf(y);if(id&&id!=='n:'&&id!=='d:')M.set(id,y)}}else for(const [k,y] of Object.entries(L))M.set(k,y);return M};
 function basesStamp(){const now=Date.now(),Mt=settings.basesMeta=settings.basesMeta||{};for(const [b,,get,,idf] of BASES){const m=Mt[b]=Mt[b]||{},I=bItems(get(),idf);for(const [id,y] of I){const h=bHash(y),o=m[id];if(!o)m[id]={t:0,h};else if(o.del||o.h!==h)m[id]={t:now,h}}for(const id of Object.keys(m))if(!I.has(id)&&!m[id].del)m[id]={t:now,del:1}}}
@@ -1030,7 +1030,7 @@ function basesMerge(d){basesStamp();const Mt=settings.basesMeta,R={};for(const [
   set(idf?[...L.values()]:Object.fromEntries(L))}return R}
 const basesResumo=R=>Object.values(R).map(r=>`${r.lbl}: ${r.nv} novo(s), ${r.up} atualizado(s)${r.del?`, ${r.del} retirado(s)`:''}${r.keep?`, ${r.keep} mantido(s) por serem mais recentes neste aparelho`:''}`).join('\n');
 function basesExport(){const o=basesPayload();const b=new Blob([JSON.stringify(o)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Bases_AvaLias_${new Date().toISOString().slice(0,16).replace(/[-:T]/g,'')}.json`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);settings.basesExpAt=Date.now();kvSet('settings',settings)}
-async function basesImport(f){if(!f)return;try{const d=JSON.parse(await f.text());const src=d.kind==='AVALIAS_BASES'?d:d.settings?{...Object.fromEntries(BASES.map(([b,,,,]) =>[b,null])),mand:d.settings.mandatarios,bf:d.settings.bfBase,vrf:d.settings.vrfLib,ref:d.settings.calcRefs,meta:d.settings.basesMeta||{}}:null;if(!src)throw new Error('não é um ficheiro de bases do AvaLias');const R=basesMerge(src);await kvSet('settings',settings);alert('Bases de dados sincronizadas (fica sempre a versão mais recente de cada registo):\n\n'+basesResumo(R));render()}catch(err){alert('Não foi possível importar: '+err.message)}}
+async function basesImport(f){if(!f)return;try{const d=JSON.parse(await f.text());const src=d.kind==='AVALIAS_BASES'?d:d.settings?{...Object.fromEntries(BASES.map(([b,,,,]) =>[b,null])),mand:d.settings.mandatarios,bf:d.settings.bfBase,vrf:d.settings.vrfLib,ref:d.settings.calcRefs,grid:d.settings.carGrid?{g:d.settings.carGrid}:null,fmap:d.settings.carFamMap||null,meta:d.settings.basesMeta||{}}:null;if(!src)throw new Error('não é um ficheiro de bases do AvaLias');const R=basesMerge(src);await kvSet('settings',settings);alert('Bases de dados sincronizadas (fica sempre a versão mais recente de cada registo):\n\n'+basesResumo(R));render()}catch(err){alert('Não foi possível importar: '+err.message)}}
 const basesDefsHTML=()=>{const Mt=settings.basesMeta||{},last=b=>{const t=Math.max(0,...Object.values(Mt[b]||{}).map(o=>o.t||0));return t?new Date(t).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'}):'—'},n=(get)=>{const v=get();return Array.isArray(v)?v.length:v?Object.keys(v).length:0};
  return sec('d_bases','🔄 Sincronizar bases de dados entre aparelhos',`<p class="muted" style="margin-top:0">Mandatários, benfeitorias, valores de referência (VRF) e referências TOF ficam guardados neste aparelho. Para passar para outro: <b>⬇ Exportar</b> aqui, abrir o ficheiro no outro aparelho com <b>⬆ Importar</b>. Não há regressão: cada registo traz a data da última alteração e fica sempre a versão mais recente (o que foi retirado num aparelho também sai no outro). Pode fazer nos dois sentidos.</p><table class="cstx"><tr><th>Base</th><th>Registos</th><th>Última alteração</th></tr>${BASES.map(([b,l,get])=>`<tr><td>${esc(l)}</td><td class="c">${n(get)}</td><td>${last(b)}</td></tr>`).join('')}</table><div class="btns"><button class="green mini" data-act="basesExp">⬇ Exportar bases</button><label class="btn secondary mini">⬆ Importar bases (fica o mais recente)<input type="file" accept=".json,application/json" data-act="basesImp" hidden></label></div><p class="muted" style="font-size:12px">Também serve um Backup geral (BK1_…) de outro aparelho. ${settings.basesExpAt?'Última exportação: '+new Date(settings.basesExpAt).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})+'.':''}</p>`,{def:false})};
 let saveT=null,dirty=false,lastErrShown=0;
@@ -1438,7 +1438,7 @@ function vDefs(){
     <div class="tks">${tickBox('',f.on,'Atender por defeito',`data-sf="${i}" data-k="on"`)}${tickBox('',f.print,'Imprimir por defeito',`data-sf="${i}" data-k="print"`)}</div>
     <div class="btns"><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲ Subir</button><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="1" ${i<settings.fields.length-1?'':'disabled'}>▼ Descer</button><span class="grow"></span><button class="del" data-act="delField" data-i="${i}">Eliminar campo</button></div>`,{cnt:pill(TY[f.type]||f.type),def:false});
   return `<h2>Definições</h2>
-  ${blk('Relatório','Dados do perito, modelos e mapa da capa')}${relDefsHTML()}${mandDefsHTML()}${basesDefsHTML()}${pdmLinksDefsHTML()}${perDefsHTML()}${diagDefsHTML()}${modDefsHTML()}${gmapsDefsHTML()}
+  ${blk('Relatório','Dados do perito, modelos e mapa da capa')}${relDefsHTML()}${mandDefsHTML()}${basesDefsHTML()}${cgDefsHTML()}${pdmLinksDefsHTML()}${perDefsHTML()}${diagDefsHTML()}${modDefsHTML()}${gmapsDefsHTML()}
   ${''/* 1.68: «Bases de dados», «Campos da pronúncia» e «Relatório (Word) — fichas» vêm do periText (anomalias) e não se usam no AvaLias — escondidos */}
   ${false?`${CATS.map((c,k)=>catSec(c,k+1)).join('')}${settings.fields.map(fieldSec).join('')}`:''}
   ${blk('Fotografias')}
@@ -2318,7 +2318,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
      {const L=AL_CAR.ter,i0=L.findIndex(f=>f[0]==='g'&&/características físicas/.test(f[1]));if(i0>=0)for(const f of L.slice(i0+1)){if(f[0]==='g')break;kr+=rf(f)}}
      kr+=krow('Áreas adotadas',arLinhas(a).join('\n'))}
     else kr+=krow('Tipo de ativo',x.tipo?`${alTipoNome(a)} (${alGrp(a)} – ${AL_GRUPOS[alGrp(a)]})`:'');
-    if(fam&&!TER){if(x.modo==='suc')for(const [k,l] of AL_SUC[fam])kr+=krow(l,x.suc[k]);
+    if(gridOn(a)){for(const [l,v] of cgLinhas(a))kr+=krow(l,v)}else if(fam&&!TER){if(x.modo==='suc')for(const [k,l] of AL_SUC[fam])kr+=krow(l,x.suc[k]);
      else{let gr='',sk=false,pdmG=false;const PK=new Set(pdmCar().map(f=>f[0]));for(const f of AL_CAR[fam]){if(carHide(a,f))continue;if(fam==='ter'&&!pdmOn(x,fam)&&(f[0]==='g'?/^Consulta IGT/.test(f[1]):PK.has(f[0])))continue;if(f[0]==='g'){gr=f[1];sk=(x.gm||{})[gr]==='suc';if(sk){const t=String((x.sucG||{})[gr]||'').trim();if(t){if(gr==='Análise funcional')kfun+=krow(gr,t);else if(RL&&/^Contexto/.test(gr))krCtx+=krow(gr,t);else kr+=krow(gr,t)}}continue}if(sk)continue;const v=x.car[f[0]];let tx=Array.isArray(v)?carC(x,f[0],v):(f[2]==='c'?carC(x,f[0],v):v);if(f[0]==='autJust')continue;if(f[0]==='autF'&&String(x.car.autJust||'').trim())tx=[tx,String(x.car.autJust).trim()].filter(Boolean).join('\n');if(gr==='Análise funcional'){kfun+=krow(f[1],tx);continue}if(RL&&/^Contexto/.test(gr)){krCtx+=krow(f[1],tx);continue}kr+=krow(f[1],tx)}}
      if(fam==='imo'&&pdmOn(x,fam))for(const f of pdmCar()){if(f[0]==='g')continue;const v=x.car[f[0]];kr+=krow(f[1],Array.isArray(v)?carC(x,f[0],v):(f[2]==='c'?alOpt(v):v))}}
     if(fam==='ter'&&!TER){const A=aptAreas(a),c2=x.car||{};if(A.tac!=null&&A.tof!=null&&(A.tac>0||A.tof>0)){{const CA=aptCa(c2),ig=pdmOn(x,fam)&&c2.pdmApl?` (${igtSig(x)})`:'';kr+=krow('Aptidão do terreno',[A.tac>0&&A.tof>0?`Em função da aptidão${ig}, o terreno é ${aptPct(A.tac,A.at)} apto para construção (TAC – ${CULT.fmt(A.tac,2)} m²) e ${aptPct(A.tof,A.at)} para outros fins (TOF – ${CULT.fmt(A.tof,2)} m²).`:A.tac>0?`Em função da aptidão${ig}, o terreno é apto para construção (TAC – ${CULT.fmt(A.tac,2)} m²).`:`Em função da aptidão${ig}, o terreno não é apto para construção: solo para outros fins (TOF – ${CULT.fmt(A.tof,2)} m²).`,A.tac>0&&CA.length?'Preenchendo, na área indicada, os requisitos:\n'+CA.map(([t,v])=>`– ${t}: ${CULT.fmt(v,2)} m²`).join('\n'):'',A.tac>0&&String(c2.aptTacDesc||'').trim()?'Área TAC: '+c2.aptTacDesc:'',A.tof>0&&String(c2.aptTofDesc||'').trim()?'Área TOF: '+c2.aptTofDesc:'',String(c2.aptJust||'').trim()].filter(Boolean).join('\n'))}
@@ -2485,7 +2485,7 @@ function alFichaRows(p,a){alA(a);alValSync(a);const x=a.al,fam=alFam(a),g=a.vis?
  add('Código',alCode(p,a));add('Designação',x.designacao);add('Documentos de identificação',alIdTxt(x).replace(/\n/g,' · '));for(const [l,v] of alPredioRows(x))add(l,v.replace(/\n/g,' · '));add('Descrição sumária',a.descricao);
  add('Concelho',x.concelho);add('Freguesia',x.freguesia);add('Endereço',x.morada);if(g){L.push(['Latitude',+g.lat.toFixed(6)]);L.push(['Longitude',+g.lon.toFixed(6)])}
  add('Data da visita',a.vis?.data);add('Hora da visita',a.vis?.hora);add('Presenças',a.vis?.presencas);add('Grupo',x.tipo?`${alGrp(a)} – ${AL_GRUPOS[alGrp(a)]}`:'');add('Tipo de ativo',alTipoNome(a));
- if(fam){if(x.modo==='suc')for(const [k,l] of AL_SUC[fam])add(l,x.suc[k]);else{let sk=false;const PK=new Set(pdmCar().map(f=>f[0]));for(const f of AL_CAR[fam]){if(carHide(a,f))continue;if(fam==='ter'&&!pdmOn(x,fam)&&(f[0]==='g'?/^Consulta IGT/.test(f[1]):PK.has(f[0])))continue;if(f[0]==='g'){sk=(x.gm||{})[f[1]]==='suc';if(sk)add(f[1],(x.sucG||{})[f[1]]);continue}if(sk)continue;const v=x.car[f[0]];add(f[1],f[2]==='c'?carC(x,f[0],v):v)}}
+ if(gridOn(a)){for(const [l,v] of cgLinhas(a))add(l,v.replace(/\n/g,' · '))}else if(fam){if(x.modo==='suc')for(const [k,l] of AL_SUC[fam])add(l,x.suc[k]);else{let sk=false;const PK=new Set(pdmCar().map(f=>f[0]));for(const f of AL_CAR[fam]){if(carHide(a,f))continue;if(fam==='ter'&&!pdmOn(x,fam)&&(f[0]==='g'?/^Consulta IGT/.test(f[1]):PK.has(f[0])))continue;if(f[0]==='g'){sk=(x.gm||{})[f[1]]==='suc';if(sk)add(f[1],(x.sucG||{})[f[1]]);continue}if(sk)continue;const v=x.car[f[0]];add(f[1],f[2]==='c'?carC(x,f[0],v):v)}}
   if(fam==='imo'&&pdmOn(x,fam))for(const f of pdmCar()){if(f[0]==='g')continue;const v=x.car[f[0]];add(f[1],f[2]==='c'?alOpt(v):v)}}
  add('Atratividade',x.atr);add('Utilidade atual',[alDestTxt(a),x.util].filter(v=>String(v||'').trim()).join(' — '));add('Utilidade potencial',x.destPot?[`${alDestPotTxt(a)}, ${alUtilBase(a)}`,x.utilPot].filter(v=>String(v||'').trim()).join(' — '):'');add('Composição',compTxt(a).replace(/\n/g,'; '));add('Ordem de visita',ovCodV(a));add('Abordagem / Critério de avaliação',alCritTxt(a));add('Abordagem / Critério — notas',x.critTxt);add('Métodos aplicados',alMetOn(x).map(alMetLbl).join(', '));for(const m of alMetOn(x)){const v=alMetVal(a,m);if(v!=null)L.push([`Valor — ${AL_MET_SIG[m]} (€)`,v])}add('Método adotado',x.mAdot?alMetLbl(x.mAdot):'');{const B=bftRun(a);B.L.forEach(r=>L.push([`BFT — ${r.d||'—'} (€)`,r.par]));if(B.L.length)L.push(['Encargos/benfeitorias — total (€)',B.tot])}{const R=rndRun(a);if(R)L.push(['Rendimento — valor calculado (€)',R.total])}add('Análise de mercado',x.merc);add('Escolha do método',x.metTxt);
  if(x.calc&&alCultOk(a)){add('Cálculo pelo rendimento — método',CULT.CALC_MET[x.calc.m]||x.calc.m);add('Cálculo pelo rendimento — V_Un (€/m²)',x.vun);add('Cálculo pelo rendimento — fundamentação',x.fund)}
@@ -2721,10 +2721,10 @@ const AL_LISTS={"aglomerado": ["7 - Cap. Distrito", "6 - Cidade", "5 - Vila", "4
    5 Estado (características — Detalhado/Sucinto — e fotos) · 6 Utilidade · 7 Métodos · 8 Valor.
    ===================================================================== */
 const ABC=L=>{const top=L.filter(x=>/^NA[PN] - |^NFN - /.test(x)),end=L.filter(x=>/^Outr[oa]$/.test(x));return [...top,...L.filter(x=>!top.includes(x)&&!end.includes(x)).sort((a,b)=>a.localeCompare(b,'pt')),...end]}; // ordem alfabética, NAP/NAN/NFN no início e «Outro» no fim
-const AL_TIPOS=[['AES','Área de estacionamento','imo'],['CAS','Casa','imo'],['CAP','Construção de apoio','imo'],['ANX','Construção tipo Anexo','imo'],['EDI','Edifício em PV','imo'],['EDM','Edifício múltiplo','imo'],['EQP','Máquina / Equipamento','mob'],['FRA','Fração em PH','imo'],['MOB','Mobiliário','mob'],['MQU','Moradia com quintal','imo'],['MBA','Moradia em banda','imo'],['MOR','Moradia isolada','imo'],['MUR','Muro','imo'],['PAV','Pavilhão','imo'],['PIS','Piscina','imo'],['SEP','Sepultura','sep'],['TRN','Terreno','ter'],['VEI','Veículo','vei'],['OUT','Outro','out']];
+const AL_TIPOS=[['AES','Área de estacionamento','imo'],['CAS','Casa','imo'],['CAP','Construção de apoio','imo'],['ANX','Construção tipo Anexo','imo'],['EDI','Edifício em PV','imo'],['EDM','Edifício múltiplo','imo'],['EQP','Máquina / Equipamento','mob'],['FRA','Fração em PH','imo'],['LOJ','Loja / escritório (fração)','imo'],['IND','Edifício industrial','imo'],['ARM','Armazém / arrumos','imo'],['MOB','Mobiliário','mob'],['MQU','Moradia com quintal','imo'],['MBA','Moradia em banda','imo'],['MOR','Moradia isolada','imo'],['MUR','Muro','imo'],['PAV','Pavilhão','imo'],['PIS','Piscina','imo'],['SEP','Sepultura','sep'],['TRN','Terreno','ter'],['VEI','Veículo','vei'],['OUT','Outro','out']];
 /* grupos de ativo (como no AVA_Input) — para estatística e para agrupar valores; o grupo sai do tipo */
 const AL_GRUPOS={EDC:'Edifícios e construções',TAC:'Terreno apto para construção',TOF:'Terreno para outras finalidades',MOB:'Mobiliário',MEQ:'Máquinas/Equipamentos',VEI:'Veículos',SEP:'Sepulturas e jazigos',OTS:'Outras situações',NID:'Não identificado'};
-const AL_TIPO_GRP={TRN:'TOF',AES:'EDC',CAS:'EDC',EDM:'EDC',CAP:'EDC',ANX:'EDC',EDI:'EDC',FRA:'EDC',MBA:'EDC',MQU:'EDC',MOR:'EDC',MUR:'EDC',PAV:'EDC',PIS:'EDC',TCI:'TAC',TCM:'TAC',TUR:'TAC',TER:'TOF',EQP:'MEQ',MOB:'MOB',VEI:'VEI',SEP:'SEP',OUT:'OTS'};
+const AL_TIPO_GRP={TRN:'TOF',AES:'EDC',CAS:'EDC',EDM:'EDC',CAP:'EDC',ANX:'EDC',EDI:'EDC',FRA:'EDC',LOJ:'EDC',IND:'EDC',ARM:'EDC',MBA:'EDC',MQU:'EDC',MOR:'EDC',MUR:'EDC',PAV:'EDC',PIS:'EDC',TCI:'TAC',TCM:'TAC',TUR:'TAC',TER:'TOF',EQP:'MEQ',MOB:'MOB',VEI:'VEI',SEP:'SEP',OUT:'OTS'};
 /* 1.78: grupo automático — construções EDC; terreno TAC se tiver capacidade edificativa (mesmo parcial: área TAC, composição ou utilidade potencial de edificação), senão TOF */
 /* 1.79: terreno — no local o perito aprecia (? TOF / ? TAC); no gabinete os IGT confirmam. As características físicas só aparecem se for (ou parecer) TOF ou tiver parte TOF */
 const TER_TOFONLY=['morf','trab','restr','agua','energia','Terreno — características físicas (TOF)'];
@@ -3032,6 +3032,90 @@ const AL_BAD=[
  'Na prática, é um benefício de adjudicação direta – «BAD».'];
 const alOpt=x=>{const t=String(x||'');if(t==='x-NID')return 'NID - Não identificado';if(t==='x-NAP')return 'NAP - Não aplicável';const k=t.indexOf(' — ');return k>=0?t.slice(k+3):t};
 const alFam=a=>(AL_TIPOS.find(t=>t[0]===a?.al?.tipo)||[])[2]||'';
+/* 2.7.0: GRELHA DE CARACTERIZAÇÃO POR FAMÍLIAS — importada de Excel (Folha1: famílias; Folha2: tópicos × famílias), atualizável.
+   Cada tópico, em cada verba: Detalhado (campos) / Sucinto (texto) / Não analisado / Não aplicável. Aplica-se às famílias com tópicos na grelha (não aos terrenos, que mantêm a análise IGT/TOF). */
+const CG_FAM0=[['TRR','Terrenos',''],['EDH','Edifício Habitacional','Casas, moradias'],['FHB','Fração Habitacional','Apartamento'],['FCS','Fração para comércio/serviços','Loja, escritório'],['CAP','Construções de apoio','Palheira, alpendre, telheiro'],['EIN','Edifício Industrial','Aviário, fábrica'],['AMZ','Armazém','Armazém, arrumos'],['GAR','Garagens e estacionamentos',''],['VEI','Veículos',''],['MEQ','Máquinas/Equipamentos',''],['MOB','Mobiliário',''],['SEP','Sepulturas',''],['OTS','Outras situações','']];
+const CG_MAP0={TRN:'TRR',CAS:'EDH',MOR:'EDH',MBA:'EDH',MQU:'EDH',EDI:'EDH',EDM:'EDH',FRA:'FHB',LOJ:'FCS',CAP:'CAP',ANX:'CAP',MUR:'CAP',PIS:'CAP',IND:'EIN',PAV:'EIN',ARM:'AMZ',AES:'GAR',VEI:'VEI',EQP:'MEQ',MOB:'MOB',SEP:'SEP',OUT:'OTS'};
+const CG_MODOS=[['DDT','Detalhado'],['DSU','Sucinto'],['NAN','Não analisado'],['NAP','Não aplicável']];
+const cgGrid=()=>settings.carGrid&&Array.isArray(settings.carGrid.topics)?settings.carGrid:null;
+const cgFams=()=>(cgGrid()?.fams?.length?cgGrid().fams:CG_FAM0.map(([c,n,ex])=>({c,n,ex})));
+const cgFamOf=a=>{const t=a?.al?.tipo;if(!t)return '';const M={...CG_MAP0,...(settings.carFamMap||{})};return M[t]||''};
+const cgTopics=fc=>(cgGrid()?.topics||[]).filter(t=>t.fields.some(f=>f.fam.includes(fc))||(t.fam||[]).includes(fc)).map(t=>({...t,fields:t.fields.filter(f=>f.fam.includes(fc))}));
+const gridOn=a=>{if(!cgGrid()||a?.al?.cgOff)return false;const fc=cgFamOf(a);return !!fc&&fc!=='TRR'&&cgTopics(fc).length>0};
+const cgX=a=>{const x=a.al;x.cg=x.cg||{};const c=x.cg;c.m=c.m||{};c.s=c.s||{};c.v=c.v||{};c.c=c.c||{};return c};
+const cgMode=(a,t)=>cgX(a).m[t.id]||'DDT';
+/* --- leitura do Excel --- */
+function cgSplitOpts(s){const raw=String(s??'');const com=/\[\s*poder\s+coment/i.test(raw);const L=raw.replace(/\[[^\]]*\]/g,'').split(/[;,]/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean);return {o:[...new Set(L)],com}}
+function cgParse(sheets){const nrm=t=>trN(String(t??'')).replace(/\s+/g,' ').trim();
+ const famSh=sheets.find(s=>s.rows.some(r=>(r||[]).some(c=>/^fml$/i.test(String(c??'').trim()))));const fams=[];
+ if(famSh){let ci=-1;for(const r of famSh.rows){const row=r||[];if(ci<0){ci=row.findIndex(c=>/^fml$/i.test(String(c??'').trim()));continue}const c=String(row[ci]??'').trim().toUpperCase();if(/^[A-Z]{2,4}$/.test(c))fams.push({c,n:String(row[ci+1]??'').trim(),ex:String(row[ci+2]??'').trim()})}}
+ const sh=sheets.find(s=>s.rows.some(r=>(r||[]).some(c=>/^id_?t[oó]pico$/i.test(String(c??'').trim()))));if(!sh)throw new Error('não encontrei a folha dos tópicos (coluna «ID_Tópico»)');
+ const hi=sh.rows.findIndex(r=>(r||[]).some(c=>/^id_?t[oó]pico$/i.test(String(c??'').trim()))),H=(sh.rows[hi]||[]).map(nrm),col=re=>H.findIndex(h=>re.test(h));
+ const cID=col(/^id_?topico$/),cDs=col(/^descricao$/),cSb=col(/^sub-?topico$/),cTp=col(/^tipo/),cVr=col(/^variave/),cOb=col(/^obs/);
+ const FC=(fams.length?fams.map(f=>f.c):CG_FAM0.map(f=>f[0]));const fcol=FC.map(c=>[c,H.findIndex(h=>h===c.toLowerCase())]).filter(([,i])=>i>=0);
+ const topics=[];let T=null,grp='',last=null,n=0;const S=(r,i)=>i>=0?String(r[i]??'').trim():'';const famsOf=r=>fcol.filter(([,i])=>/^s(im)?$/i.test(String(r[i]??'').trim())).map(([c])=>c);
+ for(const r0 of sh.rows.slice(hi+1)){const r=r0||[];const id=S(r,cID),ds=S(r,cDs),sb=S(r,cSb),tp=S(r,cTp),vr=S(r,cVr),ob=S(r,cOb),fm=famsOf(r);
+  if(id){T={id:'T'+(++n),cod:id,t:ds||id,fam:fm,fields:[]};topics.push(T);grp='';last=null;continue}
+  if(!T||(!ds&&!sb&&!tp&&!vr&&!ob))continue;
+  if(/^descri[cç][aã]o sucinta$/i.test(sb))continue;
+  // item numerado (ex.: núcleos funcionais 1, 2, 3…)
+  if(!sb&&!ds&&/^\d+$/.test(vr)&&last&&last.k==='lst'){if(ob)last.h.push(ob);continue}
+  let label=ds&&sb?`${ds} — ${sb}`:(ds||sb),k='txt',opts={o:[],com:false},hint='';
+  const tpIsType=/^\[/.test(tp);
+  if(!tpIsType&&tp){opts=cgSplitOpts(tp);k=opts.o.length>1?'uni':'txt'}
+  else if(/[uú]nica/i.test(tp)){k='uni';opts=cgSplitOpts(vr)}
+  else if(/m[uú]ltipla|cumulativa/i.test(tp)){if(/^\d+$/.test(vr)){k='lst';hint=ob}else{k='mul';opts=cgSplitOpts(vr)}}
+  else if(/opcional/i.test(tp)){const [a1,b1]=String(vr).split(/\s+ou\s+/i);const o1=cgSplitOpts(a1),o2=cgSplitOpts(b1||'');if(o2.o.length){const fid='f'+n+'_'+T.fields.length;T.fields.push({id:fid,l:label+' — apreciação',k:'uni',o:o1.o,com:false,fam:fm,h:[]});label=label+' — quais';k='mul';opts=o2}else{k='mul';opts=o1}hint=ob}
+  else if(!sb&&!ds){ // linha sem sub-tópico: «Morfologia | N Pisos acima», ou campo de escolha sem nome
+   if(vr&&!/^\d+$/.test(vr)&&!tp){grp=vr;label=`${grp} — ${ob}`}else if(!vr&&ob){label=grp?`${grp} — ${ob}`:ob}else if(tp){label=T.t;k=/[uú]nica/i.test(tp)?'uni':'mul';opts=cgSplitOpts(vr)}else continue}
+  else if(vr&&!tp){hint=[vr.replace(/^\(?descrever\)?$/i,'').replace(/\)$/,''),ob].filter(Boolean).join(' ');}
+  if(!label&&opts.o.length)label=opts.o.some(o=>/conclu/i.test(o))?'Estado da construção':T.t;
+  if(/idade prov/i.test(label)){const fm2=fm.length?fm:T.fam;T.fields.push({id:'f'+n+'_'+T.fields.length,l:'Idade provável — fundamento',k:'uni',o:['Alvará de utilização','Caderneta predial','Com base no que se constata','Outro'],com:true,fam:fm2,h:[],ph:''});const E=[];for(let y=0;y<100;y+=5)E.push(`${y}-${y+5} anos`);E.push('Superior a 100 anos');last={id:'f'+n+'_'+T.fields.length,l:'Idade provável',k:'uni',o:E,com:false,fam:fm2,h:[],ph:''};T.fields.push(last);continue}
+  if(!label)continue;if(k==='txt'&&/^n\.?º?\s|^n\s|n[uú]mero|quantidade de|pisos/i.test(label.replace(/^.*— /,'')))k='num';
+  if(/classe energ/i.test(label)&&k==='uni')opts.o=['NID - Não identificada','A+','A','B','B-','C','D','E','F'];
+  if(k!=='lst'&&!hint&&ob)hint=ob;
+  last={id:'f'+n+'_'+T.fields.length,l:label,k,o:opts.o,com:opts.com||opts.o.some(o=>/outr[oa]\s*\(?descrever/i.test(o)),fam:fm.length?fm:T.fam,h:k==='lst'?[hint].filter(Boolean):[],ph:k==='lst'?'':hint};
+  last.o=last.o.map(o=>o.replace(/\s*\(\s*descrever\s*\)?/i,'').trim()).filter(Boolean);
+  T.fields.push(last)}
+ for(const t of topics)t.fields=t.fields.filter(f=>f.fam.length);
+ return {v:1,at:Date.now(),fams:fams.length?fams:CG_FAM0.map(([c,n,ex])=>({c,n,ex})),topics:topics.filter(t=>t.fields.length)}}
+async function cgImport(f){if(!f)return;try{const sh=await readXlsx(new Uint8Array(await f.arrayBuffer()));const g=cgParse(sh);const nf=g.topics.reduce((s,t)=>s+t.fields.length,0);
+  if(!confirm(`Grelha lida: ${g.fams.length} famílias, ${g.topics.length} tópicos, ${nf} campos.\n\n${g.topics.map(t=>`• ${t.t} (${t.fields.length})`).join('\n')}\n\nSubstituir a grelha atual por esta?`))return;
+  settings.carGrid=g;await saveSettings();S.open.d_grid=true;render();toast('Grelha de caracterização atualizada.')}catch(err){alert('Não foi possível ler a grelha: '+err.message)}}
+function cgExport(){const g=cgGrid();if(!g)return;const F=g.fams;const s1={name:'Folha1',cols:[8,8,32,32],rows:[['','FML','Família','Exemplos'],...F.map(f=>['',f.c,f.n,f.ex||''])]};
+ const TP={uni:'[Escolha única]',mul:'[Escolha Múltipla]',lst:'[Escolha Cumulativa]',txt:'',num:''};
+ const rows=[['','ID_Tópico','Descrição','Árvore de decisão','Sub-tópico','Tipo Escolha','Variáveis','Obs de seleção',...F.map(f=>f.c)]];
+ for(const t of g.topics){rows.push(['',t.cod||t.id,t.t,'NAP- Não aplicável; NAN-Não analisado; DDT - Descrição Detalhada; DSU - Descrição Sucinta','Descrição sucinta','','','',...F.map(f=>(t.fam||[]).includes(f.c)?'sim':'')]);
+  for(const f of t.fields)rows.push(['','','','',f.l,TP[f.k]||'',(f.o||[]).join(';')+(f.com?';[Poder comentar]':''),f.k==='lst'?(f.h||[]).join(' | '):(f.ph||''),...F.map(x=>f.fam.includes(x.c)?'sim':'')])}
+ const s2={name:'Folha2',cols:[4,10,30,20,34,18,50,30,...F.map(()=>6)],rows};const bytes=alXlsxBook([s1,s2]);
+ const b=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Grelha_caracterizacao_${new Date().toISOString().slice(0,10)}.xlsx`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+/* --- Definições --- */
+function cgDefsHTML(){const g=cgGrid(),F=cgFams(),M={...CG_MAP0,...(settings.carFamMap||{})};const vf=S.cgVer||'EDH';
+ const tab=g?`<div class="cstx"><table><tr><th>Tópico</th>${F.map(f=>`<th title="${esc(f.n)}">${esc(f.c)}</th>`).join('')}</tr>${g.topics.map(t=>`<tr><td>${esc(t.t)}</td>${F.map(f=>{const n=t.fields.filter(x=>x.fam.includes(f.c)).length;return `<td class="c">${n||''}</td>`}).join('')}</tr>`).join('')}</table></div>`:'<p class="muted">Ainda não há grelha: importe o Excel (Folha1 com as famílias FML; Folha2 com os tópicos, sub-tópicos, tipo de escolha, variáveis e uma coluna «sim» por família).</p>';
+ const famSel=`<div class="tks sm" style="margin:6px 0">${F.map(f=>alTk(vf===f.c,`${esc(f.c)} · ${esc(f.n)}`,`data-act="cgVer" data-v="${esc(f.c)}"`)).join('')}</div>`;
+ const ver=g?cgTopics(vf).map(t=>`<div class="algrp">${esc(t.t)}</div>${t.fields.map(f=>`<div style="font-size:12.5px;margin:1px 0 1px 8px">• ${esc(f.l)} <span class="muted">— ${({uni:'escolha única',mul:'escolha múltipla',lst:'lista a descrever',txt:'texto',num:'número'})[f.k]}${f.o.length?': '+esc(f.o.join(' · ')):''}${f.com?' · com comentário':''}</span></div>`).join('')}`).join('')||'<p class="muted">Sem tópicos para esta família.</p>':'';
+ const map=`<div class="cstx"><table><tr><th>Tipo de ativo</th><th>Família</th></tr>${AL_TIPOS.map(([k,n])=>`<tr><td>${esc(k)} · ${esc(n)}</td><td><select data-act="cgMap" data-k="${k}">${['',...F.map(f=>f.c)].map(c=>`<option value="${c}"${(M[k]||'')===c?' selected':''}>${c?c+' · '+esc((F.find(f=>f.c===c)||{}).n||''):'— sem família —'}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
+ return sec('d_grid','🧩 Grelha de caracterização por famílias',`<p class="muted" style="margin-top:0">Os tópicos de caracterização de cada verba vêm desta grelha, conforme a família do tipo de ativo. Atualiza-se editando o Excel e importando de novo. Em cada verba e em cada tópico escolhe-se: Detalhado (campos) · Sucinto (texto) · Não analisado · Não aplicável. Os terrenos mantêm, por agora, a análise própria (IGT / TOF).</p><div class="btns"><label class="btn green mini">📊 Importar grelha (Excel)<input type="file" accept=".xlsx" data-act="cgImp" hidden></label>${g?`<button class="secondary mini" data-act="cgExp">⬇ Exportar grelha (Excel)</button><button class="del mini" data-act="cgDel">Retirar grelha</button>`:''}</div>${g?`<p class="muted" style="font-size:12px">Grelha de ${new Date(g.at).toLocaleString('pt-PT',{dateStyle:'short',timeStyle:'short'})} — ${g.topics.length} tópicos.</p>`:''}${tab}<label style="margin-top:10px">Ver os campos em vigor por família</label>${famSel}${ver}<label style="margin-top:10px">Família de cada tipo de ativo</label>${map}`,{cnt:pill(g?g.topics.length+' tópicos':'sem grelha',g?'ok':''),def:false})}
+/* --- formulário da verba --- */
+function gridHTML(p,a){const fc=cgFamOf(a),F=cgFams().find(f=>f.c===fc)||{c:fc,n:''},T=cgTopics(fc),c=cgX(a);
+ const top=`<div class="muted" style="font-size:12px;margin:0 0 6px">Grelha da família <b>${esc(fc)} · ${esc(F.n)}</b> (Definições › Grelha de caracterização). <button class="secondary mini" data-alact="cgAll" data-v="DDT">Todos detalhados</button><button class="secondary mini" data-alact="cgAll" data-v="DSU">Todos sucintos</button> <button class="secondary mini" data-alact="cgOff" title="Usar o modelo de caracterização anterior nesta verba">Modelo anterior</button></div>`;
+ return top+T.map(t=>{const m=cgMode(a,t);const seg=`<span class="seg" style="float:right;font-weight:400">${CG_MODOS.map(([v,l])=>`<button class="${m===v?'on':''}" data-alact="cgM" data-t="${t.id}" data-v="${v}" style="padding:2px 7px;font-size:11.5px">${l}</button>`).join('')}</span>`;
+  let b='';if(m==='DSU')b=`<textarea data-cg="s.${t.id}" rows="3" placeholder="Descrição sucinta — ${esc(t.fields.map(f=>f.l).slice(0,8).join(', '))}…">${esc(c.s[t.id]||'')}</textarea>`;
+  else if(m==='DDT')b=t.fields.map(f=>{const v=c.v[f.id];let h=`<label>${esc(f.l)}</label>`;
+   if(f.k==='uni')h+=`<div class="tks sm">${f.o.map(o=>alTk(v===o,esc(o),`data-alact="cgV" data-f="${f.id}" data-v="${esc(o)}"`)).join('')}</div>`;
+   else if(f.k==='mul')h+=`<div class="tks sm">${f.o.map(o=>alTk(Array.isArray(v)&&v.includes(o),esc(o),`data-alact="cgV" data-f="${f.id}" data-m="1" data-v="${esc(o)}"`)).join('')}</div>`;
+   else if(f.k==='lst')h+=`<textarea data-cg="v.${f.id}" rows="3" placeholder="${esc((f.h||[]).map((x,i)=>`${i+1} – ${x.replace(/^\(descrever\)\s*-?\s*/i,'')}`).join('\n'))}">${esc(v||'')}</textarea>`;
+   else h+=`<input data-cg="v.${f.id}" ${f.k==='num'?'inputmode="decimal"':''} value="${esc(v||'')}" placeholder="${esc(f.ph||'')}">`;
+   if(f.com)h+=`<input data-cg="c.${f.id}" value="${esc(c.c[f.id]||'')}" placeholder="Comentário / outro (descrever)" style="margin-top:3px;font-size:13px">`;return h}).join('');
+  else b=`<p class="muted" style="margin:2px 0 6px;font-size:12.5px">${m==='NAN'?'No relatório: «Não analisado.»':'Não aparece no relatório.'}</p>`;
+  return `<div class="algrp">${esc(t.t)}${seg}</div>${b}`}).join('')}
+document.addEventListener('input',e=>{const el=e.target;if(!el?.dataset?.cg)return;const a=curA();if(!a)return;const [k,id]=el.dataset.cg.split('.');const c=cgX(a);c[k][id]=el.value;const p=cur();if(p)saveProcSoon()},true);
+const cgCount=a=>{const c=cgX(a);return Object.values(c.v).filter(v=>Array.isArray(v)?v.length:String(v??'').trim()).length+Object.values(c.s).filter(v=>String(v||'').trim()).length};
+/* --- relatório --- */
+function cgLinhas(a){const fc=cgFamOf(a),c=cgX(a),O=[];for(const t of cgTopics(fc)){const m=cgMode(a,t);if(m==='NAP')continue;if(m==='NAN'){O.push([t.t,'Não analisado.']);continue}
+  if(m==='DSU'){const s=String(c.s[t.id]||'').trim();if(s)O.push([t.t,s]);continue}
+  const L=[];for(const f of t.fields){let v=c.v[f.id];v=Array.isArray(v)?v.join(', '):String(v??'').trim();const cm=String(c.c[f.id]||'').trim();if(!v&&!cm)continue;L.push(`${f.l}: ${[v,cm].filter(Boolean).join(' — ')}`)}if(L.length)O.push([t.t,L.join('\n')])}return O}
+
 const alTipoNome=a=>(AL_TIPOS.find(t=>t[0]===a?.al?.tipo)||[])[1]||'';
 const alDestTxt=a=>{const x=a?.al||{};if(!Array.isArray(x.uAt)){const d=x.destino||'';return d==='Outro'?(String(x.destinoOutro||'').trim()||'Outro'):d}return x.uAt.map(d=>d==='Outro'?(String(x.uAtOutro||'').trim()||'Outro'):d).join(', ')};
 const alEur=v=>{const n=alNum(v);return n==null?'':n.toLocaleString('pt-PT',{minimumFractionDigits:0,maximumFractionDigits:0})+' €'};
@@ -3291,7 +3375,8 @@ const th=(f,i,res)=>{const dp=dupPrev(p,f);return `<div class="ph ${res?'res':''
   const nCar=x.modo==='suc'?Object.values(x.suc).filter(v=>String(v||'').trim()).length:Object.values(x.car).filter(v=>Array.isArray(v)?v.length:String(v??'').trim()).length;
   HS.vf=SM('vf','6 · 📷 Fotografias',bf,{cnt:pill(`${RF.length}/${max}${RS.length?' +'+RS.length:''}`,RF.length?'ok':'warn')});
   {const dh=visDH(p,a),oc=+a.ov>0?ovCodV(a,p):'';if(oc||dh)body=`<div class="muted" style="font-size:12px;margin:0 0 6px">Vistoria${oc?' '+esc(oc):''}${dh?' · '+esc(dh):''}</div>`+body}
-  HS.v5=SM('v5','7 · Caracterização',body,{cnt:pill(String(nCar),nCar?'ok':'warn')})}
+  const gOn=fam&&gridOn(a);if(gOn){body=gridHTML(p,a);const dh=visDH(p,a),oc=+a.ov>0?ovCodV(a,p):'';if(oc||dh)body=`<div class="muted" style="font-size:12px;margin:0 0 6px">Vistoria${oc?' '+esc(oc):''}${dh?' · '+esc(dh):''}</div>`+body}else if(fam&&cgGrid()&&x.cgOff&&cgFamOf(a)&&cgFamOf(a)!=='TRR')body=`<div class="btns"><button class="secondary mini" data-alact="cgOn">🧩 Usar a grelha de caracterização (família ${esc(cgFamOf(a))})</button></div>`+body;
+  const nC=gOn?cgCount(a):nCar;HS.v5=SM('v5','7 · Caracterização',body,{cnt:pill(String(nC),nC?'ok':'warn')})}
  /* 6 utilidade */
   {alCritSync(a);const at=alDestTxt(a),igtOk=fam==='ter'||fam==='imo';const ATR=`<label>Atratividade</label><div class="tks sm">${(AL_LISTS.atratividade||[]).map(o=>alTk(x.atr===o,esc(o),`data-alact="set" data-k="atr" data-v="${esc(o)}"`)).join('')}</div>`;
     const u1=uAtHTML(a,0)+(fam==='ter'?terConf(a):'');/* 2.5.20: a utilidade atual que se constata marca-se aqui (8.1) e já não na caracterização */
@@ -3452,6 +3537,11 @@ document.addEventListener('click',async e=>{const el=e.target.closest('[data-ala
   case 'upB':{alA(a);const v=el.dataset.v;a.al.pdmOn='0';a.al.upB=v;if(v==='na'&&!a.al.uPotEq){a.al.uPotEq=true;a.al.uPot=[];uSync(a)}alCritSync(a);return keep()}
   case 'uEq':{alA(a);a.al.uPotEq=!a.al.uPotEq;if(a.al.uPotEq)a.al.uPot=[];uSync(a);alCritSync(a);return keep()}
   case 'gmode':{const x=a.al;x.gm=x.gm||{};x.gm[el.dataset.g]=el.dataset.v;return keep()}
+  case 'cgM':{cgX(a).m[el.dataset.t]=el.dataset.v;return keep()}
+  case 'cgAll':{const c=cgX(a);for(const t of cgTopics(cgFamOf(a)))c.m[t.id]=el.dataset.v;return keep()}
+  case 'cgV':{const c=cgX(a),f=el.dataset.f,v=el.dataset.v;if(el.dataset.m){const L=Array.isArray(c.v[f])?c.v[f]:[];c.v[f]=L.includes(v)?L.filter(y=>y!==v):[...L,v]}else c.v[f]=c.v[f]===v?'':v;return keep()}
+  case 'cgOff':{a.al.cgOff=1;return keep()}
+  case 'cgOn':{delete a.al.cgOff;return keep()}
   case 'gmall':{const x=a.al,fam=alFam(a);x.gm=x.gm||{};for(const f of AL_CAR[fam]||[])if(f[0]==='g')x.gm[f[1]]=el.dataset.v;x.modo='det';return keep()}
   case 'cstSug':{const k=a.al.cst,have=new Set((k.bf||[]).map(r=>String(r.d||'').trim().toLowerCase()));k.bf=k.bf||[];for(const [d,u] of BF_SUG.slice(0,10))if(!have.has(d.toLowerCase()))k.bf.push({d,u,q:'',p:'',o:'',sug:1});return keep()}
   case 'rConsTipo':{a.al.rCons=RENDA_CONS_TIPO;return keep()}
@@ -4621,6 +4711,9 @@ case 'pxAdd':{const r=ensureRel(p);(r.partesX=r.partesX||[]).push('');await save
 case 'pxDel':{const r=ensureRel(p);(r.partesX||[]).splice(+el.dataset.i,1);await saveProc();S.scrollTop=window.scrollY;break}
 case 'mandLibEd':{const bi=+el.dataset.bi;S.mandEdit=S.mandEdit===bi?null:bi;S.scrollTop=window.scrollY;break}
 case 'mandLibEdOk':{S.mandEdit=null;saveSettings();S.scrollTop=window.scrollY;break}
+case 'cgVer':{S.cgVer=el.dataset.v;S.scrollTop=window.scrollY;break}
+case 'cgExp':{cgExport();break}
+case 'cgDel':{if(confirm('Retirar a grelha de caracterização? As verbas voltam ao modelo anterior (os dados já preenchidos na grelha ficam guardados).')){settings.carGrid=null;await saveSettings()}S.scrollTop=window.scrollY;break}
 case 'basesExp':{basesExport();toast('Ficheiro das bases de dados exportado.');break}
 case 'mandLibTg':{S.mandLibOpen=!S.mandLibOpen;S.scrollTop=window.scrollY;break}
 case 'mandLibUse':{const r=ensureRel(p),y=mandLib().find(z=>z.n===el.dataset.n);if(y){r.mand=r.mand||[];if(r.mand.some(m=>pnorm(m.n)===pnorm(y.n))){toast('Esse mandatário já está neste processo.');break}const m={n:y.n,q:el.dataset.pt?`Mandatário da parte ${el.dataset.pt}`:''};for(const k of ['tel','tmv','email'])if(y[k])m[k]=y[k];if(y.t!==undefined){m.t=y.t;m.tMan=1}r.mand.push(m);await saveProc();toast(`${y.n} juntado ao processo${m.q?' — '+m.q:''}.`)}S.scrollTop=window.scrollY;break}
@@ -4840,6 +4933,8 @@ document.addEventListener('change',async e=>{
   if(act==='rGmZoom'){settings.gmapsZoom=+el.value;await saveSettings();return}
   if(act==='rQual'){ensureRel(p).peritos[+el.dataset.i].qual=el.value;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='vbImp'){const f=el.files[0];el.value='';if(!f)return;try{const it=await vbiRead(el.dataset.k,f);if(!it.length)return toast('Não encontrei verbas no ficheiro.',1);vbiModal(p,it,f.name)}catch(err){toast('Não foi possível ler: '+err.message,1)}return}
+  if(act==='cgImp'){const f=el.files[0];el.value='';await cgImport(f);return}
+  if(act==='cgMap'){settings.carFamMap=settings.carFamMap||{};settings.carFamMap[el.dataset.k]=el.value;await saveSettings();S.scrollTop=window.scrollY;render();return}
   if(act==='basesImp'){const f=el.files[0];el.value='';await basesImport(f);return}
   if(act==='mandImp'){const f=el.files[0];el.value='';if(!f)return;try{const sh=await readXlsx(new Uint8Array(await f.arrayBuffer()));const L=mandFromRows(sh[0]?.rows||[]);if(!L.length)return toast('Não encontrei mandatários na 1.ª folha.',1);const R=mandImport(L);toast(`Base de mandatários: ${R.nv} novo(s), ${R.up} completado(s) — total ${mandLib().length}.`)}catch(err){toast('Não foi possível ler: '+err.message,1)}S.scrollTop=window.scrollY;render();return}
   if(act==='rImpQ'){const f=el.files[0];el.value='';if(!f)return;try{const n=await importQuesitos(p,el.dataset.k,f);await saveProc();toast(n?n+' quesito(s) importado(s) — confirme o texto.':'Não encontrei quesitos no ficheiro.',!n)}catch(err){toast('Não foi possível ler: '+err.message,1)}S.scrollTop=window.scrollY;render();return}
