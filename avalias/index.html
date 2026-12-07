@@ -756,7 +756,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.1.3';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.1.4';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.0 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3508,7 +3508,7 @@ function alFeita(a){const x=a.al||{};return !!(x.tipo&&(a.fotos?.length||alNum(x
 /* 2.5.16: ordem dos blocos da verba — Identificação · Tipo de ativo · Áreas e quantidades · Localização · Vistoria · Fotos · Caracterização · Utilidade atual e potencial · Avaliação · Valor */
 const AL_SECS=[['v1','1 · Identificação'],['v4','2 · Tipo de ativo'],['va','3 · Áreas e quantidades — documentos'],['v2','4 · Localização'],['v3','5 · Vistoria (data e hora)'],['vf','6 · 📷 Fotografias'],['v5','7 · Caracterização'],['v6','8 · Utilidade atual e potencial'],['v7','9 · Avaliação — critério e método'],['v8','10 · Valor']];
 /* Módulos de trabalho: a mesma verba vista por partes (campo / gabinete) — os dados são os mesmos; o módulo fica fixo ao passar de verba em verba */
-const AL_MODS=[['tudo','Tudo',null],['desc','Descrição, áreas e QTD',['v1','v4','va']],['loc','Localização',['v2']],['vis','Vistoria',['v3']],['fotos','📷 Fotos',['vf']],['car','Caracterização',['v5','v6']],['aval','🧮 Avaliação',['v7','v8']]];
+const AL_MODS=[['tudo','Tudo',null],['desc','Descrição, áreas e QTD',['v1','v4','va']],['loc','Localização',['v2']],['vis','Vistoria',['v3']],['car','Caracterização',['v5','v6']],['aval','🧮 Avaliação',['v7','v8']],['fotos','📷 Fotos',['vf']]];/* 3.1.4: régua — … Vistoria · Caracterização · Avaliação · Fotos */
 const alMod=()=>AL_MODS.find(m=>m[0]===(settings.mod==='dados'?'desc':settings.mod))||AL_MODS[0];
 const AL_MOD_CURTO={tudo:'Tudo',vis:'Vistoria',loc:'Local',desc:'Áreas',car:'Caract.',fotos:'📷 Fotos',aval:'🧮 Aval.'};
 const alModBar=()=>`<div class="seg modbar">${AL_MODS.map(([k,l])=>`<button class="${alMod()[0]===k?'on':''}" data-almod="${k}" title="${esc(l)}">${esc(innerWidth<700?AL_MOD_CURTO[k]||l:l)}</button>`).join('')}</div>`;
