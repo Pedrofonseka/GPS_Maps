@@ -756,7 +756,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.1.2';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.1.3';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.0 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5315,10 +5315,14 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 })();
 
 
-/* @comum:teclado v1.2 — iPhone/iPad: não redesenhar o ecrã enquanto se escreve. Quando se passa de uma caixa de texto para outra, a mudança da primeira dispara «change»; se a app redesenhar nesse momento, o teclado fecha e reabre e o ecrã salta. O redesenho fica pendente e faz-se quando o foco sai das caixas. v1.1: mantém à vista a caixa onde se escreve quando o teclado abre (só no fim do deslocamento do iPhone) e regista no diagnóstico os casos em que a caixa fica tapada; se a app usa o motor morph (window.KBD_MORPH), redesenha logo, sem destruir a caixa com o foco; se o morph não puder (estrutura mudou à volta da caixa), marca window.KBD_PEND e redesenha à saída. Regra: docs/regras/README.md (Teclado no iPhone). */
+/* @comum:teclado v1.3 — iPhone/iPad: não redesenhar o ecrã enquanto se escreve. Quando se passa de uma caixa de texto para outra, a mudança da primeira dispara «change»; se a app redesenhar nesse momento, o teclado fecha e reabre e o ecrã salta. O redesenho fica pendente e faz-se quando o foco sai das caixas. v1.1: mantém à vista a caixa onde se escreve quando o teclado abre (só no fim do deslocamento do iPhone) e regista no diagnóstico os casos em que a caixa fica tapada; se a app usa o motor morph (window.KBD_MORPH), redesenha logo, sem destruir a caixa com o foco; se o morph não puder (estrutura mudou à volta da caixa), marca window.KBD_PEND e redesenha à saída. Regra: docs/regras/README.md (Teclado no iPhone). */
 (function(){const txtEl=e=>!!e&&(e.tagName==='TEXTAREA'||(e.tagName==='INPUT'&&!/^(checkbox|radio|file|button|submit|range|color)$/i.test(e.type)));
  let chgT=0,pend=false;window.addEventListener('change',e=>{if(txtEl(e.target))chgT=Date.now()},true);
- const R0=render;render=function(...a){if(!window.KBD_MORPH&&Date.now()-chgT<2500&&txtEl(document.activeElement)){pend=true;return}pend=false;return R0.apply(this,a)};
+ /* v1.3 — a caixa onde se escreve (ou a que se acabou de tocar) não muda de sítio no ecrã quando a app redesenha: se o que está acima dela cresceu ou encolheu (avisos, totais, linhas), a página compensa a diferença. Era isto que fazia o ecrã deslizar no iPhone ao abrir o teclado. */
+ let TAP=null;document.addEventListener('pointerdown',e=>{const el=e.target&&e.target.closest?e.target.closest('input,textarea'):null;TAP=txtEl(el)?{el,t:Date.now()}:null},true);
+ const anc=()=>{const ae=document.activeElement;const el=txtEl(ae)?ae:(TAP&&Date.now()-TAP.t<1500&&TAP.el.isConnected?TAP.el:null);if(!el)return null;const b=el.dataset&&el.dataset.bind;return {el,b,y:el.getBoundingClientRect().top}};
+ const fix=A=>{if(!A)return;let el=A.el;if(!el.isConnected&&A.b){try{el=document.querySelector(`[data-bind="${CSS.escape(A.b)}"]`)}catch(_){el=null}}if(!el||!el.isConnected)return;const d=el.getBoundingClientRect().top-A.y;if(Math.abs(d)>2)window.scrollBy(0,d)};
+ const R0=render;render=function(...a){if(!window.KBD_MORPH&&Date.now()-chgT<2500&&txtEl(document.activeElement)){pend=true;return}pend=false;const A=anc();const r=R0.apply(this,a);fix(A);if(A)setTimeout(()=>fix(A),0);return r};
  /* v1.2 — o iPhone é quem mantém à vista a caixa onde se escreve; a app não mexe na página quando o teclado abre nem quando o ecrã visível muda de tamanho (essas correções lutavam com as do iPhone e faziam o ecrã tremer).
     Única exceção: uma caixa de texto grande que cresce enquanto se escreve e cuja última linha fica tapada — desloca só o necessário, uma vez.
     Diagnóstico: se a caixa acabar tapada ou a página saltar muito, fica uma linha «teclado» no registo de diagnóstico (Definições). */

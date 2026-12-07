@@ -333,3 +333,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.1.0 (07/12/2026): base de preços comum ao AvaLias, ExPropria e periText (motor comum/precos.js) — botões «⬇ Ler a base de preços» / «⬆ Guardar a base de preços» com o ficheiro «Base_de_precos.json» no iCloud Drive; os valores que já existiam passam para a base comum.
 - 3.1.1 (07/12/2026): quadro de áreas com a 1.ª coluna mais estreita (iPhone); «BFF» passa a «BFT»; «Edificação espontânea» passa a «Edificação esporádica» (com migração dos dados).
 - 3.1.2 (07/12/2026): «Condições da vistoria» num só grupo de ticks (Normal · Parcial · Condicionada · Apenas pelo exterior · Não realizada · Anulada).
+- 3.1.3 (07/12/2026): iPhone — ao escrever, a caixa já não foge do ecrã quando a app atualiza o que está acima (motor comum teclado v1.3, também no ExPropria 0.29 e no periText 1.45).
