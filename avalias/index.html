@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.9.8';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.9.9';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -1905,6 +1905,7 @@ function relCoer(p){const r=ensureRel(p),part=isPart(r),V=alAtivas(p),AP=alP(p),
   const on=alMetOn(x);if(on.length&&!(x.mAdot&&x.met[x.mAdot]))add(AE,'aviso',`${cd}: há métodos aplicados, mas nenhum adotado.`,go('v7'));
   if(x.mAdot&&x.met[x.mAdot]&&(x.valAuto===''||x.valAuto==null)){const mv=alMetVal(a,x.mAdot),vv=alNum(x.valor);if(mv!=null&&vv!=null&&Math.abs(vv-(mv+(alBft(a)||0)))>Math.max(1,0.01*mv))add(AE,'aviso',`${cd}: valor estimado escrito à mão (${alEur(vv)}) difere do método adotado (${alEur(Math.round(mv+(alBft(a)||0)))}).`,go('v8'))}
   if(veOn(a)&&(!String(x.veComp||'').trim()||!String(x.veFund||'').trim()))add(AE,'aviso',`${cd}: valor especial sem comprador especial ou sem fundamento da sinergia (EVS 2).`,go('v8'));
+  {const sv=(()=>{try{return bfSemValor(a)}catch(e){return []}})();if(sv.length)add(AE,'aviso',`${cd}: ${sv.length} benfeitoria(s) assinalada(s) sem valor calculado — preencha ou desmarque (9 · Avaliação › Benfeitorias).`,go('v7'))}
   {const x9=a.al||{},on9=alMetOn(x9);if(!pmOn(a)&&on9.length>1&&x9.mAcum!=='1'&&!(x9.mAdot&&x9.met?.[x9.mAdot]))add(AE,'erro',`${cd}: há ${on9.length} métodos de avaliação — falta decidir qual prevalece (9 · Avaliação › «Adotar»).`,go('v7'))}
   if(['imo','ter'].includes(alFam(a))&&arKs(a).some(([k])=>arVal(a,k)!=null)&&!arValida(a))add(AE,'aviso',`${cd}: falta o critério de aceitação das áreas (3 · Áreas e quantidades).`,go('va'));
   for(const w of areaAvisos(a))add(AE,'erro',`${cd}: ${w.t}.`,go('v7'));const rs=alResSug(a);if(rs&&!(x.met?.['Residual']&&x.va?.on))add(AE,'aviso',`${cd}: ${rs} — sugere-se o método residual (RES).`,go('v7'));
@@ -4529,16 +4530,16 @@ function cstSheet(a){const k=a.al.cst,R=cstRun(a);if(!R)return null;const alNum=
   if(!U.length)rows.push([{v:'—',s:0},'','','','','','','',{v:0,s:7}]);
   U.forEach((r,i)=>{const rr=r0+i;rows.push(K?[r.d,r.u||'',N2(n(r.q)),N2(n(r.p)),C3(alNum(r.kv)??1),C3(alNum(r.kd)??1),r.o||' ','',{f:`ROUND(C${rr}*D${rr}*E${rr}*F${rr},1)`,v:r.par,s:3}]:[r.d,r.u||'',N2(n(r.q)),N2(n(r.p)),r.o||' ','','','',{f:`ROUND(C${rr}*D${rr},1)`,v:r.par,s:3}])});
   return {r0,r1:r0+Math.max(U.length,1)-1,lbl}};
- const c=blk('C — Benfeitorias',R.bf,0,1);ref.C=rows.length+1;rows.push([T('Benfeitorias [C]'),'','','','','','','',{f:`ROUND(SUM(I${c.r0}:I${c.r1}),0)`,v:R.C,s:10}]);rows.push([]);
+ const BFv=(R.bf||[]).filter(r=>r.par>0);if(BFv.length){const c=blk('C — Benfeitorias',BFv,0,1);ref.C=rows.length+1;rows.push([T('Benfeitorias [C]'),'','','','','','','',{f:`ROUND(SUM(I${c.r0}:I${c.r1}),0)`,v:R.C,s:10}]);rows.push([])}
  const d=blk('D — Custos a deduzir / retoma / adaptação / transformação',R.dd);let dEnd=d.r1;
  ref.D=rows.length+1;rows.push([T('Custos a deduzir / retoma / adaptação / transformação [D]'),'','','','','','','',{f:`ROUND(SUM(I${d.r0}:I${dEnd}),0)`,v:R.D,s:10}]);rows.push([]);
  const fm=cstFm(a);
  rows.push([H('Resumo'),H(''),H(''),H(''),H(''),H(''),H(''),H(''),H('Valor (€)')]);const s0=rows.length+1;
  if(R.inA)rows.push(['A — Terreno','','','','','','','',{f:`I${ref.A}`,v:R.solo,s:7}]);
  if(R.inB)rows.push(['B — Construção','','','','','','','',{f:`I${ref.B}`,v:R.B,s:7}]);
- rows.push(['C — Benfeitorias','','','','','','','',{f:`I${ref.C}`,v:R.C,s:7}]);
+ if(ref.C)rows.push(['C — Benfeitorias','','','','','','','',{f:`I${ref.C}`,v:R.C,s:7}]);
  rows.push(['D — Custos a deduzir / retoma / adaptação / transformação (−)','','','','','','','',{f:`-I${ref.D}`,v:-R.D,s:7}]);const s1=rows.length;
- rows.push([T(`Valor estimado pelo custo (CST) = ${fm}`),'','','','','','','',{f:`ROUND(SUM(I${s0}:I${s1}),-2)`,v:R.total,s:10}]);
+ rows.push([T(`Valor estimado pelo custo (CST) = ${ref.C?fm:String(fm).replace(/\s*\+\s*C\b/,'')}`),'','','','','','','',{f:`ROUND(SUM(I${s0}:I${s1}),-2)`,v:R.total,s:10}]);
  /* grelha: linhas com conteúdo levam todas as 9 células com limites (estilos 12–23) */
  const totRow=rows.length;
  return {name:'Custo',cols:[21,8,7,8,9,6,8,7,10],rows,tot:totRow}}
@@ -4642,6 +4643,8 @@ function bfBaseLearn(r){const d=String(r.d||'').trim();if(d.length<3)return;cons
 function bfSync(a){const k=a.al.cst=a.al.cst||{};k.bf=k.bf||[];for(const r of k.bf){if(r.sug){r.on=false;r.dec=0;delete r.sug}else if(r.on===undefined){r.on=true;r.dec=1}}const have=new Set(k.bf.map(r=>bfKey(r.d)));for(const b of bfBase())if(!have.has(bfKey(b.d)))k.bf.push({d:b.d,u:b.u||'',q:'',p:b.p||'',kv:'',kd:'',o:'',on:false,dec:0})}
 const bfRows=a=>{const k=a.al.cst||{},N=cstNum;return (k.bf||[]).map(r=>({...r,par:!bfIsOn(r)?0:(N(r.q)??0)*(N(r.p)??0)*(N(r.kv)??1)*(N(r.kd)??1)}))};
 const bfEleitas=a=>bfRows(a).filter(r=>bfIsOn(r)&&r.par>0);
+/* 2.9.9: benfeitorias assinaladas mas sem valor (quantidade ou preço em falta) */
+const bfSemValor=a=>bfRows(a).filter(r=>bfIsOn(r)&&!(r.par>0));
 function bfNoCst(a){const x=a.al,CST='Custo (reposição depreciado)';if(!x.cst?.on)return false;if(pmOn(a))return JSON.stringify(x.pm||{}).includes(`"${CST}":true`);if(x.mAcum==='1'&&alMetOn(x).length>1)return !!x.met?.[CST];return x.mAdot===CST}
 function bftLeg(a){const L=(a.al.bftL||[]).map(r=>{const n=v=>cstNum(v),vun=(n(r.vref)??0)*(n(r.k1)??1)*(n(r.k2)??1),par=Math.round((n(r.qtd)??1)*vun/100)*100;return {...r,vun,par}});return {L,tot:L.reduce((s1,r)=>s1+r.par,0)}}
 function bftRun(a){if(a.al.bff===false)return {L:[],tot:0};const G=bftLeg(a),E=bfNoCst(a)?[]:bfEleitas(a).map(r=>{const N=cstNum,vun=(N(r.p)??0)*(N(r.kv)??1)*(N(r.kd)??1);return {d:r.d,vref:r.p,k1:r.kv||'1',k2:r.kd||'1',qtd:r.q,u:r.u,vun,par:Math.round(r.par/100)*100,bf:1}});const L=[...E,...G.L];return {L,tot:L.reduce((s1,r)=>s1+r.par,0)}}
@@ -4658,7 +4661,8 @@ function bfBox(a){const x=a.al;bfSync(a);const k=x.cst;const L=bfRows(a),E=L.fil
   <tr class="tot"><td></td><td>Benfeitorias consideradas</td><td colspan="5"></td><td class="c">${F(Math.round(C),0)}</td><td colspan="2"></td></tr></table></div><div class="btns"><button class="secondary mini" data-alact="cstLAdd" data-l="bf">+ Benfeitoria nova (fica na base)</button></div><datalist id="dlBf">${B.map(y=>`<option value="${esc(y.d)}">`).join('')}</datalist><p class="muted" style="margin:2px 0">📇 ${B.length} benfeitoria(s) na base de dados, comum a todos os processos. Pôr a quantidade liga a linha; ☐ desliga-a (vale 0, mas guarda a quantidade e o preço). Preços que faltavam na base ficam lá gravados.</p>`;
  const res=E.length?(inC?`<p class="muted" style="margin:4px 0">Já entram no cálculo pelo custo (C = ${F(C)} €) — não se somam outra vez.</p>`:`<div class="cmres" style="margin:4px 0">→ Somam ao valor do ativo (BFT): <b>+ ${F(Math.round(C/100)*100)} €</b> — ${E.map(r=>esc(r.d||'—')).join(', ')}</div>`):'<p class="muted" style="margin:4px 0">Nenhuma benfeitoria quantificada — nada é somado ao valor (BFT).</p>';
  const leg=G.L.length?`<div class="algrp" style="margin-top:8px">Encargos / benfeitorias registados antes (somam ao valor)</div>${bftHTML(a)}`:'';
- return `<details data-bftbox="1"${op?' open':''} style="margin-top:8px"><summary class="algrp bftSum">Benfeitorias <span class="muted" style="font-weight:400">— ${E.length?`${E.length} considerada(s) · ${F(C)} €${inC?' (no CST)':''}`:'nenhuma considerada'}</span><span class="bftTg"></span></summary><p class="muted" style="margin:2px 0 4px">Complemento ao valor dos métodos: eleja aqui o que é benfeitoria e quantifique-o. O que tiver valor soma ao valor do ativo; no cálculo pelo custo entra como C.</p>${tb}${leg}</details>${res}`}
+ const SV=L.filter(r=>bfIsOn(r)&&!(r.par>0)),wSV=SV.length?`<div class="cmres" style="margin:6px 0;background:#fdecea;border-color:#c62828;color:#b71c1c;font-weight:700">⚠ ${SV.length} linha${SV.length>1?'s':''} de benfeitorias assinalada${SV.length>1?'s':''} sem valor calculado (${esc(SV.map(r=>r.d||'—').join('; '))}): preencha a quantidade e o preço, ou desmarque. Não entram no relatório.</div>`:'';
+ return `<details data-bftbox="1"${op||SV.length?' open':''} style="margin-top:8px"><summary class="algrp bftSum">Benfeitorias <span class="muted" style="font-weight:400">— ${E.length?`${E.length} considerada(s) · ${F(C)} €${inC?' (no CST)':''}`:'nenhuma considerada'}</span>${SV.length?' <span style="color:#c62828;font-weight:700">⚠</span>':''}<span class="bftTg"></span></summary>${wSV}<p class="muted" style="margin:2px 0 4px">Complemento ao valor dos métodos: eleja aqui o que é benfeitoria e quantifique-o. O que tiver valor soma ao valor do ativo; no cálculo pelo custo entra como C.</p>${tb}${leg}</details>${res}`}
 
 /* 2.5.20: bloco de encargos / benfeitorias recolhível — fica como o utilizador o deixou; fechado por defeito quando vazio */
 function bftBox(a){const n=(a.al.bftL||[]).length,R=n?bftRun(a):null,op=(S.bftOpen||{})[a.id]??!!n;return `<details data-bftbox="1"${op?' open':''} style="margin-top:8px"><summary class="algrp bftSum">Encargos / benfeitorias (BFT) <span class="muted" style="font-weight:400">— ${n?`${n} linha(s) · total ${esc(CULT.fmt(R.tot))} €`:'nenhuma'}</span><span class="bftTg"></span></summary>${bftHTML(a)}</details>`}
