@@ -54,6 +54,7 @@ Regras próprias de uma só app ficam na pasta da app (ex.: AvaLias — [../aval
 | **Vistas do local** junto à localização GPS: Google Earth histórico, Street View com datas, satélite, ortofotos DGT 1995-2021 (copia as coordenadas) — AvaLias 1.57, periText 1.32.1, ExPropria 0.19.1 | `comum/vistas.js` | 1.0 |
 | **Biblioteca de bases de valor** (EVS 1/2: definição + nota; sai no fecho do resumo, N2, e na resposta «Valor estimado») | [bases_valor.md](bases_valor.md) · `comum/bases.js` | 1.1 |
 | **Biblioteca de siglas** (sigla · significado · grupo; lista de siglas do relatório e aviso de siglas desconhecidas) | [siglas.md](siglas.md) · `comum/siglas.js` | 1.0 |
+| **Base de preços partilhada** (valores de referência: grupo · descrição · unidade · valor · data · fonte; ficheiro «Base_de_precos.json» no iCloud Drive; método de mercado = VRef × coeficientes × quantidade) — AvaLias, ExPropria, periText | [precos.md](precos.md) · `comum/precos.js` | 1.0 |
 | **Motores comuns** (`comum/*.js`, copiados para dentro das apps entre `@comum:<nome>` e `@fim:<nome>`; nunca editar nas apps) | `tools/sync_comum.py` | 1.0 |
 
 ### Imagens no Word — controlo de conteúdo
