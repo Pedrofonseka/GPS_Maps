@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.9.2';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.9.3';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2473,7 +2473,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     for(const pe of r.peritos)body+=P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))}
   else{/* carimbo de assinatura: espaço para assinar, traço, nome a negrito e as credenciais em itálico, uma por linha */
    /* 2.6.13: carimbo — «Elaborado por:» (itálico pequeno), nome grande com a qualificação em itálico na mesma linha, credenciais em itálico, uma por linha */
-   const qn=String(settings.peritoQual||'').trim();body+=P('',{sp:[240,0]})+P(R('Elaborado por:',{i:true,sz:10}),{keep:1,sp:[0,120]})+(()=>{/* 2.9.2: «Pedro Fonseca,» a negrito (Times New Roman 13); «Eng.º / Perito avaliador CMVM» em itálico (Calibri 10) */const nm=String(settings.peritoNome||'').trim()||'Perito avaliador',k=nm.indexOf(','),n1=k>0?nm.slice(0,k+1):nm,n2=k>0?nm.slice(k+1).trim():'',rest=[n2,qn].filter(Boolean).join(' / ');return P(R(n1,{b:true,sz:13,font:'Times New Roman'})+(rest?R(' '+rest,{i:true,sz:10}):''),{keep:1,sp:[0,60]})})();for(const c of credList())if(c.t&&credOn(r,c.k))body+=P(R(c.t,{i:true,sz:10}),{keep:1,sp:[0,20]})}
+   const qn=String(settings.peritoQual||'').trim();body+=P('',{sp:[240,0]})+P(R('Elaborado por:',{i:true,sz:10}),{keep:1,sp:[0,120]})+(()=>{/* 2.9.2: «Pedro Fonseca,» a negrito (Times New Roman 11); «Eng.º / Perito avaliador CMVM» em itálico (Calibri 9); credenciais em itálico (Calibri 10) */const nm=String(settings.peritoNome||'').trim()||'Perito avaliador',k=nm.indexOf(','),n1=k>0?nm.slice(0,k+1):nm,n2=k>0?nm.slice(k+1).trim():'',rest=[n2,qn].filter(Boolean).join(' / ');return P(R(n1,{b:true,sz:11,font:'Times New Roman'})+(rest?R(' '+rest,{i:true,sz:9,font:'Calibri'}):''),{keep:1,sp:[0,60]})})();for(const c of credList())if(c.t&&credOn(r,c.k))body+=P(R(c.t,{i:true,sz:10,font:'Calibri'}),{keep:1,sp:[0,20]})}
   // 11, 12
   const ax=ANEX_R.filter(d=>r.anexos[d]).map(d=>CHK(true,sgDoc(p,d))).join('')+String(r.anexosOutros||'').split('\n').filter(x=>x.trim()).map(x=>CHK(true,x.trim())).join('')+anexFim(r).map((a,i)=>CHK(true,anexLbl(a,i)+(anexKind(a)?'':' (ficheiro entregue em separado)'))).join('');
   if(ax&&r.incAnexos!==false&&r.aeMod==='ant')body+=H1('Em anexo')+ax;
