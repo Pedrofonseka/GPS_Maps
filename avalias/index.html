@@ -756,7 +756,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.9.10';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.9.11';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2431,10 +2431,10 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
       +T('C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.',{jc:'both'})+E();
      if(atvOn(a)&&v!=null){const vc=atvCons(a);
       body+=P(R('C3 – «BAD» – Benefício económico de adjudicação',{b:true}),{keep:1,sp:[120,60]})
-       +T('Na expetativa da melhor utilidade processual subsequente, tendo em atenção:',{jc:'both',keep:1})
+       +T('Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:',{jc:'both',keep:1})+T('Tendo em atenção:',{jc:'both',keep:1})
        +P(R('- A finalidade processual que está definida;'),{sp:[20,20]})+P(R('- O contexto de relação especial entre as partes.'),{sp:[20,80]})
        +T('Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.',{jc:'both'})
-       +T('E, nessa perspetiva, o valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento (tempo de exposição em mercado), nos seguintes termos:',{jc:'both',keep:1});
+       +P(R('E nessa perspetiva,'),{keep:1,sp:[60,0]})+T('O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento (tempo de exposição em mercado), nos seguintes termos:',{jc:'both',keep:1});
       body+=!S.noOle?alOlePara(atvSheet(a),oleParts):T(`Valor estimado: ${alEur(v)} · Atratividade / tempo em mercado: ${x.atv} / ${CULT.fmt(atvT(a),0)} · Taxa de atualização: ${CULT.fmt(atvTx(a)*100,1)} %`,{jc:'both'});
       body+=VAL(vc,'Valor atualizado:')
        +T('Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.',{jc:'both'})}

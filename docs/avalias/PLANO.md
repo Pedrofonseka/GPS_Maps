@@ -327,3 +327,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 2.9.8 (07/12/2026): AVA — «Valor de mercado, cuja definição é:» e a definição em parágrafo próprio.
 - 2.9.9 (07/12/2026): benfeitorias assinaladas sem valor calculado — aviso a vermelho no quadro (abre-o sozinho) e na lista de verificação; no quadro do custo só entram as benfeitorias com valor e, sem nenhuma, o bloco C e a linha do resumo não aparecem (total = A + B − D).
 - 2.9.10 (07/12/2026): iPhone — os botões à direita dos títulos (Descrição detalhada/sucinta…, Detalhado/Sucinto) deixam de apertar as escolhas seguintes; as etiquetas ficam sempre lado a lado.
+- 2.9.11 (07/12/2026): C3 – BAD — «Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:» / «Tendo em atenção:» e «E nessa perspetiva,» em linha própria, conforme o relatório-modelo.
