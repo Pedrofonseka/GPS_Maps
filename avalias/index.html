@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='2.9.0';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
+const VERSION='2.9.1';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
 const uEd=t=>{const f=t?(t=>{const d=new Date(typeof t==='number'?t:Date.parse(t));if(isNaN(d))return '';const z=n=>String(n).padStart(2,'0');return `${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()} ${z(d.getHours())}:${z(d.getMinutes())}`})(t):'';return f?`<span class="muted uEd" style="font-size:12px;white-space:nowrap"> · ✎ ${f}</span>`:''};
 const DEF_PARTES=[{n:1,nome:'Autor'},{n:2,nome:'Réu'},{n:3,nome:'Tribunal'},{n:4,nome:'Perito (constatadas no local)'},{n:5,nome:'Solicitante'}];
 const parteSig=(p,n)=>{const nm=String(parteNome(p,n)||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();return /^PERIT/.test(nm)?'P':/^AUTOR/.test(nm)?'A':/^REU/.test(nm)?'R':/^TRIB/.test(nm)?'T':/^SOLIC/.test(nm)?'S':(nm[0]||String(n))};
@@ -2355,7 +2355,8 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
      {let rr='';rr+=k4('Data de visita',[ovCodV(a),dVis].filter(Boolean).join(' - '));
       rr+=k4('Tipo de ativo',x.tipo?`${alTipoNome(a)} (${alGrp(a)} – ${AL_GRUPOS[alGrp(a)]})`:'');
       rr+=k4('Descrição sumária',a.descricao);
-      rr+=k4('Documentação',[alIdTxt(x)||((fam==='imo'||fam==='ter')?arTipos(a).map(t=>`${DOC_SG[t]} – ${DOC_WNM[t]}`).join('\n'):''),...alPredioRows(x).map(([l,v])=>`${l}: ${v}`)].filter(s=>String(s||'').trim()).join('\n'));
+      {/* 2.9.1: nos imóveis e terrenos, a documentação vem do quadro de áreas (registo, artigos e outros documentos com número) — não dos ticks de identificação */const IM=fam==='imo'||fam==='ter',PR=alPredioRows(x).map(([l,v])=>`${l}: ${v}`),OD=IM?(x.fd||[]).filter(d=>!['CDP','CRP','MDE','OTF'].includes(d.t)&&String(d.id||'').trim()).map(d=>`${DOC_WNM[d.t]||DOC_NM[d.t]||d.t}: ${String(d.id).trim()}`):[];
+      rr+=k4('Documentação',(IM?[...PR,...OD]:[alIdTxt(x),...PR]).filter(s=>String(s||'').trim()).join('\n'))}
       const lt=[x.morada,g?`GPS ${g.lat.toFixed(6)}°, ${g.lon.toFixed(6)}°`:''].filter(s=>String(s||'').trim()).join('\n');rr+=k4('Localização',lt||'—');
       if(md&&mm){const W=await mapWideData(mm);if(W){const w=(TWb-160)/567,h=w*W.h/W.w,pp=(c,o='')=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/>${o}<w:spacing w:before="20" w:after="20"/><w:jc w:val="left"/></w:pPr>${c}</w:p>`;
        const im=pp(imgRun(W.data,w,h,'Mapa'),'<w:keepNext/>')+pp(R(`${alCode(p,a)} - Contexto de localização e envolvente`,{i:true,sz:8}));rr+=(KTXT?im:tr(`<w:tc><w:tcPr><w:tcW w:w="${TWb}" w:type="dxa"/><w:gridSpan w:val="2"/><w:vAlign w:val="top"/></w:tcPr>${im}</w:tc>`))}}
@@ -2926,7 +2927,7 @@ const AL_IDLBL={CDP:'CDP – Caderneta predial',CRP:'CRP – Registo predial',BU
 const AL_IDPH=(k,x)=>({CDP:`ex.: art.º 1234 da freguesia de ${x.freguesia||'…'}`,CRP:'ex.: registo 1234/20091010',BUPI:'ex.: n.º do processo / RGG',Outro:'documento e número'})[k]||'n.º';
 const AL_IDOLD={'Artigo matricial':'CDP','Descrição predial (CRP)':'CRP'};
 function alPredioRows(x){const R=[],f=(v,d=0)=>CULT.fmt(v,d);{const rg=[String(x.registo||'').trim(),...(x.fd||[]).filter(d=>d.t==='CRP'&&String(d.id||'').trim()).map(d=>String(d.id).trim())].filter(Boolean);if(rg.length)R.push(['Registo predial',[...new Set(rg)].join('; ')])}
- const A=(x.artigos||[]).filter(r=>String(r.art||'').trim()||alNum(r.at)!=null);if(A.length)R.push(['Artigos matriciais',A.map(r=>[`Art.º ${String(r.art||'').trim()||'—'}${r.freg||r.conc?` (${[r.freg?`freguesia de ${r.freg}`:'',r.conc&&r.conc!==x.concelho?`concelho de ${r.conc}`:''].filter(Boolean).join(', ')})`:''}`,r.desig,...AR_COLS.filter(([k])=>k!=='ao').map(([k,sg])=>[sg,r[k]]).filter(([,v])=>alNum(v)).map(([k,v])=>`${k} ${f(alNum(v),2)} m²`)].filter(Boolean).join(' – ')+(r.confOn&&[r.cN,r.cS,r.cE,r.cO].some(v=>String(v||'').trim())?`\nConfrontações: ${[['Norte',r.cN],['Sul',r.cS],['Nascente',r.cE],['Poente',r.cO]].filter(([,v])=>String(v||'').trim()).map(([k,v])=>`${k} – ${String(v).trim()}`).join('; ')}`:'')).join('\n')]);
+ const A=(x.artigos||[]).filter(r=>String(r.art||'').trim()||alNum(r.at)!=null);if(A.length)R.push(['Artigos matriciais',A.map(r=>[`Art.º ${String(r.art||'').trim()||'—'}${r.freg||r.conc?` (${[r.freg?`freguesia de ${r.freg}`:'',r.conc&&r.conc!==x.concelho?`concelho de ${r.conc}`:''].filter(Boolean).join(', ')})`:''}`,r.desig,...AR_COLS.filter(([k])=>k!=='ao'&&k!=='qtd').map(([k,sg])=>[sg,r[k]]).filter(([,v])=>alNum(v)).map(([k,v])=>`${k} ${f(alNum(v),2)} m²`)].filter(Boolean).join(' – ')+(r.confOn&&[r.cN,r.cS,r.cE,r.cO].some(v=>String(v||'').trim())?`\nConfrontações: ${[['Norte',r.cN],['Sul',r.cS],['Nascente',r.cE],['Poente',r.cO]].filter(([,v])=>String(v||'').trim()).map(([k,v])=>`${k} – ${String(v).trim()}`).join('; ')}`:'')).join('\n')]);
  return R}
 const alIdTxt=x=>Object.entries(x.ids||{}).map(([k,v])=>`${k}${String(v||'').trim()?' – '+String(v).trim():''}`).join('\n');
 /* Conferência de áreas — documental (cadernetas: Σ dos artigos) × considerada (a que entra nos cálculos); fora da tolerância exige justificação, que sai na ficha e no texto dos critérios de validação de áreas e quantidades */
