@@ -345,3 +345,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.2.5 (08/12/2026): aba Vistoria — retirado «Copiar de» (a data e as presenças vêm da visita).
 - 3.2.6 (08/12/2026): aba Vistoria — hora, Data-hora e ordem de visita (OV, n.º, ✕) na mesma linha; explicação da OV no «?».
 - 3.2.7 (08/12/2026): aba Vistoria — OV alinhada à esquerda, debaixo da verba; textos desatualizados corrigidos (OV_1.001…; nota antiga no Processo retirada); o ✓ da secção 5 passa a depender da hora ou da OV.
+- 3.2.8 (08/12/2026): limpeza — ordem de edição só na lista (saiu o ⇄ da ficha); na ordem OV os cartões mostram só a hora (a data está no título da visita); saíram as «Ressalvas às presenças» de B · Visitas; a explicação «Visitada = …» passou para um «?».
