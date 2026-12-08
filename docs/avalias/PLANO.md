@@ -335,3 +335,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.1.2 (07/12/2026): «Condições da vistoria» num só grupo de ticks (Normal · Parcial · Condicionada · Apenas pelo exterior · Não realizada · Anulada).
 - 3.1.3 (07/12/2026): iPhone — ao escrever, a caixa já não foge do ecrã quando a app atualiza o que está acima (motor comum teclado v1.3, também no ExPropria 0.29 e no periText 1.45).
 - 3.1.4 (08/12/2026): régua dos módulos da verba — Tudo · Áreas · Local · Vistoria · Caract. · Aval. · Fotos.
+- 3.1.5 (08/12/2026): régua corrigida — Tudo · Áreas · Local · Vistoria · Caract. · Fotos · Aval.
