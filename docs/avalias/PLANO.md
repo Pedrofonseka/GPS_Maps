@@ -342,3 +342,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.2.2 (08/12/2026): lógica Visita → Vistoria — na verba a data vem da visita (só se regista a hora da vistoria; aviso e «Usar a data da visita» quando difere); seletor da visita só com mais de uma; «Data-hora» usa a visita de hoje ou propõe criar a seguinte; lista de verbas (ordem OV) agrupada por visita; régua com «Ident.» (identificação e tipo) e «Áreas» a abrir nas áreas.
 - 3.2.3 (08/12/2026): aba Vistoria reorganizada — título «5 · Vistoria (1.ª visita · data · hora)» › OV · verba · designação (n.º e explicação no «?») › Data-hora › Presenças › Condições de vistoria (com incidentes) › Notas de vistoria › Copiar de.
 - 3.2.4 (08/12/2026): aba Vistoria — verba · designação numa linha e a OV na linha seguinte.
+- 3.2.5 (08/12/2026): aba Vistoria — retirado «Copiar de» (a data e as presenças vêm da visita).
