@@ -343,3 +343,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.2.3 (08/12/2026): aba Vistoria reorganizada — título «5 · Vistoria (1.ª visita · data · hora)» › OV · verba · designação (n.º e explicação no «?») › Data-hora › Presenças › Condições de vistoria (com incidentes) › Notas de vistoria › Copiar de.
 - 3.2.4 (08/12/2026): aba Vistoria — verba · designação numa linha e a OV na linha seguinte.
 - 3.2.5 (08/12/2026): aba Vistoria — retirado «Copiar de» (a data e as presenças vêm da visita).
+- 3.2.6 (08/12/2026): aba Vistoria — hora, Data-hora e ordem de visita (OV, n.º, ✕) na mesma linha; explicação da OV no «?».
