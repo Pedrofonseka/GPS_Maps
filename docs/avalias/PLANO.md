@@ -344,3 +344,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.2.4 (08/12/2026): aba Vistoria — verba · designação numa linha e a OV na linha seguinte.
 - 3.2.5 (08/12/2026): aba Vistoria — retirado «Copiar de» (a data e as presenças vêm da visita).
 - 3.2.6 (08/12/2026): aba Vistoria — hora, Data-hora e ordem de visita (OV, n.º, ✕) na mesma linha; explicação da OV no «?».
+- 3.2.7 (08/12/2026): aba Vistoria — OV alinhada à esquerda, debaixo da verba; textos desatualizados corrigidos (OV_1.001…; nota antiga no Processo retirada); o ✓ da secção 5 passa a depender da hora ou da OV.
