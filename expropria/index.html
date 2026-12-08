@@ -845,10 +845,12 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 'use strict';
 /* data do relatório só com mês e ano */
 const mesAnoRel=x=>{const t=String(x||'').trim(),M=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],U=v=>v.replace(/^./,c=>c.toUpperCase()),d=new Date();let m=t.match(/(\d{4})-(\d{2})-\d{2}/);if(m)return U(`${M[+m[2]-1]} de ${m[1]}`);m=t.match(/\d{1,2}[\/.-](\d{1,2})[\/.-](\d{4})/);if(m)return U(`${M[+m[1]-1]} de ${m[2]}`);return U(t||`${M[d.getMonth()]} de ${d.getFullYear()}`)};/* data do relatório só com mês e ano */
-const VERSION='0.29';const VERSION_DATA='2026-12-07';/* data da release: atualizar sempre com VERSION */
-/* @comum:precos v1.0 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
+const VERSION='0.30';const VERSION_DATA='2026-12-08';/* data da release: atualizar sempre com VERSION */
+/* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
+ /* v1.1: unidade esperada por grupo — vem preenchida; aceita-se ou corrige-se */
+ const UN={AGR:'€/m²',ARV:'€/un',BFT:'€/un',DIV:'€/un',FLO:'€/m²',IMO:'€/m²',MEQ:'€/un',OBR:'€/m²'};
  const E=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  const nk=t=>String(t??'').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
  const num=t=>{let s=String(t??'').trim().replace(/\s/g,'').replace(/€/g,'');if(!s)return null;if(/,\d+$/.test(s))s=s.replace(/\./g,'').replace(',','.');const v=parseFloat(s);return isFinite(v)?v:null};
@@ -858,7 +860,7 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
  let D=load();
  function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return {rows:Array.isArray(o.rows)?o.rows:[],del:o.del&&typeof o.del==='object'?o.del:{}}}catch(e){return {rows:[],del:{}}}}
  function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
- function norm(y){return {g:G[y.g]?y.g:'DIV',u:String(y.u??''),un:String(y.un??''),v:String(y.v??''),d:String(y.d??''),c:String(y.c??'')}}
+ function norm(y){const g=G[y.g]?y.g:'DIV';return {g,u:String(y.u??''),un:String(y.un??'').trim()?String(y.un):UN[g],v:String(y.v??''),d:String(y.d??''),c:String(y.c??'')}}
  function merge(rows,del){Object.assign(D.del,del||{});const K=new Set(D.rows.map(key));let n=0;for(const y0 of rows||[]){if(!y0)continue;const y=norm(y0),k=key(y);if(D.del[k]||K.has(k))continue;D.rows.push(y);K.add(k);n++}const b=D.rows.length;D.rows=D.rows.filter(y=>!D.del[key(y)]);save();return {novos:n,retirados:b-D.rows.length}}
  function remove(i){const y=D.rows[i];if(!y)return;if(String(y.u||'').trim()||String(y.v||'').trim())D.del[key(y)]=Date.now();D.rows.splice(i,1);save()}
  function add(y){D.rows.push(norm(y));save();return D.rows.length-1}
@@ -888,11 +890,11 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
     else if(k==='del'){const y=D.rows[i];if(y&&(!String(y.u||'').trim()&&!String(y.v||'').trim()||confirm(`Eliminar «${y.u||'—'} — ${y.v} ${y.un}» da base de preços?`)))remove(i)}
     else if(k==='use'){const y=D.rows[i],f=st.pick;close();if(y&&f)f({...y,vn:num(y.v)});return}
     draw()});
-   o.addEventListener('input',e=>{const t=e.target;if(t.dataset.bpq){st.q=t.value;clearTimeout(o._q);o._q=setTimeout(()=>{const p=t.selectionStart;draw();const n=o.querySelector('[data-bpq]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},300);return}const b=t.dataset.bpe;if(!b)return;const [i,k]=b.split('.');if(D.rows[+i]){D.rows[+i][k]=t.value;clearTimeout(o._s);o._s=setTimeout(save,400)}});
+   o.addEventListener('input',e=>{const t=e.target;if(t.dataset.bpq){st.q=t.value;clearTimeout(o._q);o._q=setTimeout(()=>{const p=t.selectionStart;draw();const n=o.querySelector('[data-bpq]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}},300);return}const b=t.dataset.bpe;if(!b)return;const [i,k]=b.split('.');if(D.rows[+i]){const y=D.rows[+i];if(k==='g'&&(!String(y.un||'').trim()||y.un===UN[y.g])){y.un=UN[t.value]||y.un;const n=o.querySelector(`[data-bpe="${i}.un"]`);if(n)n.value=y.un}y[k]=t.value;clearTimeout(o._s);o._s=setTimeout(save,400)}});
    o.addEventListener('change',e=>{if(e.target.dataset.bpe){save();if(/\.(g|u|un|v)$/.test(e.target.dataset.bpe))draw()}});}
   o.innerHTML=html()}
  function close(){const o=document.getElementById('bpOv');if(o)o.remove();st.pick=null;try{BP.onclose&&BP.onclose()}catch(_){}}
- return {G,rows:()=>D.rows,save,merge,remove,add,sim,ord,num,guardar,ler,reload:()=>{D=load()},
+ return {G,UN,rows:()=>D.rows,save,merge,remove,add,sim,ord,num,guardar,ler,reload:()=>{D=load()},
   gerir(g){st={g:g||'',q:'',pick:null};draw()},
   escolher(g,fn){st={g:g||'',q:'',pick:fn};draw()}}})();
 /* @fim:precos */

@@ -1,4 +1,4 @@
-# Base de preços partilhada — v1.1 (2026-12-08)
+# Base de preços partilhada — v1.2 (2026-12-08)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
@@ -16,6 +16,7 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 | MEQ | Máquinas e equipamentos |
 | OBR | Obras |
 
+- **Unidade esperada por grupo** (vem preenchida; aceita-se ou corrige-se; ao mudar o grupo, muda se ainda era a do grupo anterior): AGR €/m² · ARV €/un · BFT €/un · DIV €/un · FLO €/m² · IMO €/m² · MEQ €/un · OBR €/m².
 - Ordenação: grupo e descrição por ordem alfabética; na mesma descrição, do mais recente para o mais antigo.
 - Filtro por grupo (abre já no grupo da app/ativo) e pesquisa por descrição ou fonte.
 - **Valores muito idênticos** (mesmo grupo, descrição e unidade; diferença ≤ 2 %): assinalados com ⚠ e aviso — **não se eliminam automaticamente**.
@@ -38,6 +39,6 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 ## Onde está aplicada
 | App | Versão |
 |---|---|
-| AvaLias | 3.1.0 |
-| ExPropria | 0.28 |
-| periText | 1.44 |
+| AvaLias | 3.4.1 |
+| ExPropria | 0.30 |
+| periText | 1.46 |
