@@ -756,7 +756,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.6.3';const VERSION_DATA='2026-12-08';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.6.4';const VERSION_DATA='2026-12-08';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2364,7 +2364,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     /* mapa de localização da verba (o que se guarda ao indicar as coordenadas) — entra no tópico «Localização», com a legenda na linha a seguir, alinhada à esquerda */
     let md=null,mm=null;if(g&&ensureRel(p).mapVerba!==false){const pv=p.visita;try{p.visita=a.vis;if(await ensureMap(p,true)){mm=a.vis.map;md=fotoCache.get(mm.id)}}catch(e){}p.visita=pv}
     let kr='',kfun='',krCtx='';
-    const TER=fam==='ter'&&x.modo!=='suc';const TC=AEN&&!RL&&TER&&(()=>{try{return alGrp(a)==='TOF'}catch(_){return false}})()&&ensureRel(p).tofComp!==false;KC=TC?[]:null;KCim='';
+    const TER=fam==='ter'&&x.modo!=='suc';const TC=AEN&&!RL&&TER&&(()=>{try{return alGrp(a)==='TOF'}catch(_){return false}})()&&ensureRel(p).tofComp!==false;KC=TC?[]:null;KCim='';let TCcm=false;
     kr+=krow('Designação',x.designacao);
     kr+=krow('Ref.ª da verba',alCode(p,a));
     kr+=krow('Vistoria / Data',[[ovCodV(a),visDH(p,a)].filter(Boolean).join(' - '),r.incVisita===false&&String(a.vis?.presencas||'').trim()?'Presenças: '+a.vis.presencas:''].filter(Boolean).join('\n'));
@@ -2439,7 +2439,12 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
       let mp='';if(W&&md){const mh=Math.min(MAPW_H,7),mw=RWc-0.15;try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=md});const ar=mw/mh;let sw=im.width,sh=Math.round(sw/ar);if(sh>im.height){sh=im.height;sw=Math.round(sh*ar)}const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(im,Math.round((im.width-sw)/2),Math.round((im.height-sh)/2),sw,sh,0,0,sw,sh);mp=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:spacing w:before="0" w:after="0"/><w:jc w:val="left"/></w:pPr>${imgRun(c.toDataURL('image/jpeg',.85),mw,mh,'Mapa')}</w:p>`}catch(e){mp=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="0"/></w:pPr>${imgRun(W.data,mw,mw*W.h/W.w,'Mapa')}</w:p>`}
        mp+=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="20" w:after="80"/><w:jc w:val="left"/></w:pPr>${R(`${alCode(p,a)} - Contexto de localização e envolvente`,{i:true,sz:8})}</w:p>`}
       const cell=(w,x)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${x||'<w:p/>'}</w:tc>`;
-      body+=`<w:tbl><w:tblPr><w:tblW w:w="${TWb}" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW}"/><w:gridCol w:w="${RW}"/></w:tblGrid><w:tr>${cell(LW,c1.map(([l,v])=>fp(l,v)).join(''))}${cell(RW,mp+c2.map(([l,v])=>fp(l,v)).join(''))}</w:tr></w:tbl>`+P('',{sp:[0,40]})}
+      /* 3.6.4: o critério e o método passam para a coluna 1, por baixo da identificação */
+      let cm='';{const MS=[...new Set([...alMetOn(x),...(pmOn(a)?pmRows(a).flatMap(r=>Object.keys(((x.pm||{})[r.d]||{}).met||{}).filter(m=>((x.pm||{})[r.d].met||{})[m])):[])])],PR=[...new Set(MS.map(m=>m==='Valores de referência'&&String(x.refF||'').trim()?`valores de referência publicados (${String(x.refF).trim()})`:AL_PROSP[m]).filter(Boolean))],ct=[alCritTxt(a),String(x.critTxt||'').trim()].filter(Boolean).join(' ');
+       const pp=(t,o={})=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/>${o.k?'<w:keepNext/>':''}<w:spacing w:before="${o.b||0}" w:after="30"/><w:jc w:val="both"/></w:pPr>${t}</w:p>`;
+       if(ct||MS.length){cm+=pp(R('Critério e método',{b:true,u:true,sz:9}),{b:140,k:1});if(ct)cm+=pp(R(ct,{sz:9}));if(MS.length)cm+=pp(R('Método: ',{b:true,sz:9})+R(MS.map(m=>alMetW(m)).join('; ')+'.',{sz:9}));if(PR.length)cm+=pp(R('Valores de referência: ',{b:true,sz:9})+R('prospeção de '+PR.join('; ')+'.',{sz:9}))}}
+      TCcm=!!cm;
+      body+=`<w:tbl><w:tblPr><w:tblW w:w="${TWb}" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW}"/><w:gridCol w:w="${RW}"/></w:tblGrid><w:tr>${cell(LW,c1.map(([l,v])=>fp(l,v)).join('')+cm)}${cell(RW,mp+c2.map(([l,v])=>fp(l,v)).join(''))}</w:tr></w:tbl>`+P('',{sp:[0,40]})}
      if(kfun)body+=H3('Análise funcional')+ktab('Apreciação',kfun)}
     else{if(kr)body+=H3('Caraterização')+ktab('Descrição',kr);
     if(kfun)body+=H3('Análise funcional')+ktab('Apreciação',kfun)}
@@ -2450,10 +2455,10 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
      if(com){if(G.length||!TC)body+=P(R('Comentários sobre a consulta ao PDM',{b:true}),{keep:1,sp:[60,40]});for(const ln of com.split('\n'))body+=T(ln,{jc:'both'})}body+=TC?'':BRK}}
     const NV=AEN&&!RL,HD={};let _tail='';/* 2.8.5: nova sequência — critério › métodos › valores de referência › cálculos por método › valor adotado › atratividade › valor calculado › fotos › apreciação › AVA › considerações */
     const PEv=peAll(p).filter(e=>e.a===a),PEL=()=>{if(!PEv.length)return;body+=P(R('Pressupostos especiais aplicáveis:'),{keep:1,jc:'both'});PEv.forEach((e,i)=>{body+=P(R('• '+peN(e.n)+(e.t?' – '+e.t:'')+(i===PEv.length-1?'.':';')),{ind:0,sp:[20,20]})})};
-    if(x.crit||alMetOn(x).length){body+=(RL?H2('Critério'):H3(TC?'Critério e método':AEN?'Critério de abordagem':'Abordagem / Critério de avaliação'))+(TC&&!alCritTxt(a)?'':T(alCritTxt(a)||'—',{jc:'both'}));if(String(x.critTxt||'').trim())body+=T(x.critTxt,{jc:'both'})}
+    if((x.crit||alMetOn(x).length)&&!TCcm){body+=(RL?H2('Critério'):H3(TC?'Critério e método':AEN?'Critério de abordagem':'Abordagem / Critério de avaliação'))+(TC&&!alCritTxt(a)?'':T(alCritTxt(a)||'—',{jc:'both'}));if(String(x.critTxt||'').trim())body+=T(x.critTxt,{jc:'both'})}
      if(NV){PEL();const MS=[...new Set([...alMetOn(x),...(pmOn(a)?pmRows(a).flatMap(r=>Object.keys(((x.pm||{})[r.d]||{}).met||{}).filter(m=>((x.pm||{})[r.d].met||{})[m])):[])])];
       if(MS.length){const PR=[...new Set(MS.map(m=>m==='Valores de referência'&&String(x.refF||'').trim()?`valores de referência publicados (${String(x.refF).trim()})`:AL_PROSP[m]).filter(Boolean))];
-       if(TC){body+=P(R('Método: ',{b:true})+R(MS.map(m=>alMetW(m)).join('; ')+'.'),{jc:'both',sp:[40,20]})+(PR.length?P(R('Valores de referência: ',{b:true})+R('obtidos por prospeção de '+PR.join('; ')+'.'),{jc:'both',sp:[20,40]}):'')}else{body+=H3('Método de avaliação')+T('Em função das caraterísticas, a avaliação recorre à aplicação de:',{jc:'both'});MS.forEach((m,i)=>{body+=P(R('• '+alMetW(m)+(i===MS.length-1?'.':';')),{ind:0,sp:[20,20]})});body+=E();
+       if(TCcm){}else if(TC){body+=P(R('Método: ',{b:true})+R(MS.map(m=>alMetW(m)).join('; ')+'.'),{jc:'both',sp:[40,20]})+(PR.length?P(R('Valores de referência: ',{b:true})+R('obtidos por prospeção de '+PR.join('; ')+'.'),{jc:'both',sp:[20,40]}):'')}else{body+=H3('Método de avaliação')+T('Em função das caraterísticas, a avaliação recorre à aplicação de:',{jc:'both'});MS.forEach((m,i)=>{body+=P(R('• '+alMetW(m)+(i===MS.length-1?'.':';')),{ind:0,sp:[20,20]})});body+=E();
        body+=H3('Valores de referência');if(PR.length){body+=T('Os valores de referência são obtidos por prospeção de:',{jc:'both'});PR.forEach((t,i)=>{body+=P(R('• '+t+(i===PR.length-1?'.':';')),{ind:0,sp:[20,20]})})}}
        if((x.met?.['Comparativo de mercado']||(pmOn(a)&&pmRows(a).some(r=>((x.pm||{})[r.d]?.met||{})['Comparativo de mercado'])))&&x.mercOut==='anexo')body+=T('A amostra de mercado e a matriz de homogeneização seguem em anexo.',{jc:'both'});
        if(String(x.merc||'').trim()&&(x.mercOut||'verba')==='verba')for(const ln of String(x.merc).split('\n').filter(l=>l.trim()))body+=T(ln,{jc:'both'});

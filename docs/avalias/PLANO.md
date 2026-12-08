@@ -357,3 +357,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.6.1 (08/12/2026): ficha TOF — caracterização em «Campo: valor» à esquerda e o mapa à direita (8 × 6 cm máx.), os campos longos por baixo em linha inteira (sai o texto corrido); quadro de mercado só com títulos e valores, com a legenda dos K por baixo.
 - 3.6.2 (08/12/2026): método de mercado — nos quadros (ecrã e Word) cada K mostra só a abreviatura de três letras (LCZ, ACE…); os significados ficam numa legenda por baixo.
 - 3.6.3 (08/12/2026): ficha TOF em grelha — coluna 1: identificação (documentos, artigos, descrição, localização, tipo, áreas); coluna 2: mapa à altura de sempre, cortado à largura da coluna, e por baixo a caracterização (utilidade, classe de solo…); rótulos e valores encurtados.
+- 3.6.4 (08/12/2026): ficha TOF — «Critério e método» passa para a coluna 1, por baixo da identificação (as duas colunas ficam equilibradas e a página 1 encurta).
