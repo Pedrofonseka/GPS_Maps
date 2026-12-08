@@ -336,3 +336,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.1.3 (07/12/2026): iPhone — ao escrever, a caixa já não foge do ecrã quando a app atualiza o que está acima (motor comum teclado v1.3, também no ExPropria 0.29 e no periText 1.45).
 - 3.1.4 (08/12/2026): régua dos módulos da verba — Tudo · Áreas · Local · Vistoria · Caract. · Aval. · Fotos.
 - 3.1.5 (08/12/2026): régua corrigida — Tudo · Áreas · Local · Vistoria · Caract. · Fotos · Aval.
+- 3.1.6 (08/12/2026): aba Vistoria pela ordem de preenchimento — Ref.ª · Data/hora · Visita · Acompanharam · Ordem de visita · Condições · Incidentes · Notas.
