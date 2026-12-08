@@ -1,4 +1,4 @@
-# Base de preços partilhada — v1.0 (2026-12-07)
+# Base de preços partilhada — v1.1 (2026-12-08)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
@@ -28,7 +28,7 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
   - **⬆ Guardar a base de preços** — grava o ficheiro (no iPhone abre «Guardar em Ficheiros» → iCloud Drive).
 
 ## Uso nas apps
-- **Método de mercado** (AvaLias, qualquer ativo): valor de referência (da base, de prospeção ou manual, com fonte e data) × até 4 coeficientes multiplicativos (nome livre, 2 casas) = valor de mercado ajustado; × quantidade (AEq, área do terreno ou QTD) = valor de mercado calculado. No relatório, quadro Excel com fórmulas. «➕ Guardar na base de preços» a partir do valor usado.
+- **Método de mercado** (AvaLias, qualquer ativo): Vun = VRef × K1 × … × Kn (coeficientes multiplicativos, 2 casas); valor = Vun × quantidade (AEq, área do terreno ou QTD). Os K dependem do grupo de ativo (TOF, TAC, EDC, VEI, MEQ, MOB, SEP, OTS) — código e significado configuráveis em Definições › «Método de mercado — coeficientes K» (ex.: TOF: LCZ localização · ACE acesso · DAG disponibilidade de água · DEN disponibilidade de energia · FRM forma · DIM dimensão · KAj ajustamento). No relatório, quadro Excel horizontal com fórmulas; as benfeitorias somam-se no mesmo quadro (valor pelo método + benfeitorias = valor total). «➕ Guardar na base de preços» a partir do valor usado.
 - **ExPropria** (calculadora TOF): «📚 Escolher da base de preços» preenche o valor de referência e a fonte; «Gerir a base de preços».
 - **periText** (medições e orçamento): botão 📚 em cada artigo — preenche o preço unitário (e a descrição e unidade, se vazias); grupo OBR por defeito.
 
