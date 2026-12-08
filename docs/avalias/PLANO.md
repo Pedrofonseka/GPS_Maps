@@ -346,3 +346,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.2.6 (08/12/2026): aba Vistoria — hora, Data-hora e ordem de visita (OV, n.º, ✕) na mesma linha; explicação da OV no «?».
 - 3.2.7 (08/12/2026): aba Vistoria — OV alinhada à esquerda, debaixo da verba; textos desatualizados corrigidos (OV_1.001…; nota antiga no Processo retirada); o ✓ da secção 5 passa a depender da hora ou da OV.
 - 3.2.8 (08/12/2026): limpeza — ordem de edição só na lista (saiu o ⇄ da ficha); na ordem OV os cartões mostram só a hora (a data está no título da visita); saíram as «Ressalvas às presenças» de B · Visitas; a explicação «Visitada = …» passou para um «?».
+- 3.2.9 (08/12/2026): aba Vistoria — hora, Data-hora e OV numa só linha debaixo da verba (o «?» da OV ao lado da verba); limpeza de 13 funções e 3 ações antigas sem uso (Copiar de, calendário e «hoje» da visita antiga, ovHTML, presenças antigas…).
