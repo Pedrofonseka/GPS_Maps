@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.21';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:55';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.22';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:58';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2301,7 +2301,7 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
       for(const x of G){if(done.has(pnorm(x.n)))continue;done.add(pnorm(x.n));B.push([isM(x)?`${presNome(x)}, ${gM(x)}${pN(x)?' da parte '+pN(x):''}`:presFrase(x),''])}
       const vlab=VV.length>1&&dt?`Na visita de ${dt}${String(v.h||'').trim()?', às '+v.h.trim():''}, `:'';const cap=t=>vlab?t:t.charAt(0).toUpperCase()+t.slice(1);
       const ONE=G.length===1&&B.length===1&&!B[0][1]&&vb.every(a=>{const L=presEff(p,a);return L.length===1&&pnorm(L[0].n)===pnorm(G[0].n)});/* 3.7.19: uma só pessoa — «…, que acompanhou a visita.» na própria linha */
-      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('• '+(ONE?a1.replace(/[.\s]+$/,'')+', que acompanhou a visita.':a1)),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
+      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('• '+(ONE?(()=>{const t=a1.replace(/[.\s]+$/,''),k=t.indexOf(', na qualidade de ');return k>=0?t.slice(0,k)+', que, '+t.slice(k+2)+', acompanhou a visita.':t+', que acompanhou a visita.'})():a1)),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
       else body+=T(vlab+cap('não compareceu ninguém além do perito.'),{jc:'both'})}
      /* 2.6.4: visita em que não foi possível fazer a vistoria */
      if(v.semVist){const m=String(v.semMot||'').trim().replace(/\.$/,'');body+=E()+T(m?m.charAt(0).toUpperCase()+m.slice(1)+'.':'Nesta visita não foi possível prosseguir.',{jc:'both'});LIM.push(`Na visita de ${dt||'—'}: ${m?m.charAt(0).toLowerCase()+m.slice(1)+'.':'não foi possível prosseguir.'}`);body+=E();return}
