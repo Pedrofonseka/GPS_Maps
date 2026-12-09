@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.17';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:35';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.18';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:40';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2259,7 +2259,7 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
       else r.peritos.forEach((pe,j)=>{const t=String(q.rp?.[j]||'').trim();h+=P(R(`Resposta — ${pe.nome||'Perito '+(j+1)} (${represR(r,pe).replace(/^Perito /,'')})`,{b:true}),{keep:1})+T(t||'—',{jc:'both'})+E()})}}
     if(!resp)h+=E()}return h};
   body+=H1('Objeto de análise');
-  const SOLF=()=>{const e=String(r.entidade||'').trim();return e&&r.incSol!==false?H2('Solicitante')+T(`A presente análise foi solicitada ${solArt(r)} ${e}.`,{jc:'both'})+E():''};
+  const SOLF=()=>{const e=String(r.entidade||'').trim();return e&&r.incSol!==false?H2('Solicitante')+T('A presente análise foi solicitada por:',{jc:'both',keep:1})+P(R('- '+e.replace(/[.\s]+$/,'')+'.'),{jc:'both',ind:0,sp:[20,0]})+E():''};/* 3.7.18: solicitante numa linha própria, com hífen, encostado à margem */
   /* 2.5.7: «Contexto de análise» sai logo a seguir a «O que se pretende» (leitura sequencial) */
   const CTXA=()=>{const AP=alP(p),V=alAtivas(p),ves=AP.base==='Valor Especial';const KV=(l,v)=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:tabs><w:tab w:val="left" w:pos="2268"/></w:tabs></w:pPr>${R(l,{b:true})}<w:r><w:tab/></w:r>${R(v||'—')}</w:p>`;return H2('Contexto de análise')+KV('Finalidade:',AP.finalidade==='Outra'?AP.finalidadeOutra:AP.finalidade)+KV('Base de valor:',AP.base==='Valor de renda de mercado'?'Renda de mercado (*)':AP.base+(ves?' (com análise também pelo Valor de mercado)':''))+KV('Tipo de posse:',AP.posse)+(AP.base==='Valor de renda de mercado'&&V.length===1?'':KV('Quantidade de situações:',String(V.length)))+(AP.base==='Valor de renda de mercado'?T('(*) Ver a definição em «Valor estimado».',{i:true,sz:9}):'')+E()};
   /* 2.8.3: «De acordo com o solicitado, pretende-se determinar o valor de uma moradia, caraterizada nos autos.» — frase seguida, com concordância */
