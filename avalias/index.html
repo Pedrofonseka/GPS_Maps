@@ -756,7 +756,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.6.4';const VERSION_DATA='2026-12-08';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.0';const VERSION_DATA='2026-12-09';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2430,21 +2430,46 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
      if(veOn(a)){let rr='';rr+=k4('Comprador especial',x.veComp);rr+=k4('Sinergia',x.veFund);rr+=k4('Valor de mercado',alNum(x.veVM)!=null?alEur(x.veVM):'');rr+=k4('Prémio de sinergia',alNum(x.vePct)!=null?String(x.vePct).replace('.',',')+' %':'');sec3('Valor especial',rr)}}
     else if(TC){/* 3.6.3: ficha TOF em grelha (como numa folha de cálculo): coluna 1 — identificação; coluna 2 — mapa (altura de sempre, cortado à largura da coluna) e, por baixo, a caracterização; rótulos e valores encurtados */
      const L=KC;KC=null;if(L.length||KCim){body+=H3('Caraterização');
-      const SH={'Documentos de identificação':'Documentos','Artigos matriciais':'Artigos','Análise de Utilidade potencial':'Análise da utilidade','Utilidade Potencial':'Utilidade potencial','Áreas adotadas':'Áreas','Tipo de Ativo':'Tipo','Descrição sumária':'Descrição','Classe de solo':'Classe de solo'};
-      const fx=(l,v)=>{let t=String(v).split('\n').map(t=>t.replace(/:\t/g,': ').trim()).filter(Boolean);if(l==='Áreas adotadas')t=t.filter(x=>!/^(Critério|Documentos)\b/i.test(x)).map(x=>x.replace(/\s*\(caderneta predial:[^)]*\)/,''));let r=t.join('; ').replace(/[.;\s]+$/,'');if(l==='Tipo de Ativo')r=r.replace(/\s*\(([A-Z]{3})\s+–[^)]*\)/,' · $1').replace(/\s+–\s+[\d.,\s]+m²$/,'');if(l==='Análise de Utilidade potencial')r=r.replace(/^Por consulta aos /,'Consulta aos ');return r};
-      const fp=(l,v)=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="30"/><w:jc w:val="left"/></w:pPr>${R((SH[l]||l)+': ',{b:true,sz:9})}${R(fx(l,v),{sz:9})}</w:p>`;
-      const ID=/^(Documentos de identificação|Artigos matriciais|Artigo|Descrição sumária|Localização|Tipo de Ativo|Áreas adotadas|Prédio|Registo|Descrição predial|Freguesia|Concelho)/;
-      const c1=L.filter(([l])=>ID.test(l)),c2=L.filter(x=>!c1.includes(x));
-      const W=KCim&&KCim.W,RWc=8.2,RW=Math.round(RWc*567),LW=TWb-RW,nb='<w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>';
-      let mp='';if(W&&md){const mh=Math.min(MAPW_H,7),mw=RWc-0.15;try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=md});const ar=mw/mh;let sw=im.width,sh=Math.round(sw/ar);if(sh>im.height){sh=im.height;sw=Math.round(sh*ar)}const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(im,Math.round((im.width-sw)/2),Math.round((im.height-sh)/2),sw,sh,0,0,sw,sh);mp=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:spacing w:before="0" w:after="0"/><w:jc w:val="left"/></w:pPr>${imgRun(c.toDataURL('image/jpeg',.85),mw,mh,'Mapa')}</w:p>`}catch(e){mp=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="0"/></w:pPr>${imgRun(W.data,mw,mw*W.h/W.w,'Mapa')}</w:p>`}
-       mp+=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="20" w:after="80"/><w:jc w:val="left"/></w:pPr>${R(`${alCode(p,a)} - Contexto de localização e envolvente`,{i:true,sz:8})}</w:p>`}
-      const cell=(w,x)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${x||'<w:p/>'}</w:tc>`;
-      /* 3.6.4: o critério e o método passam para a coluna 1, por baixo da identificação */
-      let cm='';{const MS=[...new Set([...alMetOn(x),...(pmOn(a)?pmRows(a).flatMap(r=>Object.keys(((x.pm||{})[r.d]||{}).met||{}).filter(m=>((x.pm||{})[r.d].met||{})[m])):[])])],PR=[...new Set(MS.map(m=>m==='Valores de referência'&&String(x.refF||'').trim()?`valores de referência publicados (${String(x.refF).trim()})`:AL_PROSP[m]).filter(Boolean))],ct=[alCritTxt(a),String(x.critTxt||'').trim()].filter(Boolean).join(' ');
-       const pp=(t,o={})=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/>${o.k?'<w:keepNext/>':''}<w:spacing w:before="${o.b||0}" w:after="30"/><w:jc w:val="both"/></w:pPr>${t}</w:p>`;
-       if(ct||MS.length){cm+=pp(R('Critério e método',{b:true,u:true,sz:9}),{b:140,k:1});if(ct)cm+=pp(R(ct,{sz:9}));if(MS.length)cm+=pp(R('Método: ',{b:true,sz:9})+R(MS.map(m=>alMetW(m)).join('; ')+'.',{sz:9}));if(PR.length)cm+=pp(R('Valores de referência: ',{b:true,sz:9})+R('prospeção de '+PR.join('; ')+'.',{sz:9}))}}
-      TCcm=!!cm;
-      body+=`<w:tbl><w:tblPr><w:tblW w:w="${TWb}" w:type="dxa"/>${nb}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="160" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW}"/><w:gridCol w:w="${RW}"/></w:tblGrid><w:tr>${cell(LW,c1.map(([l,v])=>fp(l,v)).join('')+cm)}${cell(RW,mp+c2.map(([l,v])=>fp(l,v)).join(''))}</w:tr></w:tbl>`+P('',{sp:[0,40]})}
+      /* 3.7.0: ficha TOF numa tabela de 4 colunas (campo | resposta | campo | resposta), com aspeto de folha de Excel.
+         Esquerda: Identificação · Vistoria · Quantidades · Utilidade atual (e características). Direita: Localização (mapa em células unidas) · Contexto da envolvente · PDM.
+         Por baixo, a toda a largura: utilidade potencial, critério e método. As fotos e a avaliação ficam fora da tabela. */
+      const SH={'Documentos de identificação':'Documentos','Artigos matriciais':'Artigos','Descrição sumária':'Descrição','Tipo de Ativo':'Tipo','Utilidade atual':'Uso atual','Aglomerado de referência':'Aglomerado','Edificabilidade na envolvente':'Edificação próxima','Acesso ao local':'Acesso','Infraestruturas existentes':'Infraestruturas','Infraestruturas existentes — caracterização (opcional)':'Infraestruturas'};
+      const fx=(l,v)=>{let t=String(v).split('\n').map(t=>t.replace(/:\t/g,': ').trim()).filter(Boolean);let r=t.join('; ').replace(/[.;\s]+$/,'');if(l==='Tipo de Ativo')r=r.replace(/\s*\(([A-Z]{3})\s+–[^)]*\)/,' · $1').replace(/\s+–\s+[\d.,\s]+m²$/,'');return r};
+      const TW4=TWb,C4=[Math.round(TW4*.17),Math.round(TW4*.32),Math.round(TW4*.18)];C4.push(TW4-C4[0]-C4[1]-C4[2]);
+      const F4='F2F2F2',H4='E4E4E4',pz=(t,o={})=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="10" w:after="10" w:line="240" w:lineRule="auto"/><w:ind w:left="0" w:right="0" w:firstLine="0"/><w:jc w:val="${o.jc||'left'}"/></w:pPr>${t}</w:p>`;
+      const c4=(w,x,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span>1?`<w:gridSpan w:val="${o.span}"/>`:''}${o.vm?`<w:vMerge${o.vm==='r'?' w:val="restart"':''}/>`:''}${o.sh?`<w:shd w:val="clear" w:color="auto" w:fill="${o.sh}"/>`:''}<w:vAlign w:val="top"/></w:tcPr>${x||pz('')}</w:tc>`;
+      const lab=t=>pz(R(t,{b:true,sz:9})),val=t=>String(t).split('\n').map(s=>pz(R(s,{sz:9}))).join(''),hdr=t=>pz(R(t,{b:true,sz:9}));
+      const half=(it,c0)=>{const w1=C4[c0],w2=C4[c0+1];if(!it)return c4(w1,'')+c4(w2,'');if(it.h)return c4(w1+w2,hdr(it.h),{span:2,sh:H4});if(it.img)return c4(w1+w2,it.img,{span:2,vm:'r'});if(it.vc)return c4(w1+w2,'',{span:2,vm:'c'});if(it.cap)return c4(w1+w2,pz(R(it.cap,{i:true,sz:8})),{span:2});return c4(w1,lab(it.l),{sh:F4})+c4(w2,val(it.v))};
+      const LI=[],RI=[],FW=[],get=re=>{const k=L.findIndex(([l])=>re.test(l));if(k<0)return null;const r=L[k];L.splice(k,1);return r};
+      // esquerda — Identificação
+      {const I=[];for(const re of [/^Documentos de identificação/,/^Artigos matriciais|^Artigo/,/^Prédio|^Registo|^Descrição predial/,/^Descrição sumária/]){let r;while((r=get(re)))I.push({l:SH[r[0]]||r[0],v:fx(r[0],r[1])})}
+       const lo=get(/^Localização$/);if(lo){const ls=String(lo[1]).split('\n').map(s=>s.trim()).filter(Boolean),gp=ls.filter(s=>/^GPS\b/.test(s)),ot=ls.filter(s=>!/^GPS\b/.test(s)&&s!=='—');if(ot.length)I.push({l:'Localização',v:ot.join('\n')});if(gp.length)I.push({l:'GPS',v:gp.join('; ').replace(/^GPS\s*/,'')})}
+       const ti=get(/^Tipo de Ativo/);if(ti)I.push({l:'Tipo',v:fx(ti[0],ti[1])});
+       if(I.length)LI.push({h:'Identificação'},...I)}
+      // esquerda — Vistoria
+      {const dv=[ovCodV(a),visDH(p,a)].filter(Boolean).join(' · '),pr=r.incVisita===false?String(a.vis?.presencas||'').trim():'';if(dv||pr){LI.push({h:'Vistoria'});if(dv)LI.push({l:'Data',v:dv});if(pr)LI.push({l:'Presenças',v:pr})}}
+      // esquerda — Quantidades
+      {const ar=get(/^Áreas adotadas/);if(ar){const Q=String(ar[1]).split('\n').map(s=>s.trim()).filter(s=>s&&!/^(Critério|Documentos)\b/i.test(s)).map(s=>{const m=/^(\S+)\s+(.*)$/.exec(s);return m?{l:m[1],v:m[2].replace(/\s*\(caderneta predial:[^)]*\)/,'').replace(/\s*m²/,'')}:{l:'Área',v:s}});if(Q.length)LI.push({h:'Quantidades (m²)'},...Q)}}
+      // direita — Localização (mapa), Contexto da envolvente, PDM
+      const W=KCim&&KCim.W,RWd=C4[2]+C4[3],mw=RWd/567-0.25;let mh=0,img='';
+      if(W&&md){mh=Math.min(MAPW_H,Math.max(3.2,mw*0.52));try{const im=await new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=md});const ar=mw/mh;let sw=im.width,sh=Math.round(sw/ar);if(sh>im.height){sh=im.height;sw=Math.round(sh*ar)}const c=document.createElement('canvas');c.width=sw;c.height=sh;c.getContext('2d').drawImage(im,Math.round((im.width-sw)/2),Math.round((im.height-sh)/2),sw,sh,0,0,sw,sh);img=pz(imgRun(c.toDataURL('image/jpeg',.85),mw,mh,'Mapa'),{jc:'center'})}catch(e){mh=mw*W.h/W.w;img=pz(imgRun(W.data,mw,mh,'Mapa'),{jc:'center'})}}
+      const CTXL=new Set(AL_CTX.map(f=>f[1])),PDML=new Set(pdmCar().filter(f=>f[0]!=='g').map(f=>f[1]));
+      const CX=[],PD=[],UP=[],OT=[];for(const [l,v] of L){if(CTXL.has(l))CX.push({l:SH[l]||l,v:fx(l,v)});else if(PDML.has(l))PD.push({l,v:fx(l,v)});else if(/^(Análise de Utilidade potencial|Utilidade Potencial|Parte TAC|Parte TOF)$/.test(l))UP.push([l,v]);else OT.push({l:SH[l]||l,v:fx(l,v)})}
+      if(OT.length)LI.push({h:'Utilidade atual e características'},...OT);
+      let span=0;if(img){span=Math.max(3,Math.min(Math.round(mh/0.43),Math.max(3,LI.length-1)));RI.push({h:'Localização'},{img});for(let i=1;i<span;i++)RI.push({vc:1});RI.push({cap:`${alCode(p,a)} – Contexto de localização e envolvente`})}
+      if(CX.length)RI.push({h:'Contexto da envolvente'},...CX);
+      if(PD.length)RI.push({h:`Consulta ao ${igtSig(x)}`},...PD);
+      // equilíbrio: se a direita ficar muito mais comprida, os últimos campos de contexto passam para a esquerda
+      {const MV=[];while(RI.length-(LI.length+MV.length+1)>1&&RI[RI.length-1].l){MV.unshift(RI.pop());if(RI[RI.length-1]?.h)RI.pop()}if(MV.length)LI.push({h:'Contexto da envolvente (cont.)'},...MV)}
+      // a toda a largura — utilidade potencial, critério e método
+      const full=(l,v)=>FW.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c4(C4[0],lab(l),{sh:F4})}${c4(C4[1]+C4[2]+C4[3],val(v),{span:3})}</w:tr>`);
+      {const an=UP.find(([l])=>l==='Análise de Utilidade potencial'),up=UP.find(([l])=>l==='Utilidade Potencial');const t=[an?an[1].replace(/\s*$/,'')+(up?':':''):'',up?up[1]:''].filter(Boolean).join(' ');if(t)full('Utilidade potencial',t.replace(/\n/g,' ').replace(/\s+/g,' ').trim());for(const [l,v] of UP)if(/^Parte/.test(l))full(l,fx(l,v))}
+      {const MS=[...new Set([...alMetOn(x),...(pmOn(a)?pmRows(a).flatMap(r=>Object.keys(((x.pm||{})[r.d]||{}).met||{}).filter(m=>((x.pm||{})[r.d].met||{})[m])):[])])],PR=[...new Set(MS.map(m=>m==='Valores de referência'&&String(x.refF||'').trim()?`valores de referência publicados (${String(x.refF).trim()})`:AL_PROSP[m]).filter(Boolean))],ct=[alCritTxt(a),String(x.critTxt||'').trim()].filter(Boolean).join(' ');
+       if(ct)full('Critério',ct);if(MS.length&&PR.length)FW.push(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c4(C4[0],lab('Método'),{sh:F4})}${c4(C4[1],val(MS.map(m=>alMetW(m)).join('; ')))}${c4(C4[2],lab('Valores de ref.'),{sh:F4})}${c4(C4[3],val('Prospeção de '+PR.join('; ')))}</w:tr>`);else if(MS.length)full('Método',MS.map(m=>alMetW(m)).join('; '));else if(PR.length)full('Valores de ref.','Prospeção de '+PR.join('; '));TCcm=!!(ct||MS.length)}
+      if(FW.length)FW.unshift(`<w:tr><w:trPr><w:cantSplit/></w:trPr>${c4(TW4,hdr('Utilidade potencial, critério e método'),{span:4,sh:H4})}</w:tr>`);
+      const nR=Math.max(LI.length,RI.length);let rows='';for(let i=0;i<nR;i++)rows+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${half(LI[i],0)}${half(RI[i],2)}</w:tr>`;
+      const B4b=`<w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="BFBFBF"/>`).join('')}</w:tblBorders>`;
+      body+=`<w:tbl><w:tblPr><w:tblW w:w="${TW4}" w:type="dxa"/>${B4b}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${C4.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rows}${FW.join('')}</w:tbl>`+P('',{sp:[0,40]})}
      if(kfun)body+=H3('Análise funcional')+ktab('Apreciação',kfun)}
     else{if(kr)body+=H3('Caraterização')+ktab('Descrição',kr);
     if(kfun)body+=H3('Análise funcional')+ktab('Apreciação',kfun)}
