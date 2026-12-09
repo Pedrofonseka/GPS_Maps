@@ -379,3 +379,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.7.18 (09/12/2026): Solicitante — «A presente análise foi solicitada por:» e, na linha seguinte, «- Entidade.» encostado à margem.
 - 3.7.19 (09/12/2026): Presenças — com uma só pessoa, «• Exmo. Sr. Nome, na qualidade de …, que acompanhou a visita.» na própria linha (sem frase à parte); o tratamento não se repete quando o nome já o traz («Sr. …»).
 - 3.7.20 (09/12/2026): pressupostos — artigos sem repetição («Art.º 3177», não «Art.º 3177, U-3177»); ficha TOF › Identificação: Artigos (Art.º – designação), Descrição, Endereço (localidade, ou o endereço), Freguesia, GPS; folhas Excel embutidas com a largura da página (= tabelas); quadro de mercado com a coluna «Uso» mais larga.
+- 3.7.21 (09/12/2026): ficha TOF › Identificação pela ordem Artigos · Descrição · Freguesia · GPS · Endereço/Local.

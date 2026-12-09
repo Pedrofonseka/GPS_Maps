@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.20';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:50';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.21';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:55';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2460,7 +2460,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
       {const art=get(/^Artigos matriciais|^Artigo/)||get(/^Documentos de identificação/);const lo=String(get(/^Localização$/)||'').split('\n').map(s=>s.trim()).filter(s=>s&&s!=='—');
        const gp=lo.filter(s=>/^GPS\b/.test(s)).join('; ').replace(/^GPS\s*/,''),fr=lo.filter(s=>!/^GPS\b/.test(s)&&s!==String(x.morada||'').trim()).join(' - ').replace(/,\s*(Concelho)/,' - $1').replace(/\s*-\s*Concelho de\s+/i,' - ');
        const AA=(x.artigos||[]).filter(r=>String(r.art||'').trim()),artT=AA.length?AA.map(r=>[`Art.º ${String(r.art).trim()}`,String(r.desig||'').trim()].filter(Boolean).join(' – ')).join('\n'):fx('',art||'—'),frg=[...new Set(AA.map(r=>String(r.freg||'').trim()).filter(Boolean))].join(', ')||String(x.freguesia||'').trim();
-       LI.push({h:'Identificação'},{l:'Artigos',v:artT},{l:'Descrição',v:String(a.descricao||'').trim()||'—'},{l:'Endereço',v:String(x.localidade||'').trim()||String(x.morada||'').trim()},{l:'Freguesia',v:frg||fr||'—'},{l:'GPS',v:gp||'—'})}
+       LI.push({h:'Identificação'},{l:'Artigos',v:artT},{l:'Descrição',v:String(a.descricao||'').trim()||'—'},{l:'Freguesia',v:frg||fr||'—'},{l:'GPS',v:gp||'—'},{l:'Endereço/Local',v:String(x.localidade||'').trim()||String(x.morada||'').trim()})}/* 3.7.21: ordem da identificação */
       // esquerda — Vistoria
       {const pr=presEff(p,a).map(presNome).filter(Boolean).join(', ')||String(a.vis?.presencas||'').trim().replace(/\n/g,', '),o=acOf(p,a);
        LI.push({h:'Vistoria'},{l:'Presenças',v:pr||'—'},{l:'Condições',v:[cvTxt(p,a)||'—',o.C].filter(Boolean).join(' — ')})}
