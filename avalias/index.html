@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.18';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:40';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.19';const VERSION_DATA='2026-12-09';const VERSION_HORA='20:40';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2300,13 +2300,14 @@ async function buildRelat(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:r
        if(pp)B.push([`${presNome(pp)} (parte ${n})`,pm.length?`${resp(pm[0])}, ${nm(pm.map(presNome))}.`:'']);else if(pm.length)B.push([`${nm(pm.map(presNome))}, ${gM(pm[0])} da parte ${n}`,''])}
       for(const x of G){if(done.has(pnorm(x.n)))continue;done.add(pnorm(x.n));B.push([isM(x)?`${presNome(x)}, ${gM(x)}${pN(x)?' da parte '+pN(x):''}`:presFrase(x),''])}
       const vlab=VV.length>1&&dt?`Na visita de ${dt}${String(v.h||'').trim()?', às '+v.h.trim():''}, `:'';const cap=t=>vlab?t:t.charAt(0).toUpperCase()+t.slice(1);
-      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('• '+a1),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
+      const ONE=G.length===1&&B.length===1&&!B[0][1]&&vb.every(a=>{const L=presEff(p,a);return L.length===1&&pnorm(L[0].n)===pnorm(G[0].n)});/* 3.7.19: uma só pessoa — «…, que acompanhou a visita.» na própria linha */
+      if(B.length){body+=T(vlab+cap(`${G.length===1?'compareceu':'compareceram'}:`),{jc:'both'});for(const [a1,b1] of B){body+=P(R('• '+(ONE?a1.replace(/[.\s]+$/,'')+', que acompanhou a visita.':a1)),{jc:'both',ind:IND});if(b1)body+=P(R(b1),{jc:'both',ind:IND+284})}}
       else body+=T(vlab+cap('não compareceu ninguém além do perito.'),{jc:'both'})}
      /* 2.6.4: visita em que não foi possível fazer a vistoria */
      if(v.semVist){const m=String(v.semMot||'').trim().replace(/\.$/,'');body+=E()+T(m?m.charAt(0).toUpperCase()+m.slice(1)+'.':'Nesta visita não foi possível prosseguir.',{jc:'both'});LIM.push(`Na visita de ${dt||'—'}: ${m?m.charAt(0).toLowerCase()+m.slice(1)+'.':'não foi possível prosseguir.'}`);body+=E();return}
      if(G.length){body+=E();const key=L=>L.map(x=>pnorm(x.n)).sort().join('|'),full=key(G);const grp=[];for(const a of vb){const L=presEff(p,a),k=key(L);let g=grp.find(y=>y.k===k);if(!g)grp.push(g={k,L,vb:[]});g.vb.push(alCode(p,a))}
       const frase=(L,all,vbs,todas)=>{const n=L.length,sj=all?(n===1?'':n===2?'Ambos ':'Todos '):'Apenas '+lst(L.map(ref))+' ';const alvo=todas&&vb.length>1?'a todas as verbas':todas?`à verba ${alCode(p,vb[0])}`:vbs.length>1?`às verbas ${lst(vbs)}`:`à verba ${vbs[0]}`;const t=todas?(all?'A vistoria foi realizada com o acompanhamento dos presentes.':`${sj}${verbo(n)} a vistoria.`):`${sj}${verbo(n)} a vistoria ${alvo}.`;return t.charAt(0).toUpperCase()+t.slice(1)};
-      if(grp.length===1&&grp[0].k===full)body+=G.length===1?T(`${presNome(G[0])} acompanhou a vistoria.`,{jc:'both'})/* 3.7.17: uma só pessoa */:T(frase(G,true,[],true),{jc:'both'});
+      if(grp.length===1&&grp[0].k===full){const one=G.length===1&&vb.every(a=>{const L=presEff(p,a);return L.length===1&&pnorm(L[0].n)===pnorm(G[0].n)});if(!one)body+=T(frase(G,true,[],true),{jc:'both'})}
       else for(const g of grp)if(g.L.length)body+=P(R(frase(g.L,g.k===full,g.vb,false)),{jc:'both',ind:IND});else body+=P(R(`${g.vb.length>1?'As verbas '+lst(g.vb)+' foram visitadas':'A verba '+g.vb[0]+' foi visitada'} sem a presença de nenhum dos intervenientes.`),{jc:'both',ind:IND})}
      body+=E()})}
    const LV=[];for(const a of V){const o=acOf(p,a),inc=String(a.vis?.incid||'').trim();if(o.ac!=='ok'){const t=acTxt(o),k=t.indexOf('. ');if(o.ac==='ext'&&k>0){LV.push(`${alCode(p,a)} – ${t.slice(0,k+1)}`);LV.push(t.slice(k+2))}else LV.push(`${alCode(p,a)} – ${t}`)}if(inc)inc.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>LIM.push(`${alCode(p,a)} — ${l.charAt(0).toUpperCase()+l.slice(1)}${/[.!?]$/.test(l)?'':'.'}`))}
@@ -4074,7 +4075,8 @@ const trTitF=/^(dra|dr\.?ª|eng\.?ª|enga|arq\.?ª|arqa|prof\.?ª|profa|sra|d\.?
 function trSexo(nome){const w=String(nome||'').trim().split(/\s+/).filter(Boolean);let i=0,g=null;while(i<w.length&&/\.$|ª$|º$/.test(w[i])){if(trTitF.test(w[i]))g='f';else if(trTitM.test(w[i])&&g==null)g='m';i++}const f=trN(w[i]||'').replace(/[^a-z-]/g,'');if(!f)return g;if(TR_F.has(f))return 'f';if(TR_M.has(f))return 'm';if(/(a|ane|ete|ice|cao|dade)$/.test(f))return 'f';return g||'m'}
 function tratAuto(nome){const n=String(nome||'').trim();if(!n||/^ex\.?m[oa]s?\b|^exm[oa]/i.test(n))return '';if(/\b(lda|s\.?\s?a\.?|unipessoal|c[aâ]mara|munic[ií]pio|junta|banco|caixa|minist[ée]rio|tribunal|associa[cç][aã]o|empresa|sociedade|instituto)\b/i.test(n))return '';const P=n.split(/\s+e\s+|\s*&\s*|\s*[,;/]\s*/i).filter(t=>t.trim());if(/^(herdeiros|fam[ií]lia|irm[aã]os|filhos|c[oô]njuges)\b/i.test(n))return 'Exmos. Srs.';if(P.length>1){return P.every(t=>trSexo(t)==='f')?'Exmas. Sras.':'Exmos. Srs.'}return trSexo(n)==='f'?'Exma. Sra.':'Exmo. Sr.'}
 const tratOf=x=>x.t!==undefined?x.t:tratAuto(x.n);
-const presNome=x=>[tratOf(x),String(x.n||'').trim()].filter(Boolean).join(' ');
+/* 3.7.19: sem tratamento repetido («Exmo. Sr. Sr. …») quando o nome já o traz */
+const presNome=x=>{const t=tratOf(x);let n=String(x.n||'').trim();if(t){let k=0;while(k++<3&&/^(exm[oa]s?\.?|sr\.?ª?|sra\.?|srs\.?|dr\.?ª?|dra\.?|eng\.?ª?|arq\.?ª?)\s+/i.test(n))n=n.replace(/^\S+\s+/,'')}return [t,n].filter(Boolean).join(' ')};
 const tratSel=(bd,x)=>{const t=tratOf(x);return `<select data-bind="${bd}" title="Tratamento — por defeito deduzido do nome; pode corrigir" style="width:100%;margin-bottom:2px;font-size:12px;padding:2px">${['',...TRAT].map(o=>`<option value="${o}"${o===t?' selected':''}>${o||'— sem tratamento —'}</option>`).join('')}${t&&!TRAT.includes(t)?`<option selected>${esc(t)}</option>`:''}</select>`};
 const presFrase=x=>{const q=presQual(x);return `${presNome(x)}${q?', na qualidade de '+q.charAt(0).toLowerCase()+q.slice(1):''}`};
 function presRows(a){const v=a.vis=a.vis||{};if(!Array.isArray(v.pres)){v.pres=String(v.presencas||'').split('\n').map(l=>l.trim().replace(/^[-–•]\s*/,'')).filter(Boolean).map(l=>{const m=l.match(/^(.*?)\s*[–—-]\s*([^–—-]+)$/);const q=m&&PRES_Q.find(o=>o.toLowerCase()===m[2].trim().toLowerCase());return q?{n:m[1].trim(),q}:m?{n:m[1].trim(),q:m[2].trim()}:{n:l,q:''}})}return v.pres}
