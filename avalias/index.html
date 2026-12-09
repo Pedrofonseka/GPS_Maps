@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.6';const VERSION_DATA='2026-12-09';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.7';const VERSION_DATA='2026-12-09';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1225,11 +1225,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-autoclr]')
 /* no topo: valor da verba aberta e somatório de todas as verbas (vai acompanhando o cálculo) */
 function valStrip(p,a){const V=alAtivas(p);if(!V.length)return '';const tot=V.reduce((t,x)=>t+(alNum(x.al.valor)||0),0),nv=V.filter(x=>alNum(x.al.valor)!=null).length;
  const va=a?alNum(a.al.valor):null;return `<div class="valstrip">${a?`<span>${esc(alCode(p,a))}: <b>${va!=null?esc(alEur(va)):'—'}</b></span>`:''}<span>Σ ${V.length} verba${V.length===1?'':'s'}${nv<V.length?` (${nv} com valor)`:''}: <b>${tot?esc(alEur(tot)):'—'}</b></span></div>`}
+/* 3.7.7: «↩ Voltar» — ao saltar para Definições ou Processos a partir do trabalho, guarda-se o sítio (separador, verba, módulo aberto e posição na página) para voltar lá com um toque */
+function backMark(){if(['proc','vis','anom','rel'].includes(S.view)&&S.pid)S.back={view:S.view,sub:S.sub,pid:S.pid,aid:S.aid,y:window.scrollY,lbl:(()=>{const p=cur(),a=S.sub==='ficha'?curA():null;return p?[p.codigo||'processo',a?anCode(p,a):''].filter(Boolean).join(' › '):'trabalho'})()}}
+function backGo(){const b=S.back;if(!b)return;S.back=null;if(!procs.some(q=>q.id===b.pid)){toast('O processo já não existe.',1);return}S.pid=b.pid;S.aid=b.aid;S.view=b.view;S.sub=b.sub;if(S.sub==='ficha'&&!curA())S.sub=null;S.gpsMsg='';S.scrollTop=b.y||0;render()}
 function render_relat(){try{applyWide()}catch(_){};setTimeout(()=>{try{if(S.coer)coerBar()}catch(_){}},0);
   document.title=`AvaLias · ${VERSION}`;
-  const p=cur();if(!p&&['proc','vis','anom','rel'].includes(S.view))S.view='home';
+  const p=cur();if(!p&&['proc','vis','anom','rel'].includes(S.view))S.view='home';if(['proc','vis','anom','rel'].includes(S.view))S.back=null;
   const crumbs=p&&S.view!=='home'&&S.view!=='defs'?`${esc(p.codigo||'(sem código)')}${S.sub==='ficha'&&curA()?' › '+anCode(p,curA()):''}`:'';
-  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">AvaLias</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}<button class="mini ${S.view==='home'?'on':''}" data-act="go" data-v="home">Processos</button><button class="mini ${S.view==='defs'?'on':''}" data-act="go" data-v="defs">Definições</button><button class="mini" data-act="help" aria-label="Ajuda">?</button>`;
+  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">AvaLias</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}${S.back&&(S.view==='home'||S.view==='defs')?`<button class="mini green" data-act="goBack" title="Voltar ao sítio onde estava">↩ ${esc(S.back.lbl)}</button>`:''}<button class="mini ${S.view==='home'?'on':''}" data-act="go" data-v="home">Processos</button><button class="mini ${S.view==='defs'?'on':''}" data-act="go" data-v="defs">Definições</button><button class="mini" data-act="help" aria-label="Ajuda">?</button>`;
   $('#steps').innerHTML=p&&['proc','vis','anom','rel'].includes(S.view)?[['proc','A · Processo'],['vis','B · Visitas'],['anom','C · Vistorias'],['rel','D · Relatório']].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-act="go" data-v="${v}">${t}</button>`).join(''):'';
   $('#steps').style.display=$('#steps').innerHTML?'':'none';
   let html;
@@ -1980,7 +1983,7 @@ function coerModal(p){const O=relCoer(p),G=['Parte inicial','Análise específic
  m.querySelectorAll('[data-coergo]').forEach(d=>d.onclick=()=>{m.remove();coerGo(O[+d.dataset.ci],O)})}
 /* ir ao sítio de uma linha da verificação; fica uma barra fixa para voltar à lista ou passar à seguinte */
 function coerGo(o,O){if(!o||!o.go)return;const g=o.go;S.coer={txt:o.txt,k:(O||[]).indexOf(o)};
- if(g.v==='defs'){S.view='defs';S.sub=null}else{S.view=g.v;if(g.aid){S.aid=g.aid;S.sub='ficha';settings.mod='tudo'}else S.sub=null;if(g.o)S.open={...(S.open||{}),[g.o]:true}}
+ if(g.v==='defs'){backMark();S.view='defs';S.sub=null}else{S.view=g.v;if(g.aid){S.aid=g.aid;S.sub='ficha';settings.mod='tudo'}else S.sub=null;if(g.o)S.open={...(S.open||{}),[g.o]:true}}
  render();coerBar();setTimeout(()=>{const el=g.o&&document.querySelector(`#app details[data-key="${g.o}"]`);if(el){el.open=true;el.scrollIntoView({block:'start'});window.scrollBy(0,-120)}else window.scrollTo(0,0)},60)}
 function coerNext(p){const O=relCoer(p).filter(o=>o.go);if(!O.length){S.coer=null;coerBar();toast('✓ Nada mais a assinalar na verificação de coerência.');return}
  const j=O.findIndex(o=>o.txt===S.coer?.txt);const n=j>=0?O[(j+1)%O.length]:O[Math.min(S.coer?.k??0,O.length-1)];coerGo(n,O)}
@@ -4921,7 +4924,7 @@ const merKL=g=>{const c=settings.merK?.[g];return (Array.isArray(c)&&c.length?c:
 const merKN=(o,L)=>{let n=L.length;for(let i=1;i<=12;i++)if(String(o?.['k'+i]??'').trim()!=='')n=Math.max(n,i);return n};
 const merKDefsHTML=()=>{const g=S.merKG0||'TOF',L=merKL(g);return sec('d_merk','🧮 Método de mercado — coeficientes K por grupo de ativo',`<div data-merk-sec="1"></div><p class="muted" style="margin-top:0">Cada grupo de ativo tem os seus coeficientes: código e significado. No cálculo, Vun = VRef × K1 × K2 × … e valor de mercado = Vun × quantidade. Vazio = 1,00.</p><div class="tks sm">${Object.keys(MERK_DEF).map(k=>alTk(k===g,`<b>${k}</b> ${esc(AL_GRUPOS[k]||'')}`,`data-merk="g" data-v="${k}"`)).join('')}</div><div class="cstx" style="overflow-x:auto"><table><tr><th>K</th><th>Código</th><th>Significado</th><th></th></tr>${L.map(([c,n],i)=>`<tr><td>K${i+1}</td><td><input data-merkc="${g}.${i}.0" value="${esc(c)}" style="width:70px"></td><td><input data-merkc="${g}.${i}.1" value="${esc(n)}" style="width:230px"></td><td><button class="del" data-merk="del" data-v="${i}" title="Retirar">✕</button></td></tr>`).join('')}</table></div><div class="btns"><button class="secondary mini" data-merk="add">+ Coeficiente</button><button class="secondary mini" data-merk="rst">Repor os de origem (${g})</button></div>`,{cnt:pill(g+' · '+L.length+' K'),def:false})};
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-merk]');if(!el)return;e.preventDefault();e.stopPropagation();const k=el.dataset.merk,g=S.merKG0||'TOF';
- if(k==='cfg'){S.merKG0=el.dataset.v||'TOF';try{if(dirty)await saveProc()}catch(_){}S.view='defs';S.sub=null;S.open.d_merk=true;render();setTimeout(()=>document.querySelector('[data-merk-sec]')?.closest('details,.sec,section')?.scrollIntoView({block:'start'}),60);return}
+ if(k==='cfg'){S.merKG0=el.dataset.v||'TOF';try{if(dirty)await saveProc()}catch(_){}backMark();S.view='defs';S.sub=null;S.open.d_merk=true;render();setTimeout(()=>document.querySelector('[data-merk-sec]')?.closest('details,.sec,section')?.scrollIntoView({block:'start'}),60);return}
  if(k==='g'){S.merKG0=el.dataset.v;render();return}
  settings.merK=settings.merK||{};const L=merKL(g);
  if(k==='add')L.push(['K'+(L.length+1),'']);else if(k==='del'){const i=+el.dataset.v;if(L.length>1)L.splice(i,1)}else if(k==='rst'){delete settings.merK[g];await saveSettings();render();return}
@@ -5082,7 +5085,8 @@ document.addEventListener('click',async e=>{
   const act=el.dataset.act,p=cur(),a=curA();
   switch(act){
     case 'undo':return doUndo(-1);case 'redo':return doUndo(1);
-    case 'go':{e.preventDefault();if(dirty)await saveProc();const v=el.dataset.v;if(['proc','vis','anom','rel'].includes(v)&&!p)return toast('Escolha ou crie primeiro um processo.',1);S.view=v;S.sub=null;S.gpsMsg='';S.scrollTop=0;break}
+    case 'goBack':{e.preventDefault();if(dirty)await saveProc();backGo();return}
+     case 'go':{e.preventDefault();if(dirty)await saveProc();const v=el.dataset.v;if(['proc','vis','anom','rel'].includes(v)&&!p)return toast('Escolha ou crie primeiro um processo.',1);if(v==='defs'||v==='home')backMark();else S.back=null;S.view=v;S.sub=null;S.gpsMsg='';S.scrollTop=0;break}
     case 'backList':if(dirty)await saveProc();S.sub=null;if(S.view!=='anom'){S.view='anom'}S.scrollTop=S.listScroll||0;break;
     case 'pmZona':{const i=+el.dataset.i,f=a.fotos[i];if(!f)return;const v=el.dataset.v,Z=fZonas(f);f.zonas=Z.includes(v)?Z.filter(z=>z!==v):[...Z,v];const O=zonasF();f.zonas.sort((x,y)=>(O.indexOf(x)<0?999:O.indexOf(x))-(O.indexOf(y)<0?999:O.indexOf(y)));f.zona=f.zonas.join(', ');await saveProc();openPhotoModal(i);return}
     case 'pmZonaOutra':{const i=+el.dataset.i,f=a.fotos[i];if(!f)return;const v=String(prompt('Outra piso / zona (fica na lista para as próximas fotos):','')||'').trim();if(!v)return;if(!zonasF().includes(v)){settings.zonasFoto=[...zonasF(),v].join('\n');await saveSettings()}f.zonas=[...new Set([...fZonas(f),v])];f.zona=f.zonas.join(', ');await saveProc();openPhotoModal(i);return}
