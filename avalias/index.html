@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.7';const VERSION_DATA='2026-12-09';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.8';const VERSION_DATA='2026-12-09';const VERSION_HORA='15:56';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1232,7 +1232,7 @@ function render_relat(){try{applyWide()}catch(_){};setTimeout(()=>{try{if(S.coer
   document.title=`AvaLias · ${VERSION}`;
   const p=cur();if(!p&&['proc','vis','anom','rel'].includes(S.view))S.view='home';if(['proc','vis','anom','rel'].includes(S.view))S.back=null;
   const crumbs=p&&S.view!=='home'&&S.view!=='defs'?`${esc(p.codigo||'(sem código)')}${S.sub==='ficha'&&curA()?' › '+anCode(p,curA()):''}`:'';
-  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">AvaLias</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}${S.back&&(S.view==='home'||S.view==='defs')?`<button class="mini green" data-act="goBack" title="Voltar ao sítio onde estava">↩ ${esc(S.back.lbl)}</button>`:''}<button class="mini ${S.view==='home'?'on':''}" data-act="go" data-v="home">Processos</button><button class="mini ${S.view==='defs'?'on':''}" data-act="go" data-v="defs">Definições</button><button class="mini" data-act="help" aria-label="Ajuda">?</button>`;
+  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">AvaLias</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}${typeof VERSION_HORA!=='undefined'?' · '+VERSION_HORA:''}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}${S.back&&(S.view==='home'||S.view==='defs')?`<button class="mini green" data-act="goBack" title="Voltar ao sítio onde estava">↩ ${esc(S.back.lbl)}</button>`:''}<button class="mini ${S.view==='home'?'on':''}" data-act="go" data-v="home">Processos</button><button class="mini ${S.view==='defs'?'on':''}" data-act="go" data-v="defs">Definições</button><button class="mini" data-act="help" aria-label="Ajuda">?</button>`;
   $('#steps').innerHTML=p&&['proc','vis','anom','rel'].includes(S.view)?[['proc','A · Processo'],['vis','B · Visitas'],['anom','C · Vistorias'],['rel','D · Relatório']].map(([v,t])=>`<button class="${S.view===v?'on':''}" data-act="go" data-v="${v}">${t}</button>`).join(''):'';
   $('#steps').style.display=$('#steps').innerHTML?'':'none';
   let html;
@@ -1503,7 +1503,7 @@ function vDefs(){
   ${blk('Fotografias')}
   ${sec('dz','Piso / zona das fotografias',`<p class="muted" style="margin-top:0">Uma por linha. Aparecem como botões na janela de cada fotografia; a ordem desta lista é a usada em «Ordenar as fotos por piso / zona».</p><textarea rows="8" data-bind="s.zonasFoto" placeholder="${esc(ZONAS_DEF.join('\n'))}">${esc(settings.zonasFoto||ZONAS_DEF.join('\n'))}</textarea>`,{def:false})}${sec('dp','Qualidade ao gravar as fotografias',`<label>Qualidade com que as fotos ficam guardadas no aparelho</label><div class="seg">${[[50,'50 KB'],[150,'150 KB'],[300,'300 KB'],[500,'500 KB']].map(([v,t])=>`<button class="${settings.photoKB==v?'on':''}" data-act="setNum" data-k="photoKB" data-v="${v}">${t}</button>`).join('')}</div><p class="muted">50 mínima · 150 baixa (recomendada) · 300 razoável · 500 média. O número máximo de fotos por verba escolhe-se em D · Relatório › Fotografias e tamanho dos documentos.</p>`)}
   ${blk('Cópias de segurança')}${bkBarHTML()}
-  <p class="muted center">AvaLias · v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</p>`;
+  <p class="muted center">AvaLias · v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}${typeof VERSION_HORA!=='undefined'?' · '+VERSION_HORA:''}</p>`;
 }
 
 
