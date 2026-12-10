@@ -394,3 +394,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.8.1 (10/12/2026): Dashboard — a coluna «Uso» passa a lista desdobrável da base de preços (como na ficha): ao escolher, preenche VRef/CRC, descrição, fonte, data e unidade da verba; Dashboard e ficha usam os mesmos dados.
 - 3.8.2 (10/12/2026): Restrições passam a sigla RST (antes RES, que fica reservada ao método residual) — formulário, Dashboard, cábula, quadro de cálculo e legenda do Word.
 - 3.8.3 (10/12/2026): Dashboard — escolha da ordem das verbas: OL (lista) ou OV (ordem de visita, as por visitar no fim); por defeito segue a ordem do relatório; código OV ao lado da verba.
+- 3.8.4 (10/12/2026): TAC — AGU passa a URB (aquisição gradual de faculdades urbanísticas); coeficientes TAC com até 4 casas decimais (antes arredondados a 2); nos coeficientes o ponto é sempre decimal («0.125» era lido como 125); Word com 3/4 casas quando necessário.
