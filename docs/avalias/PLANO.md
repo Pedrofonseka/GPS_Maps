@@ -389,3 +389,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.7.28 (09/12/2026): Apreciação geral — os ticks dos parágrafos opcionais já se podem desligar; os dois textos «Segue-se…» (1 ativo / mais de um) estão sempre na lista e o tick por defeito segue o n.º de ativos, até o utilizador mexer nesse tick.
 - 3.7.29 (09/12/2026): Apreciação geral, 1 ativo — «Segue-se a análise específica, respetiva caraterização e o resumo do valor apurado.» (substitui o texto anterior também nas listas já guardadas).
 - 3.7.30 (09/12/2026): CORREÇÃO — o «Texto geral» da Apreciação geral (antes Resumo de apreciação), o texto geral do «Valor estimado — textos» e as observações da capa não eram gravados (ligação «rel.» em vez de «r.»); passam a gravar.
+- 3.7.31 (10/12/2026): quadro do método de mercado no Word sem a coluna «Rácio» (continua visível na app).

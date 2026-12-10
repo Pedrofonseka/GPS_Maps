@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.7.30';const VERSION_DATA='2026-12-09';const VERSION_HORA='23:29';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.7.31';const VERSION_DATA='2026-12-10';const VERSION_HORA='01:23';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5050,15 +5050,15 @@ const merUsoDef=a=>{try{return String(a.al?.util||'').trim()||String(alDestTxt(a
 function merSheet(a,o,area,cls,comBft){const R=merRun(a,o,area,cls);if(!R)return null;const H=t=>({v:t,s:2}),T0=t=>({v:t,s:0});const u='€/'+R.un.replace(/^m² de .*/,'m²'),uq=R.un.replace(/^m² de .*/,'m²');
  /* 3.4.0: na horizontal — VRef · K1…Kn (código; significado por baixo) · Vun = VRef × Π Ki · quantidade · valor; com as benfeitorias e o total, como no método de custo */
  /* 3.7.5: Uso · VRef · RES · K1…Kn · Vun · Qtd · Valor · Rácio (Vun / VRef) */
- const nr=merNoRes(R.g)?0:1,n=R.k.length,C=i=>String.fromCharCode(65+i),cV=C(n+2+nr),cQ=C(n+3+nr),cT=C(n+4+nr),cR=C(n+5+nr),W=n+6+nr,VI=W-2,pad=r=>{while(r.length<W)r.push('');return r};
- const rows=[[H('Uso'),H(`${merVRefL(R.g)}\n(${u})`),...(nr?[H('RES')]:[]),...R.kL.map((x,i)=>H(x[0]||`K${i+1}`)),H(`Vun\n(${u})`),H(`Qtd\n(${uq})`),H('Valor\n(€)'),H('Rácio')],
-  [T0(R.uso||'—'),{v:R.vr,s:3},...(nr?[{v:R.res,s:3}]:[]),...R.k.map(v=>({v,s:3})),{f:n+nr?`B2*PRODUCT(C2:${C(n+1+nr)}2)`:'B2',v:R.vun,s:3},{v:R.q,s:3},{f:`ROUND(${cV}2*${cQ}2,0)`,v:R.v,s:10},{f:`IF(B2=0,"",${cV}2/B2)`,v:R.rac,s:3}]];/* 3.6.1: os significados dos K saem na legenda por baixo do quadro */
+ const nr=merNoRes(R.g)?0:1,n=R.k.length,C=i=>String.fromCharCode(65+i),cV=C(n+2+nr),cQ=C(n+3+nr),cT=C(n+4+nr),W=n+5+nr,VI=W-1,/* 3.7.31: sem a coluna do rácio no Word */pad=r=>{while(r.length<W)r.push('');return r};
+ const rows=[[H('Uso'),H(`${merVRefL(R.g)}\n(${u})`),...(nr?[H('RES')]:[]),...R.kL.map((x,i)=>H(x[0]||`K${i+1}`)),H(`Vun\n(${u})`),H(`Qtd\n(${uq})`),H('Valor\n(€)')],
+  [T0(R.uso||'—'),{v:R.vr,s:3},...(nr?[{v:R.res,s:3}]:[]),...R.k.map(v=>({v,s:3})),{f:n+nr?`B2*PRODUCT(C2:${C(n+1+nr)}2)`:'B2',v:R.vun,s:3},{v:R.q,s:3},{f:`ROUND(${cV}2*${cQ}2,0)`,v:R.v,s:10}]];/* 3.6.1: os significados dos K saem na legenda por baixo do quadro */
  const B=comBft?bftRun(a):{L:[]};
  if(B.L.length){rows.push(pad([T0('Valor pelo método comparativo de mercado')]).map((c,i)=>i===VI?{f:`${cT}2`,v:R.v,s:3}:c));
   for(const r of B.L){const qn=alNum(r.qtd),uu=String(r.u||'').trim()||bfUnSug(r.d);const t=`Benfeitoria — ${r.d||'—'}${qn!=null?` (${CULT.fmt(qn,Number.isInteger(qn)?0:2)}${uu?' '+uu:''})`:''}`;const row=pad([T0(t)]);row[VI]={v:r.par,s:3};rows.push(row)}
   const r0=3,r1=rows.length;const tot=pad([{v:'Valor total',s:2}]);tot[VI]={f:`SUM(${cT}${r0}:${cT}${r1})`,v:R.v+B.tot,s:10};rows.push(tot)}
  /* 3.7.9: sem a linha da fonte no quadro de cálculo */
- return {name:'Mercado',fz:8,minC:4,cols:[18,7,...(nr?[5]:[]),...R.k.map(()=>5),7,8,8,5],rows,legL:[...(String(o.vrD||R.uso||'').trim()?[[`${nr?'Valor de Referência':'CRC – Custo referencial de construção'}: ${String(o.vrD||R.uso).trim().replace(/[.\s]+$/,'')}.`,{i:true}]]:[]),[[...(nr?['RES - Restrições']:[]),...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),{}]],leg:[String(o.vrD||'').trim()?'VRef: '+String(o.vrD).trim():'',['RES – Restrições',...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),'Vun = VRef × RES × K1 × … × K'+n+'; valor = Vun × quantidade ('+R.un+'); rácio = Vun / VRef.'].filter(Boolean).join('. ')}}
+ return {name:'Mercado',fz:8,minC:4,cols:[18,7,...(nr?[5]:[]),...R.k.map(()=>5),7,8,9],rows,legL:[...(String(o.vrD||R.uso||'').trim()?[[`${nr?'Valor de Referência':'CRC – Custo referencial de construção'}: ${String(o.vrD||R.uso).trim().replace(/[.\s]+$/,'')}.`,{i:true}]]:[]),[[...(nr?['RES - Restrições']:[]),...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),{}]],leg:[String(o.vrD||'').trim()?'VRef: '+String(o.vrD).trim():'',['RES – Restrições',...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),'Vun = VRef × RES × K1 × … × K'+n+'; valor = Vun × quantidade ('+R.un+').'].filter(Boolean).join('. ')}}
 function merHTML(a,o,pre,area,cls){o=o||{};const [ud,qd]=merUnDef(a,area,cls),R=merRun(a,o,area,cls),KG=merKG(a,cls),KL=(()=>{const L=merKL(KG),n=merKN(o,L);return Array.from({length:n},(_,i)=>L[i]||['K'+(i+1),''])})(),f=(v,d=2)=>CULT.fmt(v,d),I=(k,ph,w)=>`<input data-bind="${pre}.${k}" inputmode="decimal" value="${esc(o[k]||'')}" placeholder="${esc(ph)}" style="width:${w}px">`,I2=(k,ph,w)=>{const v=alNum(o[k]);return `<input data-bind="${pre}.${k}" inputmode="decimal" value="${esc(v!=null?f(v,2):String(o[k]||''))}" placeholder="${esc(ph)}" style="width:${w}px;text-align:center">`},T=(k,ph,w)=>`<input data-bind="${pre}.${k}" value="${esc(o[k]||'')}" placeholder="${esc(ph)}" style="width:${w}">`;
  const fg=VRF_FAMG[alFam(a)]||'';
  return `${pre==='almerA'?refFundHTML(a):''}${merNoRes(KG)?'<p class="muted" style="margin:4px 0"><b>TAC:</b> Vun = CRC × IUS × ILZ × ETR × AGU × KAj; valor = Vun × área de TAC.</p>':''}<label>${merNoRes(KG)?'CRC – Custo referencial de construção':'Valor de referência'} <span class="muted">(da base de preços, de prospeção ou manual)</span></label>
