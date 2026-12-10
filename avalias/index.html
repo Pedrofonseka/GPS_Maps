@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.9.0';const VERSION_DATA='2026-12-10';const VERSION_HORA='12:44';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.9.1';const VERSION_DATA='2026-12-10';const VERSION_HORA='13:07';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -4201,7 +4201,7 @@ const AC_FR_ANU={'Acordo entre as partes':'acordo entre as partes','Suspensão o
 const AC_OK_T={suf:'As condições de análise e vistoria consideram-se suficientes para a finalidade processual solicitada.',nada:'Nada a relevar.'};
 /* 2.9.0: condições cumulativas — Parcial · Condicionada · Apenas pelo exterior (ac='ext' quando há alguma) */
 /* 3.7.12: condições de vistoria (cumulativas) — Panorâmica do local · Pelo interior · Pelo exterior · Parcial · Impedida · Anulada · Adiada; as 4 últimas com motivo */
-const CV_OPT=[['pan','Panorâmica do local'],['int','Pelo interior'],['ext','Pelo exterior'],['par','Parcial'],['imp','Impedida'],['anu','Anulada'],['adi','Adiada']],CV_MOT=['par','imp','anu','adi'];
+const CV_OPT=[['pan','Panorâmica do local'],['vg','Vista geral'],/* 3.9.1 */['int','Pelo interior'],['ext','Pelo exterior'],['par','Parcial'],['imp','Impedida'],['anu','Anulada'],['adi','Adiada']],CV_MOT=['par','imp','anu','adi'];
 const cvMot=(v,k)=>String((v||{})['cvM'+k]||'').trim();
 function cvDe(o){if(o.ac==='nao')return ['imp'];if(o.ac==='anu')return ['anu'];if(o.ac==='ext'){const L=o.L||['ext'],r=[];if(L.includes('par')||L.includes('cond'))r.push('par');if(L.includes('ext'))r.push('ext');return r.length?r:['ext']}return ['int','ext']}
 const cvOf=(p,a)=>{const v=a.vis||{};return Array.isArray(v.cv)?v.cv:cvDe(acOf0x(p,a))};
