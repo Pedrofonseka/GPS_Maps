@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.8.5';const VERSION_DATA='2026-12-10';const VERSION_HORA='11:37';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.8.6';const VERSION_DATA='2026-12-10';const VERSION_HORA='12:01';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -4987,7 +4987,8 @@ const merKL=g=>{let c=settings.merK?.[g];if(g==='TAC'&&Array.isArray(c)&&c.some(
 /* 3.8.4: coeficientes — o ponto é sempre decimal («0.125» = 0,125; antes era lido como 125) */
 const kNum=v=>{const t=String(v??'').trim().replace(/\s/g,'');if(!t)return null;if(/^-?\d*\.\d+$/.test(t))return +t;return alNum(t)};
 const merKd=g=>g==='TAC'?4:2;const merKr=(v,g)=>{const m=10**merKd(g);return Math.round(v*m)/m};const merKdp=v=>{let d=2;while(d<4&&Math.abs(v*10**d-Math.round(v*10**d))>1e-7)d++;return d};const fK=(v,g)=>CULT.fmt(v,g==='TAC'?merKdp(v):2);
-const merKN=(o,L)=>{let n=L.length;for(let i=1;i<=12;i++)if(String(o?.['k'+i]??'').trim()!=='')n=Math.max(n,i);return n};
+/* 3.8.6: só contam os coeficientes definidos para o grupo — valores antigos (ex.: K6 de quando a verba era TOF) ficavam escondidos e entravam no produto */
+const merKN=(o,L)=>L.length||1;
 const merKDefsHTML=()=>{const g=S.merKG0||'TOF',L=merKL(g);return sec('d_merk','🧮 Método de mercado — coeficientes K por grupo de ativo',`<div data-merk-sec="1"></div><p class="muted" style="margin-top:0">Cada grupo de ativo tem os seus coeficientes: código e significado. No cálculo, Vun = VRef × K1 × K2 × … e valor de mercado = Vun × quantidade. Vazio = 1,00.</p><div class="tks sm">${Object.keys(MERK_DEF).map(k=>alTk(k===g,`<b>${k}</b> ${esc(AL_GRUPOS[k]||'')}`,`data-merk="g" data-v="${k}"`)).join('')}</div><div class="cstx" style="overflow-x:auto"><table><tr><th>K</th><th>Código</th><th>Significado</th><th></th></tr>${L.map(([c,n],i)=>`<tr><td>K${i+1}</td><td><input data-merkc="${g}.${i}.0" value="${esc(c)}" style="width:70px"></td><td><input data-merkc="${g}.${i}.1" value="${esc(n)}" style="width:230px"></td><td><button class="del" data-merk="del" data-v="${i}" title="Retirar">✕</button></td></tr>`).join('')}</table></div><div class="btns"><button class="secondary mini" data-merk="add">+ Coeficiente</button><button class="secondary mini" data-merk="rst">Repor os de origem (${g})</button></div>`,{cnt:pill(g+' · '+L.length+' K'),def:false})};
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-merk]');if(!el)return;e.preventDefault();e.stopPropagation();const k=el.dataset.merk,g=S.merKG0||'TOF';
  if(k==='cfg'){S.merKG0=el.dataset.v||'TOF';try{if(dirty)await saveProc()}catch(_){}backMark();S.view='defs';S.sub=null;S.open.d_merk=true;render();setTimeout(()=>document.querySelector('[data-merk-sec]')?.closest('details,.sec,section')?.scrollIntoView({block:'start'}),60);return}
