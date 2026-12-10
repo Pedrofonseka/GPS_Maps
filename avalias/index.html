@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.8.6';const VERSION_DATA='2026-12-10';const VERSION_HORA='12:01';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.8.7';const VERSION_DATA='2026-12-10';const VERSION_HORA='12:04';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3391,7 +3391,7 @@ function cgLinhas(a){const fc=cgFamOf(a),c=cgX(a),O=[];for(const t of cgTopics(f
 const alTipoNome=a=>(AL_TIPOS.find(t=>t[0]===a?.al?.tipo)||[])[1]||'';
 const alDestTxt=a=>{const x=a?.al||{};if(!Array.isArray(x.uAt)){const d=x.destino||'';return d==='Outro'?(String(x.destinoOutro||'').trim()||'Outro'):d}return x.uAt.map(d=>d==='Outro'?(String(x.uAtOutro||'').trim()||'Outro'):d).join(', ')};
 const alEur=v=>{const n=alNum(v);return n==null?'':n.toLocaleString('pt-PT',{minimumFractionDigits:0,maximumFractionDigits:0})+' €'};
-const alNum=v=>{if(v==null||v==='')return null;const n=Number(String(v).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:null};
+const alNum=v=>{if(v==null||v==='')return null;if(/^\s*-?0\.\d+\s*$/.test(String(v)))return +String(v).trim();/* 3.8.7: «0.125» é decimal (antes era lido como 125) */const n=Number(String(v).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return isFinite(n)?n:null};
 function alP(p){const d={finalidade:'',finalidadeOutra:'',base:'Valor de mercado',posse:'Propriedade Plena',bad:false,badPct:'10'};p.al=p.al||{};for(const k in d)if(p.al[k]===undefined)p.al[k]=d[k];
  const P=p.al;if(AL_BASE_OLD[P.base])P.base=AL_BASE_OLD[P.base];if(!P._fin2){P._fin2=1;if(AL_FIN_OLD[P.finalidade])P.finalidade=AL_FIN_OLD[P.finalidade];else if(['Inventário','Arbitramento','Expropriação'].includes(P.finalidade)){const r=ensureRel(p);if(!String(r.contexto||'').trim())r.contexto=P.finalidade==='Expropriação'?'':P.finalidade;P.finalidade=''}else if(P.finalidade==='Outra'){P.finalidade=''}}if(AL_FIN_OLD3[P.finalidade])P.finalidade=AL_FIN_OLD3[P.finalidade];return P}
 const NAPNAN=['NAP - Não aplicável','NAN - Não analisado'];
@@ -5054,7 +5054,7 @@ function merSheetParts(a,P,comBft){const H=t=>({v:t,s:2}),T0=t=>({v:t,s:0});
   rows.push(pad([T0(p.lab),T0(p.uso||R.uso||'—'),{v:R.vr,s:3},...p.F.map(([,v])=>({v,s:[3,12,6][merKdp(v)-2]})),...Array(m-p.F.length).fill(''),{f:`C${r}*PRODUCT(${C(cF0)}${r}:${C(cF0+m-1)}${r})`,v:R.vun,s:3},{v:R.q,s:3},{f:`ROUND(${C(cV)}${r}*${C(cQ)}${r},0)`,v:R.v,s:10}]))}
  const B=comBft?bftRun(a):{L:[],tot:0};for(const r of B.L){const qn=alNum(r.qtd),uu=String(r.u||'').trim()||bfUnSug(r.d);const row=pad([T0('BFT'),T0(`${r.d||'—'}${qn!=null?` (${CULT.fmt(qn,Number.isInteger(qn)?0:2)}${uu?' '+uu:''})`:''}`)]);row[cT]={v:r.par,s:3};rows.push(row)}
  const tot=pad([{v:`Valor total (${[...new Set(P.map(p=>p.lab))].join(' + ')}${B.L.length?' + BFT':''})`,s:2}]);tot[cT]={f:`SUM(${C(cT)}2:${C(cT)}${rows.length})`,v:P.reduce((t,p)=>t+p.R.v,0)+(B.tot||0),s:10};rows.push(tot);
- const legL=P.filter((p,i)=>P.findIndex(q=>q.lab===p.lab)===i).map(p=>[`${p.lab} – ${p.v0==='CRC'?'CRC – Custo referencial de construção':'Valor de Referência'}: ${String(p.o?.vrD||p.R.uso||'—').trim().replace(/[.\s]+$/,'')}; ${p.F.map(([c])=>{const k=c==='RST'?['RST','Restrições']:(p.R.kL.find(z=>z[0]===c)||[c,'']);return `${k[0]} – ${k[1]||'—'}`}).join('; ')}.`,{}]);
+ const legL=P.filter((p,i)=>P.findIndex(q=>q.lab===p.lab)===i).map(p=>[`${p.lab} – ${p.v0==='CRC'?'CRC – Custo referencial de construção':'Valor de Referência'}: ${[...new Set(P.filter(q=>q.lab===p.lab).map(q=>String(q.o?.vrD||q.uso||q.R.uso||'—').trim().replace(/[.\s]+$/,'')))].join(' / ')/* 3.8.7: todas as partes do mesmo grupo */}; ${p.F.map(([c])=>{const k=c==='RST'?['RST','Restrições']:(p.R.kL.find(z=>z[0]===c)||[c,'']);return `${k[0]} – ${k[1]||'—'}`}).join('; ')}.`,{}]);
  return {name:'Mercado',fz:8,minC:4,cols:[6,16,7,...Array(m).fill(5),7,8,9],rows,legL}}
 /* ===== 3.8.0: limites dos coeficientes (cábula) e C · Dashboard de coerência ===== */
 const MRNG_DEF={TOF:{
