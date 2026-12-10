@@ -406,3 +406,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.9.5 (10/12/2026): Tópico 5 «Apreciação geral» passa a «Resumo do processo» (no contexto de todo o processo); na apreciação de cada verba deixa de sair «Resumindo».
 - 3.9.6 (10/12/2026): Resumo dos valores estimados — confirmada a ordem Verba · OV · Designação · Art.º · Grupo · Utilidade · Valor · Valor atualizado · Obs; quadro em Calibri 8; a tabela Word de recurso (sem Excel embutido) passa a ter as mesmas colunas.
 - 3.9.7 (10/12/2026): Veículo — via de cálculo: Mercado (anúncios) · Peças (anúncios «para peças», só KAj) · Sucata (peso × €/kg − remoção/transporte, com fonte do preço); aviso quando o veículo está inoperacional; quadro próprio no Word. Morfologia + Ondulada e Em declive acentuado.
+- 3.9.8 (10/12/2026): Morfologia: Plana · Suave · Ondulada · Encosta suave · Em declive · Socalcos · Encosta acentuada · Em declive acentuado · Escarpado · Variável · Irregular.

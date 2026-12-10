@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.9.7';const VERSION_DATA='2026-12-10';const VERSION_HORA='23:16';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.9.8';const VERSION_DATA='2026-12-10';const VERSION_HORA='23:17';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3300,7 +3300,7 @@ const CG_FIX=new WeakMap(),cgFix=g=>{if(!g||!Array.isArray(g.topics))return g;if
  if(/pavimento_do_solo$/.test(id)||/^pavimento do solo/i.test(l))return {...f,k:'mul',o:['Terra','Pedra','Cerâmico','Argamassa/betão','Madeira','Flutuante'],com:true};
  if(/idade_provavel$/.test(id)||/^idade prov[aá]vel$/i.test(l))return {...f,k:'uni',o:[...CG_AGE5],com:true};
  /* 3.9.3 */
- if(/\.morfologia$/.test(id))return {...f,k:'mul',o:['Plana','Suave','Ondulada','Socalcos','Variável','Em declive acentuado','Irregular'],com:true,ord:1};
+ if(/\.morfologia$/.test(id))return {...f,k:'mul',o:['Plana','Suave','Ondulada','Encosta suave','Em declive','Socalcos','Encosta acentuada','Em declive acentuado','Escarpado','Variável','Irregular'],com:true,ord:1};
  if(/reserva_de_area$/.test(id))return {...f,k:'uni',o:['Generosa','Boa','Aceitável','Reduzida','Restringida','Nula'],com:true};
  if(/\.privacidade$/.test(id))return {...f,k:'uni',o:['Boa','Normal','Aceitável','Reduzida','Condicionada'],com:true};
  if(/onus_constrangimentos_de_uso$/.test(id)||/^ónus ?\/ ?constrangimentos/i.test(l))return {...f,l:'Restrições de uso',k:'mul',o:['NAN - Não analisadas','NID - Não identificadas','Não referidas nem identificadas','Restrições de utilidade pública','Servidão de passagem','Zonas de acesso partilhado','Zonas non aedificandi','Outras'],com:true};
