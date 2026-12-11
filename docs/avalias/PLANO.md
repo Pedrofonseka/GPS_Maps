@@ -447,3 +447,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.11.23 (11/12/2026): «Situações discrepantes» por verba (3 · Áreas e quantidades; nas verbas sem áreas, em 1 · Identificação); no Word saem em «Princípios de análise › Outras situações discrepantes» como «VB_xxx – …»; o texto do processo só sai se escrito (o texto-base deixa de sair quando há discrepâncias nas verbas).
 - 3.11.24 (11/12/2026): «Outras situações discrepantes» passa a «Desconformidades ou situações discrepantes» (Word, processo e verba).
 - 3.11.25 (11/12/2026): Desconformidades na verba — hipóteses «Não detetadas nem referidas», «Aparentemente, não detetadas», «Configurações ou construções» + comentário; no Word, se todas as verbas tiverem a mesma hipótese sem comentário, sai uma só frase; senão, «VB_xxx – hipótese: comentário».
+- 3.11.26 (11/12/2026): «Padrão urbano» passa a «Integração urbanística» (grelha, formulário e Word).
