@@ -416,3 +416,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.10.3 (11/12/2026): «Condições de vistoria, constrangimentos…» — Notas N1, N2… em texto livre (título + texto; linhas com «-» saem como alíneas; atalho para preencher o título com uma verba), para verbas/situações que afinal não são para responder ou ficaram por esclarecer.
 - 3.10.4 (11/12/2026): Revestimento de Tetos · Revest. de Paredes interiores · Revest. de Pavimentos.
 - 3.10.5 (11/12/2026): Estrutura-Pavimentos elevados · Estrutura-Pavimento térreo.
+- 3.10.6 (11/12/2026): Critério de abordagem: «Uso continuado - Moradia» (a utilidade, em vez de «a utilidade potencial coincide com a atual»).

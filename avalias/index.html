@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.10.5';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:22';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.10.6';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:23';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3247,7 +3247,7 @@ function vavAuto(a,ad){const x=a.al,v=alNum(x.valor)??alNum(x.valAdot),/* 3.9.2:
 const vavTxt=a=>String(a.al.vavTxt||'').trim()||vavAuto(a);
 function cgUSync(a){const t=a&&cgUtilT(a);if(!t)return;const f=t.fields.find(f=>/atual/i.test(f.l));if(!f)return;const c=cgX(a),v=c.v[f.id];const L=Array.isArray(v)?v:v?[v]:[];if(L.length){a.al.uAt=L.slice();a.al.uAtOutro=String(c.c[f.id]||'').trim();a.al.destino=alDestTxt(a)}}
 function alCritSync(a){cgUSync(a);const x=a?.al;if(!x||!x.destPot)return;const pt=alDestPotTxt(a),srt=L=>[...(L||[])].sort().join('|'),same=x.destPot==='='||x.uPotEq||pt===alDestTxt(a)||(Array.isArray(x.uPot)&&srt(x.uPot)===srt(x.uAt)&&String(x.uPotOutro||'')===String(x.uAtOutro||''));x.crit=same?'UC':'UA';x.critUA=same?'':pt}
-const alCritTxt=a=>{alCritSync(a);const x=a.al;if(x.destPot){const at=alDestTxt(a),pt=alDestPotTxt(a);return x.crit==='UC'?`Uso continuado — a utilidade potencial coincide com a atual.`:`Uso alternativo — de ${at?at.toLowerCase():'(atual)'} para ${pt?pt.toLowerCase():'(a especificar)'}.`}return x.crit==='UC'?`Uso continuado — mantém-se a utilização atual${alDestTxt(a)?` (${alDestTxt(a).toLowerCase()})`:''}.`:x.crit==='UA'?`Uso alternativo — considera-se ${String(x.critUA||'').trim()||'(a especificar)'}.`:''};
+const alCritTxt=a=>{alCritSync(a);const x=a.al;if(x.destPot){const at=alDestTxt(a),pt=alDestPotTxt(a);return x.crit==='UC'?`Uso continuado - ${(pt||at||'(a especificar)').replace(/^./,c=>c.toUpperCase())}`/* 3.10.6 */:`Uso alternativo — de ${at?at.toLowerCase():'(atual)'} para ${pt?pt.toLowerCase():'(a especificar)'}.`}return x.crit==='UC'?`Uso continuado${alDestTxt(a)?` - ${alDestTxt(a).replace(/^./,c=>c.toUpperCase())}`:''}`:x.crit==='UA'?`Uso alternativo — considera-se ${String(x.critUA||'').trim()||'(a especificar)'}.`:''};
 /* texto sugerido para a escolha do método: finalidade + base de valor + critério + método adotado (aceitar / corrigir) */
 function alMetSug(a,p){const x=a.al,AP=alP(p),fin=AP.finalidade==='Outra'?AP.finalidadeOutra:AP.finalidade,ad=x.mAdot;if(!ad)return '';const outros=alMetOn(x).filter(m=>m!==ad).map(m=>AL_MET_SIG[m]);
  return `Tendo em conta a finalidade${fin?` («${fin}»)`:''}, a base de valor${AP.base?` «${AP.base}»`:''} e o critério de ${x.crit==='UA'?`uso alternativo (${String(x.critUA||'').trim()||'—'})`:'uso continuado'}, considera-se mais adequado o método ${AL_MET_NOME[ad].toLowerCase()} (${AL_MET_SIG[ad]})${outros.length?`; ${outros.join(', ')} serve${outros.length>1?'m':''} de verificação`:''}.`}
