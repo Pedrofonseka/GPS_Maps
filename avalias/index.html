@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.28';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:38';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.29';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:45';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2592,8 +2592,8 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('A
       body+=H3('Resumo sobre o valor calculado')+`<w:tbl><w:tblPr><w:tblW w:w="${TWb}" w:type="dxa"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${w1}"/><w:gridCol w:w="${w2}"/></w:tblGrid>${RR.map(([l,v,f])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cl(w1,l+(f==='adotado'?' (adotado)':''),{b:f==='b',sh:f==='b'})}${cl(w2,v!=null?alEur(v):'—',{b:f==='b',jc:'right',sh:f==='b'})}</w:tr>`).join('')}</w:tbl>`+P('',{sp:[0,60]})}}
      const FR=v=>P(R(`Em função da análise, finalidade e base de valor que foi considerada${MV||TC&&TC2?` («${B.n}»)`:''}, o valor estimado é de:`),{jc:'both',keep:1,sp:[60,0]})+(v!=null?VAL(v):VAL0())+((alNum(x.valMin)!=null&&alNum(x.valMax)!=null)?T(`Intervalo de valor considerado: de ${alEur(alNum(x.valMin))} a ${alEur(alNum(x.valMax))}.`,{jc:'both'}):'');
      if(TC&&TC2){/* 3.7.1: ficha TOF — «Valor estimado», base de valor e o valor por extenso numa frase */body+=H3('VAV – Valor de avaliação')+(String(x.vavTxt||'').trim()?T(x.vavTxt,{jc:'both'}):'')+FR(v)}else{
-     body+=H3('VAV – Valor de avaliação')+(MV?'':P(R('Base de valor considerada:',{b:true}),{keep:1,sp:[80,80]})+P(R(B.n+',',{b:true})+R(' cuja definição é:'),{keep:1,sp:[0,40]})+P(R(B.def),{jc:'both'}));
-     body+=(String(x.vavTxt||'').trim()?T(x.vavTxt,{jc:'both'}):'')+FR(v);}
+     body+=H3('VAV – Valor de avaliação')+(MV?'':P('',{keep:1})/* 3.11.29: espaçamento do modelo (linha em branco presa ao título) */+P(R('Base de valor considerada:',{b:true}),{keep:1,sp:[80,80]})+P(R(B.n+',',{b:true})+R(' cuja definição é:'),{keep:1,sp:[0,40]})+P(R(B.def),{jc:'both'}));
+     body+=(String(x.vavTxt||'').trim()?T(x.vavTxt,{jc:'both'}):'')+P('',{keep:1})+FR(v)+E();}
      if(MV){if(atvOn(a)&&v!=null){const vc=atvCons(a);body+=T(`C3 – BAD: atratividade «${x.atv}», ${CULT.fmt(atvT(a),0)} ano(s) em mercado, taxa de ${CULT.fmt(atvTx(a)*100,1)} % — valor estimado / (1 + Tx)^T.`,{jc:'both',keep:1})+VAL(vc,'Valor atualizado:')}}
      else{body+=H3('Considerações sobre o valor estimado')+T(sgTxt(p,'C1 – O valor indicado reflete sempre a totalidade do ativo (100 % de quota-parte), não incluindo taxas nem comissões de mediação imobiliária.'),{jc:'both'})+T('Em situação de indivisibilidade/titularidade repartida, deverá ser feita a proporção em função da respetiva quota-parte.',{jc:'both'})+E()
       +T('C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.',{jc:'both'})+E();
