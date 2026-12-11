@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.9.10';const VERSION_DATA='2026-12-11';const VERSION_HORA='00:22';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.9.11';const VERSION_DATA='2026-12-11';const VERSION_HORA='00:24';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2384,7 +2384,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     kr+=krow('Descrição sumária',a.descricao);if(RL)kr+=krow('Destino',alDestTxt(a));const kI=kr.length;
     {const lt=[x.morada,alLocTxt(x),g?`GPS ${g.lat.toFixed(6)}°, ${g.lon.toFixed(6)}°`:''].filter(Boolean).join('\n');
      if(md&&mm){const W=await mapWideData(mm);if(W){let w=(TWb-160)/567,h=w*W.h/W.w;if(KC&&h>5){h=5;w=h*W.w/W.h}const pp=(c,o='')=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/>${o}<w:spacing w:before="20" w:after="20"/><w:jc w:val="left"/></w:pPr>${c}</w:p>`;
-      const im=pp(imgRun(W.data,w,h,'Mapa'),'<w:keepNext/>')+pp(R(`${alCode(p,a)} - Contexto de localização e envolvente`,{i:true,sz:8}));
+      const im=pp(imgRun(W.data,w,h,'Mapa'),'<w:keepNext/>')+pp(R(`${alCode(p,a)} - Contexto da envolvente`,{i:true,sz:8}));
       if(KC){KCim={W};kr+=krow('Localização',lt||'—')}else kr+=krow('Localização',lt||'—')+(KTXT?im:tr(`<w:tc><w:tcPr><w:tcW w:w="${TWb}" w:type="dxa"/><w:gridSpan w:val="2"/><w:vAlign w:val="top"/></w:tcPr>${im}</w:tc>`))}else kr+=krow('Localização',lt)}
      else kr+=krow('Localização',lt)}
     const kL=kr.length;
@@ -2424,7 +2424,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
       rr+=k4('Documentação',(IM?[...PR,...OD]:[alIdTxt(x),...PR]).filter(s=>String(s||'').trim()).join('\n'))}
       const lt=[[x.localidade,x.morada].map(v=>String(v||'').trim()).filter(Boolean).join(', '),g?`GPS ${g.lat.toFixed(6)}°, ${g.lon.toFixed(6)}°`:''].filter(s=>String(s||'').trim()).join('\n');rr+=k4('Localização',lt||'—');
       if(md&&mm){const W=await mapWideData(mm);if(W){const w=(TWb-160)/567,h=w*W.h/W.w,pp=(c,o='')=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/>${o}<w:spacing w:before="20" w:after="20"/><w:jc w:val="left"/></w:pPr>${c}</w:p>`;
-       const im=pp(imgRun(W.data,w,h,'Mapa'),'<w:keepNext/>')+pp(R(`${alCode(p,a)} - Contexto de localização e envolvente`,{i:true,sz:8}));rr+=(KTXT?im:tr(`<w:tc><w:tcPr><w:tcW w:w="${TWb}" w:type="dxa"/><w:gridSpan w:val="2"/><w:vAlign w:val="top"/></w:tcPr>${im}</w:tc>`))}}
+       const im=pp(imgRun(W.data,w,h,'Mapa'),'<w:keepNext/>')+pp(R(`${alCode(p,a)} - Contexto da envolvente`,{i:true,sz:8}));rr+=(KTXT?im:tr(`<w:tc><w:tcPr><w:tcW w:w="${TWb}" w:type="dxa"/><w:gridSpan w:val="2"/><w:vAlign w:val="top"/></w:tcPr>${im}</w:tc>`))}}
       sec3('Identificação',rr)}
      // Áreas e quantidades — sempre em tabela
      {const ARN={QTD:'Quantidade',AT:'Terreno',AI:'Implantação',Abp:'Privativa',Abd:'Dependente',Abc:'Construção',SC:'Sup. coberta',SD:'Sup. descoberta',OTA:'Outras',AO:'Outras'};const AL=arLinhas(a).map(ln=>/^(\S+)\s+([\d.,\s]+)\s*(m²|un\.)\s*(?:—\s*(.*))?$/.exec(ln)).filter(Boolean).map(m=>{const f=String(m[4]||'').replace(/\s*\(caderneta predial:[^)]*\)\s*$/,'');return [ARN[m[1]]?`${m[1]} - ${ARN[m[1]]}`:m[1],m[2].trim()+(m[3]==='un.'?' un.':''),f.charAt(0).toUpperCase()+f.slice(1)]});{const q=arAEq(a);if(q!=null)AL.push(['AEq - Equivalente',CULT.fmt(q,2),`Abp + Abd × KEq (KEq = ${CULT.fmt(arKEq(a),2)})`])}
