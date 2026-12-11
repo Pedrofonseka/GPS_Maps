@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.10.6';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:23';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.10.7';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:23';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2535,7 +2535,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     if((x.crit||alMetOn(x).length)&&!TCcm){body+=(RL?H2('Critério'):H3(TC?'Critério e método':AEN?'Critério de abordagem':'Abordagem / Critério de avaliação'))+(TC&&!alCritTxt(a)?'':T(alCritTxt(a)||(AEN?'Manter o uso atual.':'—'),{jc:'both'}));/* 3.9.9 */if(String(x.critTxt||'').trim())body+=T(x.critTxt,{jc:'both'})}
      if(NV){PEL();const MS=[...new Set([...alMetOn(x),...(pmOn(a)?pmRows(a).flatMap(r=>Object.keys(((x.pm||{})[r.d]||{}).met||{}).filter(m=>((x.pm||{})[r.d].met||{})[m])):[])])];
       if(MS.length){const PR=[...new Set(MS.map(m=>m==='Valores de referência'&&String(x.refF||'').trim()?`valores de referência publicados (${String(x.refF).trim()})`:AL_PROSP[m]).filter(Boolean))];
-       if(TCcm){}else if(TC){body+=P(R('Método: ',{b:true})+R(MS.map(m=>alMetW(m)).join('; ')+'.'),{jc:'both',sp:[40,20]})+(PR.length?P(R('Valores de referência: ',{b:true})+R('obtidos por prospeção de '+PR.join('; ')+'.'),{jc:'both',sp:[20,40]}):'')}else{body+=H3('Método de avaliação')+T('Em função das caraterísticas, a avaliação recorre a:',{jc:'both'});MS.forEach((m,i)=>{body+=P(R('• '+alMetW(m)+(i===MS.length-1?'.':';')),{ind:0,sp:[20,20]})});body+=E();
+       if(TCcm){}else if(TC){body+=P(R('Método: ',{b:true})+R(MS.map(m=>alMetW(m)).join('; ')+'.'),{jc:'both',sp:[40,20]})+(PR.length?P(R('Valores de referência: ',{b:true})+R('obtidos por prospeção de '+PR.join('; ')+'.'),{jc:'both',sp:[20,40]}):'')}else{body+=H3('Método de avaliação')+T('A análise, recorre a:',{jc:'both'})/* 3.10.7 */;MS.forEach((m,i)=>{body+=P(R('• '+alMetW(m)+(i===MS.length-1?'.':';')),{ind:0,sp:[20,20]})});body+=E();
        body+=H3('Valores de referência');if(refFundTxt(a))body+=T(refFundTxt(a),{jc:'both'});if(PR.length){body+=T('Os valores de referência são obtidos por prospeção de:',{jc:'both'});PR.forEach((t,i)=>{body+=P(R('• '+t+(i===PR.length-1?'.':';')),{ind:0,sp:[20,20]})})}}
        if((x.met?.['Comparativo de mercado']||(pmOn(a)&&pmRows(a).some(r=>((x.pm||{})[r.d]?.met||{})['Comparativo de mercado'])))&&x.mercOut==='anexo')body+=T('A amostra de mercado e a matriz de homogeneização seguem em anexo.',{jc:'both'});
        if(String(x.merc||'').trim()&&(x.mercOut||'verba')==='verba')for(const ln of String(x.merc).split('\n').filter(l=>l.trim()))body+=T(ln,{jc:'both'});
