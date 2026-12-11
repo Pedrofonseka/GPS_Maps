@@ -437,3 +437,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.11.13 (11/12/2026): Bloco «Questões colocadas» passa a «Objeto de análise»; avisos que apontavam para «Questões colocadas — outras questões» apontam para «Outras questões».
 - 3.11.14 (11/12/2026): «Documentação fornecida» passa a «Documentação elegível» — 1) marcar os documentos elegíveis à finalidade; 2) em cada um ✓ Fornecido / ✗ Não fornecido e Obs.; no Word, tabela Documento · Situação · Obs.
 - 3.11.15 (11/12/2026): Documentação elegível no ecrã em tabela — Documento · Elegível · Fornecido (✓ Sim / ✗ Não) · Obs., uma linha por documento.
+- 3.11.16 (11/12/2026): Controlo de documentação com aspeto de lista (sem grelha nem botões cheios): ☐/☑ elegível, «✓ sim / ✗ não» fornecido, Obs. em linha pontilhada.
