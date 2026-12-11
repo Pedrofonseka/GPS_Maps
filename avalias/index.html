@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.24';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:18';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.25';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:20';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1256,8 +1256,12 @@ const isDone=a=>alFeita(a);
 
 function inp(bind,label,val,ph=''){return `<label>${esc(label)}</label><input data-bind="${bind}" value="${esc(val)}" placeholder="${esc(ph)}">`}
 /* 3.11.23: situações discrepantes — escrevem-se na verba (áreas, existências, quantidades) e saem em «Princípios de análise › Desconformidades ou situações discrepantes» */
-const discrL=p=>alAtivas(p).map(a=>[a,String(a.al?.discr||'').trim()]).filter(([,t])=>t);
-const discrHTML=a=>`<div class="algrp">Desconformidades ou situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Desconformidades ou situações discrepantes», com o código da verba.</p>${txt('al.discr','',a.al?.discr||'',2)}`;
+const DISCR_OPT=['Não detetadas nem referidas','Aparentemente, não detetadas','Configurações ou construções'];
+/* 3.11.25: hipótese (uma) + comentário; devolve [verba, hipótese, comentário] das verbas preenchidas */const discrL=p=>alAtivas(p).map(a=>[a,String(a.al?.discrC||'').trim(),String(a.al?.discr||'').trim()]).filter(([,c,t])=>c||t);
+const discrWord=p=>{const L=discrL(p);if(!L.length)return '';const fx=(t,end)=>{t=t.trim().replace(/[.\s]+$/,'');return t?t.charAt(0).toUpperCase()+t.slice(1)+(end?'.':''):''};
+ if(L.length===alAtivas(p).length&&L.every(([,c,t])=>c===L[0][1]&&!t)&&L[0][1])return fx(L[0][1],1);
+ return L.map(([a,c,t])=>`${alCode(p,a)} – ${c?fx(c,!t)+(t?': '+t.charAt(0).toLowerCase()+t.slice(1).replace(/[.\s]*$/,'.'):''):fx(t,1)}`).join('\n')};
+const discrHTML=a=>`<div class="algrp">Desconformidades ou situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Desconformidades ou situações discrepantes», com o código da verba.</p><div class="tks sm">${DISCR_OPT.map(o=>alTk(a.al?.discrC===o,esc(o),`data-alact="set" data-k="discrC" data-v="${esc(o)}"`)).join('')}</div>${txt('al.discr','Comentário',a.al?.discr||'',2)}`;
 function txt(bind,label,val,rows=3){return `${label?`<label>${esc(label)}</label>`:''}<textarea data-bind="${bind}" rows="${rows}">${esc(val)}</textarea>`}
 // secção recolhível (estado guardado em S.open)
 /* 2.8.2: tópicos de inclusão opcional — tick (marcado por defeito) antes do título; desmarcar = não sai no relatório */
@@ -2334,7 +2338,7 @@ async function buildRelat0(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:
    // valor estimado — quadro-resumo
    // 3 · Princípios de análise (tópicos escolhidos; a numeração acompanha)
    {const pri=PRI_R.filter(([k])=>(r.priOff||{})[k]!==true);if(pri.length&&r.incPri!==false&&!RL){body+=E()+H1('Princípios de análise');
-    for(const [k,l,d] of pri){let t=String((r.pri||{})[k]??'').trim()||d;if(k==='p33'){const DL=discrL(p),own=String((r.pri||{}).p33??'').trim();if(DL.length){const ML=alAtivas(p).length>1||true;t=[...DL.map(([a,x])=>`${alCode(p,a)} – ${x.charAt(0).toUpperCase()+x.slice(1)}`),own].filter(Boolean).join('\n')}}if(k==='p35'){t=String((r.pri||{}).p35||'').trim()||priFundAuto(p);const AM=alAtivas(p).filter(a=>a.al.mercOut==='texto'&&String(a.al.merc||'').trim());if(AM.length)t=[t,...AM.map(a=>`${alAtivas(p).length>1?'Verba '+alCode(p,a)+' — a':'A'}mostra de mercado e homogeneização:\n${a.al.merc.trim()}`)].filter(Boolean).join('\n')}if(!t)continue;
+    for(const [k,l,d] of pri){let t=String((r.pri||{})[k]??'').trim()||d;if(k==='p33'){const dw=discrWord(p),own=String((r.pri||{}).p33??'').trim();if(dw)t=[dw,own].filter(Boolean).join('\n')}if(k==='p35'){t=String((r.pri||{}).p35||'').trim()||priFundAuto(p);const AM=alAtivas(p).filter(a=>a.al.mercOut==='texto'&&String(a.al.merc||'').trim());if(AM.length)t=[t,...AM.map(a=>`${alAtivas(p).length>1?'Verba '+alCode(p,a)+' — a':'A'}mostra de mercado e homogeneização:\n${a.al.merc.trim()}`)].filter(Boolean).join('\n')}if(!t)continue;
      body+=H2(l);for(const ln of sgTxt(p,t).split('\n'))body+=T(ln,{jc:'both'});body+=E();if(k==='p33'||(k==='p32'&&!pri.some(x=>x[0]==='p33'))){const PE=peAll(p);body+=H2('Pressupostos especiais');if(!PE.length)body+=T('Nada a acrescentar aos restantes pressupostos ou condicionantes de análise.',{jc:'both'})+E();else{let la=null;for(const e of PE){if(e.a!==la){la=e.a;const xa=e.a.al||{},ar=(()=>{const seen=new Set();return (xa.artigos||[]).map(r=>String(r.art||'').trim()).filter(Boolean).filter(t=>{const k=t.replace(/^[A-Za-z]+\s*-\s*/,'').replace(/\D/g,'')||t;if(seen.has(k))return false;seen.add(k);return true})})(),ds=String(xa.designacao||'').trim();body+=T(`Na Verba ${[alCode(p,e.a),ar.length?'Art.º '+ar.join(', '):'',ds].filter(Boolean).join(' - ')}, são colocados os seguintes pressupostos:`,{jc:'both'})}body+=P(R(`${peN(e.n)}${e.t?' - '+e.t:''}`,{b:true}),{keep:1,sp:[100,20]})+T(e.d,{jc:'both'})}body+=E()}}}}}
    body+=await anexIn('pri',2);
    var _ve0=body.length;/* 2.5.17: o bloco Valor estimado (com resumo de apreciação e considerações) pode ir antes ou depois da análise específica */
