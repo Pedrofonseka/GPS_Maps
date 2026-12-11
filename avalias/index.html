@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.10.4';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:21';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.10.5';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:22';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3320,7 +3320,7 @@ const CG_AGE5=(()=>{const E=[];for(let y=0;y<100;y+=5)E.push(`${y}-${y+5} anos`)
 /* 3.9.2: correções da grelha — envolvente com a lista «Tipo de envolvente»; pavimento do solo; idade provável de 5 em 5 anos (aparece em lista desdobrável) */
 /* 3.9.9: designações do Word revisto, iguais no formulário */
 const CG_RN={proximidades_equipamentos_e_servicos:{l:'Proximidades e serviços'},infraestruturas_existentes_quais:{l:'Infraestruturas existentes — quais'},
- tipo_de_cobertura:{om:{'Telhado cerâmico convencional, sobre Laje de betão':'Telhado cerâmico convencional, sobre Laje/betão'}},pavimentos_elevados:{l:'Estrutura Pav. elevados',om:{'Estrutura em laje/placa de betão':'Estrutura em laje/betão'}},pavimento_do_solo:{l:'Estrutura Pav. solo'},tetos:{l:'Revestimento de Tetos'},paredes_interiores:{l:'Revest. de Paredes interiores'},pavimentos:{l:'Revest. de Pavimentos'},
+ tipo_de_cobertura:{om:{'Telhado cerâmico convencional, sobre Laje de betão':'Telhado cerâmico convencional, sobre Laje/betão'}},pavimentos_elevados:{l:'Estrutura-Pavimentos elevados',om:{'Estrutura em laje/placa de betão':'Estrutura em laje/betão'}},pavimento_do_solo:{l:'Estrutura-Pavimento térreo'},tetos:{l:'Revestimento de Tetos'},paredes_interiores:{l:'Revest. de Paredes interiores'},pavimentos:{l:'Revest. de Pavimentos'},
  anomalias_relevantes_que_prejudiquem_o_uso:{l:'Anomalias relevantes'},
  ligacao_a_rede_publica_de_agua:{l:'Rede de água'},ligacao_a_rede_publica_de_esgoto:{l:'Rede de esgoto'},ligacao_a_rede_publica_de_energia:{l:'Rede de energia'},fontes_de_energia_alternativa:{l:'Energias alternativas',add:['Painéis solares','Painéis fotovoltaicos','Bomba de calor','Biomassa']},instalacao_de_gas_canalizado:{l:'Gás canalizado'},fonte_de_aquecimento_aqs:{l:'Aquecimento AQS'},fonte_de_climatizacao_ambiente:{l:'Climatização ambiente'},
  zonas_com_area_exigua:{l:'Zonas c/ área exígua'},quantidade_de_instalacoes_sanitarias:{l:'Quantidade de instal. sanitárias'},funcionalidade_das_instalacoes_sanitarias:{l:'Estado das instal. sanitárias'},utilizacao_por_mobilidade_condicionada:{l:'Uso em mobilidade condicionada',add:['Inapto — exige obras de adaptação']},funcionalidade_da_cozinha:{l:'Estado da cozinha'},local_para_zonas_tecnicas:{l:'Lugar p/ zonas técnicas'},local_para_arrumos_e_complementos:{l:'Zonas p/ arrumos/complementos'},
@@ -3329,7 +3329,7 @@ const CG_CTX=['aglomerado_de_referencia','centralidade','urbanidade_periferica',
 const CG_FUNC=['espaciosidade','zonas_com_area_exigua','pe_direito','quantidade_de_instalacoes_sanitarias','funcionalidade_das_instalacoes_sanitarias','utilizacao_por_mobilidade_condicionada','funcionalidade_da_cozinha','garagem_estacionamento','interligacao_com_estacionamento','local_para_zonas_tecnicas','local_para_arrumos_e_complementos','interligacao_de_zonas_tipo','interligacao_de_zonas','estado_de_salubridade'];
 const CG_FIX=new WeakMap(),cgFix=g=>{if(!g||!Array.isArray(g.topics))return g;if(CG_FIX.has(g))return CG_FIX.get(g);const n={...g,topics:g.topics.map(t=>({...t,fields:(t.fields||[]).map(f=>{const id=String(f.id||''),l=String(f.l||'');
  if(/urbanidade_periferica$/.test(id)||/^urbanidade perif/i.test(l))return {...f,l:'Tipo de envolvente',k:'mul',o:[...AL_LISTS.envolvente],com:true};
- if(/pavimento_do_solo$/.test(id)||/^pavimento do solo/i.test(l))return {...f,l:'Estrutura Pav. solo',k:'mul',o:['Terra','Pedra','Cerâmico','Argamassa/betão','Madeira','Flutuante'],com:true};
+ if(/pavimento_do_solo$/.test(id)||/^pavimento do solo/i.test(l))return {...f,l:'Estrutura-Pavimento térreo',k:'mul',o:['Terra','Pedra','Cerâmico','Argamassa/betão','Madeira','Flutuante'],com:true};
  if(/idade_provavel$/.test(id)||/^idade prov[aá]vel$/i.test(l))return {...f,k:'uni',o:[...CG_AGE5],com:true};
  /* 3.9.3 */
  if(/\.morfologia$/.test(id))return {...f,k:'mul',o:['Plana','Suave','Ondulada','Encosta suave','Em declive','Socalcos','Encosta acentuada','Em declive acentuado','Escarpado','Variável','Irregular'],com:true,ord:1};

@@ -415,3 +415,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.10.2 (11/12/2026): Carimbo de assinatura fixo, conforme o modelo do utilizador: Data de referência / Relatório NN, concluído em mês de ano; 2 linhas; «Elaborado por:» normal; «Pedro Fonseca,» Times New Roman 13 negrito + «Eng.º Perito avaliador CMVM» Calibri 10 itálico na mesma linha; restantes credenciais Calibri 10 itálico, uma por linha, sem repetir a do nome.
 - 3.10.3 (11/12/2026): «Condições de vistoria, constrangimentos…» — Notas N1, N2… em texto livre (título + texto; linhas com «-» saem como alíneas; atalho para preencher o título com uma verba), para verbas/situações que afinal não são para responder ou ficaram por esclarecer.
 - 3.10.4 (11/12/2026): Revestimento de Tetos · Revest. de Paredes interiores · Revest. de Pavimentos.
+- 3.10.5 (11/12/2026): Estrutura-Pavimentos elevados · Estrutura-Pavimento térreo.
