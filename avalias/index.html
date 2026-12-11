@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.10.1';const VERSION_DATA='2026-12-11';const VERSION_HORA='00:56';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.10.2';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:06';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2621,7 +2621,8 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     for(const pe of r.peritos)body+=P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))}
   else{/* carimbo de assinatura: espaço para assinar, traço, nome a negrito e as credenciais em itálico, uma por linha */
    /* 2.6.13: carimbo — «Elaborado por:» (itálico pequeno), nome grande com a qualificação em itálico na mesma linha, credenciais em itálico, uma por linha */
-   const qn=String(settings.peritoQual||'').trim();body+=P('',{sp:[240,0]})+P(R('Elaborado por:',{i:true,sz:10}),{keep:1,sp:[0,120]})+(()=>{/* 2.9.2: «Pedro Fonseca,» a negrito (Times New Roman 11); «Eng.º / Perito avaliador CMVM» em itálico (Calibri 9); credenciais em itálico (Calibri 10) */const nm=String(settings.peritoNome||'').trim()||'Perito avaliador',k=nm.indexOf(','),n1=k>0?nm.slice(0,k+1):nm,n2=k>0?nm.slice(k+1).trim():'',rest=[n2,qn].filter(Boolean).join(' / ');return P(R(n1,{b:true,sz:11,font:'Times New Roman'})+(rest?R(' '+rest,{i:true,sz:9,font:'Calibri'}):''),{keep:1,sp:[0,60]})})();for(const c of credList())if(c.t&&credOn(r,c.k))body+=P(R(c.t,{i:true,sz:10,font:'Calibri'}),{keep:1,sp:[0,20]})}
+   /* 3.10.2: carimbo FIXO (modelo do utilizador) — 2 linhas em branco; «Elaborado por:» normal; «Pedro Fonseca,» Times New Roman 13 negrito + « Eng.º Perito avaliador CMVM» Calibri 10 itálico na mesma linha; por baixo, as outras credenciais (Calibri 10 itálico), uma por linha, sem repetir a da linha do nome */
+   const qn=String(settings.peritoQual||'').trim(),CL=credList().filter(c=>c.t&&credOn(r,c.k)),q1=qn||(CL.find(c=>/cmvm/i.test(c.t))||CL[0]||{}).t||'';body+=P('')+P('')+P(R('Elaborado por:'),{keep:1,sp:[0,120]})+(()=>{const nm=String(settings.peritoNome||'').trim()||'Perito avaliador',k=nm.indexOf(','),n1=k>0?nm.slice(0,k+1):nm,n2=k>0?nm.slice(k+1).trim():'',rest=[n2,q1].filter(Boolean).join(' ');return P(R(n1,{b:true,sz:13,font:'Times New Roman'})+(rest?R(' '+rest,{i:true,sz:10,font:'Calibri'}):''),{keep:1,sp:[0,20]})})();for(const c of CL)if(c.t!==q1&&!(qn&&qn.includes(c.t)))body+=P(R(c.t,{i:true,sz:10,font:'Calibri'}),{keep:1,sp:[0,0]})}
   // 11, 12
   const ax=ANEX_R.filter(d=>r.anexos[d]).map(d=>CHK(true,sgDoc(p,d))).join('')+String(r.anexosOutros||'').split('\n').filter(x=>x.trim()).map(x=>CHK(true,x.trim())).join('')+anexFim(r).map((a,i)=>CHK(true,anexLbl(a,i)+(anexKind(a)?'':' (ficheiro entregue em separado)'))).join('');
   if(ax&&r.incAnexos!==false&&r.aeMod==='ant')body+=H1('Em anexo')+ax;
