@@ -434,3 +434,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.11.10 (11/12/2026): «Valores de referência» com um só texto — o fundamento escolhido na verba («Em função do tipo de situações…»); sem escolha, a lista automática «obtidos por prospeção de:».
 - 3.11.11 (11/12/2026): Grupo do processo «Questões e documentação» passa a «Objeto de análise, questões e documentação».
 - 3.11.12 (11/12/2026): Subtítulo de «A · Processo» atualizado («Identificação · objeto de análise, questões e documentação · contexto de análise»).
+- 3.11.13 (11/12/2026): Bloco «Questões colocadas» passa a «Objeto de análise»; avisos que apontavam para «Questões colocadas — outras questões» apontam para «Outras questões».
