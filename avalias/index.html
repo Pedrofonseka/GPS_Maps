@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.8';const VERSION_DATA='2026-12-11';const VERSION_HORA='12:42';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.9';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:04';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2425,7 +2425,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
     else if(AEN&&!TER&&!VE){/* 2.8.3: ficha da análise específica (Avalias_Estruturação, 3.ª versão) — nível 3 por grupo; elementos sem numeração */
      const k4=(l,v)=>!String(v??'').trim()?'':krow(cgLbl(l),v);const sec3=(t,rows,h='Descrição')=>{if(!rows)return;body+=H3(t);body+=ktab(h,rows)};
      const go=gridOn(a),RST=go?cgTopics(cgFamOf(a)).filter(t=>!AE_USED.test(t.t)):[];
-     const tRows=t=>{const m=cgMode(a,t);if(m==='NAP')return '';if(m==='NAN')return k4('Não analisado','—');if(m==='DSU')return k4('Descrição sucinta',String(cgX(a).s[t.id]||'').trim());const TER0=/terreno/i.test(t.t),IQ=t.fields.find(f=>/infraestruturas existentes — quais/i.test(f.l));return t.fields.filter(f=>!(TER0&&/salubridade|privacidade|ónus|onus|restri/i.test(f.l))).map(f=>{if(IQ&&f===IQ)return '';if(IQ&&/^infraestruturas existentes$/i.test(f.l)){const q=cgFL(a,IQ),u=cgFL(a,f);return k4('Infraestruturas existentes',[u,q].filter(Boolean).join(' — '))}return k4(f.l,cgFL(a,f))}).join('')+(IQ&&!t.fields.some(f=>/^infraestruturas existentes$/i.test(f.l))?k4('Infraestruturas existentes',cgFL(a,IQ)):'')};
+     const tRows=t=>{const m=cgMode(a,t);if(m==='NAP')return '';if(m==='NAN')return k4('Não analisado','—');if(m==='DSU')return k4('Descrição sucinta',String(cgX(a).s[t.id]||'').trim());const TER0=/terreno/i.test(t.t),IQ=t.fields.find(f=>/infraestruturas existentes — quais/i.test(f.l));const PAc=t.fields.find(f=>/n\.?º? *pisos acima/i.test(f.l)),PAb=t.fields.find(f=>/n\.?º? *pisos abaixo/i.test(f.l));return t.fields.filter(f=>!(TER0&&/salubridade|privacidade|ónus|onus|restri/i.test(f.l))).map(f=>{if(IQ&&f===IQ)return '';/* 3.11.9: pisos abaixo e acima da soleira numa só linha («0+3») */if(PAc&&PAb&&(f===PAc||f===PAb)){if(f===PAb)return '';const ac=String(cgFL(a,PAc)||'').trim(),ab=String(cgFL(a,PAb)||'').trim();return ac||ab?k4('N.º de pisos abaixo/acima da soleira',`${ab||'0'}+${ac||'0'}`):''}if(IQ&&/^infraestruturas existentes$/i.test(f.l)){const q=cgFL(a,IQ),u=cgFL(a,f);return k4('Infraestruturas existentes',[u,q].filter(Boolean).join(' — '))}return k4(f.l,cgFL(a,f))}).join('')+(IQ&&!t.fields.some(f=>/^infraestruturas existentes$/i.test(f.l))?k4('Infraestruturas existentes',cgFL(a,IQ)):'')};
      const dVis=String(visDH(p,a)||'').replace(/\s*(,|às|-)?\s*\d{1,2}\s*[:h]\s*\d{2}.*$/i,'').trim();
      // Identificação
      {let rr='';rr+=k4('Data de visita',[ovCodV(a),dVis].filter(Boolean).join(' - '));
@@ -2448,10 +2448,11 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc
       if(tC)sec3('Contexto de Localização',tRows(tC));doAreas();if(tT)sec3(tT.t,tRows(tT));
       {let rr='';rr+=k4('Utilidade que se constata',cgPick(a,/^utilidade$/i,/utilidade atual/i));rr+=k4('Nível de qualidade edificativa',cgPick(a,/estado f[ií]sico/i,/n[ií]vel de qualidade/i));rr+=k4('Idade',cgIdade(a));rr+=k4('Estado de construção',cgPick(a,/estado f[ií]sico/i,/^estado da constru/i));sec3('Edificações',rr,'Apreciação')}
       if(tK)sec3(tK.t,tRows(tK));
-      {let rr=tE?tRows(tE):'';rr+=k4('Elementos de conforto',cgPick(a,/conforto/i,null));rr+=k4('Funcionalidade',cgPick(a,/estado funcional/i,/^(?!estado de salubridade)/i));
+      /* 3.11.9: elementos de conforto e funcionalidade — tópicos próprios, elemento na 1.ª coluna e resposta na 2.ª */const fRows=(tRe,fRe)=>cgTopics(cgFamOf(a)).filter(t=>tRe.test(t.t)).map(t=>{const m=cgMode(a,t);if(m==='NAP')return '';if(m==='NAN')return k4('Não analisado','—');if(m==='DSU')return k4('Descrição sucinta',String(cgX(a).s[t.id]||'').trim());return t.fields.filter(f=>!fRe||fRe.test(f.l)).map(f=>k4(f.l,cgFL(a,f))).join('')}).join('');
+      {let rr=tE?tRows(tE):'';const rCf=fRows(/conforto/i,null),rFn=fRows(/estado funcional/i,/^(?!estado de salubridade)/i);
        {const t=cgTopics(cgFamOf(a)).find(t=>/estado f[ií]sico/i.test(t.t)),f=t&&t.fields.find(f=>/^estado de conserva/i.test(f.l)),fa=t&&t.fields.find(f=>/anomalias/i.test(f.l));if(t&&cgMode(a,t)==='DDT'){const c=cgX(a),v=f?String(c.v[f.id]||'').trim():'',cm=f?String(c.c[f.id]||'').trim():'',an=fa?cgFL(a,fa):'';rr+=k4('Estado de conservação',[[v,cm].filter(Boolean).join(' / '),an?'Anomalias relevantes: '+an:''].filter(Boolean).join('\n'))}}
        rr+=k4('Salubridade',cgPick(a,/estado funcional/i,/salubridade/i)||cgPick(a,/terreno/i,/^salubridade/i));rr+=k4('Privacidade',cgPick(a,/terreno/i,/^privacidade/i));
-       sec3('Caraterísticas físicas do edificado',rr)}
+       sec3('Caraterísticas físicas do edificado',rr);sec3('Elementos de conforto',rCf);sec3('Funcionalidade',rFn)}
       for(const t of RST)if(![tC,tT,tK,tE].includes(t))sec3(t.t,tRows(t))}
      else{doAreas();
      // Situação atual
@@ -3795,7 +3796,7 @@ function ovFromTimes(L,tsOf){const c=L.filter(x=>!(+x.ov>0)).map(x=>[x,tsOf(x)])
 const alTodas=p=>ensureRel(p).ordVis?ovSort(p.anomalias):p.anomalias;
 /* 3.11.4: verbas fora do objeto da perícia — vistoria «não efetuada» ou «anulada». No Word (enquanto window.__RX está ligado) não entram na contagem, na análise específica nem no resumo; ficam só na visita (presenças/condições) e na nota do objeto. */
 const alFora=(p,a)=>{const o=acOf(p,a);return !!(o.cv&&(o.cv.includes('ne')||o.cv.includes('anu')))};
-const alAtivas=p=>{const L=alTodas(p);if(!window.__RX)return L;const F=L.filter(a=>!alFora(p,a));return F.length?F:L};
+const alAtivas=p=>{const L=alTodas(p);if(!window.__RX)return L;/* 3.11.9: sem recursão (acOf → visitas → alAtivas) */window.__RX=false;let F;try{F=L.filter(a=>!alFora(p,a))}finally{window.__RX=true}return F.length?F:L};
 const edOrd=p=>settings.listOv?ovSort(p.anomalias):p.anomalias; // 1.89.1: ordem de edição (lista e ◀ ▶)
 const ovTsOf=a=>{const t=(a.fotos||[]).map(f=>+f.ts||0).filter(Boolean);return t.length?Math.min(...t):0};
 const ovChip=a=>+a.ov>0?`<span style="display:inline-block;font-size:10px;font-weight:700;color:${a.ovSug?'#8a6d00':'#1b5e20'};background:${a.ovSug?'#fff8e1':'#e8f5e9'};border:1px ${a.ovSug?'dashed #c9a227':'solid #81c784'};border-radius:6px;padding:0 5px;margin-right:4px" title="${a.ovSug?'Ordem de visita sugerida — confirme na ficha (5 · Vistoria)':'Ordem de visita'}">${ovCodV(a)}${a.ovSug?'?':''}</span>`:'';
