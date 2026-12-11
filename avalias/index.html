@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.2';const VERSION_DATA='2026-12-11';const VERSION_HORA='23:58';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.3';const VERSION_DATA='2026-12-12';const VERSION_HORA='00:05';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3511,10 +3511,14 @@ AL_LISTS.atratividade=[...NAPNAN,...AL_LISTS.atratividade.filter(x=>!/NAP/.test(
 /* bases de valor — Normas Europeias de Avaliação (EVS 2025, TEGOVA): EVS 1 valor e renda de mercado; EVS 2 bases que não o valor de mercado; pressupostos especiais do EVS 1 */
 AL_LISTS.proc_base=['Valor de mercado','Valor de renda de mercado','Justo Valor','Valor Especial','Valor de Investimento','Valor Hipotecário','Valor Seguro','Valor de uso alternativo','Valor de Liquidação (venda forçada)'];
 /* @comum:bases v1.1 — Biblioteca de bases de valor (EVS — normas europeias de avaliação, TEGoVA). Cada base: nome · referência · definição (redação própria, fiel ao conceito) · nota para o relatório. O relatório junta a definição da base escolhida às considerações sobre o valor (fecho / conclusão / resumo). Regra: docs/regras/bases_valor.md */
+/* 2.6.0: layout próprio quando a base de valor é a renda de mercado */
+const RENDA_NOTA='Este valor representa a renda mensal expectável, para um arrendatário típico, estando o imóvel publicitado em mercado durante o tempo adequado até aparecer um interessado disponível para satisfazer o valor da renda pedida, por princípio negociável e muito sujeito às flutuações de mercado em termos de oferta/procura.';
+const RENDA_CONS_TIPO='Todavia, refere-se o seguinte:\nEsse contexto normal de mercado, para o proprietário envolve algum risco:\n - Eventual taxa de desocupação com perda do respetivo rendimento entre mudança de inquilinos;\n - Provável necessidade de obras de reparação ou manutenção ou uso inadequado, entre mudanças;\n\nOra,\nDa leitura processual, e do que se interpretou na visita ao local, o contexto dos intervenientes processuais não configura propriamente uma situação de arrendamento típico: Senhorio-Inquilino.\n\nE nessa medida mitiga ou diminui,\n - O risco de desocupação;\n - O risco de degradação por uso inadequado, que é intrínseco à qualidade dos concretos utilizadores do imóvel.\n\nDaí que,\nNestes pressupostos, se aceite que a renda justa que melhor traduz este enquadramento, seja inferior ao normal comportamento de mercado:';
+const rendaLay=p=>!!p&&alP(p).base==='Valor de renda de mercado'&&ensureRel(p).rendaLay!==false;
 const BASES_VALOR=[
  {n:'Valor de mercado',al:[],ref:'EVS 1',def:'O montante estimado pelo qual um ativo seria transacionado, na data da avaliação, entre comprador e vendedor interessados, numa transação em condições normais de mercado, após adequada comercialização, agindo ambas as partes com conhecimento, prudência e sem coação.',
   nota:'O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.'},
- {n:'Valor de renda de mercado',al:[],ref:'EVS 1',def:'Renda estimada pela qual o ativo seria arrendado, na data da avaliação, entre um senhorio e um arrendatário interessados, em condições contratuais adequadas, numa transação em condições normais de mercado, após adequada comercialização, agindo ambas as partes com conhecimento, prudência e sem coação.',
+ {n:'Valor de renda de mercado',al:['Renda de mercado'],ref:'EVS 1',def:'O montante estimado pelo qual um interesse sobre um bem imóvel deverá ser arrendado, à data da avaliação, entre um locador interessado e um locatário interessado, em termos de arrendamento apropriados, numa transação em condições normais de mercado, após comercialização adequada e em que as partes atuaram com conhecimento, prudência e sem coação.',
   nota:'A renda indicada pressupõe um contrato em condições correntes de mercado para o tipo de ativo (prazo, atualizações e encargos habituais), sem relação especial entre as partes.'},
  {n:'Valor Especial',al:['Valor especial'],ref:'EVS 2',def:'Valor que incorpora características do ativo com valor particular para um comprador especial — alguém para quem o ativo vale mais do que para os restantes participantes no mercado, por exemplo pela sinergia com um ativo contíguo ou com a atividade que já exerce no local.',
   nota:'O valor especial pode diferir do valor de mercado e só é devido ao comprador especial identificado. Se a mesma vantagem estiver ao alcance de vários interessados, deixa de ser especial e corresponde ao valor de mercado.'},
@@ -3533,7 +3537,7 @@ const BASES_VALOR=[
   {n:'BAD – Benefício económico de adjudicação direta',al:['BAD'],ref:'prática corrente — não é base institucional; cumulativa com a base de valor',def:'Na eventualidade de algum dos intervenientes manifestar interesse especial em adquirir o ativo, entende-se que deverá haver redução de preço relativamente ao valor estimado, pois o ativo deixa de estar sujeito ao mercado normal e respetivo desgaste temporal de preço, até aparecer um comprador disponível.',nota:'Muito embora esta perspetiva não corresponda a uma base institucional de valor, constitui uma prática corrente em situações desta natureza que pode ser adotada e se considera mais ajustada a esse tipo de contexto. Na prática, é um benefício de adjudicação direta – «BAD».'}];
 const baseDe=nome=>{const t=String(nome||'').trim().toLowerCase();return BASES_VALOR.find(b=>b.n.toLowerCase()===t||b.al.some(x=>x.toLowerCase()===t))||null};
 /* texto para o relatório: «Base de valor: X (ref). definição nota» */
-const baseTxt=nome=>{const b=baseDe(nome);return b?`Base de valor: ${b.n} (${b.ref}). ${b.def} ${b.nota}`:''};
+
 /* @fim:bases */
 /* @comum:vistas v1.0 — atalhos de vistas do local, junto à localização GPS: imagens históricas (Google Earth), Street View com datas anteriores, satélite e ortofotomapas oficiais da DGT (1995 → 2021, «Portugal Visto do Céu»). Abrem fora da app; a captura de ecrã entra depois como imagem anexa (rodar, marcar, legendar). */
 const VISTAS={
@@ -3845,10 +3849,15 @@ function alAvisoVal(a){const x=a.al,W=[];try{
 const fillChip=a=>{const F=alFalta(a),AV=alAvisoVal(a);return (AV.length?`<span class="pill warn" style="background:#ffe0b2;color:#8a4b00" title="${esc(AV.join(' · '))}">⚠ valor</span> `:'')+(F.length?`<span class="pill warn" title="Falta: ${esc(F.join(', '))}">falta: ${esc(F.slice(0,3).join(', '))}${F.length>3?` +${F.length-3}`:''}</span>`:`<span class="pill ok">✓ Completa</span>`)};
 /* @comum:visita v1.0 — Ordem de visita (OV_xxx): ordem real no terreno, separada do código do processo. O primeiro registo no local (foto tirada na app, GPS, «visitado hoje») sugere o número seguinte; o utilizador aceita ou corrige; os outros reajustam-se sem repetidos. Regra: docs/regras/visita.md */
 const ovCod=n=>(+n>0)?'OV_'+String(+n).padStart(3,'0'):'';
-const ovNext=L=>Math.max(0,...L.map(x=>+x.ov||0))+1;
-function ovCompact(L){L.filter(x=>+x.ov>0).sort((a,b)=>a.ov-b.ov||L.indexOf(a)-L.indexOf(b)).forEach((x,i)=>x.ov=i+1)}
+const ovPL=L=>(typeof procs!=='undefined'&&procs.find(q=>q.anomalias===L))||null;
+/* 2.3: números de OV deixados livres pelo utilizador (ex.: verba vista mas só registada em papel) — p.ovRes=[{n:global,vn:visita}] */
+const ovRes=p=>p?(p.ovRes=p.ovRes||[]):[];
+const ovNext=L=>Math.max(0,...L.map(x=>+x.ov||0),...ovRes(ovPL(L)).map(r=>r.n))+1;
+const ovSlots=(p,vn,ex)=>[...p.anomalias.filter(y=>y!==ex&&+y.ov>0&&vnOf(p,y)===vn).map(y=>({n:+y.ov,a:y})),...ovRes(p).filter(r=>r.vn===vn).map(r=>({n:r.n,r}))].sort((x,y)=>x.n-y.n);
+const ovShift=(p,from,k)=>{p.anomalias.forEach(y=>{if(+y.ov>=from)y.ov=+y.ov+k});ovRes(p).forEach(r=>{if(r.n>=from)r.n+=k})};
+function ovCompact(L){const pp=ovPL(L);if(pp)pp.ovRes=[];L.filter(x=>+x.ov>0).sort((a,b)=>a.ov-b.ov||L.indexOf(a)-L.indexOf(b)).forEach((x,i)=>x.ov=i+1)}
 function ovTouch(L,it){if(!it||+it.ov>0)return false;it.ov=ovNext(L);it.ovSug=1;it.ovT=Date.now();return true}
-function ovSet(L,it,n){n=Math.round(+n||0);if(n<1){it.ov=0;it.ovSug=0;ovCompact(L);return}const V=L.filter(x=>x!==it&&+x.ov>0).sort((a,b)=>a.ov-b.ov);V.splice(Math.min(n-1,V.length),0,it);V.forEach((x,i)=>x.ov=i+1);it.ovSug=0;if(!it.ovT)it.ovT=Date.now()}
+function ovSet(L,it,n){n=Math.round(+n||0);if(n<1){const g=+it.ov||0,pp=ovPL(L);it.ov=0;it.ovSug=0;if(pp&&g>0)ovShift(pp,g+1,-1);else ovCompact(L);return}const V=L.filter(x=>x!==it&&+x.ov>0).sort((a,b)=>a.ov-b.ov);V.splice(Math.min(n-1,V.length),0,it);V.forEach((x,i)=>x.ov=i+1);it.ovSug=0;if(!it.ovT)it.ovT=Date.now()}
 const ovAccept=it=>{it.ovSug=0};
 const ovSort=L=>L.slice().sort((a,b)=>((+a.ov||1e9)-(+b.ov||1e9))||(L.indexOf(a)-L.indexOf(b)));
 function ovFromTimes(L,tsOf){const c=L.filter(x=>!(+x.ov>0)).map(x=>[x,tsOf(x)]).filter(([,t])=>t).sort((a,b)=>a[1]-b[1]);c.forEach(([x,t])=>{x.ov=ovNext(L);x.ovSug=1;x.ovT=t});return c.length}

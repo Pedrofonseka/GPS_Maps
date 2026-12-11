@@ -18,6 +18,9 @@ for path in sorted(glob.glob(os.path.join(G,'comum','*.js'))):
         if not mm:continue
         assert len(mm)==1,f'{app}: mais de um bloco {nome}'
         igual=mm[0].group(0).rstrip('\n')==src.rstrip('\n')
+        if not igual and mm[0].group(1)==ver and not check:
+            # mesma versão com conteúdo diferente: o bloco foi alterado dentro da app — não substituir (perdia-se código)
+            print(f'{nome} v{ver} → {app}: ⚠: bloco {nome} v{ver} alterado na app — NÃO copiado; passar as alterações para comum/{nome}.js e subir a versão');continue
         print(f'{nome} v{ver} → {app}: {"atualizado" if igual else ("DESATUALIZADO (v"+mm[0].group(1)+")" if check else "copiado")}')
         if not igual:
             if check:bad+=1
