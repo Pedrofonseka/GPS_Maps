@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.11';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:09';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.12';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:11';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3842,7 +3842,7 @@ const secPick=(html)=>{const d=document.createElement('div');d.innerHTML=html;co
 function vProc(){const p=cur(),r=ensureRel(p);const M=secPick(vProc_raw()+relFimHTML(p));const g=(...k)=>k.map(x=>M[x]||'').join('');
  const amb=`<div class="card" style="margin:6px 0"><label style="margin-top:0">O que se analisa — designação e prefixo dos códigos</label>${segR('objT',Object.keys(OBJ_T).map(k=>[k,`${OBJ_NOME[k]} (${OBJ_T[k].pf}_xxx)`]),p.objT||'VB')}${vbiBtns(p)}<label>Tipo de relatório — âmbito</label>${segR('rAmb',[['institucional','Institucional (judicial)'],['particular','Particular']],r.ambito)}<p class="muted" style="margin:4px 0 0">Muda as perguntas do processo (tribunal ou solicitante, partes, n.º do processo) e a lista de capas. O gabinete e o tipo de peritagem (singular / colegial) escolhem-se logo abaixo.</p></div>`;
  const chkB=(()=>{const d=document.createElement('div');d.innerHTML=vProc_raw();return [...d.children].find(e=>e.matches('.btns')&&/coerência/i.test(e.textContent))?.outerHTML||''})();return `<h2>Processo</h2><div class="btns" style="margin:0 0 6px"><button class="secondary mini" data-coer="1">🔎 Verificar coerência do relatório</button></div>
- ${blk('A · Processo','Identificação, questões e documentação e contexto de análise')}${amb}${g('rp1')}
+ ${blk('A · Processo','Identificação · objeto de análise, questões e documentação · contexto de análise')}${amb}${g('rp1')}
  <div class="algrp">Processo e intervenientes</div>${g('p1','rp2')}${partesSecHTML(p)}${intervSecHTML(p)}
  <div class="algrp">Objeto de análise, questões e documentação</div>${g('rp3a','rp3','rp4','pcron')}
  <div class="algrp">Contexto de análise</div>${g('pctx')}
