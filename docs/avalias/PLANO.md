@@ -440,3 +440,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.11.16 (11/12/2026): Controlo de documentação com aspeto de lista (sem grelha nem botões cheios): ☐/☑ elegível, «✓ sim / ✗ não» fornecido, Obs. em linha pontilhada.
 - 3.11.17 (11/12/2026): Word — «Documentação elegível» com leitura de lista: sem grelha nem cabeçalho a cinzento; títulos das colunas pequenos em itálico com um traço fino; «não fornecido» em itálico cinzento; Observações em itálico.
 - 3.11.18 (11/12/2026): «Documentação elegível» passa a «Documentação» (ecrã e Word); Word: 1.ª coluna mais estreita (letra 9), mais espaço para Observações; ecrã reposto como na 3.11.15 (botões).
+- 3.11.19 (11/12/2026): Tabelas da ficha (análise específica) — cabeçalho «Assunto / Descrição» passa a «Item / Apreciação» em todas.

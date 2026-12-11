@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.18';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:59';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.19';const VERSION_DATA='2026-12-11';const VERSION_HORA='15:04';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2384,7 +2384,7 @@ const AEN=ensureRel(p).aeMod!=='ant',KPAR=ensureRel(p).fichaFmt==='par',KTXT=ens
 /* caracterização da verba no Word: em tabela (por defeito) ou em texto — «Tópico:» e o valor, com as linhas seguintes alinhadas pelo valor (avanço pendente) */
 let KC=null,KCim='';/* 3.6.0: TOF compacto — os campos vão para texto corrido */
 const krow=(l,v)=>KC?(String(v??'').trim()&&!/^(Designação|Ref\.ª da verba|Valor estimado|Vistoria \/ Data)$/.test(l)?(KC.push([l,String(v)]),''):''):!String(v??'').trim()?'':KPAR?`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:spacing w:before="160" w:after="40"/></w:pPr>${R(l+':',{b:true,u:true})}</w:p>`+String(v).split('\n').filter(t=>t.trim()).map(t=>{const m=/^([^\t]{1,60}):\t(.*)$/.exec(t);/* 2.8.8: «Campo:<TAB>valor», alinhado a 6 cm */return m?`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:tabs><w:tab w:val="left" w:pos="3402"/></w:tabs><w:spacing w:before="0" w:after="40"/><w:jc w:val="left"/></w:pPr>${R(m[1]+':')}<w:r><w:tab/></w:r>${R(m[2])}</w:p>`:`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="40"/><w:jc w:val="both"/></w:pPr>${R(t)}</w:p>`}).join(''):(v=String(v).replace(/:\t/g,': '),KTXT)?`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepLines/><w:tabs><w:tab w:val="left" w:pos="${L1}"/></w:tabs><w:spacing w:before="40" w:after="40"/><w:ind w:left="${L1}" w:hanging="${L1}"/><w:jc w:val="left"/></w:pPr>${R(l+':',{b:true,sz:9})}<w:r><w:tab/></w:r>${R(v,{sz:9})}</w:p>`:tr(tc(l,L1,{b:1,v:'top',tb:1})+tc(v,L2,{v:'top',tb:1}));
-const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Assunto',L1,{b:1,bb:1})+tc(h,L2,{b:1,bb:1}),1)+rows,false)+E();
+const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('Apreciação'/* 3.11.19: antes «Assunto / Descrição» */,L2,{b:1,bb:1}),1)+rows,false)+E();
    for(const [vi,a] of V.entries()){const x=a.al,fam=alFam(a),g=a.vis?.gps;
     const SFX=RL&&V.length>1?` — ${alCode(p,a)}`:'';if(!RL)body+=(vi?BRK:'')+H2(`${alCode(p,a)}${x.designacao?' – '+x.designacao:''}`)+E();
     /* mapa de localização da verba (o que se guarda ao indicar as coordenadas) — entra no tópico «Localização», com a legenda na linha a seguir, alinhada à esquerda */
