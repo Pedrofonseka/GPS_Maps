@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.10';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:08';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.11';const VERSION_DATA='2026-12-11';const VERSION_HORA='14:09';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3844,7 +3844,7 @@ function vProc(){const p=cur(),r=ensureRel(p);const M=secPick(vProc_raw()+relFim
  const chkB=(()=>{const d=document.createElement('div');d.innerHTML=vProc_raw();return [...d.children].find(e=>e.matches('.btns')&&/coerência/i.test(e.textContent))?.outerHTML||''})();return `<h2>Processo</h2><div class="btns" style="margin:0 0 6px"><button class="secondary mini" data-coer="1">🔎 Verificar coerência do relatório</button></div>
  ${blk('A · Processo','Identificação, questões e documentação e contexto de análise')}${amb}${g('rp1')}
  <div class="algrp">Processo e intervenientes</div>${g('p1','rp2')}${partesSecHTML(p)}${intervSecHTML(p)}
- <div class="algrp">Questões e documentação</div>${g('rp3a','rp3','rp4','pcron')}
+ <div class="algrp">Objeto de análise, questões e documentação</div>${g('rp3a','rp3','rp4','pcron')}
  <div class="algrp">Contexto de análise</div>${g('pctx')}
  ${blk('B · Visitas',`${visitas(p).length} visita(s) ao local — datas, presenças, verbas vistas e condições`)}<div class="btns"><button class="green" data-act="go" data-v="vis">Ir para as visitas ▶</button></div>
  <div class="btns" style="margin-top:24px"><button class="del" data-act="delProc">Eliminar processo</button></div>`}

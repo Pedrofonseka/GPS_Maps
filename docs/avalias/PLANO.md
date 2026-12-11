@@ -432,3 +432,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.11.8 (11/12/2026): Retirada do «O que se pretende» a nota «A verba … não foi analisada (ver …)».
 - 3.11.9 (11/12/2026): Corrigida recursão da 3.11.4 (alAtivas→acOf→visitas) que podia impedir o Word; ficha EDC: «N.º de pisos abaixo/acima da soleira» numa só linha («0+3»); «Elementos de conforto» e «Funcionalidade» em tópicos próprios, elemento na 1.ª coluna e resposta na 2.ª.
 - 3.11.10 (11/12/2026): «Valores de referência» com um só texto — o fundamento escolhido na verba («Em função do tipo de situações…»); sem escolha, a lista automática «obtidos por prospeção de:».
+- 3.11.11 (11/12/2026): Grupo do processo «Questões e documentação» passa a «Objeto de análise, questões e documentação».
