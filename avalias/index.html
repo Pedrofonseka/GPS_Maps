@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.10.3';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:19';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.10.4';const VERSION_DATA='2026-12-11';const VERSION_HORA='01:21';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3320,7 +3320,7 @@ const CG_AGE5=(()=>{const E=[];for(let y=0;y<100;y+=5)E.push(`${y}-${y+5} anos`)
 /* 3.9.2: correções da grelha — envolvente com a lista «Tipo de envolvente»; pavimento do solo; idade provável de 5 em 5 anos (aparece em lista desdobrável) */
 /* 3.9.9: designações do Word revisto, iguais no formulário */
 const CG_RN={proximidades_equipamentos_e_servicos:{l:'Proximidades e serviços'},infraestruturas_existentes_quais:{l:'Infraestruturas existentes — quais'},
- tipo_de_cobertura:{om:{'Telhado cerâmico convencional, sobre Laje de betão':'Telhado cerâmico convencional, sobre Laje/betão'}},pavimentos_elevados:{l:'Estrutura Pav. elevados',om:{'Estrutura em laje/placa de betão':'Estrutura em laje/betão'}},pavimento_do_solo:{l:'Estrutura Pav. solo'},tetos:{l:'Revest. Tetos'},paredes_interiores:{l:'Revest. Paredes interiores'},pavimentos:{l:'Revest. Pavimentos'},
+ tipo_de_cobertura:{om:{'Telhado cerâmico convencional, sobre Laje de betão':'Telhado cerâmico convencional, sobre Laje/betão'}},pavimentos_elevados:{l:'Estrutura Pav. elevados',om:{'Estrutura em laje/placa de betão':'Estrutura em laje/betão'}},pavimento_do_solo:{l:'Estrutura Pav. solo'},tetos:{l:'Revestimento de Tetos'},paredes_interiores:{l:'Revest. de Paredes interiores'},pavimentos:{l:'Revest. de Pavimentos'},
  anomalias_relevantes_que_prejudiquem_o_uso:{l:'Anomalias relevantes'},
  ligacao_a_rede_publica_de_agua:{l:'Rede de água'},ligacao_a_rede_publica_de_esgoto:{l:'Rede de esgoto'},ligacao_a_rede_publica_de_energia:{l:'Rede de energia'},fontes_de_energia_alternativa:{l:'Energias alternativas',add:['Painéis solares','Painéis fotovoltaicos','Bomba de calor','Biomassa']},instalacao_de_gas_canalizado:{l:'Gás canalizado'},fonte_de_aquecimento_aqs:{l:'Aquecimento AQS'},fonte_de_climatizacao_ambiente:{l:'Climatização ambiente'},
  zonas_com_area_exigua:{l:'Zonas c/ área exígua'},quantidade_de_instalacoes_sanitarias:{l:'Quantidade de instal. sanitárias'},funcionalidade_das_instalacoes_sanitarias:{l:'Estado das instal. sanitárias'},utilizacao_por_mobilidade_condicionada:{l:'Uso em mobilidade condicionada',add:['Inapto — exige obras de adaptação']},funcionalidade_da_cozinha:{l:'Estado da cozinha'},local_para_zonas_tecnicas:{l:'Lugar p/ zonas técnicas'},local_para_arrumos_e_complementos:{l:'Zonas p/ arrumos/complementos'},
@@ -3336,7 +3336,7 @@ const CG_FIX=new WeakMap(),cgFix=g=>{if(!g||!Array.isArray(g.topics))return g;if
  if(/reserva_de_area$/.test(id))return {...f,k:'uni',o:['Generosa','Boa','Aceitável','Reduzida','Restringida','Nula'],com:true};
  if(/\.privacidade$/.test(id))return {...f,k:'uni',o:['Boa','Normal','Aceitável','Reduzida','Condicionada'],com:true};
  if(/onus_constrangimentos_de_uso$/.test(id)||/^ónus ?\/ ?constrangimentos/i.test(l))return {...f,l:'Restrições de uso',k:'mul',o:['NAN - Não analisadas','NID - Não identificadas','Não referidas nem identificadas','Restrições de utilidade pública','Servidão de passagem','Zonas de acesso partilhado','Zonas non aedificandi','Outras'],com:true};
- if(/\.tetos$/.test(id)){const o=(f.o||[]).filter(x=>x!=='Pintura');const i=o.findIndex(x=>/^outr/i.test(x));if(i<0)o.push('Pintura');else o.splice(i,0,'Pintura');return {...f,l:'Revest. Tetos',o}}
+ if(/\.tetos$/.test(id)){const o=(f.o||[]).filter(x=>x!=='Pintura');const i=o.findIndex(x=>/^outr/i.test(x));if(i<0)o.push('Pintura');else o.splice(i,0,'Pintura');return {...f,l:'Revestimento de Tetos',o}}
  if(/nivel_de_qualidade$/.test(id))return {...f,l:'Nível de qualidade edificativa',k:'uni',o:['Prestígio','Muito bom','Bom','Normal','Razoável','Sofrível','Mau'],com:true};
  if(/anomalias_relevantes/.test(id))return {...f,l:'Anomalias relevantes',k:'mul',o:['Não referidas nem identificadas','Zonas com condensação','Zonas com fissuração','Zonas com humidade','Zonas com infiltração','Zonas com manchas','Zonas deterioradas'],com:true};
  if(/\.espaciosidade$/.test(id))return {...f,l:'Índice de espaciosidade',k:'uni',o:['Muito boa','Boa','Normal','Razoável','Reduzida','Insuficiente'],com:true};
