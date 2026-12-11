@@ -418,3 +418,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.10.5 (11/12/2026): Estrutura-Pavimentos elevados · Estrutura-Pavimento térreo.
 - 3.10.6 (11/12/2026): Critério de abordagem: «Uso continuado - Moradia» (a utilidade, em vez de «a utilidade potencial coincide com a atual»).
 - 3.10.7 (11/12/2026): Método de avaliação: «A análise, recorre a:».
+- 3.10.8 (11/12/2026): Tópico «Resumo do valor» (antes «Resumo dos valores estimados»), com «Em função da análise específica, temos:».
