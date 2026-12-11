@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.11.23';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:07';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.11.24';const VERSION_DATA='2026-12-11';const VERSION_HORA='16:18';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1255,9 +1255,9 @@ const useK=(p,k)=>!p?.use||!!p.use[String(k).split('__')[0]];
 const isDone=a=>alFeita(a);
 
 function inp(bind,label,val,ph=''){return `<label>${esc(label)}</label><input data-bind="${bind}" value="${esc(val)}" placeholder="${esc(ph)}">`}
-/* 3.11.23: situações discrepantes — escrevem-se na verba (áreas, existências, quantidades) e saem em «Princípios de análise › Outras situações discrepantes» */
+/* 3.11.23: situações discrepantes — escrevem-se na verba (áreas, existências, quantidades) e saem em «Princípios de análise › Desconformidades ou situações discrepantes» */
 const discrL=p=>alAtivas(p).map(a=>[a,String(a.al?.discr||'').trim()]).filter(([,t])=>t);
-const discrHTML=a=>`<div class="algrp">Situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Outras situações discrepantes», com o código da verba.</p>${txt('al.discr','',a.al?.discr||'',2)}`;
+const discrHTML=a=>`<div class="algrp">Desconformidades ou situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Desconformidades ou situações discrepantes», com o código da verba.</p>${txt('al.discr','',a.al?.discr||'',2)}`;
 function txt(bind,label,val,rows=3){return `${label?`<label>${esc(label)}</label>`:''}<textarea data-bind="${bind}" rows="${rows}">${esc(val)}</textarea>`}
 // secção recolhível (estado guardado em S.open)
 /* 2.8.2: tópicos de inclusão opcional — tick (marcado por defeito) antes do título; desmarcar = não sai no relatório */
@@ -1716,7 +1716,7 @@ Salvo indicação em contrário ou solicitação específica nesse sentido, esta
 Havendo discrepância entre documentos, será usada a descrição considerada mais credível.
 Se for constatada ou referida, diferença aparente entre a realidade e a documentação, com repercussão significativa para a finalidade processual, e não tenha sido fornecido fundamento rigoroso (por exemplo, levantamento georreferenciado) poderão ser usados métodos simplificados de medição expedita de quantidades ou áreas, cujo rigor se considera aceitável à finalidade.
 Daqui resulta o pressuposto de que a área ou quantidade considerada, retrata de forma aceitável para esta função, a realidade jurídica do ativo, ainda que a documentação possa não a ter regularizado.`],
- ['p33','Outras situações discrepantes','Não detetadas nem referidas.'],
+ ['p33','Desconformidades ou situações discrepantes','Não detetadas nem referidas.'],
  ['p34','Critério de utilidade atual ou potencial',`Salvo indicação em contrário, a análise segue sempre a melhor utilidade, que pode corresponder:
 - Ao seu uso atual;
 - A um uso potencial/alternativo, tendo em atenção os pressupostos que lhe sejam subjacentes, de acordo com os instrumentos de gestão territorial aplicáveis ao local e as caraterísticas de urbanidade evidenciadas pela envolvente.`],
