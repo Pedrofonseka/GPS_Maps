@@ -158,8 +158,11 @@ Compareceram:
 Todos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
 
 Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes
-Nas VB_001, VB_003, VB_004, VB_005 e VB_006, as condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
-Na VB_002, a vistoria não foi realizada, pois, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
+- VB_001, VB_003, VB_004, VB_005 e VB_006,
+as condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
+
+- VB_002,
+a vistoria não foi realizada, pois, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
 
 Princípios de análise
 Sobre a estimativa de valor
