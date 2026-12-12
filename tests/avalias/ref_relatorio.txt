@@ -151,15 +151,15 @@ Nada a considerar.
 Da visita aos locais
 Presenças
 Compareceram:
-• Exmo. Sr. Graciano de Almeida Cabral (parte 2)
+• Exmo. Sr. Rui Matos, Mandatário da parte 2 – Graciano de Almeida Cabral
+• Exmo. Sr. Graciano de Almeida Cabral, na qualidade de parte 2
 • Exmo. Sr. João Figueiredo, na qualidade de acompanhante não relacionado e sem intervenção
 
-Ambos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
+Todos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
 
 Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes
-VB_001, VB_003, VB_004, VB_005 e VB_006 – As condições de análise e vistoria consideram-se suficientes para a finalidade processual solicitada.
-VB_002 – Vistoria não efetuada.
-Relativamente à verba VB_002, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
+Nas VB_001, VB_003, VB_004, VB_005 e VB_006, as condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
+Na VB_002, a vistoria não foi realizada, pois, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
 
 Princípios de análise
 Sobre a estimativa de valor
@@ -177,7 +177,9 @@ VB_001 – Configurações ou construções: anexo de 20 m² não declarado na c
 VB_006 – O auto de penhora refere 12 cadeiras; no local existem 8.
 
 Pressupostos especiais
-Nada a acrescentar aos restantes pressupostos ou condicionantes de análise.
+Na Verba VB_001 - Art.º U - 2044 - Moradia isolada:
+– Licenciamento: Admite-se que as construções existentes são legalizáveis.
+– A área do anexo é a medida no local.
 
 Critério de utilidade atual ou potencial
 Salvo indicação em contrário, a análise segue sempre a melhor utilidade, que pode corresponder:
@@ -192,13 +194,14 @@ Os valores de referência seguem:
 
 
 Apreciação geral
-A apreciação geral resulta da análise do conjunto dos elementos recolhidos, da vistoria realizada e dos critérios e metodologias adotados, que se desenvolvem nos pontos seguintes.
+[Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
 Segue-se a análise específica e respetiva caraterização, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
 
 
 Análise específica
 VB_001 – Moradia isolada
 [EDC] – OV 1.001 – 10/12/2026
+Acompanhada por: todos os presentes
 Identificação
 Item
  | Apreciação
@@ -358,6 +361,9 @@ Item
  | 
 Critério de abordagem
 Manter o uso atual.
+Pressupostos especiais aplicáveis:
+• PE 01 – Licenciamento;
+• PE 02.
 Método de avaliação
 A análise, recorre a:
 • Método de custo depreciado;
@@ -419,6 +425,7 @@ Item
 
 VB_003 – Vessada
 [TOF] – OV 1.003 – 10/12/2026
+Acompanhada por: todos os presentes
 Caraterização
 Identificação
  | Localização
@@ -444,17 +451,13 @@ Identificação
  | Vistoria
  | Grau de edificação
  | —
- | Presenças
- | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
- | Acesso ao local
- | Caminho agroflorestal
  | Condições
  | Pelo exterior e interior
+ | Acesso ao local
+ | Caminho agroflorestal
+ | Quantidades
  | Infraestruturas existentes
  | —
- | Quantidades
- | 
- | 
  | Terreno
  | 
  | 
@@ -512,6 +515,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 
 VB_004 – Lote
 [TAC] – OV 1.004 – 10/12/2026
+Acompanhada por: todos os presentes
 Caraterização
 Identificação
  | Localização
@@ -537,26 +541,22 @@ Identificação
  | Vistoria
  | Grau de edificação
  | —
- | Presenças
- | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
- | Acesso ao local
- | —
  | Condições
  | Pelo exterior e interior
- | Infraestruturas existentes
+ | Acesso ao local
  | —
  | Quantidades
- | Consulta ao PDM
+ | Infraestruturas existentes
+ | —
  | Terreno
- | IGT aplicável
- | PDM – Plano Diretor Municipal
+ | Consulta ao PDM
  | AT (m2)
  | 1.000,00 m² — outro critério
+ | IGT aplicável
+ | PDM – Plano Diretor Municipal
+ | Edificações
  | Classe de solo
  | Solo urbano
- | Edificações
- | 
- | 
  | Abp (m2)
  | —
  | 
@@ -604,6 +604,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 
 VB_005 – Carrinha
 [VEI] – OV 1.005 – 10/12/2026
+Acompanhada por: todos os presentes
 Caraterização
 Identificação
  | Documentação
@@ -639,8 +640,6 @@ Identificação
  | Operacional
  | —
  | Vistoria
- | Presenças
- | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
  | Condições
  | Pelo exterior e interior
  | Descrição
@@ -669,6 +668,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 
 VB_006 – Móveis e recheio
 [MOB] – OV 1.006 – 10/12/2026
+Acompanhada por: todos os presentes
 Identificação
 Item
  | Apreciação
