@@ -158,7 +158,7 @@ Da visita aos locais
 Presenças
 
 Compareceram:
-• Exmo. Sr. Rui Matos, Mandatário da parte 2 – Graciano de Almeida Cabral
+• Exmo. Sr. Rui Matos, Mandatário da parte 2
 • Exmo. Sr. Graciano de Almeida Cabral, na qualidade de parte 2
 • Exmo. Sr. João Figueiredo, na qualidade de acompanhante não relacionado e sem intervenção
 
@@ -167,10 +167,10 @@ Todos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006
 Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes
 
 - VB_001, VB_003, VB_004, VB_005 e VB_006,
-as condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
+As condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
 
 - VB_002,
-a vistoria não foi realizada, pois, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
+A vistoria não foi realizada, pois, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
 
 Princípios de análise
 Sobre a estimativa de valor
@@ -194,6 +194,7 @@ Pressupostos especiais
 
 Na Verba VB_001 - Art.º U - 2044 - Moradia isolada:
 – Licenciamento: Admite-se que as construções existentes são legalizáveis.
+
 – A área do anexo é a medida no local.
 
 Critério de utilidade atual ou potencial
@@ -295,8 +296,8 @@ Item
  | Apreciação
  | Utilidade que se constata
  | Moradia
- | Idade
- | Idade provável: - Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
+ | Idade provável
+ | Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
  | Estado de construção
  | Concluído
  | 
