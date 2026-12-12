@@ -739,7 +739,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.25';const VERSION_DATA='2026-12-12';const VERSION_HORA='20:44';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.26';const VERSION_DATA='2026-12-12';const VERSION_HORA='20:54';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2371,7 +2371,7 @@ async function buildRelat0(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:
        +T('Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:',{jc:'both',keep:1})+T('Tendo em atenção:',{jc:'both',keep:1})
        +P(R('- A finalidade processual que está definida;'),{sp:[20,20]})+P(R('- O contexto de relação especial entre as partes.'),{sp:[20,80]})
        +T('Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.',{jc:'both'})
-       +P(R('E nessa perspetiva,'),{keep:1,sp:[60,0]})+T('O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu escoamento, conforme se indica no quadro-resumo e na ficha de cada verba.',{jc:'both'})
+       +P(R('E nessa perspetiva,'),{keep:1,sp:[60,0]})+T('O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu escoamento em mercado, conforme se indica no quadro-resumo e na ficha de cada verba.',{jc:'both'})
        +T('Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.',{jc:'both'});
      body+=E()}
    {const vt=String(r.valTxt||'').trim(),VV=V.map(a=>[a,String(a.al.valTxt||'').trim()]).filter(([,t])=>t);if(vt||VV.length){body+=E();for(const ln of sgTxt(p,vt).split('\n').filter(l=>l.trim()))body+=T(ln,{jc:'both'});for(const [a,t] of VV){body+=H2(String(a.al.valTxtTit||'').trim()||`${alCode(p,a)}${a.al.designacao?' – '+a.al.designacao:''}`);for(const ln of t.split('\n').filter(l=>l.trim()))body+=T(ln,{jc:'both'})}}}
@@ -2620,7 +2620,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('A
       else body+=T('Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:',{jc:'both',keep:1})+T('Tendo em atenção:',{jc:'both',keep:1})
        +P(R('- A finalidade processual que está definida;'),{sp:[20,20]})+P(R('- O contexto de relação especial entre as partes.'),{sp:[20,80]})
        +T('Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.',{jc:'both'})
-       +P(R('E nessa perspetiva,'),{keep:1,sp:[60,0]})+T(vceM(a)==='atv'&&atvOn(a)?'O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento (tempo de exposição em mercado), nos seguintes termos:':'Considera-se ajustado, nessas condições, um desconto direto sobre o valor de avaliação, nos seguintes termos:',{jc:'both',keep:1});
+       +P(R('E nessa perspetiva,'),{keep:1,sp:[60,0]})+T(vceM(a)==='atv'&&atvOn(a)?'O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento em mercado (tempo de exposição), nos seguintes termos:':'Considera-se ajustado, nessas condições, um desconto direto sobre o valor de avaliação, nos seguintes termos:',{jc:'both',keep:1});
       body+=VCEtab()+VAL(vc,'VCE:');
       if(!jt)body+=T('Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.',{jc:'both'})}}
      if(String(x.valObs||'').trim())for(const ln of String(x.valObs).split('\n').filter(l=>l.trim()))body+=T(ln,{jc:'both'});body+=E()}

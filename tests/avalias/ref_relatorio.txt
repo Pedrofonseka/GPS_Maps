@@ -770,7 +770,7 @@ Tendo em atenção:
 - O contexto de relação especial entre as partes.
 Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.
 E nessa perspetiva,
-O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu escoamento, conforme se indica no quadro-resumo e na ficha de cada verba.
+O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu escoamento em mercado, conforme se indica no quadro-resumo e na ficha de cada verba.
 Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
 
 
