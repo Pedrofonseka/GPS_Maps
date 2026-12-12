@@ -420,9 +420,25 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  (Arred.) 473 040 €
 (Quatrocentos e setenta e três mil e quarenta euros)
 
-C3 – VCE – Valor em contexto especial: atratividade «Normal», 2 ano(s) em mercado, taxa de 3,0 %.
+VCE – Valor em contexto especial
+VAV
+ | Atratividade
+ | T (anos)
+ | Tx
+ | Fator 1/(1+Tx)^T
+ | Redução
+ | VCE
+ | 473 040 €
+ | Normal
+ | 2
+ | 3,0 %
+ | 0,9426
+ | −5,7 %
+ | 445 890 €
+ | 
 VCE: (Arred.) 445 890 €
 (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
+A justificação do VCE consta da consideração C3 – VCE – Valor em contexto especial, a seguir ao quadro-resumo do valor.
 
 
 
@@ -712,9 +728,19 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  (Arred.) 1500 €
 (Mil e quinhentos euros)
 
-C3 – VCE – Valor em contexto especial: desconto direto de 10,0 %.
+VCE – Valor em contexto especial
+VAV
+ | Desconto direto
+ | Fator
+ | VCE
+ | 1500 €
+ | 10,0 %
+ | 0,900
+ | 1350 €
+ | 
 VCE: (Arred.) 1350 €
 (Mil trezentos e cinquenta euros)
+A justificação do VCE consta da consideração C3 – VCE – Valor em contexto especial, a seguir ao quadro-resumo do valor.
 
 
 
