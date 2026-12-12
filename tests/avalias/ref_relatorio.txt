@@ -60,39 +60,40 @@ N_Ref: MODELO
 6.1.12	Método de avaliação	 PAGEREF _Rel135 \h 
 6.1.13	Valores de referência	 PAGEREF _Rel136 \h 
 6.1.14	Cálculos — método comparativo de mercado	 PAGEREF _Rel137 \h 
-6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
-6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
-6.2	VB_002 – Loja comercial	 PAGEREF _Rel140 \h 
-6.3	VB_003 – Vessada	 PAGEREF _Rel141 \h 
-6.3.1	Caraterização	 PAGEREF _Rel142 \h 
-6.3.2	Avaliação	 PAGEREF _Rel143 \h 
-6.3.3	Cálculos	 PAGEREF _Rel144 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel145 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
-6.4	VB_004 – Lote	 PAGEREF _Rel147 \h 
-6.4.1	Caraterização	 PAGEREF _Rel148 \h 
-6.4.2	Avaliação	 PAGEREF _Rel149 \h 
-6.4.3	Cálculos	 PAGEREF _Rel150 \h 
-6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel151 \h 
-6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel152 \h 
-6.5	VB_005 – Carrinha	 PAGEREF _Rel153 \h 
-6.5.1	Caraterização	 PAGEREF _Rel154 \h 
-6.5.2	Cálculos	 PAGEREF _Rel155 \h 
-6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel156 \h 
-6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
-6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel158 \h 
-6.6.1	Identificação	 PAGEREF _Rel159 \h 
-6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel160 \h 
+6.1.15	Atualização do valor em função da atratividade	 PAGEREF _Rel138 \h 
+6.1.16	Resumo sobre o valor calculado	 PAGEREF _Rel139 \h 
+6.1.17	VAV – Valor de avaliação	 PAGEREF _Rel140 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel141 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel142 \h 
+6.3.1	Caraterização	 PAGEREF _Rel143 \h 
+6.3.2	Avaliação	 PAGEREF _Rel144 \h 
+6.3.3	Cálculos	 PAGEREF _Rel145 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel146 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel147 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel148 \h 
+6.4.1	Caraterização	 PAGEREF _Rel149 \h 
+6.4.2	Avaliação	 PAGEREF _Rel150 \h 
+6.4.3	Cálculos	 PAGEREF _Rel151 \h 
+6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel152 \h 
+6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel153 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel154 \h 
+6.5.1	Caraterização	 PAGEREF _Rel155 \h 
+6.5.2	Cálculos	 PAGEREF _Rel156 \h 
+6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel157 \h 
+6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel158 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel159 \h 
+6.6.1	Identificação	 PAGEREF _Rel160 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel161 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel161 \h 
-8.1	Do conteúdo	 PAGEREF _Rel162 \h 
-8.2	Normativos	 PAGEREF _Rel163 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel164 \h 
-8.4	Limitações	 PAGEREF _Rel165 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel166 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
+8.	Reservas de análise	 PAGEREF _Rel162 \h 
+8.1	Do conteúdo	 PAGEREF _Rel163 \h 
+8.2	Normativos	 PAGEREF _Rel164 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel165 \h 
+8.4	Limitações	 PAGEREF _Rel166 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel167 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel168 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel169 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel170 \h 
 
 
 Compromisso de honra
@@ -101,10 +102,12 @@ Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do 
 
 Objeto de análise
 Solicitante
+
 A presente análise foi solicitada por:
 - Tribunal Judicial de Viseu.
 
 O que se pretende
+
 De acordo com o solicitado, pretende-se determinar o valor de:
 - VB_001 – Moradia isolada;
 - VB_002 – Loja comercial;
@@ -114,15 +117,18 @@ De acordo com o solicitado, pretende-se determinar o valor de:
 - VB_006 – Móveis e recheio.
 
 Contexto de análise
+
 Finalidade:	A que vem processualmente definida
 Base de valor:	Valor de mercado
 Tipo de posse:	Propriedade Plena
 Quantidade de situações:	6
 
 Data de referência
+
 A data atual
 
 Outras questões a analisar
+
 Nada a acrescentar.
 
 Documentação
@@ -146,10 +152,12 @@ Documento
  | 
  | 
 Outros elementos
+
 Nada a considerar.
 
 Da visita aos locais
 Presenças
+
 Compareceram:
 • Exmo. Sr. Rui Matos, Mandatário da parte 2 – Graciano de Almeida Cabral
 • Exmo. Sr. Graciano de Almeida Cabral, na qualidade de parte 2
@@ -158,6 +166,7 @@ Compareceram:
 Todos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
 
 Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes
+
 - VB_001, VB_003, VB_004, VB_005 e VB_006,
 as condições de vistoria consideram-se adequadas para a finalidade processual solicitada.
 
@@ -166,9 +175,11 @@ a vistoria não foi realizada, pois, de acordo com a informação recebida, esta
 
 Princípios de análise
 Sobre a estimativa de valor
+
 A estimativa de valor é determinada em função das caraterísticas de utilidade que se consideram plausíveis, nos termos da análise específica do que foi possível constatar e apreciar.
 
 Conformidade de áreas e quantidades
+
 Por princípio, adotam-se as áreas constantes na documentação fornecida.
 Salvo indicação em contrário ou solicitação específica nesse sentido, esta função não tem por objetivo a sua aferição rigorosa, nem garantir ou concluir sobre a exatidão ou rigor dos limites de propriedade.
 Havendo discrepância entre documentos, será usada a descrição considerada mais credível.
@@ -176,20 +187,24 @@ Se for constatada ou referida, diferença aparente entre a realidade e a documen
 Daqui resulta o pressuposto de que a área ou quantidade considerada, retrata de forma aceitável para esta função, a realidade jurídica do ativo, ainda que a documentação possa não a ter regularizado.
 
 Desconformidades ou situações discrepantes
+
 VB_001 – Configurações ou construções: anexo de 20 m² não declarado na caderneta.
 VB_006 – O auto de penhora refere 12 cadeiras; no local existem 8.
 
 Pressupostos especiais
+
 Na Verba VB_001 - Art.º U - 2044 - Moradia isolada:
 – Licenciamento: Admite-se que as construções existentes são legalizáveis.
 – A área do anexo é a medida no local.
 
 Critério de utilidade atual ou potencial
+
 Salvo indicação em contrário, a análise segue sempre a melhor utilidade, que pode corresponder:
 - Ao seu uso atual;
 - A um uso potencial/alternativo, tendo em atenção os pressupostos que lhe sejam subjacentes, de acordo com os instrumentos de gestão territorial aplicáveis ao local e as caraterísticas de urbanidade evidenciadas pela envolvente.
 
 Fundamentos dos valores de referência
+
 Os valores de referência seguem:
 - Preços de construção e obras;
 - Consulta de mercado para situações idênticas, com tratamento subsequente de homogeneização;
@@ -198,7 +213,7 @@ Os valores de referência seguem:
 
 Apreciação geral
 [Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
-Segue-se a análise específica e respetiva caraterização, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
+Segue-se a análise específica, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
 
 
 Análise específica
@@ -208,8 +223,6 @@ Acompanhada por: todos os presentes
 Identificação
 Item
  | Apreciação
- | Data de visita
- | OV_1.001 - 10/12/2026
  | Tipo de ativo
  | Moradia isolada (EDC – Edifícios e construções)
  | Descrição sumária
@@ -296,7 +309,8 @@ Item
  | N.º de pisos abaixo/acima da soleira
  | 0+3
  | Composição por piso
- | R/C: Garagem, Garrafeira, SalãoPiso 1: Cozinha, átrio
+ | Rés-do-chão	– Cozinha, 2 quartos, marquise, instalação sanitária e arrumo
+1.º Andar	– Varanda, sala, cozinha e 2 quartos
  | 
 Caraterísticas físicas do edificado
 Item
@@ -356,23 +370,26 @@ Situação potencial
 Item
  | Apreciação
  | Utilidade potencial
- | Continuidade, para Moradia
+ | Em função do destino previsto e estado atual: Moradia
  | Aptidão para o uso previsto
  | Aceitável.A casa apresenta várias anomalias de infiltração
  | Restrições de uso
  | Não referidas nem identificadas
  | 
 Critério de abordagem
+
 Manter o uso atual.
 Pressupostos especiais aplicáveis:
 • PE 01 – Licenciamento;
 • PE 02.
 Método de avaliação
+
 A análise, recorre a:
 • Método de custo depreciado;
 • Método comparativo de mercado.
 
 Valores de referência
+
 Os valores de referência são obtidos por prospeção de:
 • custos correntes de construção;
 • oferta de semelhantes em mercado.
@@ -389,6 +406,12 @@ Cálculos — método comparativo de mercado
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
 
+Atualização do valor em função da atratividade
+
+Justificação: BAD – Benefício económico de adjudicação
+
+Valor atualizado: (Arred.) 445 890 €
+(Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 Resumo sobre o valor calculado
 CST – Custo
  | —
@@ -402,6 +425,10 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  (Arred.) 473 040 €
 (Quatrocentos e setenta e três mil e quarenta euros)
+
+C3 – BAD: atratividade «Normal», 2 ano(s) em mercado, taxa de 3,0 % — valor estimado / (1 + Tx)^T.
+Valor atualizado: (Arred.) 445 890 €
+(Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 
 
 
@@ -491,7 +518,8 @@ Identificação
  | Regime de edificabilidade
  | —
  | Utilidade Potencial
- | Em função da localização e do que se observa na sua envolvente geral, considera-se o uso: Terreno agrícola.
+ | Em função da localização e do que se observa na sua envolvente geral, considera-se:
+ - Terreno agrícola.
  | 
 Avaliação
 Critério
@@ -511,6 +539,7 @@ MER – Mercado (adotado)
  | 2290 €
  | 
 VAV – Valor de avaliação
+
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
@@ -580,7 +609,8 @@ Identificação
  | Regime de edificabilidade
  | —
  | Utilidade Potencial
- | Por consulta aos IGT, considera-se o uso: Terreno.
+ | Por consulta aos IGT, considera-se:
+ - Terreno.
  | 
 Avaliação
 Critério
@@ -600,6 +630,7 @@ MER – Mercado (adotado)
  | 9450 €
  | 
 VAV – Valor de avaliação
+
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
@@ -664,6 +695,7 @@ MER – Mercado (adotado)
  | 6800 €
  | 
 VAV – Valor de avaliação
+
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
@@ -675,8 +707,6 @@ Acompanhada por: todos os presentes
 Identificação
 Item
  | Apreciação
- | Data de visita
- | OV_1.006 - 10/12/2026
  | Tipo de ativo
  | Mobiliário (MOB – Mobiliário)
  | Localização
@@ -705,14 +735,27 @@ Em situação de indivisibilidade/titularidade repartida, deverá ser feita a pr
 
 C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.
 
+C3 – «BAD» – Benefício económico de adjudicação
+Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:
+Tendo em atenção:
+- A finalidade processual que está definida;
+- O contexto de relação especial entre as partes.
+Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.
+E nessa perspetiva,
+O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento (tempo de exposição em mercado) — valor atualizado = valor estimado / (1 + Tx)^T, na coluna «Valor atualizado – BAD» do quadro e na ficha de cada verba.
+Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
+
 
 
 Reservas de análise
 Do conteúdo
+
 O relatório pretende traduzir o que foi possível observar e percecionar nas diligências levadas a efeito.
 Normativos
+
 A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente, as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.
 Pressupostos gerais
+
 Além de outros eventuais pressupostos específicos, para os presentes efeitos, pressupõe-se que:
 a)	Não existe reclamação quanto à titularidade (salvo as eventuais divergências inerentes à natureza do processo);
 b)	A informação documental, factual e verbal disponibilizada é verdadeira e fiável, não tendo sido efetuada a respetiva validação jurídica ou administrativa, por extravasar o âmbito das funções;
@@ -723,6 +766,7 @@ f)	A correspondência entre a realidade física que se constata e a informação
 g)	Para além do que for explicitamente referido, não são do conhecimento do perito, nem lhe foram referidas, situações ocultas, ónus, encargos, limitações ou desconformidades materiais suscetíveis de afetar significativamente a presente análise;
 h)	Salvo menção específica, considera-se que os ativos estão disponíveis para a subsequente utilização que aparentam à data da inspeção, sem impedimentos materiais conhecidos ou informados.
 Limitações
+
 Em função do que é solicitado, considera-se fora do âmbito de análise a verificação ou averiguação de:
 a)	Titularidade jurídica, existência de ónus ou encargos registais;
 b)	Conformidade urbanística, licenciamentos ou autorizações de utilização;
@@ -730,6 +774,7 @@ c)	Conformidade das áreas documentadas, medições certificadas ou confrontaç�
 d)	Servidões, direitos de terceiros ou restrições administrativas não evidentes;
 e)	Situações fiscais ou contributivas associadas aos bens.
 Exclusões técnicas
+
 O presente relatório não constitui, nem substitui:
 a)	Perícia técnica de engenharia, arquitetura, estruturas ou construção;
 b)	Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
@@ -737,6 +782,7 @@ c)	Estudo ambiental, geotécnico, energético ou de sustentabilidade;
 d)	Auditoria técnica, fiscal ou financeira.
 
 Ambiente, sustentabilidade e conformidade de licenciamento
+
 Sendo assuntos para análise e aconselhamento especializado, que poderão recomendar a revisão do relatório, não foram referidos nem vistos, indícios ou efeitos de:
 - Poluição sonora;
 - Campos elétricos e/ou magnéticos;
@@ -751,10 +797,12 @@ Sendo assuntos para análise e aconselhamento especializado, que poderão recome
 Não há conhecimento de existir, nem foi realizado qualquer estudo geológico que ateste sobre a qualidade do solo de fundação.
 
 Declaração sobre confidencialidade e conflito de interesse
+
 O relatório é confidencial e foi elaborado de forma independente, de acordo com as regras técnicas e deontológicas aplicáveis.
 O signatário declara não possuir qualquer interesse presente ou futuro no que está em análise, nem manter relações suscetíveis de afetar a sua independência, imparcialidade ou objetividade.
 
 Termo de encerramento e âmbito de utilização
+
 O relatório considera-se válido apenas para a finalidade com que foi solicitado.
 É de uso exclusivo do solicitante, não podendo ser distribuído, publicado ou reproduzido total ou parcialmente em qualquer outro tipo de contexto, sem o consentimento escrito do seu autor.
 A estimativa de valor reflete o julgamento à data da análise, não constituindo garantia de valor de transação efetiva, a qual depende sempre de negociações entre partes, condições específicas de mercado e circunstâncias futuras não controláveis.
