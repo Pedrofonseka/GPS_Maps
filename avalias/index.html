@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.3';const VERSION_DATA='2026-12-12';const VERSION_HORA='00:05';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.4';const VERSION_DATA='2026-12-12';const VERSION_HORA='00:10';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2399,7 +2399,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('A
     /* mapa de localização da verba (o que se guarda ao indicar as coordenadas) — entra no tópico «Localização», com a legenda na linha a seguir, alinhada à esquerda */
     let md=null,mm=null;if(g&&ensureRel(p).mapVerba!==false){const pv=p.visita;try{p.visita=a.vis;if(await ensureMap(p,true)){mm=a.vis.map;md=fotoCache.get(mm.id)}}catch(e){}p.visita=pv}
     let kr='',kfun='',krCtx='';
-    const TER=fam==='ter'&&x.modo!=='suc';const VE=AEN&&!RL&&fam==='vei'&&ensureRel(p).tofComp!==false;/* 3.9.0: ficha de veículo (1 página, como a TOF) */const TC=VE||AEN&&!RL&&fam==='ter'&&/* 3.7.17: todas as fichas TOF com o mesmo layout (também em modo sucinto) */(()=>{try{return ['TOF','TAC'].includes(alGrp(a))}catch(_){return false}})()&&ensureRel(p).tofComp!==false;/* 3.7.24: TAC com o layout da TOF */KC=TC?[]:null;KCim='';let TCcm=false,TC2='',TCsp={};if(TC){/* 3.7.2: por baixo do título da verba — [TOF] – OV 1.003 – 28/11/2026 */const e0=E(),ov=String(ovCodV(a)||'').replace(/^OV_/,'OV '),dv=String(visDH(p,a)||'').replace(/\s*(,|às|-)?\s*\d{1,2}\s*[:h]\s*\d{2}.*$/i,'').trim(),ln=['['+alGrp(a)+']',ov,dv].filter(Boolean).join(' – ');if(body.endsWith(e0))body=body.slice(0,-e0.length)+P(R(ln,{b:true}),{ind:567,sp:[0,120]})}
+    const TER=fam==='ter'&&x.modo!=='suc';const VE=AEN&&!RL&&fam==='vei'&&ensureRel(p).tofComp!==false;/* 3.9.0: ficha de veículo (1 página, como a TOF) */const TC=VE||AEN&&!RL&&fam==='ter'&&/* 3.7.17: todas as fichas TOF com o mesmo layout (também em modo sucinto) */(()=>{try{return ['TOF','TAC'].includes(alGrp(a))}catch(_){return false}})()&&ensureRel(p).tofComp!==false;/* 3.7.24: TAC com o layout da TOF */KC=TC?[]:null;KCim='';let TCcm=false,TC2='',TCsp={};if(!RL){/* 3.12.4: em todos os tipos de ativo (antes só TOF/TAC/veículos) */ /* 3.7.2: por baixo do título da verba — [TOF] – OV 1.003 – 28/11/2026 */const e0=E(),ov=String(ovCodV(a)||'').replace(/^OV_/,'OV '),dv=String(visDH(p,a)||'').replace(/\s*(,|às|-)?\s*\d{1,2}\s*[:h]\s*\d{2}.*$/i,'').trim(),ln=['['+alGrp(a)+']',ov,dv].filter(Boolean).join(' – ');if(body.endsWith(e0))body=body.slice(0,-e0.length)+P(R(ln,{b:true}),{ind:567,sp:[0,120]})}
     kr+=krow('Designação',x.designacao);
     kr+=krow('Ref.ª da verba',alCode(p,a));
     kr+=krow('Vistoria / Data',[[ovCodV(a),visDH(p,a)].filter(Boolean).join(' - '),r.incVisita===false&&String(a.vis?.presencas||'').trim()?'Presenças: '+a.vis.presencas:''].filter(Boolean).join('\n'));
