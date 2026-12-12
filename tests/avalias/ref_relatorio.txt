@@ -240,7 +240,7 @@ Item
  | Periferia
  | Tipo de envolvente
  | Agro/florestal
- | Integração urbanística
+ | Integração na envolvente
  | Descontextualizada da envolvente
  | Tipo de acesso ao local
  | 7 — Estrada
@@ -469,7 +469,7 @@ Identificação
  | —
  | Endereço/Local
  | 
- | Integração urbanística
+ | Integração na envolvente
  | —
  | Vistoria
  | Grau de edificação
@@ -561,7 +561,7 @@ Identificação
  | —
  | Endereço/Local
  | 
- | Integração urbanística
+ | Integração na envolvente
  | —
  | Vistoria
  | Grau de edificação
