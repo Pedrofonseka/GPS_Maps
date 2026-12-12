@@ -28,7 +28,7 @@ window.__MODELO=async()=>{
  /* 5 veículo, 6 móveis (valor manual, comentário de discrepância) */
  a=nv('VEI','Carrinha');x=a.al;x.met={'Comparativo de mercado':true};x.ar={qtd:{src:'OUT',v:'1'}};x.mer={uso:'Carrinha',vref:'8.500',k1:'0.8'};x.mAdot='Comparativo de mercado';
  a=nv('MOB','Móveis e recheio');a.al.valor='1500';a.al.discr='o auto de penhora refere 12 cadeiras; no local existem 8';
- p.anomalias.forEach((a,i)=>{a.ov=i+1});
+ p.anomalias.forEach((a,i)=>{a.ov=i+1});alP(p).bad=true;alP(p).badPct='10';p.anomalias[4].al.bad='15';p.anomalias[4].al.vceM='pct';
  const V=visitas(p)[0];V.d='10/12/2026';V.h='10:00';r.mand=[{n:'Dr. Rui Matos',q:'Mandatário da parte 2'}];V.pres=[{n:'Graciano de Almeida Cabral',q:'Interveniente processual - parte 2',tel:'912 345 678',em:'gcabral@mail.pt'},{n:'João Figueiredo',q:'Acompanhante não relacionado e sem intervenção',tel:'934 000 111'},{n:'Dr. Rui Matos',q:'Mandatário da parte 2'}];
  await saveProc();
  /* ecrãs: todas as vistas e todos os módulos de cada verba */

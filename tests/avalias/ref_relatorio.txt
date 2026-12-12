@@ -60,40 +60,39 @@ N_Ref: MODELO
 6.1.12	Método de avaliação	 PAGEREF _Rel135 \h 
 6.1.13	Valores de referência	 PAGEREF _Rel136 \h 
 6.1.14	Cálculos — método comparativo de mercado	 PAGEREF _Rel137 \h 
-6.1.15	Atualização do valor em função da atratividade	 PAGEREF _Rel138 \h 
-6.1.16	Resumo sobre o valor calculado	 PAGEREF _Rel139 \h 
-6.1.17	VAV – Valor de avaliação	 PAGEREF _Rel140 \h 
-6.2	VB_002 – Loja comercial	 PAGEREF _Rel141 \h 
-6.3	VB_003 – Vessada	 PAGEREF _Rel142 \h 
-6.3.1	Caraterização	 PAGEREF _Rel143 \h 
-6.3.2	Avaliação	 PAGEREF _Rel144 \h 
-6.3.3	Cálculos	 PAGEREF _Rel145 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel146 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel147 \h 
-6.4	VB_004 – Lote	 PAGEREF _Rel148 \h 
-6.4.1	Caraterização	 PAGEREF _Rel149 \h 
-6.4.2	Avaliação	 PAGEREF _Rel150 \h 
-6.4.3	Cálculos	 PAGEREF _Rel151 \h 
-6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel152 \h 
-6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel153 \h 
-6.5	VB_005 – Carrinha	 PAGEREF _Rel154 \h 
-6.5.1	Caraterização	 PAGEREF _Rel155 \h 
-6.5.2	Cálculos	 PAGEREF _Rel156 \h 
-6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel157 \h 
-6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel158 \h 
-6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel159 \h 
-6.6.1	Identificação	 PAGEREF _Rel160 \h 
-6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel161 \h 
+6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
+6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel140 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel141 \h 
+6.3.1	Caraterização	 PAGEREF _Rel142 \h 
+6.3.2	Avaliação	 PAGEREF _Rel143 \h 
+6.3.3	Cálculos	 PAGEREF _Rel144 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel145 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel147 \h 
+6.4.1	Caraterização	 PAGEREF _Rel148 \h 
+6.4.2	Avaliação	 PAGEREF _Rel149 \h 
+6.4.3	Cálculos	 PAGEREF _Rel150 \h 
+6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel151 \h 
+6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel152 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel153 \h 
+6.5.1	Caraterização	 PAGEREF _Rel154 \h 
+6.5.2	Cálculos	 PAGEREF _Rel155 \h 
+6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel156 \h 
+6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel158 \h 
+6.6.1	Identificação	 PAGEREF _Rel159 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel160 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel162 \h 
-8.1	Do conteúdo	 PAGEREF _Rel163 \h 
-8.2	Normativos	 PAGEREF _Rel164 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel165 \h 
-8.4	Limitações	 PAGEREF _Rel166 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel167 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel168 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel169 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel170 \h 
+8.	Reservas de análise	 PAGEREF _Rel161 \h 
+8.1	Do conteúdo	 PAGEREF _Rel162 \h 
+8.2	Normativos	 PAGEREF _Rel163 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel164 \h 
+8.4	Limitações	 PAGEREF _Rel165 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel166 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
 
 
 Compromisso de honra
@@ -406,12 +405,6 @@ Cálculos — método comparativo de mercado
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
 
-Atualização do valor em função da atratividade
-
-Justificação: BAD – Benefício económico de adjudicação
-
-Valor atualizado: (Arred.) 445 890 €
-(Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 Resumo sobre o valor calculado
 CST – Custo
  | —
@@ -426,8 +419,8 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  (Arred.) 473 040 €
 (Quatrocentos e setenta e três mil e quarenta euros)
 
-C3 – BAD: atratividade «Normal», 2 ano(s) em mercado, taxa de 3,0 % — valor estimado / (1 + Tx)^T.
-Valor atualizado: (Arred.) 445 890 €
+C3 – VCE – Valor em contexto especial: atratividade «Normal», 2 ano(s) em mercado, taxa de 3,0 %.
+VCE: (Arred.) 445 890 €
 (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 
 
@@ -718,6 +711,10 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  (Arred.) 1500 €
 (Mil e quinhentos euros)
 
+C3 – VCE – Valor em contexto especial: desconto direto de 10,0 %.
+VCE: (Arred.) 1350 €
+(Mil trezentos e cinquenta euros)
+
 
 
 Resumo do valor
@@ -725,7 +722,7 @@ Resumo do valor
 Em função da análise específica, temos:
 
 
-VB – Verba · EDC – Edifícios e construções · TAC – Terreno apto para construção · TOF – Terreno para outras finalidades · MOB – Mobiliário · VEI – Veículos · OV – Ordem de visita
+VB – Verba · EDC – Edifícios e construções · TAC – Terreno apto para construção · TOF – Terreno para outras finalidades · MOB – Mobiliário · VEI – Veículos · OV – Ordem de visita · VCE – Valor em contexto especial
 Base de valor considerada:
 Valor de mercado, cuja definição é:
 O montante estimado pelo qual um ativo seria transacionado, na data da avaliação, entre comprador e vendedor interessados, numa transação em condições normais de mercado, após adequada comercialização, agindo ambas as partes com conhecimento, prudência e sem coação.
@@ -735,14 +732,14 @@ Em situação de indivisibilidade/titularidade repartida, deverá ser feita a pr
 
 C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.
 
-C3 – «BAD» – Benefício económico de adjudicação
+C3 – VCE – Valor em contexto especial
 Na expetativa da melhor utilidade processual subsequente, refere-se o seguinte:
 Tendo em atenção:
 - A finalidade processual que está definida;
 - O contexto de relação especial entre as partes.
 Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.
 E nessa perspetiva,
-O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser atualizado ao momento atual, através de uma taxa de desconto que retrate a maior ou menor dificuldade do seu escoamento (tempo de exposição em mercado) — valor atualizado = valor estimado / (1 + Tx)^T, na coluna «Valor atualizado – BAD» do quadro e na ficha de cada verba.
+O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto maior quanto menor a atratividade), deve ser reduzido ao momento atual — por um desconto direto ou em função da atratividade (tempo de exposição em mercado e taxa de atualização) —, conforme a coluna «VCE» do quadro e a ficha de cada verba. O valor de avaliação (VAV) mantém-se como referência; o VCE é complementar.
 Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
 
 
