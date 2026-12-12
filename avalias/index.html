@@ -739,7 +739,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.28';const VERSION_DATA='2026-12-12';const VERSION_HORA='23:49';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.29';const VERSION_DATA='2026-12-12';const VERSION_HORA='23:55';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2252,10 +2252,10 @@ async function buildRelat0(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:
       X=frame(box+(mos?`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`+mos:''),CM==='esqf'?'center':'bottom')}
     if(CM==='ficha'){const FM=200,FW=TW-2*FM,W2=Math.floor(FW/2),CF=Math.floor(FW/3),pw=(CF-40)/567,ph=pw*3/4;let F='';
       /* 2.6.5: célula azul mais larga com o n.º do relatório (da versão: 1.00 → Relatório_01) */const HW=3000,nRelT=`Relatório_${String(parseInt(String(r.versao||'1'))||1).padStart(2,'0')}`;
-      F+=tb([HW,FW-HW],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(HW,cp2(R(nRelT,{b:true,sz:15,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-HW,cp2(R(titulo,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
+      /* 3.12.29: célula verde com o tipo («Avaliação»); ao lado «Relatório 01» e o objeto; versão com o n.º do relatório e mês por extenso */const nRelS=nRelT.replace('_',' '),verF=`${nRelT} - ${ver.replace(/ – (\S)/,(m,c)=>' – '+c.toUpperCase())}`;F+=tb([HW,FW-HW],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(HW,cp2(R(relTit(r),{b:true,sz:15,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-HW,cp2(R(nRelS,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
       /* entidade (ou solicitante) na 1.ª linha e o n.º do processo na 2.ª */const ENT=[r.entidade,r.procJud?`Proc. ${r.procJud}`:''].filter(x=>String(x||'').trim());
-      const lb2=(d)=>!d[0]?'<w:p/>':(d===D[0]&&ENT.length>1?cp2(R(d[0].toUpperCase(),{sz:7,color:'808080'}),{b:60})+ENT.map((t,k)=>cp2(R(t,{sz:10.5}),{a:k===ENT.length-1?40:0})).join(''):lbv(d[0],d[1]));let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',ver),{bd:1})}</w:tr>`}
-      if(D2.length%2===0)rr+=`<w:tr>${tc(FW,lbv('Versão',ver),{bd:1,span:2})}</w:tr>`;F+=tb([W2,FW-W2],rr,{m:80,w:FW});
+      const lb2=(d)=>{if(d&&d[0]==='Data da visita'&&/^\d{4}-\d{2}-\d{2}$/.test(String(d[1])))d=[d[0],String(d[1]).split('-').reverse().join('/')];return lb2o(d)},lb2o=(d)=>!d[0]?'<w:p/>':(d===D[0]&&ENT.length>1?cp2(R(d[0].toUpperCase(),{sz:7,color:'808080'}),{b:60})+ENT.map((t,k)=>cp2(R(t,{sz:10.5}),{a:k===ENT.length-1?40:0})).join(''):lbv(d[0],d[1]));let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',verF),{bd:1})}</w:tr>`}
+      if(D2.length%2===0)rr+=`<w:tr>${tc(FW,lbv('Versão',verF),{bd:1,span:2})}</w:tr>`;F+=tb([W2,FW-W2],rr,{m:80,w:FW});
       const sel=allF.slice(0,3);if(sel.length){let cells='';for(let c=0;c<3;c++){const f=sel[c];cells+=tc(c<2?CF:FW-2*CF,cp2(f?imgRun(await cropTo(fdOut(f),4/3,900),pw,ph,'Foto'):'',{jc:'center'}))}F+=cp2('',{a:160})+tb([CF,CF,FW-2*CF],`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`,{m:20,w:FW})}
       // caixilho a envolver todo o bloco
       const fb=['top','left','bottom','right'].map(k=>`<w:${k} w:val="single" w:sz="12" w:space="0" w:color="008080"/>`).join('');
