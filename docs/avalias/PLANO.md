@@ -472,3 +472,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.25 (12/12/2026): Base de valor e considerações (várias verbas) com os espaçamentos do modelo; C3 reescrita (atualização por desconto que retrate a dificuldade de escoamento, conforme quadro-resumo e fichas); remissão curta na ficha da verba.
 - 3.12.26 (12/12/2026): C3 — «tanto mais longínquo quanto menor a atratividade de mercado» e «escoamento em mercado».
 - 3.12.27 (12/12/2026): Pressupostos especiais com linha em branco depois do título, de «Na Verba…» e entre pressupostos; fotos a 3 colunas um pouco maiores (15 por página) e grelha centrada na página; campos repetidos na grelha (ex.: Estado da cozinha) só uma vez; VCE na ficha com o texto do modelo («O valor especial, deriva…», «Assim,», tabela, valor e «Ler resumo de avaliação.»).
+- 3.12.28 (12/12/2026): Fontes de referência + «Valores de rendimento produtivo em culturas estruturadas, ajustado à realidade do n/ caso».

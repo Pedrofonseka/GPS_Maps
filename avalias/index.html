@@ -739,7 +739,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.27';const VERSION_DATA='2026-12-12';const VERSION_HORA='23:45';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.28';const VERSION_DATA='2026-12-12';const VERSION_HORA='23:49';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5294,7 +5294,7 @@ function fgDefsHTML(){const T=fgTab();return sec('d_fgrp','📷 Fotografias por 
 document.addEventListener('change',async e=>{const t=e.target.closest?.('[data-fgd]');if(!t)return;const [g,k]=t.dataset.fgd.split('.');const v=parseInt(t.value,10);if(!Number.isFinite(v)||v<0)return;settings.fotoGrp=settings.fotoGrp||{};settings.fotoGrp[g]={...(fgTab()[g]),[k]:k==='c'?Math.min(4,Math.max(1,v)):v};await saveSettings();toast(`${g}: até ${fgTab()[g].n} fotos, ${fgTab()[g].c} colunas.`)});
 document.addEventListener('click',async e=>{const t=e.target.closest?.('[data-fgd-rst]');if(!t)return;e.preventDefault();delete settings.fotoGrp;await saveSettings();render()});
 /* 3.7.17: fundamento dos valores de referência (escolha cumulativa; «Outros» com caixa) — sai no relatório */
-const RF_OPT=[['hom','Análise de mercado e respetiva homogeneização'],['cmp','Análise de mercado de situações comparáveis, ajustadas ao n/ caso'],['rnd','Análise do rendimento de produção, ajustada ao n/ caso'],['pcc','Preços correntes de construção'],['out','Outros fundamentos']];
+const RF_OPT=[['hom','Análise de mercado e respetiva homogeneização'],['cmp','Análise de mercado de situações comparáveis, ajustadas ao n/ caso'],['rnd','Análise do rendimento de produção, ajustada ao n/ caso'],['rce','Valores de rendimento produtivo em culturas estruturadas, ajustado à realidade do n/ caso']/* 3.12.28 */,['pcc','Preços correntes de construção'],['out','Outros fundamentos']];
 const refFundL=a=>{const x=a.al||{},L=Array.isArray(x.refFund)?x.refFund:[];return RF_OPT.filter(([k])=>L.includes(k)).map(([k,l])=>k==='out'?(String(x.refFundO||'').trim()||l):l)};
 const refFundTxt=a=>{const L=refFundL(a);return L.length?`Em função do tipo de situações, os valores de referência seguem: ${L.map(t=>t.charAt(0).toLowerCase()+t.slice(1)).join('; ')}.`:''};
 /* 3.11.20: no Word — «…seguem:» e, por baixo, uma linha por fundamento («- …;») */const refFundLns=a=>{const L=refFundL(a);return L.length?['Em função do tipo de situações, os valores de referência seguem:',...L.map((t,i)=>'- '+t.charAt(0).toLowerCase()+t.slice(1).replace(/[.;\s]+$/,'')+(i<L.length-1?';':'.'))]:[]};
