@@ -757,7 +757,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.6';const VERSION_DATA='2026-12-12';const VERSION_HORA='00:25';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.7';const VERSION_DATA='2026-12-12';const VERSION_HORA='12:58';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3777,7 +3777,7 @@ function vFicha(){
  HS.v2=SM('v2','4 · Localização',`${cpBar(p,a,'copyLoc',y=>y.vis?.gps||y.al?.morada,'⧉ Localização igual à')}${x.locSug&&x.concelho?`<div class="cmres" style="margin:4px 0;background:#fff8e1;border-color:#e0a800">Concelho e freguesia <b>por defeito do processo</b>: ${esc(x.concelho)}${x.freguesia?' · '+esc(x.freguesia):''}. <button class="green mini" data-alact="locOk">✓ Aceitar</button> <span class="muted">ou corrija abaixo</span></div>`:''}${alLocSel(x)}${inp('al.localidade','Localidade',x.localidade,'ex.: Vila Ruiva')}${inp('al.morada','Endereço',x.morada,'Rua, n.º, lugar / localidade — ou cemitério, parque…')}${gpsBlock(p)}`,{cnt:ok(a.vis.gps||(x.morada&&x.concelho))});
  /* 3 visita */
  const prevVis=prev&&(prev.vis?.data||prev.vis?.presencas);
- HS.v3=SM('v3',(()=>{const v=visOf(p,a)||{};return `5 · Vistoria (${vnOf(p,a)}.ª visita${v.d?' · '+v.d:''}${v.h?' · '+v.h:''})`})(),`<div style="display:flex;align-items:center;gap:4px">${ovLinhaHTML(p,a,'v').replace('<div style="margin-top:6px">','<div style="margin-top:6px;flex:0 1 auto">')}<span style="margin-top:6px">${ovLinhaHTML(p,a,'?')}</span></div>${visVerbaHTML(p,a)}${ovLinhaHTML(p,a,'l')}${presVerbaHTML(p,a)}${acessoHTML(p,a)}${notasHTML(p,a)}`,{cnt:ok(String(a.vis.hora||'').trim()||+a.ov>0)});
+ HS.v3=SM('v3',(()=>{const v=visOf(p,a)||{};return `5 · Vistoria (${vnOf(p,a)}.ª visita${v.d?' · '+v.d:''}${v.h?' · '+v.h:''})`})(),`<div style="display:flex;align-items:center;gap:4px">${ovLinhaHTML(p,a,'v').replace('<div style="margin-top:6px">','<div style="margin-top:6px;flex:0 1 auto">')}<span style="margin-top:6px">${ovLinhaHTML(p,a,'?')}</span></div>${visVerbaHTML(p,a)}${ovLinhaHTML(p,a,'l')}${presVerbaHTML(p,a)}${acessoHTML(p,a)}<p class="muted" style="margin-top:6px">📝 As notas de vistoria estão no início de «7 · Caracterização».</p>`,{cnt:ok(String(a.vis.hora||'').trim()||+a.ov>0)});
  /* 4 tipo e destino */
  const gSel=x.grpSel||(x.tipo?(AL_TIPO_GRP[x.tipo]||''):''),gT=k=>{const g=AL_TIPO_GRP[k];return gSel==='TAC'||gSel==='TOF'?(g==='TAC'||g==='TOF'||k==='TER'):g===gSel};
  HS.v4=SM('v4','2 · Tipo de ativo',`<div class="tks">${[...AL_TIPOS].sort((p1,p2)=>p1[0]==='OUT'?1:p2[0]==='OUT'?-1:p1[1].localeCompare(p2[1],'pt')).map(([k,t])=>alTk(x.tipo===k,esc(t),`data-alact="tipo" data-v="${k}"`)).join('')}</div>
@@ -3803,7 +3803,7 @@ const th=(f,i,res)=>{const dp=dupPrev(p,f);return `<div class="ph ${res?'res':''
   HS.vf=SM('vf','6 · 📷 Fotografias',bf,{cnt:pill(`${RF.length}/${max}${RS.length?' +'+RS.length:''}`,RF.length?'ok':'warn')});
   {const dh=visDH(p,a),oc=+a.ov>0?ovCodV(a,p):'';if(oc||dh)body=`<div class="muted" style="font-size:12px;margin:0 0 6px">Vistoria${oc?' '+esc(oc):''}${dh?' · '+esc(dh):''}</div>`+body}
   const gOn=fam&&gridOn(a);if(gOn){body=gridHTML(p,a);const dh=visDH(p,a),oc=+a.ov>0?ovCodV(a,p):'';if(oc||dh)body=`<div class="muted" style="font-size:12px;margin:0 0 6px">Vistoria${oc?' '+esc(oc):''}${dh?' · '+esc(dh):''}</div>`+body}else if(fam&&cgGrid()&&x.cgOff&&cgFamOf(a)&&cgFamOf(a)!=='TRR')body=`<div class="btns"><button class="secondary mini" data-alact="cgOn">🧩 Usar a grelha de caracterização (família ${esc(cgFamOf(a))})</button></div>`+body;
-  const nC=gOn?cgCount(a):nCar;HS.v5=SM('v5','7 · Caracterização',body,{cnt:pill(String(nC),nC?'ok':'warn')})}
+  const nC=gOn?cgCount(a):nCar;/* 3.12.7: notas de vistoria em destaque, no início da caracterização */body=`<div style="border:2px solid #1565c0;background:#e3f2fd;border-radius:10px;padding:6px 10px 8px;margin:2px 0 12px">${notasHTML(p,a).replace('rows="4"','rows="6"')}</div>`+body;HS.v5=SM('v5','7 · Caracterização',body,{cnt:pill(String(nC),nC?'ok':'warn')})}
  /* 6 utilidade */
   {alCritSync(a);const at=alDestTxt(a),igtOk=fam==='ter'||fam==='imo';const ATR=`<label>Atratividade</label><div class="tks sm">${(AL_LISTS.atratividade||[]).map(o=>alTk(x.atr===o,esc(o),`data-alact="set" data-k="atr" data-v="${esc(o)}"`)).join('')}</div>`;
     const uT=cgUtilT(a),uTp=uT&&uT.fields.find(f=>/potencial/i.test(f.l)),u1=uT?cgTopicHTML(a,{...uT,fields:uT.fields.filter(f=>f!==uTp)},'8.1 · Utilidade atual'):uAtHTML(a,0)+(fam==='ter'?terConf(a):'');/* 2.5.20: a utilidade atual que se constata marca-se aqui (8.1) e já não na caracterização */
