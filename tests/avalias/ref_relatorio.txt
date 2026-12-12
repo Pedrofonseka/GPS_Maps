@@ -1,0 +1,745 @@
+
+
+[Localização — sem coordenadas GPS ou sem rede ao gerar]
+ | 40.682289°, -7.757882°
+
+
+N_Ref: MODELO
+ | Relatório de Avaliação
+ | Proc. / Entidade
+ | Proc. 3419/20.7 T8VIS
+ | Tribunal Judicial de Viseu
+ | 
+ | Objeto de análise
+ | Moradia, loja, terrenos, veículo e móveis
+ | Contexto processual
+ | Inventário
+ | Parte 1
+ | Helena Paula Lopes Cravo
+ | Parte 2
+ | Graciano de Almeida Cabral
+ | Data da visita
+ | 2026-12-10
+ | Versões/ datas
+ | 1.00 – <mês> de <ano>
+ | 
+Índice
+ TOC \o "1-3" \h \z \u 1.	Compromisso de honra	 PAGEREF _Rel101 \h 
+2.	Objeto de análise	 PAGEREF _Rel102 \h 
+2.1	Solicitante	 PAGEREF _Rel103 \h 
+2.2	O que se pretende	 PAGEREF _Rel104 \h 
+2.3	Contexto de análise	 PAGEREF _Rel105 \h 
+2.4	Data de referência	 PAGEREF _Rel106 \h 
+2.5	Outras questões a analisar	 PAGEREF _Rel107 \h 
+2.6	Documentação	 PAGEREF _Rel108 \h 
+2.7	Outros elementos	 PAGEREF _Rel109 \h 
+3.	Da visita aos locais	 PAGEREF _Rel110 \h 
+3.1	Presenças	 PAGEREF _Rel111 \h 
+3.2	Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes	 PAGEREF _Rel112 \h 
+4.	Princípios de análise	 PAGEREF _Rel113 \h 
+4.1	Sobre a estimativa de valor	 PAGEREF _Rel114 \h 
+4.2	Conformidade de áreas e quantidades	 PAGEREF _Rel115 \h 
+4.3	Desconformidades ou situações discrepantes	 PAGEREF _Rel116 \h 
+4.4	Pressupostos especiais	 PAGEREF _Rel117 \h 
+4.5	Critério de utilidade atual ou potencial	 PAGEREF _Rel118 \h 
+4.6	Fundamentos dos valores de referência	 PAGEREF _Rel119 \h 
+5.	Apreciação geral	 PAGEREF _Rel121 \h 
+6.	Análise específica	 PAGEREF _Rel122 \h 
+6.1	VB_001 – Moradia isolada	 PAGEREF _Rel123 \h 
+6.1.1	Identificação	 PAGEREF _Rel124 \h 
+6.1.2	Contexto de Localização	 PAGEREF _Rel125 \h 
+6.1.3	Quantidades e áreas (m²)	 PAGEREF _Rel126 \h 
+6.1.4	Caraterísticas do terreno	 PAGEREF _Rel127 \h 
+6.1.5	Edificações	 PAGEREF _Rel128 \h 
+6.1.6	Constituição	 PAGEREF _Rel129 \h 
+6.1.7	Caraterísticas físicas do edificado	 PAGEREF _Rel130 \h 
+6.1.8	Elementos de conforto	 PAGEREF _Rel131 \h 
+6.1.9	Funcionalidade	 PAGEREF _Rel132 \h 
+6.1.10	Situação potencial	 PAGEREF _Rel133 \h 
+6.1.11	Critério de abordagem	 PAGEREF _Rel134 \h 
+6.1.12	Método de avaliação	 PAGEREF _Rel135 \h 
+6.1.13	Valores de referência	 PAGEREF _Rel136 \h 
+6.1.14	Cálculos — método comparativo de mercado	 PAGEREF _Rel137 \h 
+6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
+6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
+6.2	VB_003 – Vessada	 PAGEREF _Rel140 \h 
+6.2.1	Caraterização	 PAGEREF _Rel141 \h 
+6.2.2	Avaliação	 PAGEREF _Rel142 \h 
+6.2.3	Cálculos	 PAGEREF _Rel143 \h 
+6.2.4	Resumo sobre o valor calculado	 PAGEREF _Rel144 \h 
+6.2.5	VAV – Valor de avaliação	 PAGEREF _Rel145 \h 
+6.3	VB_004 – Lote	 PAGEREF _Rel146 \h 
+6.3.1	Caraterização	 PAGEREF _Rel147 \h 
+6.3.2	Avaliação	 PAGEREF _Rel148 \h 
+6.3.3	Cálculos	 PAGEREF _Rel149 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel150 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel151 \h 
+6.4	VB_005 – Carrinha	 PAGEREF _Rel152 \h 
+6.4.1	Caraterização	 PAGEREF _Rel153 \h 
+6.4.2	Cálculos	 PAGEREF _Rel154 \h 
+6.4.3	Resumo sobre o valor calculado	 PAGEREF _Rel155 \h 
+6.4.4	VAV – Valor de avaliação	 PAGEREF _Rel156 \h 
+6.5	VB_006 – Móveis e recheio	 PAGEREF _Rel157 \h 
+6.5.1	Identificação	 PAGEREF _Rel158 \h 
+6.5.2	VAV – Valor de avaliação	 PAGEREF _Rel159 \h 
+7.	Resumo do valor	 PAGEREF _Rel120 \h 
+8.	Reservas de análise	 PAGEREF _Rel160 \h 
+8.1	Do conteúdo	 PAGEREF _Rel161 \h 
+8.2	Normativos	 PAGEREF _Rel162 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel163 \h 
+8.4	Limitações	 PAGEREF _Rel164 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel165 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel166 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel167 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel168 \h 
+
+
+Compromisso de honra
+
+Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
+
+Objeto de análise
+Solicitante
+A presente análise foi solicitada por:
+- Tribunal Judicial de Viseu.
+
+O que se pretende
+De acordo com o solicitado, pretende-se determinar o valor de:
+- VB_001 – Moradia isolada;
+- VB_002 – Loja comercial;
+- VB_003 – Vessada;
+- VB_004 – Lote;
+- VB_005 – Carrinha;
+- VB_006 – Móveis e recheio.
+
+Contexto de análise
+Finalidade:	A que vem processualmente definida
+Base de valor:	Valor de mercado
+Tipo de posse:	Propriedade Plena
+Quantidade de situações:	6
+
+Data de referência
+A data atual
+
+Outras questões a analisar
+Nada a acrescentar.
+
+Documentação
+Documento
+ | Estado
+ | Observações
+ | Relação de situações a analisar
+ | ✓
+ | Há dúvidas na quantidade de situações
+ | Plantas
+ | não fornecido
+ | 
+ | Alvará de utilização
+ | não fornecido
+ | 
+ | Caderneta(s) predial(ais)
+ | ✓
+ | 
+ | Certidão(ões) de registo permanente
+ | ✓
+ | 
+ | 
+Outros elementos
+Nada a considerar.
+
+Da visita aos locais
+Presenças
+Compareceram:
+• Exmo. Sr. Graciano de Almeida Cabral (parte 2)
+• Exmo. Sr. João Figueiredo, na qualidade de acompanhante não relacionado e sem intervenção
+
+Ambos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
+
+Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes
+VB_001, VB_003, VB_004, VB_005 e VB_006 – As condições de análise e vistoria consideram-se suficientes para a finalidade processual solicitada.
+VB_002 – Vistoria não efetuada.
+Relativamente à verba VB_002, de acordo com a informação recebida, esta verba não integra o objeto da perícia.
+
+Princípios de análise
+Sobre a estimativa de valor
+A estimativa de valor é determinada em função das caraterísticas de utilidade que se consideram plausíveis, nos termos da análise específica do que foi possível constatar e apreciar.
+
+Conformidade de áreas e quantidades
+Por princípio, adotam-se as áreas constantes na documentação fornecida.
+Salvo indicação em contrário ou solicitação específica nesse sentido, esta função não tem por objetivo a sua aferição rigorosa, nem garantir ou concluir sobre a exatidão ou rigor dos limites de propriedade.
+Havendo discrepância entre documentos, será usada a descrição considerada mais credível.
+Se for constatada ou referida, diferença aparente entre a realidade e a documentação, com repercussão significativa para a finalidade processual, e não tenha sido fornecido fundamento rigoroso (por exemplo, levantamento georreferenciado) poderão ser usados métodos simplificados de medição expedita de quantidades ou áreas, cujo rigor se considera aceitável à finalidade.
+Daqui resulta o pressuposto de que a área ou quantidade considerada, retrata de forma aceitável para esta função, a realidade jurídica do ativo, ainda que a documentação possa não a ter regularizado.
+
+Desconformidades ou situações discrepantes
+VB_001 – Configurações ou construções: anexo de 20 m² não declarado na caderneta.
+VB_006 – O auto de penhora refere 12 cadeiras; no local existem 8.
+
+Pressupostos especiais
+Nada a acrescentar aos restantes pressupostos ou condicionantes de análise.
+
+Critério de utilidade atual ou potencial
+Salvo indicação em contrário, a análise segue sempre a melhor utilidade, que pode corresponder:
+- Ao seu uso atual;
+- A um uso potencial/alternativo, tendo em atenção os pressupostos que lhe sejam subjacentes, de acordo com os instrumentos de gestão territorial aplicáveis ao local e as caraterísticas de urbanidade evidenciadas pela envolvente.
+
+Fundamentos dos valores de referência
+Os valores de referência seguem:
+- Preços de construção e obras;
+- Consulta de mercado para situações idênticas, com tratamento subsequente de homogeneização;
+
+
+
+Apreciação geral
+A apreciação geral resulta da análise do conjunto dos elementos recolhidos, da vistoria realizada e dos critérios e metodologias adotados, que se desenvolvem nos pontos seguintes.
+Segue-se a análise específica e respetiva caraterização, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
+
+
+Análise específica
+VB_001 – Moradia isolada
+[EDC] – OV 1.001 – 10/12/2026
+Identificação
+Item
+ | Apreciação
+ | Data de visita
+ | OV_1.001 - 10/12/2026
+ | Tipo de ativo
+ | Moradia isolada (EDC – Edifícios e construções)
+ | Descrição sumária
+ | Casa de habitação com três pavimentos
+ | Documentação
+ | Artigos matriciais: Art.º U - 2044
+ | Localização
+ | Soutinho, 3550-254 PindoGPS 40.682289°, -7.757882°
+ | 
+Contexto de Localização
+Item
+ | Apreciação
+ | Aglomerado de referência
+ | Aldeia
+ | Centralidade
+ | Periferia
+ | Tipo de envolvente
+ | Agro/florestal
+ | Integração urbanística
+ | Descontextualizada da envolvente
+ | Tipo de acesso ao local
+ | 7 — Estrada
+ | Infraestruturas existentes
+ | Água, Saneamento, Iluminação, Pluvial, Energia
+ | Consolidação edificativa
+ | Nula
+ | Proximidades e serviços
+ | Inexistentes
+ | Tendência de desenvolvimento
+ | Nula
+ | 
+Quantidades e áreas (m²)
+Área
+ | m²
+ | Fonte
+ | AT - Terreno
+ | 1.800,00
+ | Outro critério
+ | Abp - Privativa
+ | 264,28
+ | Outro critério
+ | Abd - Dependente
+ | 165,76
+ | Outro critério
+ | Abc - Construção
+ | 430,04
+ | Caderneta predial
+ | 
+Caraterísticas do terreno
+Item
+ | Apreciação
+ | Dimensão
+ | Excessiva
+ | Configuração
+ | Regular
+ | Morfologia
+ | Plana, Suave
+ | Existência de rocha
+ | Não detetada
+ | Relação frente/profundidade
+ | Normal
+ | Altimetria
+ | À cota do acesso
+ | Reserva de área
+ | Generosa — Mas não edificável
+ | Orientação solar
+ | Aceitável
+ | 
+Edificações
+Item
+ | Apreciação
+ | Utilidade que se constata
+ | Moradia
+ | Idade
+ | Idade provável: - Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
+ | Estado de construção
+ | Concluído
+ | 
+Constituição
+Item
+ | Apreciação
+ | NUF - Núcleos Funcionais
+ | N 1 – casaN 2 – anexos
+ | N.º de pisos abaixo/acima da soleira
+ | 0+3
+ | Composição por piso
+ | R/C: Garagem, Garrafeira, SalãoPiso 1: Cozinha, átrio
+ | 
+Caraterísticas físicas do edificado
+Item
+ | Apreciação
+ | Estado de originalidade
+ | Aparentemente original
+ | Tipo de cobertura
+ | Telhado cerâmico convencional, sobre Laje/betão
+ | Estrutura
+ | Betão Armado
+ | Paredes
+ | Alvenaria
+ | Caixilharia
+ | Alumínio, Vidro Duplo — Estores
+ | Estrutura-Pavimentos elevados
+ | Estrutura em laje/betão
+ | Estrutura-Pavimento térreo
+ | Argamassa/betão
+ | Revestimento de Tetos
+ | Gesso pintado
+ | Revest. de Pavimentos
+ | Cerâmico, Flutuante
+ | Estado de conservação
+ | AceitávelAnomalias relevantes: Fissuração, humidade, infiltração e condensação
+ | Salubridade
+ | Problemática — Há indícios francos de água no solo
+ | Privacidade
+ | Normal
+ | 
+Elementos de conforto
+Item
+ | Apreciação
+ | Classe energética
+ | NFN - Não fornecida
+ | Rede de água
+ | Ligado
+ | Energias alternativas
+ | Painéis solares
+ | Indícios de Isolamento térmico
+ | Maus
+ | Conforto visual
+ | Mau — humidades infiltrações e pontes térmicas
+ | 
+Funcionalidade
+Item
+ | Apreciação
+ | Índice de espaciosidade
+ | Muito boa
+ | Pé-direito
+ | Normal
+ | Garagem/estacionamento
+ | Bom
+ | Interligação de zonas
+ | Pelo interior · Normal — Escadas interiores com degraus altos
+ | 
+Situação potencial
+Item
+ | Apreciação
+ | Utilidade potencial
+ | Continuidade, para Moradia
+ | Aptidão para o uso previsto
+ | Aceitável.A casa apresenta várias anomalias de infiltração
+ | Restrições de uso
+ | Não referidas nem identificadas
+ | 
+Critério de abordagem
+Manter o uso atual.
+Método de avaliação
+A análise, recorre a:
+• Método de custo depreciado;
+• Método comparativo de mercado.
+
+Valores de referência
+Os valores de referência são obtidos por prospeção de:
+• custos correntes de construção;
+• oferta de semelhantes em mercado.
+
+
+
+
+
+
+
+
+Cálculos — método comparativo de mercado
+
+Valor de Referência: Moradia.
+RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
+
+Resumo sobre o valor calculado
+CST – Custo
+ | —
+ | MER – Mercado (adotado)
+ | 473 044 €
+ | Valor calculado
+ | 473 044 €
+ | 
+VAV – Valor de avaliação
+
+Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+➔  (Arred.) 473 040 €
+(Quatrocentos e setenta e três mil e quarenta euros)
+
+
+
+VB_003 – Vessada
+[TOF] – OV 1.003 – 10/12/2026
+Caraterização
+Identificação
+ | Localização
+ | Artigos
+ | —
+ | VB_003 – Contexto da envolvente
+ | Descrição
+ | —
+ | Aglomerado de referência
+ | Aldeia
+ | Freguesia
+ | —
+ | Centralidade
+ | —
+ | GPS
+ | —
+ | Tipo de envolvente
+ | —
+ | Endereço/Local
+ | 
+ | Integração urbanística
+ | —
+ | Vistoria
+ | Grau de edificação
+ | —
+ | Presenças
+ | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
+ | Acesso ao local
+ | Caminho agroflorestal
+ | Condições
+ | Pelo exterior e interior
+ | Infraestruturas existentes
+ | —
+ | Quantidades
+ | 
+ | 
+ | Terreno
+ | 
+ | 
+ | AT (m2)
+ | 530,00 m² — outro critério
+ | 
+ | 
+ | Edificações
+ | 
+ | 
+ | Abp (m2)
+ | —
+ | 
+ | 
+ | Abd (m2)
+ | —
+ | 
+ | 
+ | OTA (m2)
+ | —
+ | 
+ | 
+ | Utilidade atual e potencial
+ | Uso atual
+ | Terreno agrícola
+ | Estado produtivo
+ | —
+ | Regime de edificabilidade
+ | —
+ | Utilidade Potencial
+ | Em função da localização e do que se observa na sua envolvente geral, considera-se o uso: Terreno agrícola.
+ | 
+Avaliação
+Critério
+ | —
+ | Método
+ | Método comparativo de mercado
+ | Valores referenciais
+ | Prospeção de oferta de semelhantes em mercado
+ | 
+Cálculos
+
+Valor de Referência: Agrícola.
+RST - Restrições; LCZ – Localização; ACE – Acesso; DAG – Disponibilidade de água; DEN – Disponibilidade de energia; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
+
+Resumo sobre o valor calculado
+MER – Mercado (adotado)
+ | 2290 €
+ | 
+VAV – Valor de avaliação
+Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+➔  
+
+
+
+VB_004 – Lote
+[TAC] – OV 1.004 – 10/12/2026
+Caraterização
+Identificação
+ | Localização
+ | Artigos
+ | —
+ | VB_004 – Contexto da envolvente
+ | Descrição
+ | —
+ | Aglomerado de referência
+ | —
+ | Freguesia
+ | —
+ | Centralidade
+ | —
+ | GPS
+ | —
+ | Tipo de envolvente
+ | —
+ | Endereço/Local
+ | 
+ | Integração urbanística
+ | —
+ | Vistoria
+ | Grau de edificação
+ | —
+ | Presenças
+ | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
+ | Acesso ao local
+ | —
+ | Condições
+ | Pelo exterior e interior
+ | Infraestruturas existentes
+ | —
+ | Quantidades
+ | Consulta ao PDM
+ | Terreno
+ | IGT aplicável
+ | PDM – Plano Diretor Municipal
+ | AT (m2)
+ | 1.000,00 m² — outro critério
+ | Classe de solo
+ | Solo urbano
+ | Edificações
+ | 
+ | 
+ | Abp (m2)
+ | —
+ | 
+ | 
+ | Abd (m2)
+ | —
+ | 
+ | 
+ | OTA (m2)
+ | —
+ | 
+ | 
+ | Utilidade atual e potencial
+ | Uso atual
+ | Terreno
+ | Estado produtivo
+ | —
+ | Regime de edificabilidade
+ | —
+ | Utilidade Potencial
+ | Por consulta aos IGT, considera-se o uso: Terreno.
+ | 
+Avaliação
+Critério
+ | —
+ | Método
+ | Método comparativo de mercado
+ | Valores referenciais
+ | Prospeção de oferta de semelhantes em mercado
+ | 
+Cálculos
+
+CRC – Custo referencial de construção: Obra.
+IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
+
+Resumo sobre o valor calculado
+MER – Mercado (adotado)
+ | 9450 €
+ | 
+VAV – Valor de avaliação
+Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+➔  
+
+
+
+VB_005 – Carrinha
+[VEI] – OV 1.005 – 10/12/2026
+Caraterização
+Identificação
+ | Documentação
+ | Classe
+ | —
+ | Documento
+ | —
+ | Marca
+ | —
+ | Registo
+ | —
+ | Modelo / versão
+ | —
+ | Inspeção
+ | —
+ | Matrícula
+ | —
+ | Fonte
+ | —
+ | 1.ª matrícula / ano
+ | —
+ | Estado
+ | Combustível
+ | —
+ | Exterior
+ | —
+ | Cilindrada / pot.
+ | —
+ | Interior
+ | —
+ | Quilómetros
+ | —
+ | Operacional
+ | —
+ | Vistoria
+ | Presenças
+ | Exmo. Sr. Graciano de Almeida Cabral, Exmo. Sr. João Figueiredo
+ | Condições
+ | Pelo exterior e interior
+ | Descrição
+ | —
+ | Avaliação
+ | Método
+ | Método comparativo de mercado
+ | Valores referenciais
+ | Prospeção de oferta de semelhantes em mercado
+ | 
+
+Cálculos
+
+Valor de Referência: Carrinha.
+KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
+
+Resumo sobre o valor calculado
+MER – Mercado (adotado)
+ | 6800 €
+ | 
+VAV – Valor de avaliação
+Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+➔  
+
+
+
+VB_006 – Móveis e recheio
+[MOB] – OV 1.006 – 10/12/2026
+Identificação
+Item
+ | Apreciação
+ | Data de visita
+ | OV_1.006 - 10/12/2026
+ | Tipo de ativo
+ | Mobiliário (MOB – Mobiliário)
+ | Localização
+ | —
+ | 
+VAV – Valor de avaliação
+
+Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+➔  (Arred.) 1500 €
+(Mil e quinhentos euros)
+
+
+
+Resumo do valor
+
+Em função da análise específica, temos:
+
+
+VB – Verba · EDC – Edifícios e construções · TAC – Terreno apto para construção · TOF – Terreno para outras finalidades · MOB – Mobiliário · VEI – Veículos · OV – Ordem de visita
+Base de valor considerada:
+Valor de mercado, cuja definição é:
+O montante estimado pelo qual um ativo seria transacionado, na data da avaliação, entre comprador e vendedor interessados, numa transação em condições normais de mercado, após adequada comercialização, agindo ambas as partes com conhecimento, prudência e sem coação.
+Considerações sobre o valor estimado
+C1 – O valor indicado reflete sempre a totalidade do ativo (100 % de quota-parte), não incluindo taxas nem comissões de mediação imobiliária.
+Em situação de indivisibilidade/titularidade repartida, deverá ser feita a proporção em função da respetiva quota-parte.
+
+C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.
+
+
+
+Reservas de análise
+Do conteúdo
+O relatório pretende traduzir o que foi possível observar e percecionar nas diligências levadas a efeito.
+Normativos
+A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente, as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.
+Pressupostos gerais
+Além de outros eventuais pressupostos específicos, para os presentes efeitos, pressupõe-se que:
+a)	Não existe reclamação quanto à titularidade (salvo as eventuais divergências inerentes à natureza do processo);
+b)	A informação documental, factual e verbal disponibilizada é verdadeira e fiável, não tendo sido efetuada a respetiva validação jurídica ou administrativa, por extravasar o âmbito das funções;
+c)	A informação complementar recolhida no local e no trabalho de gabinete considera-se com o rigor adequado à finalidade;
+d)	As estimativas e opiniões recolhidas, designadamente por consultas ao mercado imobiliário e seus agentes, portais da internet, etc., foram obtidas através de fontes consideradas confiáveis, julgadas verdadeiras e corretas;
+e)	As imagens, mapas, plantas, coordenadas geográficas e referências cartográficas utilizadas, incluindo as provenientes de plataformas públicas ou digitais, têm caráter meramente ilustrativo e de enquadramento, não vinculando quanto à configuração jurídica, delimitação legal ou caracterização técnica exata dos ativos;
+f)	A correspondência entre a realidade física que se constata e a informação documental fornecida é da responsabilidade dos respetivos titulares ou apresentantes;
+g)	Para além do que for explicitamente referido, não são do conhecimento do perito, nem lhe foram referidas, situações ocultas, ónus, encargos, limitações ou desconformidades materiais suscetíveis de afetar significativamente a presente análise;
+h)	Salvo menção específica, considera-se que os ativos estão disponíveis para a subsequente utilização que aparentam à data da inspeção, sem impedimentos materiais conhecidos ou informados.
+Limitações
+Em função do que é solicitado, considera-se fora do âmbito de análise a verificação ou averiguação de:
+a)	Titularidade jurídica, existência de ónus ou encargos registais;
+b)	Conformidade urbanística, licenciamentos ou autorizações de utilização;
+c)	Conformidade das áreas documentadas, medições certificadas ou confrontações jurídicas;
+d)	Servidões, direitos de terceiros ou restrições administrativas não evidentes;
+e)	Situações fiscais ou contributivas associadas aos bens.
+Exclusões técnicas
+O presente relatório não constitui, nem substitui:
+a)	Perícia técnica de engenharia, arquitetura, estruturas ou construção;
+b)	Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
+c)	Estudo ambiental, geotécnico, energético ou de sustentabilidade;
+d)	Auditoria técnica, fiscal ou financeira.
+
+Ambiente, sustentabilidade e conformidade de licenciamento
+Sendo assuntos para análise e aconselhamento especializado, que poderão recomendar a revisão do relatório, não foram referidos nem vistos, indícios ou efeitos de:
+- Poluição sonora;
+- Campos elétricos e/ou magnéticos;
+- Contaminação ambiental e/ou focos de poluição;
+- Fabricação, armazenamento e/ou venda de materiais tóxicos ou perigosos, petrolíferos, pesticidas, fertilizantes, ácidos, amianto, explosivos, tintas ou materiais radioativos;
+- Técnicas ou materiais de construção perigosos que tenham sido utilizados ou incorporados;
+- Proximidade de aterros sanitários;
+- Tanques de armazenamento abaixo do solo, incineração ou chaminés com emissões pesadas;
+- Vestígios arqueológicos;
+- Efeitos do radão, mineração de carvão;
+- Inundação.
+Não há conhecimento de existir, nem foi realizado qualquer estudo geológico que ateste sobre a qualidade do solo de fundação.
+
+Declaração sobre confidencialidade e conflito de interesse
+O relatório é confidencial e foi elaborado de forma independente, de acordo com as regras técnicas e deontológicas aplicáveis.
+O signatário declara não possuir qualquer interesse presente ou futuro no que está em análise, nem manter relações suscetíveis de afetar a sua independência, imparcialidade ou objetividade.
+
+Termo de encerramento e âmbito de utilização
+O relatório considera-se válido apenas para a finalidade com que foi solicitado.
+É de uso exclusivo do solicitante, não podendo ser distribuído, publicado ou reproduzido total ou parcialmente em qualquer outro tipo de contexto, sem o consentimento escrito do seu autor.
+A estimativa de valor reflete o julgamento à data da análise, não constituindo garantia de valor de transação efetiva, a qual depende sempre de negociações entre partes, condições específicas de mercado e circunstâncias futuras não controláveis.
+Havendo interesse, deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem, relativamente à data em que foi elaborada.
+
+Data de referência:
+Relatório 01, concluído em <mês> de <ano>
+
+Elaborado por:
+Pedro Fonseca, Eng. Perito avaliador CMVM
+Perito da Lista oficial do Ministério da Justiça * Expropriações
+Perito da AT – Ministério das Finanças * Avaliação Fiscal
+
