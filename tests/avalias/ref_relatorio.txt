@@ -193,6 +193,7 @@ VB_006 – O auto de penhora refere 12 cadeiras; no local existem 8.
 Pressupostos especiais
 
 Na Verba VB_001 - Art.º U - 2044 - Moradia isolada:
+
 – Licenciamento: Admite-se que as construções existentes são legalizáveis.
 
 – A área do anexo é a medida no local.
@@ -421,6 +422,11 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 (Quatrocentos e setenta e três mil e quarenta euros)
 
 VCE – Valor em contexto especial
+
+O valor especial, deriva do valor de avaliação, nas situações em que o contexto entre interessados assume contornos que extravasam a normalidade, seja pelo relacionamento entre ambos, pelo interesse especial, etc.
+Assim,
+Na perspetiva da melhor utilidade, tendo em atenção a finalidade e o contexto dos intervenientes, considera-se que a análise é passível deste tipo de abordagem, nos seguintes termos:
+
 VAV
  | Atratividade
  | T (anos)
@@ -438,7 +444,7 @@ VAV
  | 
 VCE: (Arred.) 445 890 €
 (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
-Fundamentação na consideração C3, a seguir ao quadro-resumo.
+Ler resumo de avaliação.
 
 
 
@@ -729,6 +735,11 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 (Mil e quinhentos euros)
 
 VCE – Valor em contexto especial
+
+O valor especial, deriva do valor de avaliação, nas situações em que o contexto entre interessados assume contornos que extravasam a normalidade, seja pelo relacionamento entre ambos, pelo interesse especial, etc.
+Assim,
+Na perspetiva da melhor utilidade, tendo em atenção a finalidade e o contexto dos intervenientes, considera-se que a análise é passível deste tipo de abordagem, nos seguintes termos:
+
 VAV
  | Desconto direto
  | Fator
@@ -740,7 +751,7 @@ VAV
  | 
 VCE: (Arred.) 1350 €
 (Mil trezentos e cinquenta euros)
-Fundamentação na consideração C3, a seguir ao quadro-resumo.
+Ler resumo de avaliação.
 
 
 
