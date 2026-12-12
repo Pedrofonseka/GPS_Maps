@@ -62,36 +62,37 @@ N_Ref: MODELO
 6.1.14	Cálculos — método comparativo de mercado	 PAGEREF _Rel137 \h 
 6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
 6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
-6.2	VB_003 – Vessada	 PAGEREF _Rel140 \h 
-6.2.1	Caraterização	 PAGEREF _Rel141 \h 
-6.2.2	Avaliação	 PAGEREF _Rel142 \h 
-6.2.3	Cálculos	 PAGEREF _Rel143 \h 
-6.2.4	Resumo sobre o valor calculado	 PAGEREF _Rel144 \h 
-6.2.5	VAV – Valor de avaliação	 PAGEREF _Rel145 \h 
-6.3	VB_004 – Lote	 PAGEREF _Rel146 \h 
-6.3.1	Caraterização	 PAGEREF _Rel147 \h 
-6.3.2	Avaliação	 PAGEREF _Rel148 \h 
-6.3.3	Cálculos	 PAGEREF _Rel149 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel150 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel151 \h 
-6.4	VB_005 – Carrinha	 PAGEREF _Rel152 \h 
-6.4.1	Caraterização	 PAGEREF _Rel153 \h 
-6.4.2	Cálculos	 PAGEREF _Rel154 \h 
-6.4.3	Resumo sobre o valor calculado	 PAGEREF _Rel155 \h 
-6.4.4	VAV – Valor de avaliação	 PAGEREF _Rel156 \h 
-6.5	VB_006 – Móveis e recheio	 PAGEREF _Rel157 \h 
-6.5.1	Identificação	 PAGEREF _Rel158 \h 
-6.5.2	VAV – Valor de avaliação	 PAGEREF _Rel159 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel140 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel141 \h 
+6.3.1	Caraterização	 PAGEREF _Rel142 \h 
+6.3.2	Avaliação	 PAGEREF _Rel143 \h 
+6.3.3	Cálculos	 PAGEREF _Rel144 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel145 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel147 \h 
+6.4.1	Caraterização	 PAGEREF _Rel148 \h 
+6.4.2	Avaliação	 PAGEREF _Rel149 \h 
+6.4.3	Cálculos	 PAGEREF _Rel150 \h 
+6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel151 \h 
+6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel152 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel153 \h 
+6.5.1	Caraterização	 PAGEREF _Rel154 \h 
+6.5.2	Cálculos	 PAGEREF _Rel155 \h 
+6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel156 \h 
+6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel158 \h 
+6.6.1	Identificação	 PAGEREF _Rel159 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel160 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel160 \h 
-8.1	Do conteúdo	 PAGEREF _Rel161 \h 
-8.2	Normativos	 PAGEREF _Rel162 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel163 \h 
-8.4	Limitações	 PAGEREF _Rel164 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel165 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel166 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel167 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel168 \h 
+8.	Reservas de análise	 PAGEREF _Rel161 \h 
+8.1	Do conteúdo	 PAGEREF _Rel162 \h 
+8.2	Normativos	 PAGEREF _Rel163 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel164 \h 
+8.4	Limitações	 PAGEREF _Rel165 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel166 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
 
 
 Compromisso de honra
@@ -393,6 +394,27 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  (Arred.) 473 040 €
 (Quatrocentos e setenta e três mil e quarenta euros)
 
+
+
+VB_002 – Loja comercial
+[EDC]
+Item
+ | Apreciação
+ | Designação
+ | Loja comercial
+ | Ref.ª da verba
+ | VB_002
+ | Documentos de identificação
+ | CDP – Caderneta predial
+ | Artigos matriciais
+ | Art.º U - 2045
+ | Descrição sumária
+ | Loja no rés-do-chão do prédio contíguo
+ | Localização
+ | Rua Direita, 12 – 3550-254 Pindo
+ | Condições de vistoria
+ | Não realizada – de acordo com a informação recebida, esta verba não integra o objeto da perícia.
+ | 
 
 
 VB_003 – Vessada

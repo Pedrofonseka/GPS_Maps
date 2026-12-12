@@ -21,7 +21,7 @@ window.__MODELO=async()=>{
  
  x.met={'Comparativo de mercado':true,'Custo (reposição depreciado)':true};x.mAdot='Comparativo de mercado';x.mer={uso:'Moradia',vref:'1100'};x.valAuto='met';alValSync(a);
  /* 2 loja — não visitada (dúvida se integra o objeto) */
- a=nv('LOJ','Loja comercial');a.vis=a.vis||{};a.vis.cv=['ne'];a.vis.cvMne='de acordo com a informação recebida, esta verba não integra o objeto da perícia';
+ a=nv('LOJ','Loja comercial');a.al.artigos=[{art:'U - 2045'}];a.al.morada='Rua Direita, 12 – 3550-254 Pindo';a.descricao='Loja no rés-do-chão do prédio contíguo';a.vis=a.vis||{};a.vis.cv=['ne'];a.vis.cvMne='de acordo com a informação recebida, esta verba não integra o objeto da perícia';
  /* 3 TOF, 4 TAC */
  a=nv('TRN','Vessada');x=a.al;x.car.at='530';x.ar={at:{src:'OUT',v:'530'}};x.car.aglomerado='Aldeia';x.car.acesso='3 — Caminho agroflorestal';x.uAt=['Terreno agrícola'];x.met={'Comparativo de mercado':true};x.mer={uso:'Agrícola',vref:'2,00',kres:'0,9',k1:'2.5',k2:'1,2',k3:'0.8',k4:'1',k5:'1'};x.mAdot='Comparativo de mercado';
  a=nv('TRN','Lote');x=a.al;x.car.at='1000';x.car.pdmClasse='Solo urbano';x.ar={at:{src:'OUT',v:'1000'}};x.uAt=['Terreno'];x.met={'Comparativo de mercado':true};x.mer={uso:'Obra',vref:'900',k1:'0,35',k2:'0,10',k3:'1',k4:'1',k5:'0,3'};x.mAdot='Comparativo de mercado';
