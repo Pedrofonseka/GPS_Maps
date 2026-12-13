@@ -740,7 +740,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.55';const VERSION_DATA='2026-12-13';const VERSION_HORA='19:00';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.56';const VERSION_DATA='2026-12-13';const VERSION_HORA='19:09';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1947,7 +1947,7 @@ function relFimHTML(p){const r=ensureRel(p);r.res=r.res||{};r.resOff=r.resOff||{
 /* ---------- Verificação de coerência do relatório (do princípio ao fim) ----------
    Percorre o que vai escrito: parte inicial, análise de cada verba e parte final; aponta faltas e contradições, com atalho para o sítio onde se corrige. */
 const COER_Q=[[/(áreas?|medi[çc]|confronta)/i,'r4','c)','a conformidade das áreas documentadas e as medições certificadas (Limitações c)'],[/licen|legal|ilega|urban[íi]st/i,'r4','b)','a conformidade urbanística e os licenciamentos (Limitações b)'],[/titular|ónus|onus|registo predial|propriet[áa]rio/i,'r4','a)','a titularidade jurídica e os ónus ou encargos (Limitações a)'],[/fiscal|imposto|\bIMI\b|\bIMT\b/i,'r4','e)','as situações fiscais (Limitações e)'],[/habitabil|patolog|humidade|fissur|estrutur|estabilid|seguran|salubr|infiltra/i,'r5','b)','o diagnóstico de patologias, salubridade, segurança ou estabilidade (Exclusões técnicas b)']];
-function relCoer(p){const r=ensureRel(p),part=isPart(r),V=alAtivas(p),AP=alP(p),O=[];const add=(pt,nv,txt,go)=>O.push({pt,nv,txt,go});const v=x=>String(x||'').trim();
+function relCoer(p){const r=ensureRel(p),part=isPart(r),V0=alTodas(p),V=V0.filter(a=>{try{return !alFora(p,a)}catch(_){return true}})/* 3.12.56: na análise específica só as verbas vistoriadas — o que não foi visto não gera advertências */,AP=alP(p),O=[];const add=(pt,nv,txt,go)=>O.push({pt,nv,txt,go});const v=x=>String(x||'').trim();
  const PI='Parte inicial',AE='Análise específica',PF='Parte final';
  // — parte inicial —
  if(!part&&!v(r.entidade))add(PI,'aviso','Solicitante (tribunal / entidade) por preencher.',{v:'proc',o:'rp2'});
@@ -1978,7 +1978,7 @@ function relCoer(p){const r=ensureRel(p),part=isPart(r),V=alAtivas(p),AP=alP(p),
   if(po('p35')&&!String((r.pri||{}).p35||'').trim()&&!priFundAuto(p))add(PI,'aviso','«Fundamentos dos valores de referência» fica vazio: escolha os métodos nas verbas.',{v:'rel',o:'rpri'})}
  if(r.incVisita!==false){const s0=V.filter(a=>!a.vis?.data);if(s0.length)add(PI,'aviso',`Capítulo da visita incluído, mas ${s0.length} verba(s) sem data de visita (${s0.map(a=>alCode(p,a)).join(', ')}).`,{v:'vis',o:'ppres'})}
  // — análise específica —
- if(!V.length)add(AE,'erro','O processo não tem verbas.',{v:'anom'});
+ if(!V0.length)add(AE,'erro','O processo não tem verbas.',{v:'anom'});
  for(const a of V){const x=a.al,c=x.car||{},cd=alCode(p,a),go=o=>({v:'anom',aid:a.id,o});
   const F=alFalta(a).filter(t=>t!=='justificação das áreas');if(F.length)add(AE,'aviso',`${cd}: falta ${F.join(', ')}.`,go('v1'));
   if(alNum(x.valor)==null)add(AE,'erro',`${cd}: sem valor estimado.`,go('v8'));
@@ -4199,7 +4199,7 @@ async function alReceber(d){if(d.app!=='AvaLias'||d.kind!=='verbas'||!d.procs?.[
 
 /* ---------- relatório: GPS da capa a partir das verbas; corpo de avaliação ---------- */
 function alVisCapa(p){const v=p.anomalias.find(a=>a.vis?.gps)?.vis||p.anomalias.find(a=>a.vis?.data)?.vis||{data:'',presencas:'',gps:null};p.visita=v;return v}
-function alCheck(p){const w=[];alP(p);if(!alFin(p))w.push('B · Tipo de análise › Contexto de análise: falta a finalidade.');p.anomalias.forEach(a=>{alA(a);const c=alCode(p,a);if(!a.al.tipo)w.push(`${c}: falta o tipo de ativo.`);if(alNum(a.al.valor)==null)w.push(`${c}: falta o valor estimado.`);});return w}
+function alCheck(p){const w=[];alP(p);if(!alFin(p))w.push('B · Tipo de análise › Contexto de análise: falta a finalidade.');p.anomalias.forEach(a=>{alA(a);const c=alCode(p,a);if((()=>{try{return alFora(p,a)}catch(_){return false}})())return;/* 3.12.56: verba não vistoriada — sem advertências */if(!a.al.tipo)w.push(`${c}: falta o tipo de ativo.`);if(alNum(a.al.valor)==null)w.push(`${c}: falta o valor estimado.`);});return w}
 
 function relCheck(p){alVisCapa(p);const w=relCheck_relat(p).filter(x=>!/Data da visita|Sem coordenadas GPS|Processo › 2/.test(x));for(const a of p.anomalias){const F=alFalta(a);if(F.length)w.push(`${alCode(p,a)}: incompleta — falta ${F.join(', ')}.`);alAvisoVal(a).forEach(t=>w.push(`${alCode(p,a)}: ⚠ ${t}.`));if(a.al?.cst?.on&&(a.al.met?.['Custo (reposição depreciado)']||a.al.met?.['Residual']))cstAreaAvisos(a).forEach(t=>w.push(`${alCode(p,a)}: ${t}.`))}{const G=dupAll(p);if(G.length)w.push(`${G.length} grupo(s) de fotografias repetidas: ${G.slice(0,3).map(g=>g.map(x=>x.code).join(' = ')).join(' · ')}${G.length>3?'…':''} — D · Relatório › Fotografias e tamanho › «Procurar repetidas»`)}{const n=camUnsaved(p).length;if(n)w.push(`${n} fotografia(s) tirada(s) na app ainda não guardadas na Fototeca do iPhone — Verbas › 📷 Fotografias › «Guardar na Fototeca»`)}if(!p.anomalias.some(a=>a.vis?.gps))w.push('Nenhuma verba tem GPS: a capa sai sem mapa — Verbas › 3 · Localização');p.anomalias.filter(a=>alFam(a)==='ter'&&pdmOn(a.al,'ter')&&!String(a.al?.car?.pdmClasse||'').trim()).forEach(a=>w.push(`${alCode(p,a)}: terreno sem enquadramento nos IGT/PDM (classe de solo) — ver o que o PDM diz para o local, ou desligar a consulta IGT se não fizer sentido (9 · Caracterização › Ordenamento)`));return [...w,...alCheck(p)]}
 /* 3.12.14: âncora do último toque/foco */
