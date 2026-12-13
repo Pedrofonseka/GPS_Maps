@@ -739,7 +739,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.33';const VERSION_DATA='2026-12-13';const VERSION_HORA='00:52';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.34';const VERSION_DATA='2026-12-13';const VERSION_HORA='01:00';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5162,7 +5162,7 @@ function alResumoSheet(p){/* 3.7.23: Verba · OV · Designação · Art.º · Gr
  const n=V.length,r0=2,rT=r0+n,tot=V.reduce((a,x)=>a+(alNum(x.al.valor)||0),0);
  const rows=[H.map(h=>({v:h,s:2}))];
  V.forEach(a=>{const x=a.al,v=alNum(x.valor),va=vceVal(a,p),pc=va!=null?badPctOf(a,p):null;
-  rows.push([alCode(p,a),String(ovCodV(a)||'').replace(/^OV_/,''),x.tipo?alGrp(a):'NID',artOf(x)||'—',x.designacao||String(a.descricao||'').split('\n')[0].slice(0,80),String(alDestTxt(a)||x.util||'').trim()||'—',v!=null?{v,s:7}:'',...(ves?[alNum(x.veVM)!=null?{v:alNum(x.veVM),s:7}:'']:[]),...(renda?[alNum(x.renda)!=null?{v:alNum(x.renda),s:7}:'']:[]),...(bad?[AP.vceCol==='val'?(va!=null?{v:va,s:7}:''):(pc!=null?`${CULT.fmt(pc,1)} %`:'—')]:[])])});
+  rows.push([alCode(p,a),String(ovCodV(a)||'').replace(/^OV_/,''),x.tipo?alGrp(a):'NID',artOf(x)||'—',x.designacao||String(a.descricao||'').split('\n')[0].slice(0,80),(u=>{const b=(()=>{try{return alBft(a)}catch(_){return 0}})();/* 3.12.34: com benfeitorias, «… + Benfeitorias» */return b>0?(u&&u!=='—'?u:'—')+' + Benfeitorias':(u||'—')})(String(alDestTxt(a)||x.util||'').trim()),v!=null?{v,s:7}:'',...(ves?[alNum(x.veVM)!=null?{v:alNum(x.veVM),s:7}:'']:[]),...(renda?[alNum(x.renda)!=null?{v:alNum(x.renda),s:7}:'']:[]),...(bad?[AP.vceCol==='val'?(va!=null?{v:va,s:7}:''):(pc!=null?`${CULT.fmt(pc,1)} %`:'—')]:[])])});
  const totR=V.reduce((a,x)=>a+(alNum(x.al.renda)||0),0),totM=V.reduce((a,x)=>a+(alNum(x.al.veVM)||0),0),totA=V.reduce((t,a)=>t+(vceVal(a,p)??alNum(a.al.valor)??0),0);
  rows.push([{v:`Total apurado (${n} verba${n===1?'':'s'})`,s:1},'','','','','',{f:`SUM(G${r0}:G${rT-1})`,v:tot,s:10},...(ves?[{f:`SUM(H${r0}:H${rT-1})`,v:totM,s:10}]:[]),...(renda?[{f:`SUM(H${r0}:H${rT-1})`,v:totR,s:10}]:[]),...(bad?[AP.vceCol==='val'?{f:`SUM(${cA}${r0}:${cA}${rT-1})`,v:totA,s:10}:'']:[])]);
  const G=Object.keys(AL_GRUPOS).filter(g=>V.some(a=>(a.al.tipo?alGrp(a):'NID')===g));

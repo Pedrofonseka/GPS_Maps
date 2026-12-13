@@ -478,3 +478,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.31 (13/12/2026): Etiquetas escolhidas com o castanho (visto e contorno) mais suave.
 - 3.12.32 (13/12/2026): Vários métodos — tick «📄 No relatório» em cada método (o adotado sai sempre; com média de métodos saem todos); no Word só saem os marcados. Botão das benfeitorias passa a «+ Benfeitorias» (disponível com qualquer método).
 - 3.12.33 (13/12/2026): Controlo único de seleção ☑/☐ na 1.ª coluna para o que vem de uma base (benfeitorias, valores referenciais, biblioteca de pressupostos) e à esquerda do nome de cada método (sai no relatório); «Selecionadas / Toda a base» passa a interruptor «Ver:». Menu Relatório mostra o quadro-resumo.
+- 3.12.34 (13/12/2026): Quadro-resumo — com benfeitorias, a Utilidade sai «… + Benfeitorias».
