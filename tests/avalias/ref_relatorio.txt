@@ -59,7 +59,7 @@ N_Ref: MODELO
 6.1.11	Critério de abordagem	 PAGEREF _Rel134 \h 
 6.1.12	Método de avaliação	 PAGEREF _Rel135 \h 
 6.1.13	Valores de referência	 PAGEREF _Rel136 \h 
-6.1.14	Cálculos — método comparativo de mercado	 PAGEREF _Rel137 \h 
+6.1.14	Cálculos — método comparativo	 PAGEREF _Rel137 \h 
 6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
 6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
 6.2	VB_002 – Loja comercial	 PAGEREF _Rel140 \h 
@@ -340,6 +340,8 @@ Item
  | Problemática — Há indícios francos de água no solo
  | Privacidade
  | Normal
+ | Benfeitorias
+ | ​
  | 
 Elementos de conforto
 Item
@@ -387,7 +389,7 @@ Método de avaliação
 
 A análise, recorre a:
 • Método de custo depreciado;
-• Método comparativo de mercado.
+• Método comparativo.
 
 Valores de referência
 
@@ -402,7 +404,7 @@ Os valores de referência são obtidos por prospeção de:
 
 
 
-Cálculos — método comparativo de mercado
+Cálculos — método comparativo
 
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
@@ -533,6 +535,8 @@ Identificação
  | —
  | Regime de edificabilidade
  | —
+ | Benfeitorias
+ |  
  | Utilidade Potencial
  | Em função da localização e do que se observa na sua envolvente geral, considera-se:
  - Terreno agrícola.
@@ -541,9 +545,9 @@ Avaliação
 Critério
  | —
  | Método
- | Método comparativo de mercado
+ | Método comparativo
  | Valores referenciais
- | Prospeção de oferta de semelhantes em mercado
+ | Rendimento produtivo em culturas estruturadas, ajustado à realidade do n/ caso.
  | 
 Cálculos
 
@@ -624,6 +628,8 @@ Identificação
  | —
  | Regime de edificabilidade
  | —
+ | Benfeitorias
+ |  
  | Utilidade Potencial
  | Por consulta aos IGT, considera-se:
  - Terreno.
@@ -632,7 +638,7 @@ Avaliação
 Critério
  | —
  | Método
- | Método comparativo de mercado
+ | Método comparativo
  | Valores referenciais
  | Prospeção de oferta de semelhantes em mercado
  | 
@@ -696,7 +702,7 @@ Identificação
  | —
  | Avaliação
  | Método
- | Método comparativo de mercado
+ | Método comparativo
  | Valores referenciais
  | Prospeção de oferta de semelhantes em mercado
  | 
@@ -780,9 +786,9 @@ Tendo em atenção:
 - A finalidade processual que está definida;
 - O contexto de relação especial entre as partes.
 Entende-se que não irá existir essa exposição temporal ao mercado, com o respetivo desgaste de preço, até aparecer um comprador disponível.
-E nessa perspetiva,
-O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu escoamento em mercado, conforme se indica no quadro-resumo e na ficha de cada verba.
-Não sendo propriamente uma base institucional de valor, esta perspetiva corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
+E assim sendo,
+O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu hipotético escoamento em mercado.
+É esta perspetiva que se pretende retratar na análise efetuada, dado que corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
 
 
 
