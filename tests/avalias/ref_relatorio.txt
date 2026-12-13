@@ -420,8 +420,7 @@ CST – Custo
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 473 040 €
-(Quatrocentos e setenta e três mil e quarenta euros)
+➔  (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)
 
 VCE – Valor em contexto especial
 
@@ -444,8 +443,7 @@ VAV
  | −5,7 %
  | 445 890 €
  | 
-VCE: (Arred.) 445 890 €
-(Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
+VCE: (Arred.) 445 890 €  (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 Ler resumo de avaliação.
 
 
@@ -737,8 +735,7 @@ Item
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 1500 €
-(Mil e quinhentos euros)
+➔  (Arred.) 1500 €  (Mil e quinhentos euros)
 
 VCE – Valor em contexto especial
 
@@ -755,8 +752,7 @@ VAV
  | 0,900
  | 1350 €
  | 
-VCE: (Arred.) 1350 €
-(Mil trezentos e cinquenta euros)
+VCE: (Arred.) 1350 €  (Mil trezentos e cinquenta euros)
 Ler resumo de avaliação.
 
 
@@ -774,7 +770,7 @@ O montante estimado pelo qual um ativo seria transacionado, na data da avaliaç�
 
 Considerações sobre o valor estimado
 
-C1 – O valor indicado reflete sempre a totalidade do ativo (100 % de quota-parte), não incluindo taxas nem comissões de mediação imobiliária.
+C1 – O valor indicado reflete sempre a totalidade do ativo (100 % de quota-parte), não incluindo taxas nem comissões de mediação imobiliária, nem mobiliário ou equipamento, salvo indicação expressa em contrário.
 Em situação de indivisibilidade/titularidade repartida, deverá ser feita a proporção em função da respetiva quota-parte.
 
 C2 – O valor indicado pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização, até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem que relação ou interesse especial o mova.
