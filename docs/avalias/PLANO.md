@@ -502,3 +502,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.55 (13/12/2026): Árvore de decisão — verba sem indicação da vistoria (e ainda sem caracterização nem valor) para na vistoria, com a pergunta «A verba foi vistoriada?» (Sim / Não); também nos separadores. Privacidade passa para o estado funcional (edifícios), com migração do valor.
 - 3.12.56 (13/12/2026): Verificação de coerência e falhas — na análise específica só as verbas vistoriadas; verbas não vistoriadas não geram advertências.
 - 3.12.57 (13/12/2026): Fotografias por defeito no relatório — EDC 15 (3 colunas); TOF, TAC, VEI, MOB, MEQ e outros 9 (3 colunas); quem tinha os valores antigos por defeito passa aos novos.
+- 3.12.58 (13/12/2026): Encerramento (8–11) compacto pelo modelo do utilizador — título seguido do texto, uma linha entre tópicos, listas seguidas do texto, uma linha antes de «Elaborado por:»; cabe em duas páginas.
