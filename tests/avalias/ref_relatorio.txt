@@ -331,7 +331,7 @@ Item
  | Estado de conservação
  | AceitávelAnomalias relevantes: Fissuração, humidade, infiltração e condensação
  | Salubridade
- | Problemática — Há indícios francos de água no solo
+ | Comprometida — Há indícios francos de água no solo
  | Privacidade
  | Normal
  | Benfeitorias
