@@ -490,3 +490,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.43 (13/12/2026): Retângulos castanhos (separadores e botões ativos, faixas) num castanho mais claro (#eeb48b), com texto escuro legível.
 - 3.12.44 (13/12/2026): Ordem da verba — 7 Áreas (confirmação no local) antes de 8 Fotografias.
 - 3.12.45 (13/12/2026): Verificação de coerência — sem questões («Nada a considerar») não pede respostas nem avisa «sem quesitos»; com questões, avisa as que estão sem resposta.
+- 3.12.46 (13/12/2026): «Conformidade de áreas, configurações ou quantidades» com o texto novo; quadro de áreas — QTD com fonte «O que se constata» e «Idem» para fontes repetidas; quebras de página passam a «quebra antes» do parágrafo seguinte (sem páginas em branco; cada verba começa numa página nova); cábula de tópicos na apreciação de resumo; com VCE, «[*]» a seguir ao VAV e «[*]  VCE – Valor em contexto especial».

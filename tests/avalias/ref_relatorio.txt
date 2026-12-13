@@ -22,8 +22,7 @@ N_Ref: MODELO
  | 2026-12-10
  | Versões/ datas
  | 1.00 – <mês> de <ano>
- | 
-Índice
+ | Índice
  TOC \o "1-3" \h \z \u 1.	Compromisso de honra	 PAGEREF _Rel101 \h 
 2.	Objeto de análise	 PAGEREF _Rel102 \h 
 2.1	Solicitante	 PAGEREF _Rel103 \h 
@@ -38,7 +37,7 @@ N_Ref: MODELO
 3.2	Condições de vistoria, constrangimentos, impedimentos ou dúvidas relevantes	 PAGEREF _Rel112 \h 
 4.	Princípios de análise	 PAGEREF _Rel113 \h 
 4.1	Sobre a estimativa de valor	 PAGEREF _Rel114 \h 
-4.2	Conformidade de áreas e quantidades	 PAGEREF _Rel115 \h 
+4.2	Conformidade de áreas, configurações ou quantidades	 PAGEREF _Rel115 \h 
 4.3	Desconformidades ou situações discrepantes	 PAGEREF _Rel116 \h 
 4.4	Pressupostos especiais	 PAGEREF _Rel117 \h 
 4.5	Critério de utilidade atual ou potencial	 PAGEREF _Rel118 \h 
@@ -93,8 +92,6 @@ N_Ref: MODELO
 9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
 10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
 11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
-
-
 Compromisso de honra
 
 Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
@@ -177,13 +174,14 @@ Sobre a estimativa de valor
 
 A estimativa de valor é determinada em função das caraterísticas de utilidade que se consideram plausíveis, nos termos da análise específica do que foi possível constatar e apreciar.
 
-Conformidade de áreas e quantidades
+Conformidade de áreas, configurações ou quantidades
 
-Por princípio, adotam-se as áreas constantes na documentação fornecida.
-Salvo indicação em contrário ou solicitação específica nesse sentido, esta função não tem por objetivo a sua aferição rigorosa, nem garantir ou concluir sobre a exatidão ou rigor dos limites de propriedade.
+Por princípio, adotam-se as áreas e quantidades constantes na documentação fornecida, dado que, salvo indicação em contrário ou solicitação específica nesse sentido, esta função não tem por objetivo a sua aferição rigorosa, nem garantir ou concluir sobre a exatidão ou rigor dos limites de propriedade integrante.
 Havendo discrepância entre documentos, será usada a descrição considerada mais credível.
+
 Se for constatada ou referida, diferença aparente entre a realidade e a documentação, com repercussão significativa para a finalidade processual, e não tenha sido fornecido fundamento rigoroso (por exemplo, levantamento georreferenciado) poderão ser usados métodos simplificados de medição expedita de quantidades ou áreas, cujo rigor se considera aceitável à finalidade.
-Daqui resulta o pressuposto de que a área ou quantidade considerada, retrata de forma aceitável para esta função, a realidade jurídica do ativo, ainda que a documentação possa não a ter regularizado.
+Daqui resulta o pressuposto de que a área ou quantidade considerada, retrata de forma aceitável para esta função, a realidade jurídica do ativo, ainda que a documentação possa não estar em sintonia absoluta, por eventual falta de regularização.
+Se houver dúvidas, receio ou suspeitas de que as diferenças não sejam legalizáveis, e não houver documento que o esclareça, serão usadas as áreas ou quantidades efetivamente documentadas.
 
 Desconformidades ou situações discrepantes
 
@@ -210,13 +208,9 @@ Os valores de referência seguem:
 - Preços de construção e obras;
 - Consulta de mercado para situações idênticas, com tratamento subsequente de homogeneização;
 
-
-
 Apreciação geral
 [Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
 Segue-se a análise específica, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
-
-
 Análise específica
 VB_001 – Moradia isolada
 [EDC] – OV 1.001 – 10/12/2026
@@ -264,10 +258,10 @@ Quantidades e áreas (m²)
  | Outro critério
  | Abp - Privativa
  | 264,28
- | Outro critério
+ | Idem
  | Abd - Dependente
  | 165,76
- | Outro critério
+ | Idem
  | Abc - Construção
  | 430,04
  | Caderneta predial
@@ -420,9 +414,9 @@ CST – Custo
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)
+➔  (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)  [*]
 
-VCE – Valor em contexto especial
+[*]  VCE – Valor em contexto especial
 
 O valor especial, deriva do valor de avaliação, nas situações em que o contexto entre interessados assume contornos que extravasam a normalidade, seja pelo relacionamento entre ambos, pelo interesse especial, etc.
 Assim,
@@ -446,8 +440,6 @@ VAV
 VCE: (Arred.) 445 890 €  (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
 Ler resumo de avaliação.
 
-
-
 VB_002 – Loja comercial
 [EDC]
 Item
@@ -467,8 +459,6 @@ Item
  | Condições de vistoria
  | Não realizada – de acordo com a informação recebida, esta verba não integra o objeto da perícia.
  | 
-
-
 VB_003 – Vessada
 [TOF] – OV 1.003 – 10/12/2026
 Acompanhada por: todos os presentes
@@ -561,8 +551,6 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-
-
 VB_004 – Lote
 [TAC] – OV 1.004 – 10/12/2026
 Acompanhada por: todos os presentes
@@ -654,8 +642,6 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-
-
 VB_005 – Carrinha
 [VEI] – OV 1.005 – 10/12/2026
 Acompanhada por: todos os presentes
@@ -719,8 +705,6 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-
-
 VB_006 – Móveis e recheio
 [MOB] – OV 1.006 – 10/12/2026
 Acompanhada por: todos os presentes
@@ -735,9 +719,9 @@ Item
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 1500 €  (Mil e quinhentos euros)
+➔  (Arred.) 1500 €  (Mil e quinhentos euros)  [*]
 
-VCE – Valor em contexto especial
+[*]  VCE – Valor em contexto especial
 
 O valor especial, deriva do valor de avaliação, nas situações em que o contexto entre interessados assume contornos que extravasam a normalidade, seja pelo relacionamento entre ambos, pelo interesse especial, etc.
 Assim,
@@ -754,8 +738,6 @@ VAV
  | 
 VCE: (Arred.) 1350 €  (Mil trezentos e cinquenta euros)
 Ler resumo de avaliação.
-
-
 
 Resumo do valor
 
@@ -785,8 +767,6 @@ Entende-se que não irá existir essa exposição temporal ao mercado, com o res
 E assim sendo,
 O valor estimado naquelas condições, para suposta venda daqui a algum tempo (tanto mais longínquo quanto menor a atratividade de mercado), deve ser atualizado ao momento atual, através de um desconto que retrate a maior ou menor dificuldade do seu hipotético escoamento em mercado.
 É esta perspetiva que se pretende retratar na análise efetuada, dado que corresponde a um comportamento habitual, que se considera justo, quando o ativo não é efetivamente para colocar em mercado ou quando algum dos intervenientes processuais manifesta interesse na sua aquisição direta.
-
-
 
 Reservas de análise
 Do conteúdo
