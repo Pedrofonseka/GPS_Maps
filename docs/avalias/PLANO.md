@@ -484,3 +484,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.37 (13/12/2026): Caracterização — pinta vermelha à esquerda dos campos ainda por preencher (sem escolha nem comentário).
 - 3.12.38 (13/12/2026): Definições › Bases — exportar benfeitorias e base de preços para Excel (Bases_AvaLias.xlsx, duas folhas, cabeçalho fixo e filtros) e ler do Excel (junta sem apagar; atualiza preço/unidade das benfeitorias existentes).
 - 3.12.39 (13/12/2026): Excel da base de preços numa só folha, com o Grupo como chave (Benfeitorias = grupo da base de preços); ao ler, as linhas do grupo Benfeitorias alimentam também o quadro das benfeitorias.
+- 3.12.40 (13/12/2026): Pinta vermelha também nos campos por preencher das fichas de terreno/contexto (Contexto de localização, características do terreno, PDM…).
