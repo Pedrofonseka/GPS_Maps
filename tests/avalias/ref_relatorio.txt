@@ -89,9 +89,10 @@ N_Ref: MODELO
 8.3	Pressupostos gerais	 PAGEREF _Rel164 \h 
 8.4	Limitações	 PAGEREF _Rel165 \h 
 8.5	Exclusões técnicas	 PAGEREF _Rel166 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
+8.6	Suscetibilidades e indícios ambientais	 PAGEREF _Rel167 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel168 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel169 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel170 \h 
 Compromisso de honra
 
 Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
@@ -801,6 +802,9 @@ a)	Perícia técnica de engenharia, arquitetura, estruturas ou construção;
 b)	Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
 c)	Estudo ambiental, geotécnico, energético ou de sustentabilidade;
 d)	Auditoria técnica, fiscal ou financeira.
+Suscetibilidades e indícios ambientais
+
+A referência a suscetibilidades ou indícios ambientais resulta apenas da observação visual no local e não constitui uma avaliação ambiental; não foi efetuada análise especializada de riscos, solos ou materiais.
 
 Ambiente, sustentabilidade e conformidade de licenciamento
 
