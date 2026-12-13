@@ -49,50 +49,49 @@ N_Ref: MODELO
 6.1.2	Contexto de Localização	 PAGEREF _Rel125 \h 
 6.1.3	Quantidades e áreas (m²)	 PAGEREF _Rel126 \h 
 6.1.4	Caraterísticas do terreno	 PAGEREF _Rel127 \h 
-6.1.5	Edificações	 PAGEREF _Rel128 \h 
-6.1.6	Constituição	 PAGEREF _Rel129 \h 
-6.1.7	Caraterísticas físicas do edificado	 PAGEREF _Rel130 \h 
-6.1.8	Elementos de conforto	 PAGEREF _Rel131 \h 
-6.1.9	Funcionalidade	 PAGEREF _Rel132 \h 
-6.1.10	Situação potencial	 PAGEREF _Rel133 \h 
-6.1.11	Critério de abordagem	 PAGEREF _Rel134 \h 
-6.1.12	Método de avaliação	 PAGEREF _Rel135 \h 
-6.1.13	Valores de referência	 PAGEREF _Rel136 \h 
-6.1.14	Cálculos — método comparativo	 PAGEREF _Rel137 \h 
-6.1.15	Resumo sobre o valor calculado	 PAGEREF _Rel138 \h 
-6.1.16	VAV – Valor de avaliação	 PAGEREF _Rel139 \h 
-6.2	VB_002 – Loja comercial	 PAGEREF _Rel140 \h 
-6.3	VB_003 – Vessada	 PAGEREF _Rel141 \h 
-6.3.1	Caraterização	 PAGEREF _Rel142 \h 
-6.3.2	Avaliação	 PAGEREF _Rel143 \h 
-6.3.3	Cálculos	 PAGEREF _Rel144 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel145 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
-6.4	VB_004 – Lote	 PAGEREF _Rel147 \h 
-6.4.1	Caraterização	 PAGEREF _Rel148 \h 
-6.4.2	Avaliação	 PAGEREF _Rel149 \h 
-6.4.3	Cálculos	 PAGEREF _Rel150 \h 
-6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel151 \h 
-6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel152 \h 
-6.5	VB_005 – Carrinha	 PAGEREF _Rel153 \h 
-6.5.1	Caraterização	 PAGEREF _Rel154 \h 
-6.5.2	Cálculos	 PAGEREF _Rel155 \h 
-6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel156 \h 
-6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
-6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel158 \h 
-6.6.1	Identificação	 PAGEREF _Rel159 \h 
-6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel160 \h 
+6.1.5	Edificações - Composição e estado	 PAGEREF _Rel128 \h 
+6.1.6	Edificações - Caraterísticas físicas	 PAGEREF _Rel129 \h 
+6.1.7	Elementos de conforto	 PAGEREF _Rel130 \h 
+6.1.8	Funcionalidade	 PAGEREF _Rel131 \h 
+6.1.9	Situação potencial	 PAGEREF _Rel132 \h 
+6.1.10	Critério de abordagem	 PAGEREF _Rel133 \h 
+6.1.11	Método de avaliação	 PAGEREF _Rel134 \h 
+6.1.12	Valores de referência	 PAGEREF _Rel135 \h 
+6.1.13	Cálculos — método comparativo	 PAGEREF _Rel136 \h 
+6.1.14	Resumo sobre o valor calculado	 PAGEREF _Rel137 \h 
+6.1.15	VAV – Valor de avaliação	 PAGEREF _Rel138 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel139 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel140 \h 
+6.3.1	Caraterização	 PAGEREF _Rel141 \h 
+6.3.2	Avaliação	 PAGEREF _Rel142 \h 
+6.3.3	Cálculos	 PAGEREF _Rel143 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel144 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel145 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel146 \h 
+6.4.1	Caraterização	 PAGEREF _Rel147 \h 
+6.4.2	Avaliação	 PAGEREF _Rel148 \h 
+6.4.3	Cálculos	 PAGEREF _Rel149 \h 
+6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel150 \h 
+6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel151 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel152 \h 
+6.5.1	Caraterização	 PAGEREF _Rel153 \h 
+6.5.2	Cálculos	 PAGEREF _Rel154 \h 
+6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel155 \h 
+6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel156 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel157 \h 
+6.6.1	Identificação	 PAGEREF _Rel158 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel159 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel161 \h 
-8.1	Do conteúdo	 PAGEREF _Rel162 \h 
-8.2	Normativos	 PAGEREF _Rel163 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel164 \h 
-8.4	Limitações	 PAGEREF _Rel165 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel166 \h 
-8.6	Suscetibilidades e indícios ambientais	 PAGEREF _Rel167 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel168 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel169 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel170 \h 
+8.	Reservas de análise	 PAGEREF _Rel160 \h 
+8.1	Do conteúdo	 PAGEREF _Rel161 \h 
+8.2	Normativos	 PAGEREF _Rel162 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel163 \h 
+8.4	Limitações	 PAGEREF _Rel164 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel165 \h 
+8.6	Suscetibilidades e indícios ambientais	 PAGEREF _Rel166 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel167 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel168 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel169 \h 
 Compromisso de honra
 
 Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
@@ -287,17 +286,7 @@ Item
  | Orientação solar
  | Aceitável
  | 
-Edificações
-Item
- | Apreciação
- | Utilidade que se constata
- | Moradia
- | Idade provável
- | Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
- | Estado de construção
- | Concluído
- | 
-Constituição
+Edificações - Composição e estado
 Item
  | Apreciação
  | NUF - Núcleos Funcionais
@@ -307,8 +296,16 @@ Item
  | Composição por piso
  | Rés-do-chão	– Cozinha, 2 quartos, marquise, instalação sanitária e arrumo
 1.º Andar	– Varanda, sala, cozinha e 2 quartos
+ | Benfeitorias
+ | ​
+ | Tipo de ocupação
+ | Moradia
+ | Estado de construção
+ | Concluído
+ | Idade provável
+ | Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
  | 
-Caraterísticas físicas do edificado
+Edificações - Caraterísticas físicas
 Item
  | Apreciação
  | Estado de originalidade
@@ -331,12 +328,6 @@ Item
  | Cerâmico, Flutuante
  | Estado de conservação
  | AceitávelAnomalias relevantes: Fissuração, humidade, infiltração e condensação
- | Salubridade
- | Comprometida — Há indícios francos de água no solo
- | Privacidade
- | Normal
- | Benfeitorias
- | ​
  | 
 Elementos de conforto
 Item
@@ -363,6 +354,10 @@ Item
  | Bom
  | Interligação de zonas
  | Pelo interior · Normal — Escadas interiores com degraus altos
+ | Privacidade
+ | Normal
+ | Salubridade
+ | Comprometida — Há indícios francos de água no solo
  | 
 Situação potencial
 Item
@@ -380,6 +375,7 @@ Manter o uso atual.
 Pressupostos especiais aplicáveis:
 • PE 01 – Licenciamento;
 • PE 02.
+
 Método de avaliação
 
 A análise, recorre a:
@@ -538,6 +534,7 @@ Critério
  | Valores referenciais
  | Rendimento produtivo em culturas estruturadas, ajustado à realidade do n/ caso.
  | 
+
 Cálculos
 
 Valor de Referência: Agrícola.
@@ -629,6 +626,7 @@ Critério
  | Valores referenciais
  | Prospeção de oferta de semelhantes em mercado
  | 
+
 Cálculos
 
 CRC – Custo referencial de construção: Obra.
@@ -691,6 +689,7 @@ Identificação
  | Valores referenciais
  | Prospeção de oferta de semelhantes em mercado
  | 
+
 
 Cálculos
 
