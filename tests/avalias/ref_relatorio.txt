@@ -219,7 +219,7 @@ Identificação
 Item
  | Apreciação
  | Tipo de ativo
- | Moradia isolada (EDC – Edifícios e construções)
+ | Moradia Isolada (EDC – Edifícios e construções)
  | Descrição sumária
  | Casa de habitação com três pavimentos
  | Documentação
