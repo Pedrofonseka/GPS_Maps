@@ -775,7 +775,7 @@ Do conteúdo
 O relatório pretende traduzir o que foi possível observar e percecionar nas diligências levadas a efeito.
 Normativos
 
-A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente, as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.
+A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.
 Pressupostos gerais
 
 Além de outros eventuais pressupostos específicos, para os presentes efeitos, pressupõe-se que:
@@ -797,7 +797,7 @@ d)	Servidões, direitos de terceiros ou restrições administrativas não eviden
 e)	Situações fiscais ou contributivas associadas aos bens.
 Exclusões técnicas
 
-O presente relatório não constitui, nem substitui:
+O presente relatório não constitui nem substitui:
 a)	Perícia técnica de engenharia, arquitetura, estruturas ou construção;
 b)	Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
 c)	Estudo ambiental, geotécnico, energético ou de sustentabilidade;
@@ -808,18 +808,19 @@ A referência a suscetibilidades ou indícios ambientais resulta apenas da obser
 
 Ambiente, sustentabilidade e conformidade de licenciamento
 
-Sendo assuntos para análise e aconselhamento especializado, que poderão recomendar a revisão do relatório, não foram referidos nem vistos, indícios ou efeitos de:
-- Poluição sonora;
-- Campos elétricos e/ou magnéticos;
-- Contaminação ambiental e/ou focos de poluição;
-- Fabricação, armazenamento e/ou venda de materiais tóxicos ou perigosos, petrolíferos, pesticidas, fertilizantes, ácidos, amianto, explosivos, tintas ou materiais radioativos;
-- Técnicas ou materiais de construção perigosos que tenham sido utilizados ou incorporados;
-- Proximidade de aterros sanitários;
-- Tanques de armazenamento abaixo do solo, incineração ou chaminés com emissões pesadas;
-- Vestígios arqueológicos;
-- Efeitos do radão, mineração de carvão;
-- Inundação.
-Não há conhecimento de existir, nem foi realizado qualquer estudo geológico que ateste sobre a qualidade do solo de fundação.
+Sendo assuntos para análise e aconselhamento especializado, que poderão justificar a revisão do relatório, refere-se que não foram referidos nem detetados indícios ou efeitos de:
+-	Poluição sonora;
+-	Campos elétricos e/ou magnéticos;
+-	Contaminação ambiental e/ou focos de poluição;
+-	Fabricação, armazenamento e/ou venda de materiais tóxicos ou perigosos, petrolíferos, pesticidas, fertilizantes, ácidos, amianto, explosivos, tintas ou materiais radioativos;
+-	Técnicas ou materiais de construção perigosos que tenham sido utilizados ou incorporados;
+-	Proximidade de aterros sanitários;
+-	Tanques de armazenamento abaixo do solo, incineração ou chaminés com emissões pesadas;
+-	Vestígios arqueológicos;
+-	Radão ou exploração mineira;
+-	Inundação.
+
+Não há conhecimento de qualquer estudo geológico sobre a qualidade do solo de fundação, nem foi realizado estudo dessa natureza.
 
 Declaração sobre confidencialidade e conflito de interesse
 
@@ -831,7 +832,7 @@ Termo de encerramento e âmbito de utilização
 O relatório considera-se válido apenas para a finalidade com que foi solicitado.
 É de uso exclusivo do solicitante, não podendo ser distribuído, publicado ou reproduzido total ou parcialmente em qualquer outro tipo de contexto, sem o consentimento escrito do seu autor.
 A estimativa de valor reflete o julgamento à data da análise, não constituindo garantia de valor de transação efetiva, a qual depende sempre de negociações entre partes, condições específicas de mercado e circunstâncias futuras não controláveis.
-Havendo interesse, deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem, relativamente à data em que foi elaborada.
+Havendo interesse, a estimativa deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem relativamente à data em que foi elaborada.
 
 Data de referência:
 Relatório 01, concluído em <mês> de <ano>

@@ -740,7 +740,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.52';const VERSION_DATA='2026-12-13';const VERSION_HORA='17:24';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.53';const VERSION_DATA='2026-12-13';const VERSION_HORA='17:45';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1768,7 +1768,7 @@ function priFundAuto(p){const L=[];const ad=t=>{if(t&&!L.includes(t))L.push(t)};
 /* Parte final — 7 · Reservas de análise (5 pontos), 9 · Confidencialidade, 10 · Âmbito de utilização */
 const RES_R=[
  ['r1','Do conteúdo','O relatório pretende traduzir o que foi possível observar e percecionar nas diligências levadas a efeito.'],
- ['r2','Normativos','A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente, as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.'],
+ ['r2','Normativos','A análise seguiu as orientações preconizadas em normativos diversos, ou suas partes elegíveis, designadamente as normas E.V.S. – European Valuation Standards, em conjugação com a formação e experiência profissional do perito, bem como a bibliografia de referência aplicável.'],
  ['r3','Pressupostos gerais',`Além de outros eventuais pressupostos específicos, para os presentes efeitos, pressupõe-se que:
 a) Não existe reclamação quanto à titularidade (salvo as eventuais divergências inerentes à natureza do processo);
 b) A informação documental, factual e verbal disponibilizada é verdadeira e fiável, não tendo sido efetuada a respetiva validação jurídica ou administrativa, por extravasar o âmbito das funções;
@@ -1784,7 +1784,7 @@ b) Conformidade urbanística, licenciamentos ou autorizações de utilização;
 c) Conformidade das áreas documentadas, medições certificadas ou confrontações jurídicas;
 d) Servidões, direitos de terceiros ou restrições administrativas não evidentes;
 e) Situações fiscais ou contributivas associadas aos bens.`],
- ['r5','Exclusões técnicas',`O presente relatório não constitui, nem substitui:
+ ['r5','Exclusões técnicas',`O presente relatório não constitui nem substitui:
 a) Perícia técnica de engenharia, arquitetura, estruturas ou construção;
 b) Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
 c) Estudo ambiental, geotécnico, energético ou de sustentabilidade;
@@ -1795,8 +1795,8 @@ O signatário declara não possuir qualquer interesse presente ou futuro no que 
 const AMBITO_R=`O relatório considera-se válido apenas para a finalidade com que foi solicitado.
 É de uso exclusivo do solicitante, não podendo ser distribuído, publicado ou reproduzido total ou parcialmente em qualquer outro tipo de contexto, sem o consentimento escrito do seu autor.
 A estimativa de valor reflete o julgamento à data da análise, não constituindo garantia de valor de transação efetiva, a qual depende sempre de negociações entre partes, condições específicas de mercado e circunstâncias futuras não controláveis.
-Havendo interesse, deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem, relativamente à data em que foi elaborada.`;
-const AMBIENTE_R=`Sendo assuntos para análise e aconselhamento especializado, que poderão recomendar a revisão do relatório, não foram referidos nem vistos, indícios ou efeitos de:
+Havendo interesse, a estimativa deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem relativamente à data em que foi elaborada.`;
+const AMBIENTE_R=`Sendo assuntos para análise e aconselhamento especializado, que poderão justificar a revisão do relatório, refere-se que não foram referidos nem detetados indícios ou efeitos de:
 - Poluição sonora;
 - Campos elétricos e/ou magnéticos;
 - Contaminação ambiental e/ou focos de poluição;
@@ -1805,9 +1805,9 @@ const AMBIENTE_R=`Sendo assuntos para análise e aconselhamento especializado, q
 - Proximidade de aterros sanitários;
 - Tanques de armazenamento abaixo do solo, incineração ou chaminés com emissões pesadas;
 - Vestígios arqueológicos;
-- Efeitos do radão, mineração de carvão;
+- Radão ou exploração mineira;
 - Inundação.
-Não há conhecimento de existir, nem foi realizado qualquer estudo geológico que ateste sobre a qualidade do solo de fundação.`;
+Não há conhecimento de qualquer estudo geológico sobre a qualidade do solo de fundação, nem foi realizado estudo dessa natureza.`;
 const MESES_R=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const CAPAS=[['fotosLoc','1 · Mapa + fotos','mapa à largura e 3 ou 6 fotos; quadro de identificação'],['destaque','2 · Uma imagem grande','a vista principal a toda a largura; quadro de identificação'],['fotos','3 · Grelha de fotos','até 9 fotos (3 × 3); quadro de identificação'],['nenhuma','4 · Só texto','só o quadro de identificação, no terço inferior da página'],['titulo','5 · Título em destaque','título grande, uma imagem e os dados por baixo, centrados na página'],['colunas','8 · Fotografias e dados lado a lado','até 6 miniaturas das verbas à esquerda, dados à direita; bloco centrado na página'],['ficha','7 · Ficha técnica','faixa com o título, dados em caixas e 3 fotos, num caixilho centrado na página'],['faixa','8 · Faixa lateral','faixa vertical na cor do gabinete com a referência ao alto; fotografia, título com traço curto e dados'],['mosaico','9 · Mosaico','uma fotografia grande e duas pequenas; título em destaque, filete e dados em 2 colunas; centrado na página'],['carimbo','10 · Carimbo técnico','folha de desenho com margem; título e fotografia em cima, carimbo com os dados no canto inferior direito'],['tipo','11 · Tipográfica (só texto)','só texto: filete vertical na cor do gabinete, referência em grande, título forte e dados alinhados em 2 colunas'],['classica','12 · Imagem e quadro','imagem grande com moldura (localização ou 1.ª fotografia) e, por baixo, quadro: título, solicitante, endereço do local, versão e datas (visita e relatório)'],['esq','13 · ESF – Esquadria sem fotos','esquadria com faixa de título (processo a cor, entidade, título e conjunto de ativos) e quadro de dados em 2 colunas: contexto, data da visita, versão | local, partes; observações'],['esqf','14 · ECF – Esquadria com fotos','como a 13 e, logo por baixo da esquadria, até 3 fotografias em mosaico (a largura da esquadria em 3 partes iguais, encostadas); centrada na página']];
 // REGRA FIXA (docs/regras/pagina.md): página igual em todos os documentos e gabinetes — A4; margem superior 3,5 cm; cabeçalho a 0,5 cm do papel (o conteúdo do cabeçalho cabe nos 3,0 cm entre os dois); esquerda 2,5 · direita 1,5 · inferior 1,5 · rodapé 0,5 cm
@@ -2126,6 +2126,7 @@ async function buildRelat0(p){const FN=[];const FNREF=t=>{FN.push(t);return `<w:
   const anexIn=async(pos,lv)=>{let o='';for(const a of (ensureRel(p).anexF||[]))if((a.onde||'')===pos&&a.inc!==false&&anexKind(a))o+=await anexXml(a,anexIntLbl(a),lv);return o};
   const CHK=(on,t)=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="20" w:after="20"/></w:pPr><w:sdt><w:sdtPr><w:id w:val="${1000+(++bmi)}"/><w14:checkbox><w14:checked w14:val="${on?1:0}"/><w14:checkedState w14:val="2612" w14:font="MS Gothic"/><w14:uncheckedState w14:val="2610" w14:font="MS Gothic"/></w14:checkbox></w:sdtPr><w:sdtContent><w:r><w:rPr><w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic" w:hint="eastAsia"/></w:rPr><w:t>${on?'☒':'☐'}</w:t></w:r></w:sdtContent></w:sdt><w:r><w:t xml:space="preserve"> ${X(t)}</w:t></w:r></w:p>`;
   const BRK='<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  /* 3.12.53: parte final — correções de texto (também nos textos já guardados) e espaçamento uniforme: sem linha entre a frase «…:» e a lista; uma linha entre a lista e o texto que se lhe segue; alíneas «a)» e «-» com avanço pendente */const FIM=t=>{let x=String(t||'');for(const [a,b] of [["designadamente, as normas","designadamente as normas"],["que poderão recomendar a revisão do relatório, não foram referidos nem vistos, indícios ou efeitos de:","que poderão justificar a revisão do relatório, refere-se que não foram referidos nem detetados indícios ou efeitos de:"],["Efeitos do radão, mineração de carvão;","Radão ou exploração mineira;"],["Não há conhecimento de existir, nem foi realizado qualquer estudo geológico que ateste sobre a qualidade do solo de fundação.","Não há conhecimento de qualquer estudo geológico sobre a qualidade do solo de fundação, nem foi realizado estudo dessa natureza."],["Havendo interesse, deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem, relativamente","Havendo interesse, a estimativa deverá ser revista sempre que os pressupostos ou a conjuntura se alterarem relativamente"],["não constitui, nem substitui:","não constitui nem substitui:"]])x=x.split(a).join(b);const Ls=x.split('\n').map(l=>l.replace(/\s+$/,''));const isL=l=>/^([a-z]\)|-)\s/.test(l.trim());let o='',prev='';for(let i=0;i<Ls.length;i++){const ln=Ls[i];if(!ln.trim()){const nx=Ls.slice(i+1).find(z=>z.trim());if(nx&&isL(nx)&&/:$/.test(prev.trim()))continue;if(!prev.trim())continue;o+=E();prev='';continue}if(prev.trim()&&isL(prev)&&!isL(ln))o+=E();if(isL(ln)){const t2=ln.trim(),m=/^([a-z]\)|-)\s+(.*)$/.exec(t2);o+=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:tabs><w:tab w:val="left" w:pos="425"/></w:tabs><w:ind w:left="425" w:hanging="425"/><w:jc w:val="both"/></w:pPr>${R(m[1])}<w:r><w:tab/></w:r>${R(m[2])}</w:p>`}else o+=T(ln.trim(),{jc:'both'});prev=ln}return o};
   const imgRun=(data,cxCm,cyCm,name)=>{const id=++mid;media.push({name:`word/media/relat_${id}.jpeg`,src:data,cm:cxCm,rid:`rRel${id}`});const cx=Math.round(cxCm*360000),cy=Math.round(cyCm*360000);
     return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${id}" name="${name} ${id}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="relat_${id}.jpeg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rRel${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`};
   // ---- capa ----
@@ -2669,12 +2670,12 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('A
   if(_rsC)body+=_rsC;
   {const ax0=ANEX_R.filter(d=>r.anexos[d]).map(d=>CHK(true,sgDoc(p,d))).join('')+String(r.anexosOutros||'').split('\n').filter(x=>x.trim()).map(x=>CHK(true,x.trim())).join('')+anexFim(r).map((a,i)=>CHK(true,anexLbl(a,i)+(anexKind(a)?'':' (ficheiro entregue em separado)'))).join('');if(r.aeMod!=='ant'&&ax0&&r.incAnexos!==false)body+=BRK+H1('Em anexo')+ax0}
   // 8, 9
-  {const L=RES_R.filter(([k])=>(r.resOff||{})[k]!==true);if(L.length&&r.incReservas!==false){body+=BRK+H1('Reservas de análise');
-   L.forEach(([k,l,d],n)=>{body+=H2(l).slice(BL.length);for(const ln of sgTxt(p,String((r.res||{})[k]??'').trim()||d).split('\n'))body+=/^[a-z]\)\s/.test(ln)?`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:tabs><w:tab w:val="left" w:pos="425"/></w:tabs><w:jc w:val="both"/></w:pPr>${R(ln.slice(0,2))}<w:r><w:tab/></w:r>${R(ln.slice(2).trim())}</w:p>`:T(ln,{jc:'both'})})}}
-  if(r.incAmbiente!==false){body+=E()+H1('Ambiente, sustentabilidade e conformidade de licenciamento');for(const ln of String(r.ambiente||AMBIENTE_R).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
-  if(r.incConf!==false){body+=H1('Declaração sobre confidencialidade e conflito de interesse');for(const ln of sgTxt(p,String(r.conf||CONF_R)).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
+  {const L=RES_R.filter(([k])=>(r.resOff||{})[k]!==true);if(L.length&&r.incReservas!==false){   body+=BRK+H1('Reservas de análise');
+   L.forEach(([k,l,d],n)=>{body+=H2(l).slice(BL.length);body+=FIM(sgTxt(p,String((r.res||{})[k]??'').trim()||d))})}}
+  if(r.incAmbiente!==false){body+=E()+H1('Ambiente, sustentabilidade e conformidade de licenciamento');body+=FIM(String(r.ambiente||AMBIENTE_R));body+=E()}
+  if(r.incConf!==false){body+=H1('Declaração sobre confidencialidade e conflito de interesse');body+=FIM(sgTxt(p,String(r.conf||CONF_R)));body+=E()}
   // 10 termo de encerramento e âmbito de utilização — tópico único (2.6.6)
-  {const amb=r.incAmbito!==false;body+=H1(amb?'Termo de encerramento e âmbito de utilização':'Termo de encerramento');if(amb){for(const ln of sgTxt(p,String(r.ambito2||AMBITO_R)).split('\n'))body+=T(ln,{jc:'both'});body+=E()}
+  {const amb=r.incAmbito!==false;body+=H1(amb?'Termo de encerramento e âmbito de utilização':'Termo de encerramento');if(amb){body+=FIM(sgTxt(p,String(r.ambito2||AMBITO_R)));body+=E()}
   /* 2.6.13: «Data de referência:» / «Relatório 01, concluído em Dezembro de 2026» */const nRel=String(parseInt(String(r.versao||'1'))||1).padStart(2,'0');body+=T('Data de referência:')+T(`Relatório ${nRel}, concluído em ${mesAnoRel(r.dataEnc).replace(/^./,c=>c.toLowerCase())}`)+E();}
   if(col){body+=T(r.unan?'O presente relatório foi elaborado por unanimidade dos peritos.':'O presente relatório não reúne unanimidade, manifestando-se as seguintes posições discordantes:',{jc:'both'});if(!r.unan&&String(r.discord||'').trim())body+=T(r.discord,{jc:'both'});body+=E();
     for(const pe of r.peritos)body+=P('',{sp:[360,0]})+P(R('_______________________________________'))+P(R(pe.nome||'',{b:true}))+P(R(represR(r,pe),{i:true,sz:9}))}
