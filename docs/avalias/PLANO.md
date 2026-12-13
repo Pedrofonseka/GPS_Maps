@@ -489,3 +489,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.42 (13/12/2026): Hipótese C — verba reorganizada: 1 Identificação · 2 Tipo de ativo · 3 Localização — documentos · 4 Áreas — documentos · 5 Vistoria · 6 Localização efetiva (GPS) · 7 Fotografias · 8 Áreas — confirmação no local (totais dos documentos, medição no local, «Considerada», discrepâncias) · 9 Caracterização · 10 Utilidade · 11 Avaliação · 12 Resumo e VAV; sem vistoria a verba fecha em 6. Uso alternativo no formato «Uso alternativo - X».
 - 3.12.43 (13/12/2026): Retângulos castanhos (separadores e botões ativos, faixas) num castanho mais claro (#eeb48b), com texto escuro legível.
 - 3.12.44 (13/12/2026): Ordem da verba — 7 Áreas (confirmação no local) antes de 8 Fotografias.
+- 3.12.45 (13/12/2026): Verificação de coerência — sem questões («Nada a considerar») não pede respostas nem avisa «sem quesitos»; com questões, avisa as que estão sem resposta.

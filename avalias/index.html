@@ -740,7 +740,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.44';const VERSION_DATA='2026-12-13';const VERSION_HORA='14:11';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.45';const VERSION_DATA='2026-12-13';const VERSION_HORA='14:51';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1835,8 +1835,8 @@ function relCheck_relat(p){const r=ensureRel(p),col=isCol(r),part=isPart(r),w=[]
   if(!part&&(!v(r.parte1)||!v(r.parte2)))w.push('Parte 1 / Parte 2 por preencher — A · Processo › Partes');
   if(!p.visita?.data)w.push('Data da visita por preencher — Processo › 2');
   if(!p.visita?.gps&&(r.capa||'fotosLoc')==='fotosLoc')w.push('Sem coordenadas GPS: a capa sai sem mapa — Processo › 2');
-  if(!r.quesitos.length)w.push((part?'Sem questões colocadas':'Sem quesitos')+' — A · Processo › Outras questões');
-  const sr=r.quesitos.filter(q=>!v(q.resp)&&!(col&&r.peritos.some((_,j)=>v(q.rp?.[j])))).length;if(sr)w.push(`${sr} quesito(s) sem resposta — Relatório › Resposta às questões colocadas`);
+  /* 3.12.45: sem questões («Nada a considerar») não há respostas a pedir */
+  const sr=r.quesitos.filter(q=>v(q.txt)&&!v(q.resp)&&!(col&&r.peritos.some((_,j)=>v(q.rp?.[j])))).length;if(sr)w.push(`${sr} quesito(s) sem resposta — Relatório › Resposta às questões colocadas`);
   if(col){if(r.peritos.length<2)w.push('Peritagem colegial com menos de 2 peritos — A · Processo › Tipo de relatório e gabinete');if(r.peritos.some(x=>!v(x.nome)))w.push('Há peritos sem nome — A · Processo › Tipo de relatório e gabinete');
     const semC=r.quesitos.filter(q=>!v(q.resp)).length;if(semC&&r.quesitos.length)w.push(`${semC} quesito(s) sem resposta de consenso (saem as respostas de cada perito)`);if(!r.unan&&!v(r.discord))w.push('Posições discordantes por descrever — Relatório › Termo')}
   if(!p.anomalias.length)w.push('Sem situações registadas — separador Anomalias');
@@ -2001,8 +2001,8 @@ function relCoer(p){const r=ensureRel(p),part=isPart(r),V=alAtivas(p),AP=alP(p),
    if(x.met?.[AL_MET_PRT]&&aptRun(a).tot==null)add(AE,'aviso',`${cd}: método «Terreno por partes» sem valor unitário de alguma parte.`,go('v7'))}
   const sl=relF(a).filter(f=>!v(f.legenda)).length;if(sl)add(AE,'info',`${cd}: ${sl} fotografia(s) sem legenda.`,go('vf'))}
  // — parte final —
- if(!part){r.quesitos.forEach((q,i)=>{if(v(q.txt)&&!v(q.resp)&&!Object.values(q.rp||{}).some(v))add(PF,'erro',`Questão ${qNum(r,i)} sem resposta.`,{v:'rel',o:'rr1'})})}
- if(V.length&&!V.some(a=>alNum(a.al.valor)!=null))add(PF,'erro','Resposta às questões: nenhuma verba tem valor — o valor estimado sai vazio.',{v:'anom'});
+ if(!part&&r.quesitos.some(q=>v(q.txt))){r.quesitos.forEach((q,i)=>{if(v(q.txt)&&!v(q.resp)&&!Object.values(q.rp||{}).some(v))add(PF,'erro',`Questão ${qNum(r,i)} sem resposta.`,{v:'rel',o:'rr1'})})}
+ if(V.length&&!V.some(a=>alNum(a.al.valor)!=null))add(PF,'erro',(r.quesitos.some(q=>v(q.txt))?'Resposta às questões':'Valor')+': nenhuma verba tem valor — o valor estimado sai vazio.',{v:'anom'});
  if(r.incReservas===false||RES_R.every(([k])=>(r.resOff||{})[k]===true))add(PF,'aviso','O relatório sai sem reservas de análise.',{v:'rel',o:'rres'});
  if(r.dataRefM==='outras'){const enc=String(r.dataEnc||'').trim();const D=(r.dataRefs||[]).filter(Boolean).sort();if(D.length&&D[D.length-1]>new Date().toISOString().slice(0,10))add(PF,'aviso','A data de referência é posterior à data de conclusão do relatório.',{v:'proc',o:'rp3a'})}
  if(!isCol(r)&&!v(settings.peritoNome))add(PF,'aviso','Nome do perito por preencher (Definições › Relatório) — sai o nome por defeito.',{v:'defs'});
