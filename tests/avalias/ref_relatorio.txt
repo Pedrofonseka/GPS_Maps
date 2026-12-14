@@ -807,16 +807,28 @@ d)	Auditoria técnica, fiscal ou financeira.
 Ambiente, sustentabilidade e conformidade de licenciamento
 A referência a suscetibilidades ou indícios ambientais resulta apenas da observação visual e não constitui uma avaliação de risco ambiental.
 Sendo assuntos para análise e aconselhamento especializado, que poderão justificar a revisão do relatório, refere-se que não foram referidos nem detetados indícios ou efeitos de:
+-	Deslizamentos em massa;
+-	Erosão;
+-	Efeitos induzidos de construções vizinhas;
+-	Ventos fortes;
+-	Incêndio rural;
+-	Proximidade de linhas de água;
+-	Inundação / encharcamento;
+-	Zona baixa / acumulação de água;
+-	Acidentes rodoviários;
+-	Acidentes ferroviários;
+-	Entradas e saídas da via de acesso;
 -	Poluição sonora;
 -	Campos elétricos e/ou magnéticos;
--	Contaminação ambiental e/ou focos de poluição;
--	Fabricação, armazenamento e/ou venda de materiais tóxicos ou perigosos, petrolíferos, pesticidas, fertilizantes, ácidos, amianto, explosivos, tintas ou materiais radioativos;
--	Técnicas ou materiais de construção perigosos que tenham sido utilizados ou incorporados;
+-	Queda de linhas de energia;
+-	Contaminação ambiental / focos de poluição (resíduos, despejos, odores, descargas);
+-	Materiais tóxicos ou perigosos (fabrico, armazenamento ou venda: combustíveis, pesticidas, fertilizantes, ácidos, explosivos, tintas);
+-	Tanques enterrados, incineração ou chaminés com emissões pesadas;
 -	Proximidade de aterros sanitários;
--	Tanques de armazenamento abaixo do solo, incineração ou chaminés com emissões pesadas;
--	Vestígios arqueológicos;
--	Radão ou exploração mineira;
--	Inundação.
+-	Usos de risco na vizinhança (indústria, extração);
+-	Radão, radiação ou exploração mineira;
+-	Técnicas ou materiais de construção perigosos (ex.: amianto);
+-	Vestígios arqueológicos.
 Não há conhecimento de qualquer estudo geológico sobre a qualidade do solo.
 
 Declaração sobre confidencialidade e conflito de interesse
