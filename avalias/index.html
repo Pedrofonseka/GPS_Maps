@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.66';const VERSION_DATA='14/12/2026';const VERSION_HORA='22:10';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.67';const VERSION_DATA='14/12/2026';const VERSION_HORA='22:20';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5231,12 +5231,12 @@ const bfEleitas=a=>bfRows(a).filter(r=>bfIsOn(r)&&r.par>0);
 /* 2.9.9: benfeitorias assinaladas mas sem valor (quantidade ou preço em falta) */
 const bfSemValor=a=>bfRows(a).filter(r=>bfIsOn(r)&&!(r.par>0));
 function bfNoCst(a){const x=a.al,CST='Custo (reposição depreciado)';if(!x.cst?.on)return false;if(pmOn(a))return JSON.stringify(x.pm||{}).includes(`"${CST}":true`);if(x.mAcum==='1'&&alMetOn(x).length>1)return !!x.met?.[CST];return x.mAdot===CST}
-function bftLeg(a){const L=(a.al.bftL||[]).map(r=>{const n=v=>cstNum(v),vun=(n(r.vref)??0)*(n(r.k1)??1)*(n(r.k2)??1),par=Math.round((n(r.qtd)??1)*vun/100)*100;return {...r,vun,par}});return {L,tot:L.reduce((s1,r)=>s1+r.par,0)}}
+function bftLeg(a){const L=(a.al.bftL||[]).map(r=>{const n=v=>cstNum(v),vun=(n(r.vref)??0)*(n(r.k1)??1)*(n(r.k2)??1),par=(n(r.qtd)??1)*vun;return {...r,vun,par}});return {L,tot:Math.round(L.reduce((s1,r)=>s1+r.par,0)/100)*100}}
 /* 3.4.1: unidade esperada da benfeitoria — da base de benfeitorias ou pela descrição; vem preenchida, aceita-se ou corrige-se */
 const BF_UN_KW=[[/muro|veda[cç]|rede|sebe|caleira|tubagem|lancil|grade|guarda/i,'m'],[/po[cç]o|furo|port[aã]o|[aá]rvore|tanque|fossa|bomba|contador|caixa|cancela|nora/i,'un'],[/escava|aterro|enchimento/i,'m³'],[/pavimento|piso|parede|telhado|cobertura|laje|reboco|pintura|logradouro|terra[cç]o|alpendre|telheiro|anexo|barrac[aã]o|eira|calçada|cal[cç]ada|estufa|alpendrada/i,'m²']];
 const bfUnSug=d=>{try{const o=bfBase().find(y=>bfKey(y.d)===bfKey(d));if(o&&String(o.u||'').trim())return o.u.trim()}catch(_){}const k=BF_UN_KW.find(([re])=>re.test(String(d||'')));return k?k[1]:''};
 const bfU=r=>String(r?.u||'').trim()||bfUnSug(r?.d);
-function bftRun(a){if(a.al.bff===false)return {L:[],tot:0};const G=bftLeg(a),E=bfNoCst(a)?[]:bfEleitas(a).map(r=>{const N=cstNum,vun=(N(r.p)??0)*(N(r.kv)??1)*(N(r.kd)??1);return {d:r.d,vref:r.p,k1:r.kv||'1',k2:r.kd||'1',qtd:r.q,u:bfU(r),vun,par:Math.round(r.par/100)*100,bf:1}});const L=[...E,...G.L];return {L,tot:L.reduce((s1,r)=>s1+r.par,0)}}
+function bftRun(a){if(a.al.bff===false)return {L:[],tot:0};const G=bftLeg(a),E=bfNoCst(a)?[]:bfEleitas(a).map(r=>{const N=cstNum,vun=(N(r.p)??0)*(N(r.kv)??1)*(N(r.kd)??1);return {d:r.d,vref:r.p,k1:r.kv||'1',k2:r.kd||'1',qtd:r.q,u:bfU(r),vun,par:r.par,bf:1}});const L=[...E,...G.L];return {L,tot:Math.round(L.reduce((s1,r)=>s1+r.par,0)/100)*100}}/* 3.12.67: parcelas sem arredondamento; só o total às centenas */
 const alBft=a=>{const R=bftRun(a);return R.L.length?R.tot:null};
 function rendaFormHTML(a){const x=a.al;return `<div class="cmres" style="margin:8px 0 4px">📄 Base de valor «Renda de mercado»: o relatório usa o layout de renda — a renda mensal estimada é o valor desta caixa (vem do método adotado, com a amostra de arrendamento).</div>
  <label>Nota sobre a renda <span class="muted" style="font-weight:400">(vazio = texto-tipo)</span></label><textarea data-bind="al.rNota" rows="3" placeholder="${esc(RENDA_NOTA)}">${esc(x.rNota||'')}</textarea>
@@ -5288,8 +5288,8 @@ function alMetSheet(a){const x=a.al,on=alMetOn(x);if(!on.length)return null;cons
  on.forEach(m=>{const v=alMetVal(a,m);rows.push([AL_MET_SIG[m],AL_MET_NOME[m],'','','',ad===m?'✓':'',v!=null?{v,s:7}:''])});
  const mE=on.length+1,B=bftRun(a);let bRef='';
  if(B.L.length){rows.push([]);rows.push([{v:'Encargos / benfeitorias',s:2},{v:'Vref (€)',s:2},{v:'K1',s:2},{v:'K2',s:2},{v:'QTD',s:2},{v:'Vun (€)',s:2},{v:'Parciais (€)',s:2}]);const b0=rows.length+1;
-  B.L.forEach((r,k)=>{const rr=b0+k,n=v=>cstNum(v);rows.push([r.d||'—',{v:n(r.vref)??0,s:3},{v:n(r.k1)??1,s:6},{v:n(r.k2)??1,s:6},{v:n(r.qtd)??1,s:3},{f:`B${rr}*C${rr}*D${rr}`,v:r.vun,s:3},{f:`ROUND(E${rr}*F${rr},-2)`,v:r.par,s:7}])});
-  const b1=b0+B.L.length-1;rows.push([{v:'Total encargos / benfeitorias [BFT]',s:1},'','','','','',{f:`SUM(G${b0}:G${b1})`,v:B.tot,s:10}]);bRef=`+G${rows.length}`}
+  B.L.forEach((r,k)=>{const rr=b0+k,n=v=>cstNum(v);rows.push([r.d||'—',{v:n(r.vref)??0,s:3},{v:n(r.k1)??1,s:6},{v:n(r.k2)??1,s:6},{v:n(r.qtd)??1,s:3},{f:`B${rr}*C${rr}*D${rr}`,v:r.vun,s:3},{f:`E${rr}*F${rr}`,v:r.par,s:7}])});
+  const b1=b0+B.L.length-1;rows.push([{v:'Total encargos / benfeitorias [BFT]',s:1},'','','','','',{f:`ROUND(SUM(G${b0}:G${b1}),-2)`,v:B.tot,s:10}]);bRef=`+G${rows.length}`}
  const va=ad?alMetVal(a,ad):null;rows.push([{v:'Valor estimado (adotado + BFT)',s:1},'','','','','',{f:`SUMIF(F2:F${mE},"✓",G2:G${mE})${bRef}`,v:(va||0)+(B.tot||0),s:10}]);
  return {name:'Métodos',cols:[30,9,7,7,7,8,12],rows}}
 /* Livro Excel do processo: uma folha por verba (cálculos ligados por fórmulas) + folha Resumo ligada ao valor final de cada folha.
@@ -5482,8 +5482,8 @@ function merSheetParts(a,P,comBft){const H=t=>({v:t,s:2}),T0=t=>({v:t,s:0});
  const m=Math.max(...P.map(p=>p.F.length)),C=i=>String.fromCharCode(65+i),cF0=3,cV=3+m,cQ=4+m,cT=5+m,W=6+m,pad=r=>{while(r.length<W)r.push('');return r},rows=[];
  for(const p of P){const R=p.R;rows.push(pad([H('Parte'),H('Uso'),H(`${p.v0}\n(€/m²)`),...p.F.map(([c])=>H(c)),...Array(m-p.F.length).fill(H('')),H('Vun\n(€/m²)'),H('Qtd\n(m²)'),H('Valor\n(€)')]));const r=rows.length+1;
   rows.push(pad([T0(p.lab),T0(p.uso||R.uso||'—'),{v:R.vr,s:3},...p.F.map(([,v])=>({v,s:[3,12,6][merKdp(v)-2]})),...Array(m-p.F.length).fill(''),{f:`C${r}*PRODUCT(${C(cF0)}${r}:${C(cF0+m-1)}${r})`,v:R.vun,s:3},{v:R.q,s:3},{f:`ROUND(${C(cV)}${r}*${C(cQ)}${r},0)`,v:R.v,s:10}]))}
- const B=comBft?bftRun(a):{L:[],tot:0};for(const r of B.L){const qn=alNum(r.qtd),uu=String(r.u||'').trim()||bfUnSug(r.d);const row=pad([T0('BFT'),T0(`${r.d||'—'}${qn!=null?` (${CULT.fmt(qn,Number.isInteger(qn)?0:2)}${uu?' '+uu:''})`:''}`)]);row[cT]={v:r.par,s:3};rows.push(row)}
- const tot=pad([{v:`Valor total (${[...new Set(P.map(p=>p.lab))].join(' + ')}${B.L.length?' + BFT':''})`,s:2}]);tot[cT]={f:`SUM(${C(cT)}2:${C(cT)}${rows.length})`,v:P.reduce((t,p)=>t+p.R.v,0)+(B.tot||0),s:10};rows.push(tot);
+ const B=comBft?bftRun(a):{L:[],tot:0};for(const r of B.L){const qn=alNum(r.qtd),uu=String(r.u||'').trim()||bfUnSug(r.d);const row=pad([T0('BFT'),T0(`${r.d||'—'}${qn!=null?` (${CULT.fmt(qn,Number.isInteger(qn)?0:2)}${uu?' '+uu:''})`:''}`)]);row[cT]={v:r.par,s:3};rows.push(row)}const bft0=rows.length-B.L.length+1;
+ const tot=pad([{v:`Valor total (${[...new Set(P.map(p=>p.lab))].join(' + ')}${B.L.length?' + BFT':''})`,s:2}]);tot[cT]={f:B.L.length?`SUM(${C(cT)}2:${C(cT)}${bft0-1})+ROUND(SUM(${C(cT)}${bft0}:${C(cT)}${rows.length}),-2)`:`SUM(${C(cT)}2:${C(cT)}${rows.length})`,v:P.reduce((t,p)=>t+p.R.v,0)+(B.tot||0),s:10};rows.push(tot);
  const legL=P.filter((p,i)=>P.findIndex(q=>q.lab===p.lab)===i).map(p=>[`${p.lab} – ${p.v0==='CRC'?'CRC – Custo referencial de construção':'Valor de Referência'}: ${[...new Set(P.filter(q=>q.lab===p.lab).map(q=>String(q.o?.vrD||q.uso||q.R.uso||'—').trim().replace(/[.\s]+$/,'')))].join(' / ')/* 3.8.7: todas as partes do mesmo grupo */}; ${p.F.map(([c])=>{const k=c==='RST'?['RST','Restrições']:(p.R.kL.find(z=>z[0]===c)||[c,'']);return `${k[0]} – ${k[1]||'—'}`}).join('; ')}.`,{}]);
  return {name:'Mercado',fz:8,minC:4,cols:[6,16,7,...Array(m).fill(5),7,8,9],rows,legL}}
 /* ===== 3.8.0: limites dos coeficientes (cábula) e C · Dashboard de coerência ===== */
@@ -5552,7 +5552,7 @@ function merSheet(a,o,area,cls,comBft){const R=merRun(a,o,area,cls);if(!R)return
  const B=comBft?bftRun(a):{L:[]};
  if(B.L.length){rows.push(pad([T0('Valor pelo método comparativo')]).map((c,i)=>i===VI?{f:`${cT}2`,v:R.v,s:3}:c));
   for(const r of B.L){const qn=alNum(r.qtd),uu=String(r.u||'').trim()||bfUnSug(r.d);const t=`Benfeitoria — ${r.d||'—'}${qn!=null?` (${CULT.fmt(qn,Number.isInteger(qn)?0:2)}${uu?' '+uu:''})`:''}`;const row=pad([T0(t)]);row[VI]={v:r.par,s:3};rows.push(row)}
-  const r0=3,r1=rows.length;const tot=pad([{v:'Valor total',s:2}]);tot[VI]={f:`SUM(${cT}${r0}:${cT}${r1})`,v:R.v+B.tot,s:10};rows.push(tot)}
+  const r0=3,r1=rows.length;const tot=pad([{v:'Valor total',s:2}]);tot[VI]={f:`${cT}${r0}+ROUND(SUM(${cT}${r0+1}:${cT}${r1}),-2)`,v:R.v+B.tot,s:10};rows.push(tot)}
  /* 3.7.9: sem a linha da fonte no quadro de cálculo */
  return {name:'Mercado',fz:8,minC:4,cols:[18,Math.max(7,String(Math.round(R.vr)).length+4),...(nr?[5]:[]),...R.k.map(()=>5),Math.max(7,String(Math.round(R.vun)).length+4),8,9],rows,legL:[...(String(o.vrD||R.uso||'').trim()?[[`${R.g==='TAC'?'CRC – Custo referencial de construção':'Valor de Referência'}: ${String(o.vrD||R.uso).trim().replace(/[.\s]+$/,'')}.`,{i:true}]]:[]),[[...(nr?['RST - Restrições']:[]),...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),{}]],leg:[String(o.vrD||'').trim()?'VRef: '+String(o.vrD).trim():'',['RST – Restrições',...R.kL.map((x,i)=>`${x[0]||'K'+(i+1)} – ${x[1]||'—'}`)].join('; '),'Vun = VRef × RST × K1 × … × K'+n+'; valor = Vun × quantidade ('+R.un+').'].filter(Boolean).join('. ')}}
 function merHTML(a,o,pre,area,cls){o=o||{};const [ud,qd]=merUnDef(a,area,cls),R=merRun(a,o,area,cls),KG=merKG(a,cls),KL=(()=>{const L=merKL(KG),n=merKN(o,L);return Array.from({length:n},(_,i)=>L[i]||['K'+(i+1),''])})(),f=(v,d=2)=>CULT.fmt(v,d),I=(k,ph,w)=>`<input data-bind="${pre}.${k}" inputmode="decimal" value="${esc(o[k]||'')}" placeholder="${esc(ph)}" style="width:${w}px">`,I2=(k,ph,w)=>{const v=k==='vref'?alNum(o[k]):kNum(o[k]);return `<input data-bind="${pre}.${k}" inputmode="decimal" value="${esc(v!=null?f(v,2):String(o[k]||''))}" placeholder="${esc(ph)}" style="width:${w}px;text-align:center">`},T=(k,ph,w)=>`<input data-bind="${pre}.${k}" value="${esc(o[k]||'')}" placeholder="${esc(ph)}" style="width:${w}">`;
