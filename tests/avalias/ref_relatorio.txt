@@ -155,8 +155,8 @@ Presenças
 
 Compareceram:
 • Exmo. Sr. Rui Matos, Mandatário da parte 2
-• Exmo. Sr. Graciano de Almeida Cabral, na qualidade de parte 2
-• Exmo. Sr. João Figueiredo, na qualidade de acompanhante não relacionado e sem intervenção
+• Exmo. Sr. Graciano de Almeida Cabral, parte 2
+• Exmo. Sr. João Figueiredo, acompanhante não relacionado e sem intervenção
 
 Todos acompanharam a vistoria às verbas VB_001, VB_003, VB_004, VB_005 e VB_006.
 
@@ -184,7 +184,7 @@ Se houver dúvidas, receio ou suspeitas de que as diferenças não sejam legaliz
 
 Desconformidades ou situações discrepantes
 
-VB_001 – Configurações ou construções: anexo de 20 m² não declarado na caderneta.
+VB_001 – Configurações discrepantes: anexo de 20 m² não declarado na caderneta.
 VB_006 – O auto de penhora refere 12 cadeiras; no local existem 8.
 
 Pressupostos especiais
@@ -236,7 +236,7 @@ Item
  | Tipo de envolvente
  | Agro/florestal
  | Integração na envolvente
- | Descontextualizada da envolvente
+ | Descontextualizada
  | Tipo de acesso ao local
  | 7 — Estrada
  | Infraestruturas existentes
@@ -282,7 +282,7 @@ Item
  | À cota do acesso
  | Reserva de área
  | Generosa — Mas não edificável
- | Orientação solar
+ | Exposição solar
  | Aceitável
  | 
 Edificações - Composição e estado
@@ -297,7 +297,7 @@ Item
 1.º Andar	– Varanda, sala, cozinha e 2 quartos
  | Benfeitorias
  | ​
- | Tipo de ocupação
+ | Regime de uso / Ocupação
  | Moradia
  | Estado de construção
  | Concluído
@@ -310,7 +310,7 @@ Item
  | Estado de originalidade
  | Aparentemente original
  | Tipo de cobertura
- | Telhado cerâmico convencional, sobre Laje/betão
+ | Telhado corrente
  | Estrutura
  | Betão Armado
  | Paredes
@@ -326,13 +326,13 @@ Item
  | Revest. de Pavimentos
  | Cerâmico, Flutuante
  | Estado de conservação
- | AceitávelAnomalias relevantes: Fissuração, humidade, infiltração e condensação
+ | AceitávelAnomalias relevantes: Fissuração, humidade, infiltrações e condensações
  | 
 Elementos de conforto
 Item
  | Apreciação
  | Classe energética
- | NFN - Não fornecida
+ | Não fornecida
  | Rede de água
  | Ligado
  | Energias alternativas
@@ -346,12 +346,12 @@ Funcionalidade
 Item
  | Apreciação
  | Índice de espaciosidade
- | Muito boa
+ | Elevado
  | Pé-direito
  | Normal
  | Garagem/estacionamento
  | Bom
- | Interligação de zonas
+ | Interligação de pisos e zonas
  | Pelo interior · Normal — Escadas interiores com degraus altos
  | Privacidade
  | Normal
@@ -366,7 +366,7 @@ Item
  | Aptidão para o uso previsto
  | AceitávelA casa apresenta várias anomalias de infiltração
  | Restrições de uso
- | Não referidas nem identificadas
+ | Não referido nem identificado
  | 
 Critério de abordagem
 
