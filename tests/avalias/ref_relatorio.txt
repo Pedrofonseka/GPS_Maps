@@ -365,6 +365,8 @@ Item
  | Em função do destino previsto e estado atual: Moradia
  | Aptidão para o uso previsto
  | AceitávelA casa apresenta várias anomalias de infiltração
+ | Síntese
+ | Moradia isolada (moradia), aptidão aceitável para o uso previsto.
  | Restrições de uso
  | Não referido nem identificado
  | 
@@ -383,9 +385,9 @@ A análise, recorre a:
 
 Valores de referência
 
-Os valores de referência são obtidos por prospeção de:
-• custos correntes de construção;
-• oferta de semelhantes em mercado.
+Em função do tipo de situações, os valores de referência seguem:
+- análise de mercado, ajustada à realidade;
+- preços correntes de construção.
 
 
 
