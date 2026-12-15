@@ -147,14 +147,14 @@ body.wide .valstrip{max-width:1240px}.row2{display:grid;grid-template-columns:1f
 .cstx th{background:#f3efe9;font-weight:700;font-size:12px;position:relative}.cstx tr.sugrow td{background:#fff8d6!important}.rzh{position:absolute;right:-3px;top:0;bottom:0;width:9px;cursor:col-resize;touch-action:none;z-index:3}.rzh:hover{background:rgba(0,0,0,.08)}.cstx .cc,.cmtw .cc{text-align:center!important}.cstx .cc input,.cstx .cc select,.cmtw .cc input{text-align:center}.cstx .cl,.cmtw .cl{text-align:left!important}.cmtw th{position:relative}
 .cstx td.c{text-align:right;color:#333;background:#fafafa} input.sugV{color:#1565c0;font-style:italic;background:#eef5ff}
 .cstx tr.tot td{font-weight:700;background:#f6f6f6}
-.cstx.xls table{border-collapse:collapse;table-layout:fixed;width:max-content;font-size:12.5px} /* 3.12.62: custo como folha de Excel */
-.cstx.xls th,.cstx.xls td{border:1px solid #cfc8bf;padding:2px 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cstx.xls tr.xl th{background:#ece9e4;color:#777;font-weight:400;font-size:11px;text-align:center;padding:0}
-.cstx.xls tr.xh th{background:#f3efe9;font-size:11.5px;white-space:normal;line-height:1.15;text-align:center}.cstx.xls tr.xh th:first-child{text-align:left}
+.cstx.xls table{border-collapse:collapse;table-layout:fixed;width:max-content;font-size:11px} /* 3.12.62: custo como folha de Excel */
+.cstx.xls th,.cstx.xls td{border:1px solid #cfc8bf;padding:1px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cstx.xls tr.xl th{background:#ece9e4;color:#777;font-weight:400;font-size:9.5px;text-align:center;padding:0}
+.cstx.xls tr.xh th{background:#f3efe9;font-size:10px;white-space:normal;line-height:1.15;text-align:center}.cstx.xls tr.xh th:first-child{text-align:left}
 .cstx.xls td.xe{background:#fbfaf8}.cstx.xls td.xa,.cstx.xls th.xa{border:none;background:transparent!important;padding:0 2px}
 .cstx.xls tr.xs td{border:none;height:8px;padding:0;background:transparent}
 .cstx.xls td.c{text-align:right;font-variant-numeric:tabular-nums}.cstx.xls td:first-child{white-space:normal}
-.cstx.xls input,.cstx.xls select{width:100%!important;box-sizing:border-box;border:0;background:#fffdf5;text-align:right;padding:3px 4px;border-radius:0}
+/* 3.12.73: letra mais pequena nas caixas — 16px escalado a 70% (o iPhone não faz zoom ao tocar) */.cstx.xls input,.cstx.xls select{width:142.86%!important;box-sizing:border-box;border:0;background:#fffdf5;text-align:right;padding:2px 4px;border-radius:0;transform:scale(.7);transform-origin:0 0;margin:0 0 -8px;display:block;height:26px}.cstx.xls tr.fin td{font-size:12px!important}.cstx.xls .muted{font-size:inherit}.cstx.xls .del.mini{padding:0 6px!important;font-size:11px!important;min-height:0!important;height:20px;line-height:18px;border-radius:6px}
 .cstx.xls td:first-child input,.cstx.xls td[colspan] input{text-align:left}.cstx.xls tr.fin td.xa,.cstx.xls tr.tot td.xa{background:transparent!important}.cstx.xls tr.sub td{font-weight:600;background:#f9f6f1}.cstx.xls tr.fin td{background:#efe6d8!important;font-size:13.5px}
 .cstx th:first-child,.cstx td:first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 #ddd;white-space:normal}
 .cstx th:first-child{background:#f3efe9}.cstx tr.tot td:first-child{background:#f6f6f6}
@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.72';const VERSION_DATA='15/12/2026';const VERSION_HORA='16:10';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.73';const VERSION_DATA='15/12/2026';const VERSION_HORA='16:25';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5146,7 +5146,7 @@ function cstHTML(a){const x=a.al,k=x.cst;if(!k?.on)return `<div class="btns"><bu
  if(R.inA)G+=RW('A — Terreno',[],F(R.solo));if(R.inB)G+=RW('B — Construção',[],F(R.B));if(R.C&&R.inA&&R.inB)G+=RW('Subtotal [A + B] — Terreno + Construção',[],F(R.solo+R.B),'','sub');G+=RW('C — Benfeitorias',[],F(R.C));G+=RW('D — Custos a deduzir (−)',[],'−'+F(R.D));
  G+=RW(`Valor estimado pelo custo (CST) = ${esc(cstFm(a))}`,[],F(R.total),'','tot fin');
  const LET=['A','B','C','D','E','F','G','H','I','J','K'];
- const GRID=`<div class="cstx xls"><table><colgroup><col style="width:230px">${Array.from({length:NM},()=>'<col style="width:84px">').join('')}<col style="width:104px"><col style="width:40px"></colgroup><tr class="xl"><th>A</th>${LET.slice(1,NM+2).map(l=>`<th>${l}</th>`).join('')}<th></th></tr>${G}</table></div>
+ const GRID=`<div class="cstx xls"><table><colgroup><col style="width:170px">${Array.from({length:NM},()=>'<col style="width:64px">').join('')}<col style="width:84px"><col style="width:30px"></colgroup><tr class="xl"><th>A</th>${LET.slice(1,NM+2).map(l=>`<th>${l}</th>`).join('')}<th></th></tr>${G}</table></div>
   <div class="btns"><button class="secondary mini" data-alact="cstAdd">+ Construção</button><button class="secondary mini" data-alact="cstAdd" data-d="Arranjos exteriores" data-src="at">+ Arranjos exteriores (ligado à AT)</button><button class="secondary mini" data-alact="cstAdd" data-d="Muros e vedações" data-src="">+ Muros e vedações</button><button class="secondary mini" data-alact="cstAdd" data-d="Anexo" data-src="">+ Anexo</button><button class="secondary mini" data-alact="cstLAdd" data-l="dd">+ Custo a deduzir</button></div><p class="muted" style="font-size:12px;margin:2px 0 6px">«Ligada a»: Abp, Abd, AI ou AT ligam a área à caracterização; «—» deixa o item solto (muros, anexos…), com a área ou quantidade escrita à mão. A atratividade de mercado (T/Tx) não entra no método: aplica-se ao valor adotado, em 12 · Valor.</p>`;
  const fm=cstFm(a);
  const res='';
