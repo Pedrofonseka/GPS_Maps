@@ -349,8 +349,8 @@ Item
  | Elevado
  | Pé-direito
  | Normal
- | Área p/ aparcamento privado
- | Boa
+ | Local para aparcamento
+ | Bom
  | Interligação de pisos e zonas
  | Pelo interior, Normal — Escadas interiores com degraus altos
  | Privacidade
