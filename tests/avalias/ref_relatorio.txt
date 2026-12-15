@@ -244,7 +244,7 @@ Item
  | Consolidação edificativa
  | Nula
  | Proximidades e serviços
- | Inexistentes
+ | Inexistente
  | Tendência de desenvolvimento
  | Nula
  | 
@@ -349,10 +349,10 @@ Item
  | Elevado
  | Pé-direito
  | Normal
- | Garagem/estacionamento
- | Bom
+ | Área p/ aparcamento privado
+ | Boa
  | Interligação de pisos e zonas
- | Pelo interior · Normal — Escadas interiores com degraus altos
+ | Pelo interior, Normal — Escadas interiores com degraus altos
  | Privacidade
  | Normal
  | Salubridade
@@ -483,11 +483,11 @@ Identificação
  | Integração na envolvente
  | —
  | Vistoria
- | Grau de edificação
+ | Edificação da envolvente
  | —
  | Condições
  | Pelo exterior e interior
- | Acesso ao local
+ | Tipo de acesso ao local
  | Caminho agroflorestal
  | Quantidades
  | Infraestruturas existentes
@@ -576,11 +576,11 @@ Identificação
  | Integração na envolvente
  | —
  | Vistoria
- | Grau de edificação
+ | Edificação da envolvente
  | —
  | Condições
  | Pelo exterior e interior
- | Acesso ao local
+ | Tipo de acesso ao local
  | —
  | Quantidades
  | Infraestruturas existentes
@@ -821,8 +821,9 @@ Sendo assuntos para análise e aconselhamento especializado, que poderão justif
 -	Poluição sonora;
 -	Campos elétricos e/ou magnéticos;
 -	Queda de linhas de energia;
--	Contaminação ambiental / focos de poluição (resíduos, despejos, odores, descargas);
--	Materiais tóxicos ou perigosos (fabrico, armazenamento ou venda: combustíveis, pesticidas, fertilizantes, ácidos, explosivos, tintas);
+-	Contaminação ambiental;
+-	Focos de poluição (resíduos, despejos, odores, descargas);
+-	Materiais tóxicos ou perigosos (combustíveis, pesticidas, fertilizantes, ácidos, explosivos, tintas);
 -	Tanques enterrados, incineração ou chaminés com emissões pesadas;
 -	Proximidade de aterros sanitários;
 -	Usos de risco na vizinhança (indústria, extração);
