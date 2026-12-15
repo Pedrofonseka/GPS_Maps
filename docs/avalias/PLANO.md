@@ -237,3 +237,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.73 — Método de custo no ecrã: letra mais pequena (11 px; caixas a 16 px escaladas a 70 %, sem zoom no iPhone), colunas mais estreitas (grelha ~860 px em vez de ~1130 px), botões ✕ e notas mais pequenos.
 - 3.12.74 — Grelha do custo: uma só letra (11 px) em títulos, valores, caixas e totais; colunas B a J centradas (títulos incluídos), K à direita; coluna A mais larga; parciais sem casas decimais soltas.
 - 3.12.75 — «Local para aparcamento» (antes «Área p/ aparcamento privado»), opções no masculino; Dashboard: uma só letra (11 px), caixas escaladas, colunas mais estreitas (~930 px), verba e uso à esquerda, valores centrados.
+- 3.12.76 — «Local para zonas técnicas» (antes «Lugar p/ zonas técnicas»).
