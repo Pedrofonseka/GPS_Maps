@@ -749,7 +749,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.71';const VERSION_DATA='15/12/2026';const VERSION_HORA='16:40';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.72';const VERSION_DATA='15/12/2026';const VERSION_HORA='16:10';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3752,7 +3752,7 @@ const DH={
 /* @fim:datahora */
 const AL_BASE_EVS={'Valor de mercado':'EVS 1 — valor de mercado','Valor de renda de mercado':'EVS 1 — renda de mercado','Justo Valor':'EVS 2 — justo valor (fair value)','Valor Especial':'EVS 2 — valor especial','Valor de Investimento':'EVS 2 — valor de investimento','Valor Hipotecário':'EVS 2 — valor hipotecário (mortgage lending value)','Valor Seguro':'EVS 2 — valor seguro (insurable value)','Valor de uso alternativo':'EVS 1 — pressuposto especial: uso alternativo (não é uma base autónoma; acompanha o valor de mercado)','Valor de Liquidação (venda forçada)':'EVS 1 — pressuposto especial: venda forçada (não é uma base autónoma; acompanha o valor de mercado)'};
 const AL_BASE_OLD={'Valor de Liquidação':'Valor de Liquidação (venda forçada)'};
-AL_LISTS.proc_finalidade=['A que vem processualmente definida','Compra/venda','Hipotética aquisição','Hipotética venda','Arrendamento','Interesse particular','Partilha','Inventário','Divisão de coisa comum','Hipoteca','Outra'];
+AL_LISTS.proc_finalidade=['A que vem processualmente definida','Compra/venda','Hipotética aquisição','Hipotética venda','Arrendamento','Interesse particular','Partilha','Inventário','Divisão de coisa comum','Hipoteca','Investimento','Outra'];
 const AL_TRIBUNAIS=(L=>L.sort((a,b)=>a.replace(/^Tribunal Judicial d[aeo]s? /,'').localeCompare(b.replace(/^Tribunal Judicial d[aeo]s? /,''),'pt')))(['Tribunal Judicial de Viseu','Tribunal Judicial de Coimbra','Tribunal Judicial de Oliveira do Hospital','Tribunal Judicial de Santa Comba Dão','Tribunal Judicial de São Pedro do Sul','Tribunal Judicial de Arganil','Tribunal Judicial de Tábua','Tribunal Judicial de Nelas','Tribunal Judicial de Seia','Tribunal Judicial da Lousã','Tribunal Judicial de Aveiro','Tribunal Judicial da Mealhada','Tribunal Judicial de Gouveia','Tribunal Judicial de Celorico da Beira','Tribunal Judicial da Guarda','Tribunal Judicial de Fornos de Algodres']);
 const AL_CONTEXTO=ABC(['Inventário','Ação de Processo comum','Autorização','Atribuição da Casa de Morada da Família','Divisão de coisa comum','Arbitramento','Ação de Despejo','Execução comum','Execução de sentença','Execução sumária','Penhora','Incidente de liquidação','Anulação de deliberações']);
 const AL_LIST_OLD={sist:{},exec:{'Por concluir':'Em construção','Em ruína':''},estado:{'0-Nap — Não aplicável':'NAP - Não aplicável'},energ:{'Não fornecida':'NFN - Não fornecido'}};
