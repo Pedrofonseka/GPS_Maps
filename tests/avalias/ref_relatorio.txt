@@ -275,7 +275,7 @@ Item
  | Morfologia
  | Plana, Suave
  | Existência de rocha
- | Não detetada
+ | Não referida nem detetada
  | Relação frente/profundidade
  | Normal
  | Altimetria
@@ -815,6 +815,7 @@ Sendo assuntos para análise e aconselhamento especializado, que poderão justif
 -	Proximidade de linhas de água;
 -	Inundação / encharcamento;
 -	Zona baixa / acumulação de água;
+-	Água no subsolo;
 -	Acidentes rodoviários;
 -	Acidentes ferroviários;
 -	Entradas e saídas da via de acesso;
