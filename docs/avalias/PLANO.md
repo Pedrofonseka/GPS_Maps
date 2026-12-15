@@ -235,3 +235,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.71 — Existência de rocha com «NRD - Não referida nem detetada»; suscetibilidades + «Água no subsolo»; «Lugar p/ zonas técnicas» no masculino e «Zonas p/ arrumos/complementos» no feminino plural; interligação + «Escadaria pouco cómoda»; bloco «Utilização atual e aptidão para o uso previsto» passa para a secção 10 (antes da utilidade potencial), também nos terrenos; secção 10 = «Utilidade e situação potencial».
 - 3.12.72 — Finalidade: + «Investimento».
 - 3.12.73 — Método de custo no ecrã: letra mais pequena (11 px; caixas a 16 px escaladas a 70 %, sem zoom no iPhone), colunas mais estreitas (grelha ~860 px em vez de ~1130 px), botões ✕ e notas mais pequenos.
+- 3.12.74 — Grelha do custo: uma só letra (11 px) em títulos, valores, caixas e totais; colunas B a J centradas (títulos incluídos), K à direita; coluna A mais larga; parciais sem casas decimais soltas.
