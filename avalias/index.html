@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.83';const VERSION_DATA='16/12/2026';const VERSION_HORA='20:03';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.84';const VERSION_DATA='16/12/2026';const VERSION_HORA='20:43';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3110,7 +3110,7 @@ const AL_TIPO_GRP={GAR:'EDC',ESC:'EDC',TPR:'TOF',TPC:'TAC',TEX:'TOF',TRN:'TOF',A
 /* 1.79: terreno — no local o perito aprecia (? TOF / ? TAC); no gabinete os IGT confirmam. As caraterísticas físicas só aparecem se for (ou parecer) TOF ou tiver parte TOF */
 const TER_TOFONLY=['trab','agua','energia','estProd'],TER_TACONLY=['rocha','relFP','alt','restrUso','edifPot','prox','tend'],TER_COM=['consolidacao','aglomerado','centralidade','envolvente','padrao','infraCE','prox','tend','dim','conf','morf','rocha','relFP','alt','restrUso','regUso','aptUso'];/* 3.12.80: reserva de área e exposição solar saem dos terrenos; consulta IGT só no TAC; comentário opcional como na grelha *//* 3.12.70: o resto do bloco «Terreno — caraterísticas físicas» serve aos dois */
 const terIgtFeito=a=>{const c=a.al.car||{};return pdmOn(a.al,'ter')&&!!(c.pdmClasse||c.pdmCat||aptCa(c).length||alNum(c.aptTac)!=null)};
-const terTAC=a=>{if(aptAreas(a).tof>0)return false;if(terIgtFeito(a)||alGrp(a)==='TAC'&&uEff(a).some(d=>uClass(d)==='TAC'))return alGrp(a)==='TAC';return a.al.car?.apLoc==='TAC'};
+const terTAC=a=>{if(aptAreas(a).tof>0)return false;if(terIgtFeito(a)||alGrp(a)==='TAC'&&uEff(a).some(d=>uClass(d)==='TAC'))return alGrp(a)==='TAC';return String(a.al.car?.apLoc||'').startsWith('TAC')};
 
 const idM=a=>{const m=a.al.car?.idModo;return Array.isArray(m)?m:[]};
 const carHide=(a,f)=>f[0]==='_uat'||f[0]==='infraModo'||f[0]==='idModo'||(f[0]==='idVis'&&!idM(a).includes('Estimativa por análise visual'))||(f[0]==='anoMat'&&!idM(a).includes('Ano de inscrição na matriz'))||f[0]==='infraQ'||(alFam(a)==='ter'&&((TER_TOFONLY.includes(f[0])&&terTAC(a))||(!terTAC(a)&&pdmCar().includes(f))||(TER_TACONLY.includes(f[0])&&!terTAC(a))));

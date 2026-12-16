@@ -245,3 +245,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.81 — Secção 2: blocos «Tipo de ativo» e «Utilidade atual» separados (sem «que se constata»); apreciação no local: «TAC — com capacidade edificativa» e novo «TAC — com capacidade edificativa de uso restringido»; «Equipamentos de utilização coletiva» no tipo de envolvente e na edificação na envolvente, com «Situações de uso específico».
 - 3.12.82 — Edificação na envolvente: acrescenta «Excecional» e comentário opcional (grelha e terrenos).
 - 3.12.83 — Presenças: qualidades «Representante do proprietário» e «Representante do interessado».
+- 3.12.84 — Correção: «TAC — com capacidade edificativa de uso restringido» passa a mostrar os campos de TAC (era tratado como TOF).
