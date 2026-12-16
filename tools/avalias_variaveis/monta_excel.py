@@ -28,7 +28,7 @@ for r in R:
 wb=Workbook();ws=wb.active;ws.title='Variáveis'
 F=Font(name='Arial',size=10);FB=Font(name='Arial',size=10,bold=True);FH=Font(name='Arial',size=10,bold=True,color='FFFFFF');FBL=Font(name='Arial',size=11,bold=True,color='4A3420')
 thin=Side(style='thin',color='BFB6A8');BD=Border(left=thin,right=thin,top=thin,bottom=thin)
-hdr=['Variável','Hipóteses atuais (separadas por vírgulas)','Resposta\n(unívoca / cumulativa)','Bloco']+[f'{c}\n{n}' for c,n in COLS]+['Observações'];NC=len(hdr)
+hdr=['Variável','Hipóteses atuais (separadas por vírgulas)','Resposta\n(unívoca / cumulativa)','Bloco']+[f'{c}\n{n}' for c,n in COLS]+['Observações'];NC=len(hdr);hdr+=['Ordem atual','Nova ordem\n(preencher)']
 for j,h in enumerate(hdr,1):
     c=ws.cell(1,j,h);c.font=FH;c.fill=PatternFill('solid',fgColor='6D4C2F');c.alignment=Alignment(wrap_text=True,vertical='center',horizontal='center' if j>4 else 'left');c.border=BD
 ws.row_dimensions[1].height=58
@@ -36,9 +36,9 @@ i=2;nb=0
 for b in ORD:
     ks=[k for k in order if rows[k]['b']==b]
     if not ks:continue
-    nb+=1;ws.merge_cells(start_row=i,start_column=1,end_row=i,end_column=NC)
+    nb+=1;ws.merge_cells(start_row=i,start_column=1,end_row=i,end_column=NC+2)
     c=ws.cell(i,1,f'{nb}. {b}  ({len(ks)} variáveis)');c.font=FBL;c.fill=PatternFill('solid',fgColor='E6D3B8');c.alignment=Alignment(vertical='center');ws.row_dimensions[i].height=20;i+=1
-    for k in ks:
+    for sq,k in enumerate(ks,1):
         d=rows[k]
         for j,v in enumerate([d['l'],' | '.join(d['opts']),' / '.join(sorted(d['k'])),b],1):
             c=ws.cell(i,j,v);c.font=FB if j==1 else F;c.alignment=Alignment(wrap_text=True,vertical='top');c.border=BD
@@ -46,10 +46,12 @@ for b in ORD:
             c=ws.cell(i,j,'X' if cc in d['c'] else None);c.font=FB;c.alignment=Alignment(horizontal='center',vertical='top');c.border=BD
             if cc in d['c']:c.fill=PatternFill('solid',fgColor='F3EBDD')
         c=ws.cell(i,NC,d['obs'] or None);c.border=BD;c.alignment=Alignment(wrap_text=True,vertical='top');c.font=F
+        c=ws.cell(i,NC+1,f'{nb}.{sq:02d}');c.border=BD;c.font=F;c.alignment=Alignment(horizontal='center',vertical='top')
+        c=ws.cell(i,NC+2);c.border=BD;c.font=FB;c.alignment=Alignment(horizontal='center',vertical='top');c.fill=PatternFill('solid',fgColor='FFF5C2')
         i+=1
 ws.column_dimensions['A'].width=32;ws.column_dimensions['B'].width=70;ws.column_dimensions['C'].width=14;ws.column_dimensions['D'].width=22
 for j in range(5,5+len(COLS)):ws.column_dimensions[get_column_letter(j)].width=11
-ws.column_dimensions[get_column_letter(NC)].width=40
+ws.column_dimensions[get_column_letter(NC)].width=40;ws.column_dimensions[get_column_letter(NC+1)].width=10;ws.column_dimensions[get_column_letter(NC+2)].width=13
 ws.freeze_panes='E2'
 from openpyxl.worksheet.datavalidation import DataValidation
 dv=DataValidation(type='list',formula1='"Unívoca,Cumulativa,Texto livre,Número"',allow_blank=True);ws.add_data_validation(dv);dv.add(f'C2:C{i}')
@@ -130,7 +132,7 @@ txt=[('AvaLias — variáveis de caracterização por tipo de ativo',FB),('Estad
 ('• Coluna A: a variável. Coluna B: as hipóteses que a app oferece hoje («[comentário]» = pode escrever-se um comentário; as hipóteses que têm vírgulas no próprio texto vêm entre «»; «|» separa as listas que a mesma variável tem em fichas diferentes).',F),
 ('• Coluna C: tipo de resposta — «Unívoca» (escolhe-se uma só hipótese), «Cumulativa» (podem marcar-se várias), «Texto livre» ou «Número». Escolhe-se na lista da célula.',F),('• Coluna D: o bloco. Colunas E a P: um tipo de ativo cada. O «X» já preenchido é o que a app faz HOJE.',F),
 ('• Para validar: apague o X onde a variável não se aplica; escreva X onde falta; corrija as hipóteses na coluna B; acrescente linhas para variáveis novas no bloco certo; use «Observações» para regras ou dúvidas.',F),
-('• Exemplo: na linha «Elevador ou similar», manter X em «Apartamento» e escrever X noutro tipo onde também se aplique.',F),('',F),('Folha «Por tema»',FB),('• As mesmas variáveis, agrupadas por assunto (ex.: todas as de luz e conforto, todas as de estado) em linhas seguidas; a coluna «Bloco atual» diz em que bloco do ecrã estão hoje.',F),('• Dentro de cada tema, ordenadas pela escala de resposta (cor na coluna B): Qualidade (Muito bom … Mau), Grau (Excessivo … Reduzido), Deteção (NRD …), Lista de tipos, Sim / Não, etc. — assim vê-se logo onde escalas parecidas não batem certo.',F),('• Pode corrigir em qualquer das duas folhas (diga-me em qual); mudar o «Bloco atual» ou o tema de uma variável também é válido. Tem filtros no cabeçalho.',F),('',F),
+('• Exemplo: na linha «Elevador ou similar», manter X em «Apartamento» e escrever X noutro tipo onde também se aplique.',F),('',F),('Ordem das perguntas (folha «Variáveis»)',FB),('• «Ordem atual» (ex.: 4.03 = bloco 4, 3.ª pergunta) é a sequência que a app segue hoje no ecrã e no Word.',F),('• Em «Nova ordem» escreva a sequência pretendida com o mesmo formato (bloco.posição, ex.: 4.01). Pode também mudar uma variável de bloco (ex.: 9.05) ou mudar a ordem dos blocos. Deixe em branco o que fica como está.',F),('',F),('Folha «Por tema»',FB),('• As mesmas variáveis, agrupadas por assunto (ex.: todas as de luz e conforto, todas as de estado) em linhas seguidas; a coluna «Bloco atual» diz em que bloco do ecrã estão hoje.',F),('• Dentro de cada tema, ordenadas pela escala de resposta (cor na coluna B): Qualidade (Muito bom … Mau), Grau (Excessivo … Reduzido), Deteção (NRD …), Lista de tipos, Sim / Não, etc. — assim vê-se logo onde escalas parecidas não batem certo.',F),('• Pode corrigir em qualquer das duas folhas (diga-me em qual); mudar o «Bloco atual» ou o tema de uma variável também é válido. Tem filtros no cabeçalho.',F),('',F),
 ('Notas',FB),('• Edifícios, frações e construções (EDH a GAR) usam a grelha de caracterização; terrenos, veículos, mobiliário e sepulturas usam a ficha própria.',F),
 ('• Máquinas/equipamentos ainda não têm ficha própria.',F)]
 for k,(t,f) in enumerate(txt,1):
