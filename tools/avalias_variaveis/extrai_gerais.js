@@ -2,7 +2,7 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  const add=(grp,l,o,cols,tipo)=>{for(const c of cols)R.push({grp,l,opts:Array.isArray(o)?o.map(x=>x.includes(',')?'«'+x+'»':x).join(', '):o,col:c,tipo})};
  add('Processo','Finalidade',AL_LISTS.proc_finalidade,ALL,'Escolha');add('Processo','Base de valor',AL_LISTS.proc_base,ALL,'Escolha');add('Processo','Tipo de direito / posse',AL_LISTS.proc_posse,ALL,'Escolha');
  add('Vistoria','Presenças — qualidade',PRES_Q,ALL,'Escolha');
- add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).map(t=>t[1]),ALL,'Escolha');
+ add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).flatMap(t=>t[0]==='TRN'?TER_AP.map(r=>r[1]):[t[1]]),ALL,'Escolha');
  add('Áreas','Fonte da área',AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),[...IMO,...TER],'Escolha');
  add('Aptidão edificativa (terrenos)','Finalidade da parte TOF',AL_LISTS.apt_tofdest,['TOF'],'Escolha');
  for(const [k,l,o] of APT_TOFV)add('Aptidão edificativa (terrenos)',l,AL_LISTS[o],['TOF'],'Escolha');
