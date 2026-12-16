@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.82';const VERSION_DATA='16/12/2026';const VERSION_HORA='19:56';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.83';const VERSION_DATA='16/12/2026';const VERSION_HORA='20:03';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -4397,7 +4397,7 @@ document.addEventListener('click',async e=>{if(!e.target.closest('[data-alrv]'))
  const done=rvRun(alRvItems(p),r.rvKeep);await saveProc();rvModal(done,r.rvKeep,async()=>{await saveProc();S.scrollTop=window.scrollY;render()})},true);
 /* presenças iguais em todas as verbas (todos visitaram todos os locais): um só parágrafo em «Da visita aos locais» e não se repete em cada verba */
 /* 1.78: presenças em tabela — nome e qualidade em que intervém; a.vis.presencas (texto «Nome – Qualidade», uma por linha) mantém-se para as saídas */
-const PRES_Q=['Parte 1','Parte 2','Parte 3','Parte 4','Autor','Réu','Mandatário','Representante','Representante do solicitante','Interveniente processual - parte 1','Interveniente processual - parte 2','Solicitante','Interessado','Topógrafo','Perito','Juiz','Funcionário judicial','Auxiliar','Construtor','Herdeiro','Acompanhante','Acompanhante não relacionado','Acompanhante não relacionado e sem intervenção','Administrador de insolvência','Executante','Executado','Reclamante','Reclamado','Outra'];
+const PRES_Q=['Parte 1','Parte 2','Parte 3','Parte 4','Autor','Réu','Mandatário','Representante','Representante do solicitante','Representante do proprietário','Representante do interessado','Interveniente processual - parte 1','Interveniente processual - parte 2','Solicitante','Interessado','Topógrafo','Perito','Juiz','Funcionário judicial','Auxiliar','Construtor','Herdeiro','Acompanhante','Acompanhante não relacionado','Acompanhante não relacionado e sem intervenção','Administrador de insolvência','Executante','Executado','Reclamante','Reclamado','Outra'];
 const PRES_AUX=['Topógrafo','Construtor','Auxiliar'];
 const Q_REN={}/* 3.12.13: «Parte 1, 2…» passam a ser qualidades próprias (saem como «parte 1») */;
 const presQual=x=>{const q=x.q==='Outra'?String(x.qo||'').trim():String(Q_REN[x.q]||x.q||'').replace(/^Interveniente processual - parte (\d+)$/i,'parte $1');if(!q)return '';return PRES_AUX.includes(x.q)?`interveniente auxiliar${x.q==='Auxiliar'?(String(x.qo||'').trim()?' - '+x.qo.trim():''):' - '+x.q}`:q};
