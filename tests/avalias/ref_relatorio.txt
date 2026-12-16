@@ -253,7 +253,7 @@ Quantidades e áreas (m²)
  | m²
  | Fonte
  | AT - Terreno
- | 1.800,00
+ | 1 800,00
  | Outro critério
  | Abp - Privativa
  | 264,28
@@ -543,7 +543,7 @@ RST - Restrições; LCZ – Localização; ACE – Acesso; DAG – Disponibilida
 
 Resumo sobre o valor calculado
 MER – Mercado (adotado)
- | 2290 €
+ | 2 290 €
  | 
 VAV – Valor de avaliação
 
@@ -588,7 +588,7 @@ Identificação
  | Terreno
  | Consulta ao PDM
  | AT (m2)
- | 1.000,00 m² — outro critério
+ | 1 000,00 m² — outro critério
  | IGT aplicável
  | PDM – Plano Diretor Municipal
  | Edificações
@@ -635,7 +635,7 @@ IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localizaç
 
 Resumo sobre o valor calculado
 MER – Mercado (adotado)
- | 9450 €
+ | 9 450 €
  | 
 VAV – Valor de avaliação
 
@@ -699,7 +699,7 @@ KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exter
 
 Resumo sobre o valor calculado
 MER – Mercado (adotado)
- | 6800 €
+ | 6 800 €
  | 
 VAV – Valor de avaliação
 
@@ -720,7 +720,7 @@ Item
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 1500 €  (Mil e quinhentos euros)  [*]
+➔  (Arred.) 1 500 €  (Mil e quinhentos euros)  [*]
 
 [*]  VCE – Valor em contexto especial
 
@@ -732,12 +732,12 @@ VAV
  | Desconto direto
  | Fator
  | VCE
- | 1500 €
+ | 1 500 €
  | 10,0 %
  | 0,900
- | 1350 €
+ | 1 350 €
  | 
-VCE: (Arred.) 1350 €  (Mil trezentos e cinquenta euros)
+VCE: (Arred.) 1 350 €  (Mil trezentos e cinquenta euros)
 Ler resumo de avaliação.
 
 Resumo do valor
