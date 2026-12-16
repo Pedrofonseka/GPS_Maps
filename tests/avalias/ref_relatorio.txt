@@ -234,15 +234,15 @@ Item
  | Centralidade
  | Periferia
  | Tipo de envolvente
- | Agro/florestal
+ | Agroflorestal
  | Integração na envolvente
  | Descontextualizada
  | Tipo de acesso ao local
- | 7 — Estrada
+ | 7 — Estrada Local
  | Infraestruturas existentes
  | Água, Saneamento, Iluminação, Pluvial, Energia
- | Consolidação edificativa
- | Nula
+ | Edificação na envolvente
+ | Inexistente
  | Proximidades e serviços
  | Inexistente
  | Tendência de desenvolvimento
@@ -404,7 +404,7 @@ RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD 
 Resumo sobre o valor calculado
 CST – Custo
  | —
- | MER – Mercado (adotado)
+ | MER – Comparativo (adotado)
  | 473 044 €
  | Valor calculado
  | 473 044 €
@@ -483,12 +483,12 @@ Identificação
  | Integração na envolvente
  | —
  | Vistoria
- | Edificação da envolvente
+ | Edificação na envolvente
  | —
  | Condições
  | Pelo exterior e interior
  | Tipo de acesso ao local
- | Caminho agroflorestal
+ | Caminho tipo agroflorestal
  | Quantidades
  | Infraestruturas existentes
  | —
@@ -542,7 +542,7 @@ Valor de Referência: Agrícola.
 RST - Restrições; LCZ – Localização; ACE – Acesso; DRH – Disponibilidade de recursos hídricos; DEN – Disponibilidade de recursos energéticos; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
 
 Resumo sobre o valor calculado
-MER – Mercado (adotado)
+MER – Comparativo (adotado)
  | 2 290 €
  | 
 VAV – Valor de avaliação
@@ -576,7 +576,7 @@ Identificação
  | Integração na envolvente
  | —
  | Vistoria
- | Edificação da envolvente
+ | Edificação na envolvente
  | —
  | Condições
  | Pelo exterior e interior
@@ -634,7 +634,7 @@ CRC – Custo referencial de construção: Obra.
 IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
 
 Resumo sobre o valor calculado
-MER – Mercado (adotado)
+MER – Comparativo (adotado)
  | 9 450 €
  | 
 VAV – Valor de avaliação
@@ -698,7 +698,7 @@ Valor de Referência: Carrinha.
 KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
 
 Resumo sobre o valor calculado
-MER – Mercado (adotado)
+MER – Comparativo (adotado)
  | 6 800 €
  | 
 VAV – Valor de avaliação

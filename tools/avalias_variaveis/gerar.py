@@ -12,7 +12,7 @@ try:
     R=json.loads(pg.evaluate('window.__RUNXL()'))+json.loads(pg.evaluate('window.__RUNXL2()'));ver=pg.evaluate('VERSION');b.close()
 finally: srv.kill()
 for r in R:
-  r['l']=re.sub(r'\s*/\s*',' / ',r['l'].strip())
+  r['l']=re.sub(r'\b([pc]) / ',r'\1/ ',re.sub(r'\s*/\s*',' / ',r['l'].strip()))
   if re.match(r'(?i)^(regime de uso|aptidão para o uso)',r['l']):r['grp']='Utilidade'
   if r['grp']=='Terreno — características físicas':r['grp']='Terreno — características físicas (TOF)'
 json.dump(R,open('/tmp/avalias_vars.json','w'))

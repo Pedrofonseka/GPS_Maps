@@ -56,7 +56,7 @@ txt=[('AvaLias — variáveis de caracterização por tipo de ativo',FB),('Estad
 ('• Coluna A: a variável. Coluna B: as hipóteses que a app oferece hoje («[comentário]» = pode escrever-se um comentário; as hipóteses que têm vírgulas no próprio texto vêm entre «»; «|» separa as listas que a mesma variável tem em fichas diferentes).',F),
 ('• Coluna C: tipo de resposta — «Unívoca» (escolhe-se uma só hipótese), «Cumulativa» (podem marcar-se várias), «Texto livre» ou «Número». Escolhe-se na lista da célula.',F),('• Coluna D: o bloco. Colunas E a P: um tipo de ativo cada. O «X» já preenchido é o que a app faz HOJE.',F),
 ('• Para validar: apague o X onde a variável não se aplica; escreva X onde falta; corrija as hipóteses na coluna B; acrescente linhas para variáveis novas no bloco certo; use «Observações» para regras ou dúvidas.',F),
-('• Exemplo: na linha «Existência de Elevador», manter X em «Apartamento» e escrever X noutro tipo onde também se aplique.',F),('',F),
+('• Exemplo: na linha «Elevador ou similar», manter X em «Apartamento» e escrever X noutro tipo onde também se aplique.',F),('',F),
 ('Notas',FB),('• Edifícios, frações e construções (EDH a GAR) usam a grelha de caracterização; terrenos, veículos, mobiliário e sepulturas usam a ficha própria.',F),
 ('• Máquinas/equipamentos ainda não têm ficha própria.',F)]
 for k,(t,f) in enumerate(txt,1):

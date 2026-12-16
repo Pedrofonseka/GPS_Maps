@@ -3,11 +3,11 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  add('Processo','Finalidade',AL_LISTS.proc_finalidade,ALL,'Escolha');add('Processo','Base de valor',AL_LISTS.proc_base,ALL,'Escolha');add('Processo','Tipo de direito / posse',AL_LISTS.proc_posse,ALL,'Escolha');
  add('Vistoria','Presenças — qualidade',PRES_Q,ALL,'Escolha');
  add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).map(t=>t[1]),ALL,'Escolha');
- add('Áreas','Fonte da área',AR_SRC.map(x=>x[1]),[...IMO,...TER],'Escolha');
- add('Aptidão edificativa (terrenos)','Critério de aptidão edificativa (TAC)',APT_CRIT,['TAC'],'Várias');
+ add('Áreas','Fonte da área',AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),[...IMO,...TER],'Escolha');
  add('Aptidão edificativa (terrenos)','Finalidade da parte TOF',AL_LISTS.apt_tofdest,['TOF'],'Escolha');
  for(const [k,l,o] of APT_TOFV)add('Aptidão edificativa (terrenos)',l,AL_LISTS[o],['TOF'],'Escolha');
  add('Avaliação','Critério de abordagem',['Uso continuado — manter a utilização','Uso alternativo (qual)'],ALL,'Escolha');
- add('Avaliação','Métodos de avaliação',AL_METODOS,ALL,'Várias');
+ add('Avaliação','Métodos de avaliação','Custo (reposição depreciado), Comparativo, Rendimento, Fluxos de caixa (DCF), Residual, Outro, [comentário]',ALL,'Várias');
+ add('Utilidade','Utilidade potencial',CG_RV['t_utilidade.utilidade_potencial'].o.join(', ')+', [comentário]',TER,'Várias');
  add('Avaliação','Atratividade de mercado',AL_LISTS.atratividade,ALL,'Escolha');
  return JSON.stringify(R)};
