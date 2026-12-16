@@ -5,7 +5,7 @@ from openpyxl.utils import get_column_letter
 R=json.load(open('/tmp/avalias_vars.json'))
 import sys as _s,re as _r0
 VER=(_r0.search(r'v(\d+\.\d+\.\d+)',_s.argv[1] if len(_s.argv)>1 else '') or [None,'?'])[1]
-COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TOF','Terreno agroflorestal (TOF)'),('TAC','Terreno para construção (TAC)'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
+COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TAC','Terreno para construção (TAC)'),('TOF','Terreno agroflorestal (TOF)'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
 VEIG={'Identificação do veículo','Documentação','Estado'}
 def blk(r):
     g=r['grp']
@@ -25,6 +25,26 @@ for r in R:
     if r['opts'] not in d['opts']:d['opts'].append(r['opts'])
     if r.get('obs') and not d['obs']:d['obs']=r['obs']
     d['c'].add(r['col']);d['k'].add({'Escolha':'Unívoca','Escolha (A/B/C)':'Cumulativa','Várias':'Cumulativa','Número':'Número','Texto':'Texto livre'}.get(r['tipo'],r['tipo']))
+# 3.12.90: blocos e ordem das perguntas pela folha «Estruturar» do utilizador (ordem.json)
+import os as _os
+ORDEM=json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'ordem.json'),encoding='utf-8'))
+_nk=lambda x:_r0.sub(r'\s+',' ',_r0.sub(r'\s*/\s*',' / ',x.strip().lower()))
+OLD2NEW={'Processo':'Processo','Identificação da verba':'Identificação','Geral — vistoria, áreas e utilidade atual':'Geral — vistoria, áreas, quantidades','Contexto de localização':'Contexto de localização','Terreno — características':'Terreno — caraterísticas','Terreno — caraterísticas físicas':'Terreno — caraterísticas','Instrumentos de gestão territorial (PDM)':'Terreno — IGT (instrumentos de gestão territorial)','Edificado — constituição':'Edificado — composição','Edificado — características físicas':'Edificado — caraterísticas físicas','Edificado — estado físico':'Edificado — estado atual','Funcionalidade':'Edificado — funcionalidade','Conforto':'Edificado — conforto','Aptidão edificativa (terrenos)':'Aptidão edificativa (terrenos)','Utilidade e situação potencial':'Utilidade e potencial','Avaliação':'Avaliação'}
+_esp=('Veículos','Mobiliário','Sepulturas')
+for k,d in rows.items():
+    pos=None
+    for bi,(bn,L) in enumerate(ORDEM):
+        if bn.startswith(_esp)!=d['b'].startswith(_esp):continue
+        if d['b'].startswith(_esp) and bn.split(' —')[0]!=d['b'].split(' —')[0]:continue
+        for li,l in enumerate(L):
+            if _nk(l)==_nk(d['l']) and (not d['b'].startswith('Veículos') or bn==d['b']):pos=(bi,li);break
+        if pos:break
+    if pos:d['b']=ORDEM[pos[0]][0]
+    else:
+        nb0=OLD2NEW.get(d['b'],d['b']);bi=next((i for i,(bn,_) in enumerate(ORDEM) if bn==nb0),len(ORDEM));pos=(bi,999);d['b']=nb0
+    d['pos']=pos
+order.sort(key=lambda k:rows[k]['pos'])
+ORD=[bn for bn,_ in ORDEM]+sorted({d['b'] for d in rows.values()}-{bn for bn,_ in ORDEM})
 wb=Workbook();ws=wb.active;ws.title='Variáveis'
 F=Font(name='Arial',size=10);FB=Font(name='Arial',size=10,bold=True);FH=Font(name='Arial',size=10,bold=True,color='FFFFFF');FBL=Font(name='Arial',size=11,bold=True,color='4A3420')
 thin=Side(style='thin',color='BFB6A8');BD=Border(left=thin,right=thin,top=thin,bottom=thin)

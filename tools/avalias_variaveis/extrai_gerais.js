@@ -4,8 +4,9 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  add('Vistoria','Presenças — qualidade',PRES_Q,ALL,'Escolha');
  add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).flatMap(t=>t[0]==='TRN'?TER_AP.map(r=>r[1]):[t[1]]),ALL,'Escolha');
  add('Áreas','Fonte da área',AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),[...IMO,...TER],'Escolha');
- add('Aptidão edificativa (terrenos)','Finalidade da parte TOF',AL_LISTS.apt_tofdest,['TOF'],'Escolha');
- for(const [k,l,o] of APT_TOFV)add('Aptidão edificativa (terrenos)',l,AL_LISTS[o],['TOF'],'Escolha');
+ add('Aptidão edificativa (terrenos)','TAC - Destino de uso',[...AL_LISTS.apt_tacdest,'[comentário]'],['TAC'],'Várias');
+ add('Aptidão edificativa (terrenos)','TOF - Destino de uso',AL_LISTS.apt_tofdest,['TOF'],'Escolha');
+ for(const [k,l,o] of APT_TOFV)add('Aptidão edificativa (terrenos)','TOF - '+l,AL_LISTS[o],['TOF'],'Escolha');
  add('Avaliação','Critério de abordagem',['Uso continuado — manter a utilização','Uso alternativo (qual)'],ALL,'Escolha');
  add('Avaliação','Métodos de avaliação','Custo (reposição depreciado), Comparativo, Rendimento, Fluxos de caixa (DCF), Residual, Outro, [comentário]',ALL,'Várias');
  add('Utilidade','Utilidade potencial',CG_RV['t_utilidade.utilidade_potencial'].o.join(', ')+', [comentário]',TER,'Várias');

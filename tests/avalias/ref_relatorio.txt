@@ -274,12 +274,12 @@ Item
  | Regular
  | Morfologia
  | Plana, Suave
+ | Altimetria
+ | À cota do acesso
  | Existência de rocha
  | Não referida nem detetada
  | Relação frente/profundidade
  | Normal
- | Altimetria
- | À cota do acesso
  | Reserva de área
  | Generosa — Mas não edificável
  | Exposição solar
@@ -297,9 +297,9 @@ Item
 1.º Andar	– Varanda, sala, cozinha e 2 quartos
  | Benfeitorias
  | ​
- | Regime de uso / Ocupação
+ | Regime de uso
  | Moradia
- | Estado de construção
+ | Estado de concretização
  | Concluído
  | Idade provável
  | Com base na caderneta predial, presume-se uma idade da ordem dos 15-20 anos
@@ -363,12 +363,12 @@ Item
  | Apreciação
  | Utilidade potencial
  | Em função do destino previsto e estado atual: Moradia
+ | Restrições de uso
+ | Não referido nem identificado
  | Aptidão para o uso previsto
  | AceitávelA casa apresenta várias anomalias de infiltração
  | Síntese
  | Moradia isolada (moradia), aptidão aceitável para o uso previsto.
- | Restrições de uso
- | Não referido nem identificado
  | 
 Critério de abordagem
 
