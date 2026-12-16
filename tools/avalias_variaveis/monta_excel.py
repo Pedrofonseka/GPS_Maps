@@ -37,7 +37,7 @@ for b in ORD:
     ks=[k for k in order if rows[k]['b']==b]
     if not ks:continue
     nb+=1;ws.merge_cells(start_row=i,start_column=1,end_row=i,end_column=NC+2)
-    c=ws.cell(i,1,f'{nb}. {b}  ({len(ks)} variáveis)');c.font=FBL;c.fill=PatternFill('solid',fgColor='E6D3B8');c.alignment=Alignment(vertical='center');ws.row_dimensions[i].height=20;i+=1
+    c=ws.cell(i,1,f'{nb}. {b}  ({len(ks)} variáve{"l" if len(ks)==1 else "is"})');c.font=FBL;c.fill=PatternFill('solid',fgColor='E6D3B8');c.alignment=Alignment(vertical='center');ws.row_dimensions[i].height=20;i+=1
     for sq,k in enumerate(ks,1):
         d=rows[k]
         for j,v in enumerate([d['l'],' | '.join(d['opts']),' / '.join(sorted(d['k'])),b],1):
@@ -110,7 +110,7 @@ for t in TORD:
     if not L2:continue
     nt+=1;L2.sort(key=lambda d:(EORD.index(escala(d)),d['l'].lower()))
     T.merge_cells(start_row=r2,start_column=1,end_row=r2,end_column=N2)
-    c=T.cell(r2,1,f'{nt}. {t}  ({len(L2)} variáveis)');c.font=FBL;c.fill=PatternFill('solid',fgColor='E6D3B8');c.alignment=Alignment(vertical='center');T.row_dimensions[r2].height=20;r2+=1
+    c=T.cell(r2,1,f'{nt}. {t}  ({len(L2)} variáve{"l" if len(L2)==1 else "is"})');c.font=FBL;c.fill=PatternFill('solid',fgColor='E6D3B8');c.alignment=Alignment(vertical='center');T.row_dimensions[r2].height=20;r2+=1
     for d in L2:
         e=escala(d)
         for j,v in enumerate([t,e,d['l'],d['b'],' | '.join(d['opts']),' / '.join(sorted(d['k']))],1):
