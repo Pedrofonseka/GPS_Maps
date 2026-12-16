@@ -539,7 +539,7 @@ Critério
 Cálculos
 
 Valor de Referência: Agrícola.
-RST - Restrições; LCZ – Localização; ACE – Acesso; DAG – Disponibilidade de água; DEN – Disponibilidade de energia; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
+RST - Restrições; LCZ – Localização; ACE – Acesso; DRH – Disponibilidade de recursos hídricos; DEN – Disponibilidade de recursos energéticos; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
 
 Resumo sobre o valor calculado
 MER – Mercado (adotado)

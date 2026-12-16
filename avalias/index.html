@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.78';const VERSION_DATA='16/12/2026';const VERSION_HORA='00:30';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.79';const VERSION_DATA='16/12/2026';const VERSION_HORA='00:15';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5405,7 +5405,7 @@ function alValSync(a){const x=a?.al;if(!x)return;vrfMig(a);if(!x._ar2812){x._ar2
 const merUnDef=(a,area,cls)=>{const f=cls==='EDC'?'imo':cls?'ter':alFam(a);if(f==='imo'){const q=area??arAEq(a);return q!=null&&area==null?['m² de área equivalente (AEq)',q]:['m² de área de construção',area??arVal(a,'abc')??arVal(a,'abp')]}if(f==='ter')return ['m²',area??(()=>{if(!cls&&merKG(a)==='TAC'){try{const A=aptAreas(a);if(A.tac>0)return A.tac}catch(_){}}return arVal(a,'at')})()];/* 3.7.24: TAC — quantidade = área de TAC */const n=arVal(a,'qtd');return n!=null?['un.',n]:f==='vei'?['un.',1]:['',null]};
 
 /* 3.4.0: coeficientes K do método de mercado por grupo de ativo (código e significado) — configuráveis em Definições; Vun = VRef × Π Ki */
-const MERK_DEF={TOF:[['LCZ','Localização'],['ACE','Acesso'],['DAG','Disponibilidade de água'],['DEN','Disponibilidade de energia'],['FRM','Forma'],['DIM','Dimensão'],['KAj','Ajustamento']],
+const MERK_DEF={TOF:[['LCZ','Localização'],['ACE','Acesso'],['DRH','Disponibilidade de recursos hídricos'],['DEN','Disponibilidade de recursos energéticos'],['FRM','Forma'],['DIM','Dimensão'],['KAj','Ajustamento']],
  /* 3.7.24: TAC — Vun = CRC × IUS × ILZ × ETR × URB × KAj (sem RST; 3.8.4: AGU → URB); valor = Vun × área de TAC */
  TAC:[['IUS','Índice de utilização do solo (m²/m²)'],['ILZ','Índice de localização'],['ETR','Encargos de transformação'],['URB','Aquisição gradual de faculdades urbanísticas'],['KAj','Coeficiente de ajustamento']],
  EDC:[['LCZ','Localização'],['CSV','Estado de conservação'],['IDD','Idade'],['QLD','Qualidade construtiva'],['DIM','Dimensão'],['KAj','Ajustamento']],/* 3.9.2: ECO → CSV, IDA → IDD (mesmas posições); RST vem antes, na sua coluna */
@@ -5416,7 +5416,7 @@ const MERK_DEF={TOF:[['LCZ','Localização'],['ACE','Acesso'],['DAG','Disponibil
  OTS:[['LCZ','Localização'],['ECO','Estado de conservação'],['DIM','Dimensão'],['KAj','Ajustamento']]};
 const merKG=(a,cls)=>{if(cls&&MERK_DEF[cls])return cls;let g='';try{g=alGrp(a)}catch(_){}if(/^(TCI|TCM|TUR)$/.test(g))g='TAC';return MERK_DEF[g]?g:'OTS'};
 const merNoRes=g=>g==='TAC'||g==='VEI';/* 3.9.0: sem RST — TAC e veículos */const merVRefL=g=>g==='TAC'?'CRC':'VRef';
-const merKL=g=>{let c=settings.merK?.[g];if(g==='TAC'&&Array.isArray(c)&&c.some(x=>x&&x[0]==='CED'))c=null;if(g==='VEI'&&Array.isArray(c)&&c.some(x=>x&&(x[0]==='QLM'||x[0]==='IDA')))c=null;/* 3.9.0: lista antiga dos veículos *//* 3.7.24: a lista antiga do TAC dá lugar à nova */return (Array.isArray(c)&&c.length?c:(MERK_DEF[g]||MERK_DEF.OTS)).map(([c,n])=>[g==='TAC'&&c==='AGU'?'URB':g==='EDC'&&c==='ECO'?'CSV':g==='EDC'&&c==='IDA'?'IDD':String(c||''),String(n||'')])};
+const merKL=g=>{let c=settings.merK?.[g];if(g==='TAC'&&Array.isArray(c)&&c.some(x=>x&&x[0]==='CED'))c=null;if(g==='VEI'&&Array.isArray(c)&&c.some(x=>x&&(x[0]==='QLM'||x[0]==='IDA')))c=null;/* 3.9.0: lista antiga dos veículos *//* 3.7.24: a lista antiga do TAC dá lugar à nova */return (Array.isArray(c)&&c.length?c:(MERK_DEF[g]||MERK_DEF.OTS)).map(([c,n])=>[g==='TAC'&&c==='AGU'?'URB':g==='EDC'&&c==='ECO'?'CSV':g==='EDC'&&c==='IDA'?'IDD':g==='TOF'&&c==='DAG'?'DRH':String(c||''),g==='TOF'&&c==='DAG'?'Disponibilidade de recursos hídricos':g==='TOF'&&c==='DEN'&&/^Disponibilidade de energia$/i.test(String(n||''))?'Disponibilidade de recursos energéticos':String(n||'')])};/* 3.12.79: DAG → DRH */
 /* 3.8.4: TAC — coeficientes com até 4 casas decimais (IUS, ILZ, ETR…); os outros grupos mantêm 2 */
 /* 3.8.4: coeficientes — o ponto é sempre decimal («0.125» = 0,125; antes era lido como 125) */
 const kNum=v=>{const t=String(v??'').trim().replace(/\s/g,'');if(!t)return null;if(/^-?\d*\.\d+$/.test(t))return +t;return alNum(t)};
@@ -5500,7 +5500,7 @@ const MRNG_DEF={TOF:{
  LCZ:[['Capital de distrito',10.1,30,/capital/i],['Cidade',5.1,10],['Vila',3.1,5],['Aldeia',2.1,3],['Lugar',1.1,2],['Fora do aglomerado',0.7,1]],
  ACE:[['7 — Estrada',3,3.5],['6 — Estrada em construção',2.5,2.9],['5 — Rua pavimentada',2,2.4],['4 — Rua em construção',1.5,1.9],['3 — Caminho agroflorestal',1,1.4],['2 — Caminho de pé',0.5,0.9],['1 — Sem acesso direto',0.2,0.4]],
  FRM:[['Plano',1,1.2,/plan|^suave\b/i],['Socalcos',0.7,0.9,/socalc/i],['Irregular',0.3,0.6,/irreg|encosta|vari|declive|escarp|m[áa]/i]],
- DAG:[['Sim',1,1.2],['Não',0.8,0.9]],
+ DRH:[['Sim',1,1.2],['Não',0.8,0.9]],
  DEN:[['Sim',1,1.2],['Não',0.8,0.9]]},
  VEI:{KLM:[['Face à média dos anúncios',0.8,1.1]],
  EXT:[['5 - Muito bom',1,1.05],['4 - Bom',0.95,1],['3 - Razoável',0.9,0.95],['2 - Sofrível',0.8,0.9],['1 - Mau',0.65,0.8],['0 - Sucata / para peças',0.3,0.6]],
@@ -5508,7 +5508,7 @@ const MRNG_DEF={TOF:{
  OPR:[['Arranca e circula',1,1],['Não testado',0.85,0.95],['Arranca, não circula',0.7,0.9],['Não arranca',0.4,0.6]],
  DOC:[['Em ordem',1,1],['Inspeção caducada',0.9,0.98],['Falta documento',0.8,0.9]],
  KAj:[['Negociação',0.85,0.95]]}};
-const mrngL=(g,c)=>{const u=settings.merRng?.[g]?.[c]??(c==='URB'?settings.merRng?.[g]?.AGU:undefined),D=MRNG_DEF[g]?.[c]||[];return Array.isArray(u)?u.map((r,i)=>[r[0],r[1],r[2],D.find(z=>z[0]===r[0])?.[3]]):D};
+const mrngL=(g,c)=>{const u=settings.merRng?.[g]?.[c]??(c==='URB'?settings.merRng?.[g]?.AGU:c==='DRH'?settings.merRng?.[g]?.DAG:undefined),D=MRNG_DEF[g]?.[c]||[];return Array.isArray(u)?u.map((r,i)=>[r[0],r[1],r[2],D.find(z=>z[0]===r[0])?.[3]]):D};
 const mrngCodes=g=>[...new Set([...Object.keys(MRNG_DEF[g]||{}),...Object.keys(settings.merRng?.[g]||{})])];
 /* classe da verba para cada coeficiente, a partir da caracterização */
 function mrngCls(a,g,c){const x=a.al||{},cr=x.car||{},L=mrngL(g,c);const sv=v=>Array.isArray(v)?v.join(' '):String(v||'');const pick=t=>{t=String(t||'').trim();if(!t||/^(NAP|NAN|x)\b/i.test(t))return null;for(const z of L){if(z[3]instanceof RegExp&&z[3].test(t))return z;}const n=t.replace(/^[\dx]+\s*[—-]\s*/,'').toLowerCase();return L.find(z=>String(z[0]).replace(/^[\dx]+\s*[—-]\s*/,'').toLowerCase()===n)||L.find(z=>n.includes(String(z[0]).replace(/^[\dx]+\s*[—-]\s*/,'').toLowerCase()))||null};
@@ -5516,7 +5516,7 @@ function mrngCls(a,g,c){const x=a.al||{},cr=x.car||{},L=mrngL(g,c);const sv=v=>A
  if(c==='FRM'){const t=sv(cr.morf)+' '+sv(cr.morfologia);return t.trim()?pick(t):null}
  if(g==='VEI'){if(c==='KLM'||c==='KAj')return L[0]||null;if(c==='EXT')return pick(cr.estExt||cr.estado);if(c==='INT')return pick(cr.estInt);if(c==='OPR')return pick(cr.arranca);
   if(c==='DOC'){const d=String(cr.docT||''),i=String(cr.insp||'');if(/não apresentado/i.test(d))return L.find(z=>/falta/i.test(z[0]))||null;if(/caducad|não apresentado/i.test(i))return L.find(z=>/caducad/i.test(z[0]))||null;return d||i?L.find(z=>/ordem/i.test(z[0]))||null:null}return null}
- if(c==='DAG'||c==='DEN'){const v=cr[c==='DAG'?'agua':'energia'];const t=sv(v);if(!t.trim())return null;return /n[ãa]o|inexist|sem\b/i.test(t)?L.find(z=>/^n/i.test(z[0])):L.find(z=>/^s/i.test(z[0]))}return null}
+ if(c==='DRH'||c==='DEN'){const v=cr[c==='DRH'?'agua':'energia'];const t=sv(v);if(!t.trim())return null;return /n[ãa]o|inexist|sem\b/i.test(t)?L.find(z=>/^n/i.test(z[0])):L.find(z=>/^s/i.test(z[0]))}return null}
 const f2=v=>CULT.fmt(v,2);
 function mrngChk(a,g,c,v){const z=mrngCls(a,g,c);if(v==null||!z)return null;return v<z[1]-1e-9||v>z[2]+1e-9?z:null}
 function mrngCabHTML(a,g,codes){const C=(codes||mrngCodes(g)).filter(c=>mrngL(g,c).length);if(!C.length)return '';return `<div class="muted" style="font-size:12px;margin:4px 0 6px;line-height:1.5">${C.map(c=>{const z=a?mrngCls(a,g,c):null;return `<b>${esc(c)}</b>: ${mrngL(g,c).map(r=>{const t=`${esc(String(r[0]).replace(/^\d\s*—\s*/,''))} ${f2(r[1])}–${f2(r[2])}`;return z&&z[0]===r[0]?`<u><b>${t}</b></u>`:t}).join(' · ')}`}).join('<br>')}</div>`}
