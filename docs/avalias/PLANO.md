@@ -246,3 +246,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.82 — Edificação na envolvente: acrescenta «Excecional» e comentário opcional (grelha e terrenos).
 - 3.12.83 — Presenças: qualidades «Representante do proprietário» e «Representante do interessado».
 - 3.12.84 — Correção: «TAC — com capacidade edificativa de uso restringido» passa a mostrar os campos de TAC (era tratado como TOF).
+- 3.12.85 — Terrenos: regra única TOF/TAC (terModo) para campos, grupo, métodos e Excel — IGT prevalecem; senão áreas/utilidade; senão apreciação no local; nova escolha «Dúvida — consultar os IGT» (só campos comuns até decidir); terreno misto mostra as duas colunas; IGT disponíveis também em TOF.

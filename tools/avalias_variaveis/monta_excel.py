@@ -20,9 +20,10 @@ ORD=['Processo','Identificação da verba','Geral — vistoria, áreas e utilida
 rows={};order=[]
 for r in R:
     b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()
-    if k not in rows:rows[k]={'l':r['l'].strip(),'b':b,'opts':[],'c':set(),'k':set()};order.append(k)
+    if k not in rows:rows[k]={'l':r['l'].strip(),'b':b,'opts':[],'c':set(),'k':set(),'obs':''};order.append(k)
     d=rows[k]
     if r['opts'] not in d['opts']:d['opts'].append(r['opts'])
+    if r.get('obs') and not d['obs']:d['obs']=r['obs']
     d['c'].add(r['col']);d['k'].add({'Escolha':'Unívoca','Escolha (A/B/C)':'Cumulativa','Várias':'Cumulativa','Número':'Número','Texto':'Texto livre'}.get(r['tipo'],r['tipo']))
 wb=Workbook();ws=wb.active;ws.title='Variáveis'
 F=Font(name='Arial',size=10);FB=Font(name='Arial',size=10,bold=True);FH=Font(name='Arial',size=10,bold=True,color='FFFFFF');FBL=Font(name='Arial',size=11,bold=True,color='4A3420')
@@ -44,7 +45,7 @@ for b in ORD:
         for j,(cc,_) in enumerate(COLS,5):
             c=ws.cell(i,j,'X' if cc in d['c'] else None);c.font=FB;c.alignment=Alignment(horizontal='center',vertical='top');c.border=BD
             if cc in d['c']:c.fill=PatternFill('solid',fgColor='F3EBDD')
-        c=ws.cell(i,NC);c.border=BD;c.alignment=Alignment(wrap_text=True,vertical='top');c.font=F
+        c=ws.cell(i,NC,d['obs'] or None);c.border=BD;c.alignment=Alignment(wrap_text=True,vertical='top');c.font=F
         i+=1
 ws.column_dimensions['A'].width=32;ws.column_dimensions['B'].width=70;ws.column_dimensions['C'].width=14;ws.column_dimensions['D'].width=22
 for j in range(5,5+len(COLS)):ws.column_dimensions[get_column_letter(j)].width=11
@@ -116,7 +117,7 @@ for t in TORD:
         for j,(cc,_) in enumerate(COLS,7):
             c=T.cell(r2,j,'X' if cc in d['c'] else None);c.font=FB;c.alignment=Alignment(horizontal='center',vertical='top');c.border=BD
             if cc in d['c']:c.fill=PatternFill('solid',fgColor='F3EBDD')
-        c=T.cell(r2,N2);c.border=BD;c.alignment=Alignment(wrap_text=True,vertical='top');c.font=F
+        c=T.cell(r2,N2,d['obs'] or None);c.border=BD;c.alignment=Alignment(wrap_text=True,vertical='top');c.font=F
         r2+=1
 for col,w in zip('ABCDEF',[24,22,30,24,64,14]):T.column_dimensions[col].width=w
 for j in range(7,7+len(COLS)):T.column_dimensions[get_column_letter(j)].width=11
