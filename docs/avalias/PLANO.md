@@ -256,3 +256,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.92 — Base de valor no relatório: definição certa em todos os layouts — «Valor de Liquidação (venda forçada)» saía com a do valor de mercado; «Renda de mercado» com layout normal ficava sem definição; ficha TOF de verba única passa a ter a definição; no «Valor Especial» junta-se a definição do valor de mercado (análise também por ele).
 - 3.12.93 — Word, ficha dos terrenos: «Consulta ao PDM» passa para baixo da grelha, a toda a largura, com as variáveis repartidas pelas duas colunas (a grelha TAC deixa de crescer só do lado direito).
 - 3.12.94 — Regime de uso: «Sem indícios de uso» passa a «Sem indícios de uso regular» (valores convertidos).
+- 3.12.95 — Correção: nos terrenos, a utilidade potencial, a escolha a) envolvente / b) consulta aos IGT, o bloco IGT, a composição e a aptidão voltam a aparecer — agora no bloco 10 (na 3.12.90 tinham saído do bloco 9 sem passarem para o 10).

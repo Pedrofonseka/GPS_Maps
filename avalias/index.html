@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.94';const VERSION_DATA='17/12/2026';const VERSION_HORA='11:17';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.95';const VERSION_DATA='17/12/2026';const VERSION_HORA='11:22';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3967,7 +3967,7 @@ function vFicha(){
      if(!su)return `<div class="algrp">${esc(gr)}${seg}</div>`;
      const L=[];for(let j=i+1;j<AR.length&&AR[j][0]!=='g';j++)L.push(AR[j]);
      return `<div class="algrp">${esc(gr)}${seg}</div>${sucGuia(L,a)}<textarea data-sucg="${esc(gr)}" rows="4" placeholder="Descrição sucinta de «${esc(gr)}»…">${esc((x.sucG||{})[gr]||'')}</textarea>`}
-     return f[0]==='_uat'?''/* 3.12.90: a utilidade potencial dos terrenos fica só no bloco 10 (estava repetida no 9) */:sk?'':alField(a,f)}).join('')}
+     return f[0]==='_uat'?''/* a utilidade potencial dos terrenos está no bloco 10 */:sk?'':alField(a,f)}).join('')}
    }
   const RF=relF(a),RS=resF(a);let bf='';const max=maxTxtA(a);
 const th=(f,i,res)=>{const dp=dupPrev(p,f);return `<div class="ph ${res?'res':''} ${dp?'dup':''}"><img src="${fdOut(f)}" data-act="zoom" data-i="${i}">${dp?`<div class="dupbar">⚠︎ Repetida — igual a ${esc(dp)}<span><button class="del mini" data-act="pmDel" data-i="${i}">🗑 Apagar</button><button class="secondary mini" data-act="dupOk" data-i="${i}">✓ Aceitar</button></span></div>`:''}<button class="secondary mini mkBtn" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button><div class="cap" data-act="zoom" data-i="${i}"><b>${res?'Reserva':imgCode(p,a,i)}</b> ${fZonas(f).map(z=>`<span class="pill">${esc(z)}</span>`).join(' ')}${fZonas(f).length?' ':''}${esc(f.legenda||(res?'':'— sem legenda (toque para editar)'))}</div><div class="phact" style="display:flex;gap:4px;margin:2px 0"><button class="secondary mini" data-act="phMovePick" data-i="${i}" title="Mudar esta foto para outra verba">↪ Mudar de verba</button><button class="del mini" data-act="pmDel" data-i="${i}" title="Eliminar esta foto">🗑 Eliminar</button></div><button class="phsel ${res?'':'on'}" data-act="selF" data-i="${i}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div>`};
@@ -3986,7 +3986,7 @@ const th=(f,i,res)=>{const dp=dupPrev(p,f);return `<div class="ph ${res?'res':''
    <label>Utilidade potencial <span class="muted">(pode assinalar várias${fam==='ter'?'; nos terrenos, em função da análise dos IGT':''})</span></label><div class="tks">${alTk(!!x.uPotEq,`Igual à atual${at?' ('+esc(at)+')':''}`,'data-alact="uEq"')}${(x.destPot?`<span style="display:inline-flex;align-items:center;margin:2px 4px;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;background:${x.crit==='UC'?'#e8f5e9':'#fff3e0'};color:${x.crit==='UC'?'#2e7d32':'#e65100'}" title="${esc(alCritTxt(a))}">→ ${x.crit==='UC'?'Uso continuado':'Uso alternativo'}</span>`:'')}${x.uPotEq?'':uOptsPot(fam,x).map(d=>alTk((x.uPot||[]).includes(d),esc(d),`data-alact="uTog" data-k="uPot" data-v="${esc(d)}"`)).join('')}</div>${!x.uPotEq&&(x.uPot||[]).includes('Outro')?inp('al.uPotOutro','Outros — descrever (pode acrescentar vários, separados por vírgulas)',x.uPotOutro):''}
    ${txt('al.utilPot','Utilidade potencial — descrição',x.utilPot,3)}${igtOk&&fam==='ter'?pdmEdcHTML(a)+(pdmOn(x,fam)?aptHTML(a):''):''}${x.destPot?`<p class="muted" style="margin:4px 0">Utilidade potencial ${esc(alUtilBase(a))}.</p>`:''}${compHTML(a)}`;
   const u3=x.destPot?'':'<p class="muted" style="margin:4px 0">Se a utilidade potencial for igual à atual, a análise é para uso continuado; caso contrário, para uso alternativo.</p>';
-  HS.v6=SM('v6','10 · Utilidade e situação potencial',`${uaBlkHTML(a)}${uT?'':(fam==='ter'?terConf(a):'')}${u2}${u3}`,{cnt:ok((x.uAt||[]).length&&x.destPot)})}
+  HS.v6=SM('v6','10 · Utilidade e situação potencial',`${uaBlkHTML(a)}${uT?'':(fam==='ter'?terConf(a):'')}${fam==='ter'?utPotTerHTML(a)/* 3.12.95: utilidade potencial, consulta IGT, composição e aptidão dos terrenos no bloco 10 (na 3.12.90 tinham ficado sem sítio) */:u2}${u3}`,{cnt:ok((x.uAt||[]).length&&x.destPot)})}
  /* 7 métodos */
  HS.v7=SM('v7','11 · Avaliação — critério e método',alMetHTML(a,p)+(pmOn(a)||!alMetOn(x).length?`<div class="tks" style="margin:6px 0">${alTk(x.prospEsp!==false,'Reservar no relatório um espaço de 8 linhas para o quadro de prospeção (em «Valores de referência»)','data-alact="prospTog"')}</div>`:'')+'',/* 3.7.15: a atualização em função da atratividade vem logo a seguir aos métodos (visão global do que se calculou); os pressupostos especiais passam para o fim de 12 · Valor */{cnt:ok(x.crit&&(pmOn(a)?pmTot(a)!=null:alMetOn(x).length&&(x.mAdot||(x.mAcum==='1'&&alMetOn(x).length>1))))});
  /* 8 valor */
