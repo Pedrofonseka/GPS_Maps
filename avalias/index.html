@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.98';const VERSION_DATA='17/12/2026';const VERSION_HORA='20:45';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.99';const VERSION_DATA='17/12/2026';const VERSION_HORA='21:51';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3364,7 +3364,7 @@ const AL_CAR={
  mob:[['tipoMob','Tipo de bens','m','mob_tipo'],['qtd','Quantidade (peças)','n'],['estado','Estado','c','bens_estado'],['func','Funcionamento','c','bens_func'],['fonte','Fonte da informação','m','fonte_bens']],
  sep:[['sepTipo','Tipo','c','sep_tipo'],['cemiterio','Cemitério','t'],['entidade','Entidade gestora','c','sep_entidade'],['regime','Regime','c','sep_regime'],['material','Material','c','sep_material'],['estado','Estado','c','sep_estado'],['fonte','Fonte da informação','m','fonte_sep']],
  out:[['estado','Estado','c','bens_estado']]};
-/* 3.12.90: ordem da folha «Estruturar» nos terrenos */{const O=['aglomerado','centralidade','envolvente','padrao','acesso','infraModo','infraCE','infraQ','consolidacao','prox','tend','dim','conf','morf','alt','rocha','relFP','susc','restrUso','estProd','edifPot','trab','agua','energia'];const L=AL_CAR.ter,out=[];let seg=[];const fl=()=>{seg.sort((a,b)=>{const i=O.indexOf(a[0]),j=O.indexOf(b[0]);return (i<0?999:i)-(j<0?999:j)});out.push(...seg);seg=[]};for(const f of L){if(f[0]==='g'){fl();out.push(f)}else seg.push(f)}fl();AL_CAR.ter=out}
+/* 3.12.90: ordem da folha «Estruturar» nos terrenos */{const O=['aglomerado','centralidade','envolvente','padrao','acesso','infraModo','infraCE','infraQ','consolidacao','prox','tend','dim','conf','morf','alt','relFP','reserva','tofPedr','trab','agua','energia','tofDens','tofCond','rocha','susc','restrUso','estProd','edifPot'];const L=AL_CAR.ter,out=[];let seg=[];const fl=()=>{seg.sort((a,b)=>{const i=O.indexOf(a[0]),j=O.indexOf(b[0]);return (i<0?999:i)-(j<0?999:j)});out.push(...seg);seg=[]};for(const f of L){if(f[0]==='g'){fl();out.push(f)}else seg.push(f)}fl();AL_CAR.ter=out}
 const AL_SUC={imo:[['env','Envolvente e contexto'],['car','Caraterísticas'],['est','Estado de conservação']],ter:[['env','Envolvente e contexto'],['car','Caraterísticas do terreno'],['est','Estado / ocupação']],vei:[['car','Caraterísticas'],['est','Estado']],mob:[['car','Caraterísticas'],['est','Estado']],sep:[['car','Caraterísticas'],['est','Estado']],out:[['car','Descrição / caraterísticas'],['est','Estado']]};
 const AL_METODOS=['Custo (reposição depreciado)','Residual','Comparativo de mercado','Rendimento (capitalização)','Fluxos de caixa (DCF)','Valores de referência','Outro','Terreno por partes (TAC + TOF)'];
 const AL_MET_PRT='Terreno por partes (TAC + TOF)';
