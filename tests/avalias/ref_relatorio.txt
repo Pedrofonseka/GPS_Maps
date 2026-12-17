@@ -806,7 +806,7 @@ d)	Auditoria técnica, fiscal ou financeira.
 
 Ambiente, sustentabilidade e conformidade de licenciamento
 A referência a suscetibilidades ou indícios ambientais resulta apenas da observação visual e não constitui uma avaliação de risco ambiental.
-Sendo assuntos para análise e aconselhamento especializado, que poderão justificar a revisão do relatório, refere-se que não foram referidos nem detetados indícios ou efeitos de:
+Nas verbas vistoriadas, não foram referidos nem detetados indícios de:
 -	Deslizamentos em massa;
 -	Erosão;
 -	Efeitos induzidos de construções vizinhas;
@@ -831,7 +831,7 @@ Sendo assuntos para análise e aconselhamento especializado, que poderão justif
 -	Radão, radiação ou exploração mineira;
 -	Técnicas ou materiais de construção perigosos (ex.: amianto);
 -	Vestígios arqueológicos.
-Não há conhecimento de qualquer estudo geológico sobre a qualidade do solo.
+Não há conhecimento de estudo geológico sobre a qualidade do solo.
 
 Declaração sobre confidencialidade e conflito de interesse
 O relatório é confidencial e foi elaborado de forma independente, de acordo com as regras técnicas e deontológicas aplicáveis.
