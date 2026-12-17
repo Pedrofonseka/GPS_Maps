@@ -586,14 +586,15 @@ Identificação
  | Infraestruturas existentes
  | —
  | Terreno
- | Consulta ao PDM
+ | 
+ | 
  | AT (m2)
  | 1 000,00 m² — outro critério
- | IGT aplicável
- | PDM – Plano Diretor Municipal
+ | 
+ | 
  | Edificações
- | Classe de solo
- | Solo urbano
+ | 
+ | 
  | Abp (m2)
  | —
  | 
@@ -606,6 +607,11 @@ Identificação
  | —
  | 
  | 
+ | Consulta ao PDM
+ | IGT aplicável
+ | PDM – Plano Diretor Municipal
+ | Classe de solo
+ | Solo urbano
  | Utilidade atual e potencial
  | Uso atual
  | Terreno
