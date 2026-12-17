@@ -426,7 +426,7 @@ VAV
  | Redução
  | VCE
  | 473 040 €
- | Normal
+ | CPZ – Curto Prazo
  | 2
  | 3,0 %
  | 0,9426
