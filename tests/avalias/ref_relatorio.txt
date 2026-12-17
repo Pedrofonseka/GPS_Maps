@@ -63,13 +63,13 @@ N_Ref: MODELO
 6.2	VB_002 – Loja comercial	 PAGEREF _Rel139 \h 
 6.3	VB_003 – Vessada	 PAGEREF _Rel140 \h 
 6.3.1	Caraterização	 PAGEREF _Rel141 \h 
-6.3.2	Avaliação	 PAGEREF _Rel142 \h 
+6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel142 \h 
 6.3.3	Cálculos	 PAGEREF _Rel143 \h 
 6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel144 \h 
 6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel145 \h 
 6.4	VB_004 – Lote	 PAGEREF _Rel146 \h 
 6.4.1	Caraterização	 PAGEREF _Rel147 \h 
-6.4.2	Avaliação	 PAGEREF _Rel148 \h 
+6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel148 \h 
 6.4.3	Cálculos	 PAGEREF _Rel149 \h 
 6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel150 \h 
 6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel151 \h 
@@ -525,7 +525,9 @@ Identificação
  | Em função da localização e do que se observa na sua envolvente geral, considera-se:
  - Terreno agrícola.
  | 
-Avaliação
+Avaliação – Critérios de abordagem
+
+A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
@@ -535,6 +537,9 @@ Critério
  | 
 
 Cálculos
+
+ - Método comparativo:
+Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Agrícola.
 RST - Restrições; LCZ – Localização; ACE – Acesso; DRH – Disponibilidade de recursos hídricos; DEN – Disponibilidade de recursos energéticos; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
@@ -623,7 +628,9 @@ Identificação
  | Por consulta aos IGT, considera-se:
  - Terreno apto para construção.
  | 
-Avaliação
+Avaliação – Critérios de abordagem
+
+A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
@@ -633,6 +640,9 @@ Critério
  | 
 
 Cálculos
+
+ - Método comparativo:
+Ajustando os valores referenciais ao n/ caso, temos:
 
 CRC – Custo referencial de construção: Obra.
 IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
@@ -697,6 +707,9 @@ Identificação
 
 
 Cálculos
+
+ - Método comparativo:
+Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Carrinha.
 KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
