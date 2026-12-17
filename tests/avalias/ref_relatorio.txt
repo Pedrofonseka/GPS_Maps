@@ -276,8 +276,6 @@ Item
  | Plana, Suave
  | Altimetria
  | À cota do acesso
- | Existência de rocha
- | Não referida nem detetada
  | Relação frente/profundidade
  | Normal
  | Reserva de área
@@ -364,7 +362,7 @@ Item
  | Utilidade potencial
  | Em função do destino previsto e estado atual: Moradia
  | Restrições de uso
- | Não referido nem identificado
+ | Não referidas nem detetadas
  | Aptidão para o uso previsto
  | AceitávelA casa apresenta várias anomalias de infiltração
  | Síntese

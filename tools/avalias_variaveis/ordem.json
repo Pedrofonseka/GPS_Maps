@@ -14,7 +14,7 @@
   ]
  ],
  [
-  "Geral — vistoria, áreas, quantidades",
+  "Vistoria, áreas, quantidades",
   [
    "Condições de vistoria",
    "Presenças — qualidade",
@@ -37,21 +37,7 @@
   ]
  ],
  [
-  "Terreno — caraterísticas",
-  [
-   "Dimensão",
-   "Configuração",
-   "Morfologia",
-   "Altimetria",
-   "Existência de rocha",
-   "Relação frente / profundidade",
-   "Reserva de área",
-   "Exposição solar",
-   "Suscetibilidades"
-  ]
- ],
- [
-  "Terreno — IGT (instrumentos de gestão territorial)",
+  "Terreno — IGT",
   [
    "IGT aplicável",
    "Publicação (aviso / Diário da República)",
@@ -62,12 +48,14 @@
    "Incidência em REN",
    "Perigosidade de incêndio",
    "Outras restrições / servidões",
+   "Classificação do solo",
    "Regime de edificabilidade / índices (IUS)"
   ]
  ],
  [
-  "Edificado — composição",
+  "Composição",
   [
+   "Descrição sumária",
    "NUF - Núcleos Funcionais",
    "Morfologia — N Pisos acima",
    "Morfologia — N Pisos abaixo",
@@ -75,8 +63,27 @@
   ]
  ],
  [
-  "Edificado — caraterísticas físicas",
+  "Terreno — caraterísticas físicas",
   [
+   "Dimensão",
+   "Configuração",
+   "Morfologia",
+   "Altimetria",
+   "Relação frente / profundidade",
+   "Reserva de área",
+   "Exposição solar",
+   "Pedregosidade",
+   "Trabalhabilidade",
+   "Recursos hídricos",
+   "Recursos energéticos",
+   "Densidade de ocupação",
+   "Qualidade das práticas de condução"
+  ]
+ ],
+ [
+  "Edificado — caraterísticas construtivas",
+  [
+   "Nível de qualidade edificativa",
    "Estado de originalidade",
    "Tipo de cobertura",
    "Estrutura",
@@ -90,14 +97,24 @@
   ]
  ],
  [
-  "Edificado — estado atual",
+  "Edificado — conforto",
   [
-   "Nível de qualidade edificativa",
-   "Estado de concretização",
-   "Idade provável — fundamento",
-   "Idade provável",
-   "Estado de conservação",
-   "Anomalias relevantes"
+   "Classe energética",
+   "Rede de água",
+   "Rede de esgoto",
+   "Rede de energia",
+   "Energias alternativas",
+   "Gás canalizado",
+   "Aquecimento AQS",
+   "Climatização ambiente",
+   "Indícios de Práticas ambientais",
+   "Indícios de Isolamento térmico",
+   "Indícios de Isolamento acústico",
+   "Conforto tátil",
+   "Conforto visual",
+   "Segurança contra incêndio",
+   "Segurança contra intrusão",
+   "Elevador ou similar"
   ]
  ],
  [
@@ -124,46 +141,25 @@
   ]
  ],
  [
-  "Edificado — conforto",
+  "Edificado — estado físico",
   [
-   "Classe energética",
-   "Rede de água",
-   "Rede de esgoto",
-   "Rede de energia",
-   "Energias alternativas",
-   "Gás canalizado",
-   "Aquecimento AQS",
-   "Climatização ambiente",
-   "Indícios de Práticas ambientais",
-   "Indícios de Isolamento térmico",
-   "Indícios de Isolamento acústico",
-   "Conforto tátil",
-   "Conforto visual",
-   "Segurança contra incêndio",
-   "Segurança contra intrusão",
-   "Elevador ou similar"
+   "Estado de concretização",
+   "Idade provável — fundamento",
+   "Idade provável",
+   "Estado de conservação",
+   "Anomalias relevantes"
   ]
  ],
  [
-  "Aptidão edificativa (terrenos)",
+  "Utilidade",
   [
-   "TAC - Destino de uso",
-   "TOF - Destino de uso",
-   "TOF - Densidade de povoamento / ocupação",
-   "TOF - Regime de exploração",
-   "TOF - Profundidade do solo",
-   "TOF - Pedregosidade / afloramentos",
-   "TOF - Qualidade das práticas de condução",
-   "TOF - Proximidade a vias adequadas ao uso"
-  ]
- ],
- [
-  "Utilidade e potencial",
-  [
-   "Regime de uso",
-   "Aptidão para o uso previsto",
+   "Uso atual",
    "Restrições de uso",
-   "Utilidade potencial"
+   "Regularidade de uso",
+   "Tipo de ocupação",
+   "Aptidão para o uso atual",
+   "Uso potencial",
+   "Suscetibilidades"
   ]
  ],
  [
