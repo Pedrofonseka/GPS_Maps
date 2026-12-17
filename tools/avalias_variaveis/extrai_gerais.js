@@ -3,7 +3,7 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  add('Processo','Finalidade',AL_LISTS.proc_finalidade,ALL,'Escolha');add('Processo','Base de valor',AL_LISTS.proc_base,ALL,'Escolha');add('Processo','Tipo de direito / posse',AL_LISTS.proc_posse,ALL,'Escolha');
  add('Vistoria','Presenças — qualidade',PRES_Q,ALL,'Escolha');
  add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).map(t=>t[1]),ALL,'Escolha');
- add('Áreas','Fonte da área',AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),[...IMO,...TER],'Escolha');
+ add('Áreas','Doc. de Fundamento',[...AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),'[comentário]'],[...IMO,...TER],'Escolha');
  add('Utilidade','Uso atual',[...CG_RV['t_utilidade.utilidade_potencial'].o,'[comentário]'],[...IMO,...TER],'Várias');
  add('Terreno — IGT','Classificação do solo',TER_AP.map(r=>r[1].replace(/^Terreno — /,'')),TER,'Escolha');
  add('Composição','Descrição sumária','(texto livre)',[...IMO,...TER],'Texto');

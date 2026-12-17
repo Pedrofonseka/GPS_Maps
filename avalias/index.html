@@ -764,7 +764,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.99';const VERSION_DATA='17/12/2026';const VERSION_HORA='21:51';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.100';const VERSION_DATA='17/12/2026';const VERSION_HORA='21:58';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1293,7 +1293,7 @@ const DISCR_OPT=['NAN - Não analisado','NRD - Não referido nem detetado','Áre
 const discrWord=p=>{const L=discrL(p);if(!L.length)return '';const fx=(t,end)=>{t=t.trim().replace(/[.\s]+$/,'');return t?t.charAt(0).toUpperCase()+t.slice(1)+(end?'.':''):''};
  if(L.length===alAtivas(p).length&&L.every(([,c,t])=>c===L[0][1]&&!t)&&L[0][1])return fx(L[0][1],1);
  return L.map(([a,c,t])=>`${alCode(p,a)} – ${c?fx(c,!t)+(t?': '+t.charAt(0).toLowerCase()+t.slice(1).replace(/[.\s]*$/,'.'):''):fx(t,1)}`).join('\n')};
-const discrHTML=a=>{/* 3.12.14: o antigo «critério de aceitação das áreas» passa para esta caixa */const x=a.al||{};if(DISCR_OM[x.discrC])x.discrC=DISCR_OM[x.discrC];if(String(x.arCrit||'').trim()){x.discr=[String(x.discr||'').trim(),x.arCrit.trim()].filter(Boolean).join('\n');x.arCrit=''}return `<div class="algrp">Áreas, desconformidades ou situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Desconformidades ou situações discrepantes», com o código da verba.</p><div class="tks sm">${DISCR_OPT.map(o=>alTk(a.al?.discrC===o,esc(o),`data-alact="set" data-k="discrC" data-v="${esc(o)}"`)).join('')}</div>${txt('al.discr','Comentário (inclui o critério das áreas, quando os documentos não coincidem)',a.al?.discr||'',3)}`};
+const discrHTML=a=>{/* 3.12.14: o antigo «critério de aceitação das áreas» passa para esta caixa */const x=a.al||{};if(DISCR_OM[x.discrC])x.discrC=DISCR_OM[x.discrC];if(String(x.arCrit||'').trim()){x.discr=[String(x.discr||'').trim(),x.arCrit.trim()].filter(Boolean).join('\n');x.arCrit=''}return `<div class="algrp">Áreas e Quantidades — Situações discrepantes</div><p class="muted" style="margin-top:0">Áreas, existências ou quantidades que não coincidem (documentos × local). Sai no relatório em «Princípios de análise › Desconformidades ou situações discrepantes», com o código da verba.</p><div class="tks sm">${DISCR_OPT.map(o=>alTk(a.al?.discrC===o,esc(o),`data-alact="set" data-k="discrC" data-v="${esc(o)}"`)).join('')}</div>${txt('al.discr','Comentário (inclui o critério das áreas, quando os documentos não coincidem)',a.al?.discr||'',3)}`};
 function txt(bind,label,val,rows=3){return `${label?`<label>${esc(label)}</label>`:''}<textarea data-bind="${bind}" rows="${rows}">${esc(val)}</textarea>`}
 // secção recolhível (estado guardado em S.open)
 /* 2.8.2: tópicos de inclusão opcional — tick (marcado por defeito) antes do título; desmarcar = não sai no relatório */
@@ -2021,7 +2021,7 @@ function relCoer(p){const r=ensureRel(p),part=isPart(r),V0=alTodas(p),V=V0.filte
   {const x9=a.al||{},on9=alMetOn(x9);if(!pmOn(a)&&on9.length>1&&x9.mAcum!=='1'&&!(x9.mAdot&&x9.met?.[x9.mAdot]))add(AE,'erro',`${cd}: há ${on9.length} métodos de avaliação — falta decidir qual prevalece (11 · Avaliação › «Adotar»).`,go('v7'))}
   if(['imo','ter'].includes(alFam(a))&&arKs(a).some(([k])=>arVal(a,k)!=null)&&!arValida(a))add(AE,'aviso',`${cd}: falta o critério de aceitação das áreas (4 · Áreas e quantidades).`,go('va'));
   for(const w of areaAvisos(a))add(AE,'erro',`${cd}: ${w.t}.`,go('v7'));const rs=alResSug(a);if(rs&&!(x.met?.['Residual']&&x.va?.on))add(AE,'aviso',`${cd}: ${rs} — sugere-se o método residual (RES).`,go('v7'));
-  if(['imo','ter'].includes(alFam(a))){{const dif=arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL});if(dif&&!String(x.arCrit||'').trim()&&!String(x.discr||'').trim())add(AE,'aviso',`${cd}: as fontes das áreas não coincidem — justifique em «Áreas, desconformidades ou situações discrepantes».`,go('va'))}
+  if(['imo','ter'].includes(alFam(a))){{const dif=arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL});if(dif&&!String(x.arCrit||'').trim()&&!String(x.discr||'').trim())add(AE,'aviso',`${cd}: as fontes das áreas não coincidem — justifique em «Áreas e Quantidades — Situações discrepantes».`,go('va'))}
   {const c=arVal(a,'abc'),p2=arVal(a,'abp'),d=arVal(a,'abd');if(c!=null&&p2!=null&&Math.abs(c-(p2+(d||0)))>Math.max(0.5,c*0.005))add(AE,'aviso',`${cd}: Abc (${CULT.fmt(c,2)} m²) ≠ Abp + Abd (${CULT.fmt(p2+(d||0),2)} m²).`,go('va'))}
   for(const [k,sg] of arKs(a)){const g=arGet(a,k),sk=arSrcK(a,k);if(g.src&&arVal(a,k)==null&&Object.keys(g).some(c=>c!=='src'&&String(g[c]||'').trim()))add(AE,'aviso',`${cd}: ${sg} — a fonte adotada (${sk==='OUT'?'outro critério':sk}) não tem valor.`,go('va'));if(sk==='OUT'&&!String(g.crit||'').trim()&&arVal(a,k)!=null)add(AE,'aviso',`${cd}: ${sg} por outro critério, sem indicar qual.`,go('va'))}}
   if(x.cst?.on&&(x.met?.['Custo (reposição depreciado)']||x.met?.['Residual']))cstAreaAvisos(a).forEach(t=>add(AE,'aviso',`${cd}: ${t}.`,go('v7')));
@@ -3261,7 +3261,7 @@ const AREA_TOL=0.03;
 
 
 /* 1.78: matriz de áreas — linhas = tipos de área (AT, ABP, ABD, ABC, Outras + acrescentadas), colunas = fontes; área adotada = uma das fontes ou outro critério */
-const AR_SRC=[['CDP','Caderneta predial'],['CRP','Certidão de registo permanente'],['BUPI','BUPi'],['CAD','Cadastro'],['LVT','Levantamento topográfico'],['PLT','Planta'],['MDE','Medição expedita'],['OTF','Outras fontes']];
+const AR_SRC=[['CDP','Caderneta predial'],['CRP','Certidão de registo permanente'],['BUPI','BUPi'],['CAD','Cadastro'],['LVT','Levantamento topográfico'],['PLT','Planta'],['MDE','Medição expedita'],['OTF','Outros']];
 /* 1.84: documentos de fundamentação das áreas — cada documento tem um ID e as áreas que menciona; a matriz resume-os por fonte; depois escolhe-se a área considerada e o critério */
 
 const FD_DOC={CDP:'Caderneta(s) predial(ais)',CRP:'Certidão(ões) de registo permanente',BUPI:'BUPi',CAD:'Cadastro',LVT:'Levantamento topográfico',PLT:'Plantas',OTF:'Outros (designar)'}; // MDE é do perito, não é documento fornecido
@@ -3310,8 +3310,8 @@ const arKEq=a=>alNum(a.al?.arKEq);const arAEq=a=>{const k=arKEq(a),p=arVal(a,'ab
 /* 2.5.5: controlo Abc = Abp + Abd em cada linha do quadro (tolerância 0,5 m² ou 0,5 %) */
 const abcChk=(c,p2,d)=>{c=alNum(c);p2=alNum(p2);d=alNum(d);if(c==null||p2==null)return null;const sm=p2+(d||0);return Math.abs(c-sm)<=Math.max(0.5,c*0.005)?null:`Abc ≠ Abp + Abd (${CULT.fmt(p2,2)} + ${CULT.fmt(d||0,2)} = ${CULT.fmt(sm,2)} m²)`};
 const abcTd=m=>m?` style="text-align:center;background:#fdecea;box-shadow:inset 0 0 0 2px #c62828" title="${esc(m)}"`:' style="text-align:center"';
-const DOC_SG={CDP:'CDP',CRP:'CRP',CAD:'CDT',BUPI:'BUPi',LVT:'LVT',PLT:'PLA',MDE:'MDE',OTF:'OTF'};
-const DOC_NM={CDP:'Artigo matricial',CRP:'Registo',CAD:'Cadastro',BUPI:'BUPi',LVT:'Levantamento topográfico',PLT:'Planta',MDE:'Medição expedita',OTF:'Outro documento'};
+const DOC_SG={CDP:'CDP',CRP:'CRP',CAD:'CDT',BUPI:'BUPi',LVT:'LVT',PLT:'PLA',MDE:'MDE',OTF:'OUT'};
+const DOC_NM={CDP:'Artigo matricial',CRP:'Registo',CAD:'Cadastro',BUPI:'BUPi',LVT:'Levantamento topográfico',PLT:'Planta',MDE:'Medição expedita',OTF:'Outros'};
 const DOC_WNM={CDP:'Caderneta predial',CRP:'Registo predial',CAD:'Cadastro',BUPI:'BUPi',LVT:'Levantamento topográfico',PLT:'Planta',MDE:'Medição estimada',OTF:'Outro documento'};
 const DOC_PH={CDP:'art.º (ex.: R-3254)',CRP:'reg. (ex.: 1234/20091010)',CAD:'NIP / secção',BUPI:'código BUPi',LVT:'referência',PLT:'referência',MDE:'referência',OTF:'designar'};
 function ar2Mig(a){const x=a.al;if(!x||x._ar2||!['imo','ter'].includes(alFam(a)))return;x._ar2=1;fdMig(a);x.artigos=x.artigos||[];x.fd=x.fd||[];const ids=x.ids||{},T=v=>String(v||'').trim();
@@ -3337,7 +3337,7 @@ function arHTML(a,md){const x=a.al,f=v=>CULT.fmt(v,2);ar2Mig(a);fdMig(a);const A
  <div class="btns">${md==='loc'?`<button class="secondary mini" data-alact="fdAdd" data-t="MDE">+ Medição no local</button>`:`<button class="secondary mini" data-alact="artAdd">+ Artigo matricial</button><button class="secondary mini" data-alact="fdAdd" data-t="CRP">+ Registo</button><button class="secondary mini" data-alact="fdAdd" data-t="CAD">+ Outro documento</button>`}</div>
  ${AR_COLS.some(([k])=>k==='ao'&&arVal(a,k)!=null)?`<input data-bind="alar.ao.lbl" value="${esc(x.ar?.ao?.lbl||'')}" placeholder="OTA — descrever (ex.: logradouro, eira, anexo)" style="margin-top:4px">`:''}
  ${(()=>{const c=arVal(a,'abc'),p2=arVal(a,'abp'),d=arVal(a,'abd');if(c==null||p2==null)return '';const sm=p2+(d||0),ok=Math.abs(c-sm)<=Math.max(0.5,c*0.005);return `<p class="muted" style="margin:4px 0;color:${ok?'#2e7d32':'#c62828'}">${ok?'✓':'⚠'} Abc = Abp + Abd → ${f(c)} ${ok?'=':'≠'} ${f(p2)} + ${f(d||0)} = ${f(sm)} m²</p>`})()}
- ${md==='doc'?'':`${difs&&!String(x.discr||'').trim()&&!x.discrC?'<p style="color:#c62828;margin:6px 0">⚠ Há documentos com áreas diferentes ou áreas corrigidas — justifique o critério em «Áreas, desconformidades ou situações discrepantes», logo abaixo.</p>':''}${arValHTML(a)}`}`}
+ ${md==='doc'?'':`${difs&&!String(x.discr||'').trim()&&!x.discrC?'<p style="color:#c62828;margin:6px 0">⚠ Há documentos com áreas diferentes ou áreas corrigidas — justifique o critério em «Áreas e Quantidades — Situações discrepantes», logo abaixo.</p>':''}${arValHTML(a)}`}`}
 
 function arSync(a){const x=a.al;if(!x||!['imo','ter'].includes(alFam(a)))return;x.car=x.car||{};for(const [k] of arKs(a)){const v=arVal(a,k);if(v!=null){const t=String(Math.round(v*100)/100);if(x.car[k]!==t)x.car[k]=t}}}
 function alAreaChk(a){const x=a.al,fam=alFam(a);if(fam!=='imo'&&fam!=='ter')return [];return arKs(a).map(([k,s,l])=>({k,l:`${s} — ${l}`,d:arCell(a,k,'CDP'),v:arVal(a,k),g:arGet(a,k)})).filter(r=>r.d!=null&&r.v!=null).map(r=>({...r,dif:(r.v-r.d)/r.d,ok:Math.abs(r.v-r.d)/r.d<=AREA_TOL}))}
@@ -3478,7 +3478,7 @@ const AL_N=[
  'N2 – O valor indicado, pressupõe uma situação de transação em mercado normal, com exposição ao mercado durante adequado período de comercialização até se encontrar um comprador normal disponível em satisfazer o valor pedido, sem relação ou interesse especial o mova.'];
 
 const alOpt=x=>{const t=String(x||'');if(t==='x-NID')return 'NID - Não identificado';if(t==='x-NAP')return 'NAP - Não aplicável';const k=t.indexOf(' — ');return k>=0?t.slice(k+3):t};
-/* 3.12.86: no tipo de ativo, «Terreno» vem já com a apreciação no local (TOF / TAC / TAC de uso restringido / dúvida) */const TER_AP=[['TOF','Terreno — TOF, apto para outras finalidades'],['TAC','Terreno — TAC, apto para construção'],['MIX','Terreno — TOF + TAC, parte para outras finalidades e parte para construção']];
+/* 3.12.86: no tipo de ativo, «Terreno» vem já com a apreciação no local (TOF / TAC / TAC de uso restringido / dúvida) */const TER_AP=[['TOF','Terreno — TOF'],['TAC','Terreno — TAC'],['MIX','Terreno — TOF + TAC']];
 const alFam=a=>(AL_TIPOS.find(t=>t[0]===a?.al?.tipo)||[])[2]||'';
 /* 2.7.0: GRELHA DE CARACTERIZAÇÃO POR FAMÍLIAS — importada de Excel (Folha1: famílias; Folha2: tópicos × famílias), atualizável.
    Cada tópico, em cada verba: Detalhado (campos) / Sucinto (texto) / Não analisado / Não aplicável. Aplica-se às famílias com tópicos na grelha (não aos terrenos, que mantêm a análise IGT/TOF). */
@@ -4133,7 +4133,7 @@ function alAnchor(){const hh=($('#hdr')?.getBoundingClientRect().bottom||0)+($('
 document.addEventListener('click',async e=>{const el=e.target.closest('[data-alact]');if(!el)return;e.preventDefault();e.stopPropagation();const act=el.dataset.alact,p=cur(),a=curA();if(!p)return;
  const keep=async()=>{S.scrollTop=window.scrollY;await saveProc();render()};
  switch(act){
-  case 'arOK':{alA(a);if(el.dataset.v==='1'){const difs=arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL});if(difs&&!String(a.al.arCrit||'').trim()&&!String(a.al.discr||'').trim())return toast('Há fontes com áreas diferentes: justifique primeiro em «Áreas, desconformidades ou situações discrepantes».',1);a.al.arOK={s:arSig(a),at:Date.now()}}else delete a.al.arOK;return keep()}
+  case 'arOK':{alA(a);if(el.dataset.v==='1'){const difs=arKs(a).some(([k])=>{const V=AR_SRC.map(([c])=>arCell(a,k,c)).filter(v=>v!=null);return V.length>1&&(Math.max(...V)-Math.min(...V))/Math.max(...V)>AREA_TOL});if(difs&&!String(a.al.arCrit||'').trim()&&!String(a.al.discr||'').trim())return toast('Há fontes com áreas diferentes: justifique primeiro em «Áreas e Quantidades — Situações discrepantes».',1);a.al.arOK={s:arSig(a),at:Date.now()}}else delete a.al.arOK;return keep()}
   case 'compArt':{alA(a);const d=el.dataset.d,v=el.dataset.v,M=a.al.compArt=a.al.compArt||{},L=M[d]=M[d]||[];const k=L.indexOf(v);if(k>=0)L.splice(k,1);else L.push(v);if(!L.length)delete M[d];return keep()}
   case 'set':{alA(a);const k=el.dataset.k,v=el.dataset.v;a.al[k]=(k==='modo'||k==='mAcum'||k==='pdmOn'||k==='mercOut')?v:(a.al[k]===v?'':v);if(k==='mAcum'){if(a.al.valAuto==='')a.al.valAuto='met';alValSync(a)}return keep()}
   case 'artAdd':{alA(a);(a.al.artigos=a.al.artigos||[]).push({freg:a.al.freguesia||'',art:'',desig:'',at:'',abp:'',abd:'',abc:''});return keep()}

@@ -3,7 +3,7 @@ window.__RUNXL=()=>{const R=[];const push=(grp,l,opts,col,tipo,obs)=>R.push({grp
  // gerais
  const GER=['EDH','FHB','FCS','CAP','EIN','AMZ','GAR','TOF','TAC','VEI','MOB','SEP'];
  for(const c of GER){push('Geral','Condições de vistoria',CV_OPT.map(x=>x[1]).join(', ')+', [motivo em B e C]',c,'Escolha (A/B/C)');}
- for(const c of GER.filter(c=>!['VEI','MOB','SEP'].includes(c))){push('Geral','Áreas — desconformidades ou situações discrepantes',DISCR_OPT.join(', ')+', [comentário]',c,'Escolha');}
+ for(const c of GER.filter(c=>!['VEI','MOB','SEP'].includes(c))){push('Geral','Áreas e Quantidades — Situações discrepantes',DISCR_OPT.join(', ')+', [comentário]',c,'Escolha');}
  // grelha (edifícios / frações / construções)
  for(const fc of ['EDH','FHB','FCS','CAP','EIN','AMZ','GAR']){for(const t of cgTopics(fc))for(const f of t.fields){if(/potencial/i.test(f.l)&&/utilidade/i.test(t.t)){}push(t.t,f.l,fmtO(f),fc,f.k==='mul'?'Várias':f.k==='uni'?'Escolha':f.k==='num'?'Número':'Texto')}}
  // ficha antiga: terrenos, veículos, mobiliário, sepulturas

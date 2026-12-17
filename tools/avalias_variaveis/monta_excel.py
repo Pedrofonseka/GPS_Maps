@@ -5,7 +5,7 @@ from openpyxl.utils import get_column_letter
 R=json.load(open('/tmp/avalias_vars.json'))
 import sys as _s,re as _r0
 VER=(_r0.search(r'v(\d+\.\d+\.\d+)',_s.argv[1] if len(_s.argv)>1 else '') or [None,'?'])[1]
-COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TRR','Terreno (TAC e TOF)'),('TAC','Terreno apto p/ construção (TAC)'),('TOF','Terreno agroflorestal (TOF)'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
+COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TRR','Terreno (desdobra-se em TAC / TOF)'),('TAC','Terreno apto p/ construção (TAC)'),('TOF','Terreno agroflorestal (TOF)'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
 VEIG={'Identificação do veículo','Documentação','Estado'}
 def blk(r):
     g=r['grp']
@@ -45,7 +45,7 @@ for k,d in rows.items():
     d['pos']=pos
 order.sort(key=lambda k:rows[k]['pos'])
 for d in rows.values():
-    if 'TAC' in d['c'] and 'TOF' in d['c']:d['c']=(d['c']-{'TAC','TOF'})|{'TRR'}
+    if 'TAC' in d['c'] or 'TOF' in d['c']:d['c']=d['c']|{'TRR'}
 ORD=[bn for bn,_ in ORDEM]+sorted({d['b'] for d in rows.values()}-{bn for bn,_ in ORDEM})
 wb=Workbook();ws=wb.active;ws.title='Variáveis'
 F=Font(name='Arial',size=10);FB=Font(name='Arial',size=10,bold=True);FH=Font(name='Arial',size=10,bold=True,color='FFFFFF');FBL=Font(name='Arial',size=11,bold=True,color='4A3420')
