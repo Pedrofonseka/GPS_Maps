@@ -9,6 +9,6 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  for(const [k,l,o] of APT_TOFV)add('Aptidão edificativa (terrenos)','TOF - '+l,AL_LISTS[o],['TOF'],'Escolha');
  add('Avaliação','Critério de abordagem',['Uso continuado — manter a utilização','Uso alternativo (qual)'],ALL,'Escolha');
  add('Avaliação','Métodos de avaliação','Custo (reposição depreciado), Comparativo, Rendimento, Fluxos de caixa (DCF), Residual, Outro, [comentário]',ALL,'Várias');
- add('Utilidade','Utilidade potencial',CG_RV['t_utilidade.utilidade_potencial'].o.join(', ')+', [comentário]',TER,'Várias');
+ add('Utilidade','Utilidade potencial',uOptsPot('ter',{tipo:'TRN',car:{apLoc:'TAC'},uPot:[]}).join(', ')+', [comentário]',['TAC'],'Várias');add('Utilidade','Utilidade potencial',uOptsPot('ter',{tipo:'TRN',car:{apLoc:'TOF'},uPot:[]}).join(', ')+', [comentário]',['TOF'],'Várias');
  add('Avaliação','Atratividade de mercado',AL_LISTS.atratividade,ALL,'Escolha');
  return JSON.stringify(R)};

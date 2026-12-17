@@ -614,7 +614,7 @@ Identificação
  | Solo urbano
  | Utilidade atual e potencial
  | Uso atual
- | Terreno
+ | Terreno apto para construção
  | Estado produtivo
  | —
  | Regime de edificabilidade
@@ -623,7 +623,7 @@ Identificação
  |  
  | Utilidade Potencial
  | Por consulta aos IGT, considera-se:
- - Terreno.
+ - Terreno apto para construção.
  | 
 Avaliação
 Critério
