@@ -10,5 +10,5 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  add('Avaliação','Critério de abordagem',['Uso continuado — manter a utilização','Uso alternativo (qual)'],ALL,'Escolha');
  add('Avaliação','Métodos de avaliação','Custo (reposição depreciado), Comparativo, Rendimento, Fluxos de caixa (DCF), Residual, Outro, [comentário]',ALL,'Várias');
  add('Utilidade','Uso potencial',uOptsPot('ter',{tipo:'TRN',car:{apLoc:'TAC'},uPot:[]}).join(', ')+', [comentário]',['TAC'],'Várias');add('Utilidade','Uso potencial',uOptsPot('ter',{tipo:'TRN',car:{apLoc:'TOF'},uPot:[]}).join(', ')+', [comentário]',['TOF'],'Várias');
- add('Avaliação','Atratividade de mercado',AL_LISTS.atratividade,ALL,'Escolha');add('Avaliação','Atratividade temporal (desconto no VCE)',['NAP – Não Aplicável (fator 1)',...ATV.map(([c,t,n])=>`${c} – ${n} (${t} ano${t>1?'s':''})`)],ALL,'Escolha');
+ add('Avaliação','Atratividade de mercado',['NAP – Não Aplicável (fator 1)',...ATV.map(([c,t,n])=>`${c} – ${n} (${t} ano${t>1?'s':''})`)],ALL,'Escolha');
  return JSON.stringify(R)};
