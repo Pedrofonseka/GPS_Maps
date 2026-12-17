@@ -4,7 +4,7 @@ window.__RUNXL2=()=>{const R=[];const ALL=['EDH','FHB','FCS','CAP','EIN','AMZ','
  add('Vistoria','Presenças — qualidade',PRES_Q,ALL,'Escolha');
  add('Identificação da verba','Tipo de ativo',AL_TIPOS.filter(t=>!t[3]).map(t=>t[1]),ALL,'Escolha');
  add('Áreas','Doc. de Fundamento',[...AR_SRC.map(([c,l])=>c==='BUPI'?l:(DOC_SG[c]||c)+' - '+l),'[comentário]'],[...IMO,...TER],'Escolha');
- add('Utilidade','Uso atual',[...CG_RV['t_utilidade.utilidade_potencial'].o,'[comentário]'],[...IMO,...TER],'Várias');
+ add('Utilidade','Uso atual',[...U_AT_ED,'[comentário]'],IMO,'Várias');add('Utilidade','Uso atual',[...U_AT_TR,'[comentário]'],TER,'Várias');add('Utilidade','Uso potencial',[...CG_RV['t_utilidade.utilidade_potencial'].o,'[comentário]'],IMO,'Várias');
  add('Terreno — IGT','Classificação do solo',TER_AP.map(r=>r[1].replace(/^Terreno — /,'')),TER,'Escolha');
  add('Composição','Descrição sumária','(texto livre)',[...IMO,...TER],'Texto');
  add('Avaliação','Critério de abordagem',['Uso continuado — manter a utilização','Uso alternativo (qual)'],ALL,'Escolha');

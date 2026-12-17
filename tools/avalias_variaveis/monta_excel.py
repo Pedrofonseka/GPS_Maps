@@ -18,8 +18,12 @@ def blk(r):
      'Estado funcional':'Funcionalidade','Elementos de Conforto':'Conforto','Utilidade':'Utilidade e situação potencial','Processo':'Processo','Vistoria':'Geral — vistoria, áreas e utilidade atual','Identificação da verba':'Identificação da verba','Áreas':'Geral — vistoria, áreas e utilidade atual','Aptidão edificativa (terrenos)':'Aptidão edificativa (terrenos)','Avaliação':'Avaliação'}.get(g,g)
 ORD=['Processo','Identificação da verba','Geral — vistoria, áreas e utilidade atual','Contexto de localização','Terreno — características','Instrumentos de gestão territorial (PDM)','Edificado — constituição','Edificado — características físicas','Edificado — estado físico','Funcionalidade','Conforto','Aptidão edificativa (terrenos)','Utilidade e situação potencial','Avaliação','Veículos — identificação do veículo','Veículos — documentação','Veículos — estado','Mobiliário / bens','Sepulturas']
 rows={};order=[]
+# 3.12.101: variável com lista própria nos terrenos (ex.: Configuração, Uso atual) fica em duas linhas
+_TT=('TAC','TOF','TRR');_op={}
+for r in R:_op.setdefault(r['l'].strip().lower(),{}).setdefault(r['col'] in _TT,set()).add(r['opts'])
+SPLIT={'configuração','uso atual','uso potencial'}
 for r in R:
-    b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()
+    b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()+('#ter' if r['col'] in _TT and r['l'].strip().lower() in SPLIT else '')
     if k not in rows:rows[k]={'l':r['l'].strip(),'b':b,'opts':[],'c':set(),'k':set(),'obs':''};order.append(k)
     d=rows[k]
     if r['opts'] not in d['opts']:d['opts'].append(r['opts'])

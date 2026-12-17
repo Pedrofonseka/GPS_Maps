@@ -1,229 +1,229 @@
 [
- [
-  "Processo",
-  [
-   "Finalidade",
-   "Base de valor",
-   "Tipo de direito / posse"
-  ]
- ],
- [
-  "Identificação",
-  [
-   "Tipo de ativo"
-  ]
- ],
- [
-  "Vistoria, áreas, quantidades",
-  [
-   "Condições de vistoria",
-   "Presenças — qualidade",
-   "Áreas e Quantidades — Situações discrepantes",
-   "Doc. de Fundamento"
-  ]
- ],
- [
-  "Contexto de localização",
-  [
-   "Aglomerado de referência",
-   "Centralidade",
-   "Tipo de envolvente",
-   "Integração na envolvente",
-   "Tipo de acesso ao local",
-   "Infraestruturas existentes",
-   "Edificação na envolvente",
-   "Proximidades e serviços",
-   "Tendência de desenvolvimento"
-  ]
- ],
- [
-  "Terreno — IGT",
-  [
-   "IGT aplicável",
-   "Publicação (aviso / Diário da República)",
-   "Classe de solo",
-   "Categoria / qualificação",
-   "Designação no PDM",
-   "Incidência em RAN",
-   "Incidência em REN",
-   "Perigosidade de incêndio",
-   "Outras restrições / servidões",
-   "Classificação do solo",
-   "Regime de edificabilidade / índices (IUS)"
-  ]
- ],
- [
-  "Composição",
-  [
-   "Descrição sumária",
-   "NUF - Núcleos Funcionais",
-   "Morfologia — N Pisos acima",
-   "Morfologia — N Pisos abaixo",
-   "Composição por piso"
-  ]
- ],
- [
-  "Terreno — caraterísticas físicas",
-  [
-   "Dimensão",
-   "Configuração",
-   "Morfologia",
-   "Altimetria",
-   "Relação frente / profundidade",
-   "Reserva de área",
-   "Exposição solar",
-   "Pedregosidade",
-   "Trabalhabilidade",
-   "Recursos hídricos",
-   "Recursos energéticos",
-   "Densidade de ocupação",
-   "Qualidade das práticas de condução"
-  ]
- ],
- [
-  "Edificado — caraterísticas construtivas",
-  [
-   "Nível de qualidade edificativa",
-   "Estado de originalidade",
-   "Tipo de cobertura",
-   "Estrutura",
-   "Paredes",
-   "Caixilharia",
-   "Estrutura-Pavimentos elevados",
-   "Estrutura-Pavimento térreo",
-   "Revestimento de Tetos",
-   "Revest. de Paredes interiores",
-   "Revest. de Pavimentos"
-  ]
- ],
- [
-  "Edificado — conforto",
-  [
-   "Classe energética",
-   "Rede de água",
-   "Rede de esgoto",
-   "Rede de energia",
-   "Energias alternativas",
-   "Gás canalizado",
-   "Aquecimento AQS",
-   "Climatização ambiente",
-   "Indícios de Práticas ambientais",
-   "Indícios de Isolamento térmico",
-   "Indícios de Isolamento acústico",
-   "Conforto tátil",
-   "Conforto visual",
-   "Segurança contra incêndio",
-   "Segurança contra intrusão",
-   "Elevador ou similar"
-  ]
- ],
- [
-  "Edificado — funcionalidade",
-  [
-   "Índice de espaciosidade",
-   "Zonas c/ área exígua",
-   "Pé-direito",
-   "Quantidade de instal. sanitárias",
-   "Estado das instal. sanitárias",
-   "Estado da cozinha",
-   "Local para aparcamento",
-   "Local para zonas técnicas",
-   "Local p/ arrumos / complementos",
-   "Iluminação natural e arejamento",
-   "Circulação no interior",
-   "Interligação com estacionamento",
-   "Interligação de pisos e zonas",
-   "Uso em mobilidade condicionada",
-   "Circulação no exterior",
-   "Relações de vizinhança",
-   "Privacidade",
-   "Estado de salubridade"
-  ]
- ],
- [
-  "Edificado — estado físico",
-  [
-   "Estado de concretização",
-   "Idade provável — fundamento",
-   "Idade provável",
-   "Estado de conservação",
-   "Anomalias relevantes"
-  ]
- ],
- [
-  "Utilidade",
-  [
-   "Uso atual",
-   "Restrições de uso",
-   "Regularidade de uso",
-   "Tipo de ocupação",
-   "Aptidão para o uso atual",
-   "Uso potencial",
-   "Suscetibilidades"
-  ]
- ],
- [
-  "Avaliação",
-  [
-   "Critério de abordagem",
-   "Métodos de avaliação",
-   "Atratividade de mercado"
-  ]
- ],
- [
-  "Veículos — identificação do veículo",
-  [
-   "Classe",
-   "Marca",
-   "Modelo / versão",
-   "Matrícula",
-   "Data da 1.ª matrícula / ano",
-   "Combustível",
-   "Caixa",
-   "Cilindrada / potência",
-   "Quilómetros",
-   "Quilómetros — verificação"
-  ]
- ],
- [
-  "Veículos — documentação",
-  [
-   "Documento do veículo",
-   "Registo (ónus / encargos)",
-   "Registo — observações",
-   "Inspeção periódica",
-   "Inspeção válida até",
-   "Fonte da informação"
-  ]
- ],
- [
-  "Veículos — estado",
-  [
-   "Estado geral exterior",
-   "Estado geral interior",
-   "Estado operacional"
-  ]
- ],
- [
-  "Mobiliário / bens",
-  [
-   "Tipo de bens",
-   "Quantidade (peças)",
-   "Estado",
-   "Funcionamento",
-   "Fonte da informação"
-  ]
- ],
- [
-  "Sepulturas",
-  [
-   "Tipo",
-   "Cemitério",
-   "Entidade gestora",
-   "Regime",
-   "Material",
-   "Estado",
-   "Fonte da informação"
-  ]
- ]
+[
+"Processo",
+[
+"Finalidade",
+"Base de valor",
+"Tipo de direito / posse"
+]
+],
+[
+"Identificação",
+[
+"Tipo de ativo"
+]
+],
+[
+"Vistoria, áreas, quantidades",
+[
+"Condições de vistoria",
+"Presenças — qualidade",
+"Áreas e Quantidades — Situações discrepantes",
+"Doc. de Fundamento"
+]
+],
+[
+"Contexto de localização",
+[
+"Aglomerado de referência",
+"Centralidade",
+"Tipo de envolvente",
+"Integração na envolvente",
+"Tipo de acesso ao local",
+"Infraestruturas existentes",
+"Edificação na envolvente",
+"Proximidades e serviços",
+"Tendência de desenvolvimento"
+]
+],
+[
+"Terreno — Potencialidades",
+[
+"IGT aplicável",
+"Publicação (aviso / Diário da República)",
+"Classe de solo",
+"Categoria / qualificação",
+"Designação no PDM",
+"Incidência em RAN",
+"Incidência em REN",
+"Perigosidade de incêndio",
+"Outras restrições / servidões",
+"Classificação do solo",
+"Regime de edificabilidade / índices (IUS)"
+]
+],
+[
+"Composição",
+[
+"Descrição sumária",
+"NUF - Núcleos Funcionais",
+"Morfologia — N Pisos acima",
+"Morfologia — N Pisos abaixo",
+"Composição por piso"
+]
+],
+[
+"Terreno — caraterísticas físicas",
+[
+"Dimensão",
+"Configuração",
+"Morfologia",
+"Altimetria",
+"Relação frente / profundidade",
+"Reserva de área",
+"Exposição solar",
+"Pedregosidade",
+"Trabalhabilidade",
+"Recursos hídricos",
+"Recursos energéticos",
+"Densidade de ocupação",
+"Qualidade das práticas de condução"
+]
+],
+[
+"Edificado — caraterísticas construtivas",
+[
+"Nível de qualidade edificativa",
+"Estado de originalidade",
+"Tipo de cobertura",
+"Estrutura",
+"Paredes",
+"Caixilharia",
+"Estrutura-Pavimentos elevados",
+"Estrutura-Pavimento térreo",
+"Revestimento de Tetos",
+"Revest. de Paredes interiores",
+"Revest. de Pavimentos"
+]
+],
+[
+"Edificado — conforto",
+[
+"Classe energética",
+"Rede de água",
+"Rede de esgoto",
+"Rede de energia",
+"Energias alternativas",
+"Gás canalizado",
+"Aquecimento AQS",
+"Climatização ambiente",
+"Indícios de Práticas ambientais",
+"Indícios de Isolamento térmico",
+"Indícios de Isolamento acústico",
+"Conforto tátil",
+"Conforto visual",
+"Segurança contra incêndio",
+"Segurança contra intrusão",
+"Elevador ou similar"
+]
+],
+[
+"Edificado — funcionalidade",
+[
+"Índice de espaciosidade",
+"Zonas c/ área exígua",
+"Pé-direito",
+"Quantidade de instal. sanitárias",
+"Estado das instal. sanitárias",
+"Estado da cozinha",
+"Local para aparcamento",
+"Local para zonas técnicas",
+"Local p/ arrumos / complementos",
+"Iluminação natural e arejamento",
+"Circulação no interior",
+"Interligação com estacionamento",
+"Interligação de pisos e zonas",
+"Uso em mobilidade condicionada",
+"Circulação no exterior",
+"Relações de vizinhança",
+"Privacidade",
+"Estado de salubridade"
+]
+],
+[
+"Edificado — estado físico",
+[
+"Estado de concretização",
+"Idade provável — fundamento",
+"Idade provável",
+"Estado de conservação",
+"Anomalias relevantes"
+]
+],
+[
+"Utilidade",
+[
+"Uso atual",
+"Restrições de uso",
+"Regularidade de uso",
+"Tipo de ocupação",
+"Aptidão para o uso atual",
+"Uso potencial",
+"Suscetibilidades"
+]
+],
+[
+"Avaliação",
+[
+"Critério de abordagem",
+"Métodos de avaliação",
+"Atratividade de mercado"
+]
+],
+[
+"Veículos — identificação do veículo",
+[
+"Classe",
+"Marca",
+"Modelo / versão",
+"Matrícula",
+"Data da 1.ª matrícula / ano",
+"Combustível",
+"Caixa",
+"Cilindrada / potência",
+"Quilómetros",
+"Quilómetros — verificação"
+]
+],
+[
+"Veículos — documentação",
+[
+"Documento do veículo",
+"Registo (ónus / encargos)",
+"Registo — observações",
+"Inspeção periódica",
+"Inspeção válida até",
+"Fonte da informação"
+]
+],
+[
+"Veículos — estado",
+[
+"Estado geral exterior",
+"Estado geral interior",
+"Estado operacional"
+]
+],
+[
+"Mobiliário / bens",
+[
+"Tipo de bens",
+"Quantidade (peças)",
+"Estado",
+"Funcionamento",
+"Fonte da informação"
+]
+],
+[
+"Sepulturas",
+[
+"Tipo",
+"Cemitério",
+"Entidade gestora",
+"Regime",
+"Material",
+"Estado",
+"Fonte da informação"
+]
+]
 ]
