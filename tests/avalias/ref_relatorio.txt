@@ -271,7 +271,7 @@ Item
  | Dimensão
  | Excessiva
  | Configuração
- | Regular
+ | Boa
  | Morfologia
  | Plana, Suave
  | Altimetria
@@ -360,7 +360,7 @@ Situação potencial
 Item
  | Apreciação
  | Utilidade potencial
- | Em função do destino previsto e estado atual: Moradia
+ | Em função do destino previsto e estado atual: Habitação
  | Restrições de uso
  | Não referidas nem detetadas
  | Aptidão para o uso previsto
