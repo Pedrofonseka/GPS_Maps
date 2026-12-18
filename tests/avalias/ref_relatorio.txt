@@ -54,43 +54,41 @@ N_Ref: MODELO
 6.1.7	Elementos de conforto	 PAGEREF _Rel130 \h 
 6.1.8	Funcionalidade	 PAGEREF _Rel131 \h 
 6.1.9	Situação potencial	 PAGEREF _Rel132 \h 
-6.1.10	Critério de abordagem	 PAGEREF _Rel133 \h 
-6.1.11	Método de avaliação	 PAGEREF _Rel134 \h 
-6.1.12	Valores de referência	 PAGEREF _Rel135 \h 
-6.1.13	Cálculos — método comparativo	 PAGEREF _Rel136 \h 
-6.1.14	Resumo sobre o valor calculado	 PAGEREF _Rel137 \h 
-6.1.15	VAV – Valor de avaliação	 PAGEREF _Rel138 \h 
-6.2	VB_002 – Loja comercial	 PAGEREF _Rel139 \h 
-6.3	VB_003 – Vessada	 PAGEREF _Rel140 \h 
-6.3.1	Caraterização	 PAGEREF _Rel141 \h 
-6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel142 \h 
-6.3.3	Cálculos	 PAGEREF _Rel143 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel144 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel145 \h 
-6.4	VB_004 – Lote	 PAGEREF _Rel146 \h 
-6.4.1	Caraterização	 PAGEREF _Rel147 \h 
-6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel148 \h 
-6.4.3	Cálculos	 PAGEREF _Rel149 \h 
-6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel150 \h 
-6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel151 \h 
-6.5	VB_005 – Carrinha	 PAGEREF _Rel152 \h 
-6.5.1	Caraterização	 PAGEREF _Rel153 \h 
-6.5.2	Cálculos	 PAGEREF _Rel154 \h 
-6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel155 \h 
-6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel156 \h 
-6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel157 \h 
-6.6.1	Identificação	 PAGEREF _Rel158 \h 
-6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel159 \h 
+6.1.10	Avaliação – Critérios de abordagem	 PAGEREF _Rel133 \h 
+6.1.11	Cálculos	 PAGEREF _Rel134 \h 
+6.1.12	Resumo sobre o valor calculado	 PAGEREF _Rel135 \h 
+6.1.13	VAV – Valor de avaliação	 PAGEREF _Rel136 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel137 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel138 \h 
+6.3.1	Caraterização	 PAGEREF _Rel139 \h 
+6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel140 \h 
+6.3.3	Cálculos	 PAGEREF _Rel141 \h 
+6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel142 \h 
+6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel143 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel144 \h 
+6.4.1	Caraterização	 PAGEREF _Rel145 \h 
+6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel146 \h 
+6.4.3	Cálculos	 PAGEREF _Rel147 \h 
+6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel148 \h 
+6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel149 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel150 \h 
+6.5.1	Caraterização	 PAGEREF _Rel151 \h 
+6.5.2	Cálculos	 PAGEREF _Rel152 \h 
+6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel153 \h 
+6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel154 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel155 \h 
+6.6.1	Identificação	 PAGEREF _Rel156 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel160 \h 
-8.1	Do conteúdo	 PAGEREF _Rel161 \h 
-8.2	Normativos	 PAGEREF _Rel162 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel163 \h 
-8.4	Limitações	 PAGEREF _Rel164 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel165 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel166 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel167 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel168 \h 
+8.	Reservas de análise	 PAGEREF _Rel158 \h 
+8.1	Do conteúdo	 PAGEREF _Rel159 \h 
+8.2	Normativos	 PAGEREF _Rel160 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel161 \h 
+8.4	Limitações	 PAGEREF _Rel162 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel163 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel164 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel165 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel166 \h 
 Compromisso de honra
 
 Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
@@ -368,24 +366,19 @@ Item
  | Síntese
  | Moradia isolada (moradia), aptidão aceitável para o uso previsto.
  | 
-Critério de abordagem
+Avaliação – Critérios de abordagem
 
-Manter o uso atual.
-Pressupostos especiais aplicáveis:
+A análise é feita na seguinte perspetiva:
+Critério
+ | Manter o uso atual.
+ | Método
+ | Método de custo depreciado; Método comparativo
+ | Valores referenciais
+ | Análise de mercado, ajustada à realidade; Preços correntes de construção.
+ | Pressupostos especiais aplicáveis:
 • PE 01 – Licenciamento;
 • PE 02.
 
-Método de avaliação
-
-A análise, recorre a:
-• Método de custo depreciado;
-• Método comparativo.
-
-Valores de referência
-
-Em função do tipo de situações, os valores de referência seguem:
-- análise de mercado, ajustada à realidade;
-- preços correntes de construção.
 
 
 
@@ -394,7 +387,10 @@ Em função do tipo de situações, os valores de referência seguem:
 
 
 
-Cálculos — método comparativo
+Cálculos
+
+ - Método comparativo:
+Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
