@@ -5,7 +5,7 @@ from openpyxl.utils import get_column_letter
 R=json.load(open('/tmp/avalias_vars.json'))
 import sys as _s,re as _r0
 VER=(_r0.search(r'v(\d+\.\d+\.\d+)',_s.argv[1] if len(_s.argv)>1 else '') or [None,'?'])[1]
-COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TRR','TRR - Terreno (desdobra-se em TAC / TOF)'),('TAC','TAC - Terreno apto para construção'),('TOF','TOF - Terreno para outros fins'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
+COLS=[('EDH','Moradia / edifício habitacional'),('FHB','Apartamento (fração habitacional)'),('FCS','Fração comércio / serviços'),('CAP','Construções de apoio'),('EIN','Edifício industrial'),('AMZ','Armazém'),('GAR','Garagem / estacionamento'),('TRR','Terreno (desdobra-se em TAC / TOF)'),('TAC','Terreno apto para construção'),('TOF','Terreno para outros fins'),('VEI','Veículo'),('MOB','Mobiliário / bens'),('SEP','Sepultura')]
 VEIG={'Identificação do veículo','Documentação','Estado'}
 def blk(r):
     g=r['grp']
