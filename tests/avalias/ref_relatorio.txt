@@ -758,7 +758,7 @@ Resumo do valor
 De acordo com a análise, temos:
 
 
-VB – Verba · EDC – Edifícios e construções · TAC – Terreno apto para construção · TOF – Terreno para outras finalidades · MOB – Mobiliário · VEI – Veículos · OV – Ordem de visita · VCE – Valor em contexto especial
+VB – Verba · EDC – Edifícios e construções · TAC – Terreno apto para construção · TOF – Terreno para outros fins · MOB – Mobiliário · VEI – Veículos · OV – Ordem de visita · VCE – Valor em contexto especial
 Notas:
 
 Base de valor considerada:
