@@ -73,6 +73,8 @@
 "Reserva de área",
 "Exposição solar",
 "Pedregosidade",
+"Localização (escalão — LZU)",
+"Acessos (tipo — ACE)",
 "Trabalhabilidade",
 "Recursos hídricos",
 "Recursos energéticos",
@@ -167,7 +169,8 @@
 [
 "Critério de abordagem",
 "Métodos de avaliação",
-"Atratividade de mercado"
+"Atratividade de mercado",
+"Fonte dos valores de referência"
 ]
 ],
 [

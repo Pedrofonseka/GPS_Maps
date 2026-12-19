@@ -23,7 +23,7 @@ window.__MODELO=async()=>{
  /* 2 loja — não visitada (dúvida se integra o objeto) */
  a=nv('LOJ','Loja comercial');a.al.artigos=[{art:'U - 2045'}];a.al.morada='Rua Direita, 12 – 3550-254 Pindo';a.descricao='Loja no rés-do-chão do prédio contíguo';a.vis=a.vis||{};a.vis.cv=['ne'];a.vis.cvMne='de acordo com a informação recebida, esta verba não integra o objeto da perícia';
  /* 3 TOF, 4 TAC */
- a=nv('TRN','Vessada');x=a.al;x.car.at='530';x.ar={at:{src:'OUT',v:'530'}};x.car.aglomerado='Aldeia';x.car.acesso='3 — Caminho agroflorestal';x.uAt=['Terreno agrícola'];x.met={'Comparativo de mercado':true};x.mer={uso:'Agrícola',vref:'2,00',kres:'0,9',k1:'2.5',k2:'1,2',k3:'0.8',k4:'1',k5:'1'};x.mAdot='Comparativo de mercado';
+ a=nv('TRN','Vessada');x=a.al;x.car.at='530';x.ar={at:{src:'OUT',v:'530'}};x.car.aglomerado='Aldeia';x.car.acesso='3 — Caminho agroflorestal';x.car.apLoc='TOF';x.car.tofLzu='Perto do aglomerado ou de habitações';x.car.tofAce='Caminho transitável';x.uAt=['Terreno agrícola'];x.met={'Rendimento de culturas (ajustado)':true};x.mer={uso:'Agrícola',vref:'2,00',kres:'0,9',k2:'2',k3:'1',k4:'0.96'};x.mAdot='Rendimento de culturas (ajustado)';x.refFund=['cul','hab'];x.refHabT='Valores habituais na região para vessadas de regadio.';
  a=nv('TRN','Lote');x=a.al;x.car.at='1000';x.car.pdmClasse='Solo urbano';x.ar={at:{src:'OUT',v:'1000'}};x.uAt=['Terreno'];x.met={'Comparativo de mercado':true};x.mer={uso:'Obra',vref:'900',k1:'0,35',k2:'0,10',k3:'1',k4:'1',k5:'0,3'};x.mAdot='Comparativo de mercado';
  /* 5 veículo, 6 móveis (valor manual, comentário de discrepância) */
  a=nv('VEI','Carrinha');x=a.al;x.met={'Comparativo de mercado':true};x.ar={qtd:{src:'OUT',v:'1'}};x.mer={uso:'Carrinha',vref:'8.500',k1:'0.8'};x.mAdot='Comparativo de mercado';

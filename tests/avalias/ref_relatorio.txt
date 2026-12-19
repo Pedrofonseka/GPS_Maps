@@ -203,7 +203,8 @@ Fundamentos dos valores de referência
 
 Os valores de referência seguem:
 - Preços de construção e obras;
-- Consulta de mercado para situações idênticas, com tratamento subsequente de homogeneização.
+- Consulta de mercado para situações idênticas, com tratamento subsequente de homogeneização;
+- Rendimento de produção em culturas estruturadas, ajustado ao n/ caso.
 
 Apreciação geral
 [Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
@@ -374,7 +375,7 @@ Critério
  | Método
  | Método de custo depreciado; Método comparativo
  | Valores referenciais
- | Análise de mercado, ajustada à realidade; Preços correntes de construção.
+ | Análise de mercado; Preços correntes de construção e obras.
  | Pressupostos especiais aplicáveis:
 • PE 01 – Licenciamento;
 • PE 02.
@@ -510,7 +511,7 @@ Identificação
  | 
  | Utilidade atual e potencial
  | Uso atual
- | Terreno agrícola
+ | Terreno Agrícola
  | Estado produtivo
  | —
  | Regime de edificabilidade
@@ -519,7 +520,7 @@ Identificação
  |  
  | Utilidade Potencial
  | Em função da localização e do que se observa na sua envolvente geral, considera-se:
- - Terreno agrícola.
+ - Terreno Agrícola.
  | 
 Avaliação – Critérios de abordagem
 
@@ -527,22 +528,24 @@ A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
- | Método comparativo
+ | Método do rendimento de culturas estruturadas, ajustado
  | Valores referenciais
- | Rendimento produtivo em culturas estruturadas, ajustado à realidade do n/ caso.
- | 
+ | Rendimento de produção em culturas estruturadas; Valores habituais, do conhecimento pessoal.
+ | Valores habituais, do conhecimento pessoal
+Valores habituais na região para vessadas de regadio.
+
 
 Cálculos
 
- - Método comparativo:
+ - Método do rendimento de culturas estruturadas, ajustado:
 Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Agrícola.
-RST - Restrições; LCZ – Localização; ACE – Acesso; DRH – Disponibilidade de recursos hídricos; DEN – Disponibilidade de recursos energéticos; FRM – Forma; DIM – Dimensão; KAj – Ajustamento
+RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
 
 Resumo sobre o valor calculado
-MER – Comparativo (adotado)
- | 2 290 €
+RCA – Rendimento ajustado (adotado)
+ | 1 832 €
  | 
 VAV – Valor de avaliação
 
@@ -613,7 +616,7 @@ Identificação
  | Solo urbano
  | Utilidade atual e potencial
  | Uso atual
- | Terreno apto para construção
+ | Terreno
  | Estado produtivo
  | —
  | Regime de edificabilidade
@@ -622,7 +625,7 @@ Identificação
  |  
  | Utilidade Potencial
  | Por consulta aos IGT, considera-se:
- - Terreno apto para construção.
+ - Terreno.
  | 
 Avaliação – Critérios de abordagem
 
