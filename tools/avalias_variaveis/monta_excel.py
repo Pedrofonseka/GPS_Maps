@@ -22,8 +22,10 @@ rows={};order=[]
 _TT=('TAC','TOF','TRR');_op={}
 for r in R:_op.setdefault(r['l'].strip().lower(),{}).setdefault(r['col'] in _TT,set()).add(r['opts'])
 SPLIT={'configuração','uso atual','uso potencial'}
+# 3.12.111: «Acessos ao local» dos TOF (caraterísticas físicas) é outra variável que a do contexto
+SPLIT_TOF={'acessos ao local'};BLK_TOF={'acessos ao local':'Terreno — caraterísticas físicas'}
 for r in R:
-    b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()+('#ter' if r['col'] in _TT and r['l'].strip().lower() in SPLIT else '')
+    b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()+('#ter' if r['col'] in _TT and r['l'].strip().lower() in SPLIT else '')+('#tof' if r['col']=='TOF' and r['l'].strip().lower() in SPLIT_TOF else '')
     if k not in rows:rows[k]={'l':r['l'].strip(),'b':b,'opts':[],'c':set(),'k':set(),'obs':''};order.append(k)
     d=rows[k]
     if r['opts'] not in d['opts']:d['opts'].append(r['opts'])
@@ -37,7 +39,10 @@ OLD2NEW={'Processo':'Processo','Identificação da verba':'Identificação','Ger
 _esp=('Veículos','Mobiliário','Sepulturas')
 for k,d in rows.items():
     pos=None
+    _bt=BLK_TOF.get(d['l'].strip().lower()) if k.endswith('#tof') else None
     for bi,(bn,L) in enumerate(ORDEM):
+        if _bt and bn.strip()!=_bt:continue
+        if not _bt and k.split('|',1)[1] in BLK_TOF and bn.strip()==BLK_TOF[k.split('|',1)[1]]:continue
         if bn.startswith(_esp)!=d['b'].startswith(_esp):continue
         if d['b'].startswith(_esp) and bn.split(' —')[0]!=d['b'].split(' —')[0]:continue
         for li,l in enumerate(L):

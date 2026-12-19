@@ -236,7 +236,7 @@ Item
  | Agroflorestal
  | Integração na envolvente
  | Descontextualizada
- | Tipo de acesso ao local
+ | Acessos ao local
  | 7 — Estrada Local
  | Infraestruturas existentes
  | Água, Saneamento, Iluminação, Pluvial, Energia
@@ -471,25 +471,25 @@ Identificação
  | —
  | GPS
  | —
- | Tipo de envolvente
- | —
+ | Localização
+ | Perto do aglomerado ou de edificações
  | Endereço/Local
  | 
- | Integração na envolvente
+ | Tipo de envolvente
  | —
  | Vistoria
- | Edificação na envolvente
+ | Integração na envolvente
  | —
  | Condições
  | Pelo exterior e interior
- | Tipo de acesso ao local
- | Caminho tipo agroflorestal
+ | Edificação na envolvente
+ | —
  | Quantidades
+ | Acessos ao local
+ | Caminho transitável
+ | Terreno
  | Infraestruturas existentes
  | —
- | Terreno
- | 
- | 
  | AT (m2)
  | 530,00 m² — outro critério
  | 
@@ -528,7 +528,7 @@ A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
- | Método do rendimento de culturas estruturadas, ajustado
+ | Rendimento
  | Valores referenciais
  | Rendimento de produção em culturas estruturadas; Valores habituais, do conhecimento pessoal.
  | Valores habituais, do conhecimento pessoal
@@ -537,7 +537,7 @@ Valores habituais na região para vessadas de regadio.
 
 Cálculos
 
- - Método do rendimento de culturas estruturadas, ajustado:
+ - Método do rendimento, ajustado:
 Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Agrícola.
@@ -582,7 +582,7 @@ Identificação
  | —
  | Condições
  | Pelo exterior e interior
- | Tipo de acesso ao local
+ | Acessos ao local
  | —
  | Quantidades
  | Infraestruturas existentes
