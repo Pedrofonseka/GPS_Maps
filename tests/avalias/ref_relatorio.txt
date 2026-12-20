@@ -481,7 +481,7 @@ Identificação
  | Condições
  | Pelo exterior e interior
  | Acessos ao local
- | Caminho tipo agroflorestal; Caminho transitável
+ | Caminho transitável
  | Quantidades
  | Infraestruturas existentes
  | —
