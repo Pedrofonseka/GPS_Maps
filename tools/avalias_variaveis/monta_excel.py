@@ -27,7 +27,7 @@ SPLIT_TOF={'infraestruturas existentes'};BLK_TOF={}
 # 3.12.116: «Acessos ao local» do contexto e o das caraterísticas físicas são variáveis diferentes (bloco entra na chave)
 SPLIT_BLK={'acessos ao local'}
 # 3.12.116: TRR só onde a variável é do terreno antes de se decidir TOF/TAC
-TRR_ONLY={'|classificação do solo','|uso potencial#ter'}
+TRR_ONLY={'|classificação do solo'}
 for r in R:
     b=blk(r);k=(b if b.startswith(('Veículos','Mobiliário','Sepulturas')) else '')+'|'+r['l'].strip().lower()+('#ter' if r['col'] in _TT and r['l'].strip().lower() in SPLIT else '')+('#tof' if r['col']=='TOF' and r['l'].strip().lower() in SPLIT_TOF else '')+('#b:'+b if r['l'].strip().lower() in SPLIT_BLK else '')
     if k not in rows:rows[k]={'l':r['l'].strip(),'b':b,'opts':[],'c':set(),'k':set(),'obs':''};order.append(k)
