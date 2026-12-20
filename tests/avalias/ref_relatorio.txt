@@ -466,7 +466,7 @@ Identificação
  | Freguesia
  | —
  | Centralidade
- | Perto do aglomerado ou edificações
+ | Entre o aglomerado e a Periferia
  | GPS
  | —
  | Tipo de envolvente
