@@ -484,7 +484,7 @@ Identificação
  | —
  | Quantidades
  | Acessos ao local
- | Caminho transitável
+ | Caminho tipo agroflorestal; Caminho transitável
  | Terreno
  | Infraestruturas existentes
  | —
