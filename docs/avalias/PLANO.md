@@ -286,3 +286,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.122 — Dashboard: Vun calculado sempre que VRef e fatores estejam preenchidos, mesmo sem quantidade (Qtd/Valor ficam «—», Qtd a rosa); cada linha com ligação à verba — código e «↗ Caracterização» abrem 9 · Caracterização, «↗ Avaliação» abre 11 · Avaliação (antes o código não saía do Dashboard).
 - 3.12.123 — Recursos hídricos: «NDT - Não detetados» passa a «NRD - Não referidos nem detetados» (valores gravados convertidos).
 - 3.12.124 — Terrenos: Uso atual e Uso potencial com «Espaço natural» e «Afloramentos rochosos» (após Terreno Agroflorestal); Uso potencial com a mesma lista completa em TAC e TOF (deixa de filtrar pela classificação).
+- 3.12.125 — TOF (LZU, ACE): um só controlo por fator — lista com os valores do intervalo do escalão, de 0,05 em 0,05 (sem caixa de texto ao lado); valor fora do intervalo aparece com ⚠; opção vazia limpa.
