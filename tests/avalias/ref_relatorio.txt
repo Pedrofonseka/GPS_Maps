@@ -466,28 +466,28 @@ Identificação
  | Freguesia
  | —
  | Centralidade
- | —
+ | Perto do aglomerado ou edificações
  | GPS
  | —
- | Localização
- | Perto do aglomerado ou de edificações
- | Endereço/Local
- | 
  | Tipo de envolvente
  | —
- | Vistoria
+ | Endereço/Local
+ | 
  | Integração na envolvente
+ | —
+ | Vistoria
+ | Edificação na envolvente
  | —
  | Condições
  | Pelo exterior e interior
- | Edificação na envolvente
- | —
- | Quantidades
  | Acessos ao local
  | Caminho tipo agroflorestal; Caminho transitável
- | Terreno
+ | Quantidades
  | Infraestruturas existentes
  | —
+ | Terreno
+ | 
+ | 
  | AT (m2)
  | 530,00 m² — outro critério
  | 
