@@ -770,7 +770,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.114';const VERSION_DATA='20/12/2026';const VERSION_HORA='01:43';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.115';const VERSION_DATA='20/12/2026';const VERSION_HORA='01:48';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2236,7 +2236,7 @@ async function buildRelat0(p){const FN=[];ensureRel(p);alVisCapa(p);p.anomalias.
   const toc=[];let n1=0,n2=0,n3=0;let bmi=100;
   const BL='<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/></w:pPr></w:p>';
   const H1=t=>{n1++;n2=0;n3=0;const nm='_Rel'+(++bmi);toc.push([1,`${n1}.`,t,nm]);return BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho1"/></w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${R(t)}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
-  const H2=t=>{n2++;n3=0;const nm='_Rel'+(++bmi);toc.push([2,`${n1}.${n2}`,t,nm]);return BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho2"/></w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${R(t)}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
+  const H2=(t,caps)=>{n2++;n3=0;const nm='_Rel'+(++bmi);toc.push([2,`${n1}.${n2}`,t,nm]);/* 3.12.115: caps — título em maiúsculas pela formatação (o índice, mesmo atualizado no Word, fica em letra normal) */const rr=caps?R(t).replace(/<w:r>(<w:rPr>)?/,(m0,g)=>g?'<w:r><w:rPr><w:caps/>':'<w:r><w:rPr><w:caps/></w:rPr>'):R(t);return BL+`<w:p><w:pPr><w:pStyle w:val="Cabealho2"/></w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${rr}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
   const H3=t=>{n3++;const nm='_Rel'+(++bmi);toc.push([3,`${n1}.${n2}.${n3}`,t,nm]);return `<w:p><w:pPr><w:pStyle w:val="Cabealho3"/><w:keepNext/><w:numPr><w:ilvl w:val="2"/><w:numId w:val="6"/></w:numPr><w:tabs><w:tab w:val="left" w:pos="851"/></w:tabs><w:spacing w:before="160" w:after="80"/><w:ind w:left="0" w:firstLine="0"/></w:pPr><w:bookmarkStart w:id="${bmi}" w:name="${nm}"/>${R(t)}<w:bookmarkEnd w:id="${bmi}"/></w:p>`};
   /* anexos em ficheiro (PDF de 1 ou várias páginas, imagens): cada página numa página do relatório, dentro da paginação geral.
      a.onde: '' = no fim (Anexos) · 'pri' = depois dos Princípios · 'res' = depois do Resumo · 'v:<id>' = na ficha da verba · 'resp' = depois da Resposta às questões */
@@ -2558,7 +2558,7 @@ const ktab=(h,rows)=>KTXT?rows+E():tbl([L1,L2],tr(tc('Item',L1,{b:1,bb:1})+tc('A
      kr+=krow('Condições de vistoria',(ST.join('; ')||'Não realizada')+'.');
      return h+ktab('',kr)};
    for(const [vi,a] of VAE.entries()){body+=`<!--VB_I:${a.id}-->`;if(!RL&&alFora(p,a)&&VAE!==V&&!V.includes(a)){body+=FORA(vi,a);continue}const x=a.al,fam=alFam(a),g=a.vis?.gps;
-    const SFX=RL&&V.length>1?` — ${alCode(p,a)}`:'';if(!RL)body+=(vi?BRK:'')+H2(`${alCode(p,a)}${x.designacao?' – '+String(x.designacao).toLocaleUpperCase('pt-PT'):''}`)+E();
+    const SFX=RL&&V.length>1?` — ${alCode(p,a)}`:'';if(!RL)body+=(vi?BRK:'')+H2(`${alCode(p,a)}${x.designacao?' – '+x.designacao:''}`,1)+E();
     /* mapa de localização da verba (o que se guarda ao indicar as coordenadas) — entra no tópico «Localização», com a legenda na linha a seguir, alinhada à esquerda */
     let md=null,mm=null;if(g&&ensureRel(p).mapVerba!==false){const pv=p.visita;try{p.visita=a.vis;if(await ensureMap(p,true)){mm=a.vis.map;md=fotoCache.get(mm.id)}}catch(e){}p.visita=pv}
     let kr='',kfun='',krCtx='';

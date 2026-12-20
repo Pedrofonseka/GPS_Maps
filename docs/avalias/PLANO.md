@@ -276,3 +276,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.112 — Terrenos: a triagem TOF / TAC (a) envolvente ou b) IGT) passa para o início da caracterização, logo a seguir às notas de vistoria; enquanto o terreno não estiver classificado, as restantes perguntas ficam escondidas; aviso «na dúvida, use b)».
 - 3.12.113 — Terrenos: «com parte TOF e parte TAC» (áreas de cada parte na triagem; perguntas próprias de cada parte em «Parte TAC» / «Parte TOF»); TOF com lista rural de infraestruturas e com tendência de desenvolvimento; aviso ao mudar a classificação (respostas que deixam de contar / perguntas em falta).
 - 3.12.114 — Word, análise específica: título da verba em 2 linhas — «VB_005 – LEIRAS» e «[TOF] – Data/Vistoria: dd/mm/aaaa – OV 1.001 – por: …» (poupa a linha «Acompanhada por»).
+- 3.12.115 — Título da verba em maiúsculas pela formatação (caps); o índice fica em letra normal, mesmo quando atualizado no Word.

@@ -44,7 +44,7 @@ N_Ref: MODELO
 4.6	Fundamentos dos valores de referência	 PAGEREF _Rel119 \h 
 5.	Apreciação geral	 PAGEREF _Rel121 \h 
 6.	Análise específica	 PAGEREF _Rel122 \h 
-6.1	VB_001 – MORADIA ISOLADA	 PAGEREF _Rel123 \h 
+6.1	VB_001 – Moradia isolada	 PAGEREF _Rel123 \h 
 6.1.1	Identificação	 PAGEREF _Rel124 \h 
 6.1.2	Contexto de Localização	 PAGEREF _Rel125 \h 
 6.1.3	Quantidades e áreas (m²)	 PAGEREF _Rel126 \h 
@@ -59,24 +59,24 @@ N_Ref: MODELO
 6.1.12	Resumo sobre o valor calculado	 PAGEREF _Rel135 \h 
 6.1.13	VAV – Valor de avaliação	 PAGEREF _Rel136 \h 
 6.2	VB_002 – Loja comercial	 PAGEREF _Rel137 \h 
-6.3	VB_003 – VESSADA	 PAGEREF _Rel138 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel138 \h 
 6.3.1	Caraterização	 PAGEREF _Rel139 \h 
 6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel140 \h 
 6.3.3	Cálculos	 PAGEREF _Rel141 \h 
 6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel142 \h 
 6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel143 \h 
-6.4	VB_004 – LOTE	 PAGEREF _Rel144 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel144 \h 
 6.4.1	Caraterização	 PAGEREF _Rel145 \h 
 6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel146 \h 
 6.4.3	Cálculos	 PAGEREF _Rel147 \h 
 6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel148 \h 
 6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel149 \h 
-6.5	VB_005 – CARRINHA	 PAGEREF _Rel150 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel150 \h 
 6.5.1	Caraterização	 PAGEREF _Rel151 \h 
 6.5.2	Cálculos	 PAGEREF _Rel152 \h 
 6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel153 \h 
 6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel154 \h 
-6.6	VB_006 – MÓVEIS E RECHEIO	 PAGEREF _Rel155 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel155 \h 
 6.6.1	Identificação	 PAGEREF _Rel156 \h 
 6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
@@ -210,7 +210,7 @@ Apreciação geral
 [Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
 Segue-se a análise específica, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
 Análise específica
-VB_001 – MORADIA ISOLADA
+VB_001 – Moradia isolada
 [EDC] – Data/Vistoria: 10/12/2026 – OV 1.001 – por: todos os presentes
 Identificação
 Item
@@ -451,7 +451,7 @@ Item
  | Condições de vistoria
  | Não realizada – de acordo com a informação recebida, esta verba não integra o objeto da perícia.
  | 
-VB_003 – VESSADA
+VB_003 – Vessada
 [TOF] – Data/Vistoria: 10/12/2026 – OV 1.003 – por: todos os presentes
 Caraterização
 Identificação
@@ -550,7 +550,7 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-VB_004 – LOTE
+VB_004 – Lote
 [TAC] – Data/Vistoria: 10/12/2026 – OV 1.004 – por: todos os presentes
 Caraterização
 Identificação
@@ -652,7 +652,7 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-VB_005 – CARRINHA
+VB_005 – Carrinha
 [VEI] – Data/Vistoria: 10/12/2026 – OV 1.005 – por: todos os presentes
 Caraterização
 Identificação
@@ -718,7 +718,7 @@ VAV – Valor de avaliação
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
-VB_006 – MÓVEIS E RECHEIO
+VB_006 – Móveis e recheio
 [MOB] – Data/Vistoria: 10/12/2026 – OV 1.006 – por: todos os presentes
 Identificação
 Item
