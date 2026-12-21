@@ -770,7 +770,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.127';const VERSION_DATA='21/12/2026';const VERSION_HORA='00:26';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.128';const VERSION_DATA='21/12/2026';const VERSION_HORA='00:58';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -4021,9 +4021,9 @@ function alFeita(a){const x=a.al||{};return !!(x.tipo&&(a.fotos?.length||alNum(x
 /* 2.5.16: ordem dos blocos da verba — Identificação · Tipo de ativo · Áreas e quantidades · Localização · Vistoria · Fotos · Caracterização · Utilidade atual e potencial · Avaliação · Valor */
 const AL_SECS=[['v1','1 · Identificação'],['v4','2 · Tipo de ativo'],['v2','3 · Concelho - Local'],['va','4 · Áreas e quantidades — documentos'],['v3','5 · Vistoria'],['vL','6 · Localização efetiva (GPS)'],['vaL','7 · Áreas — confirmação no local'],['vf','8 · 📷 Fotografias'],['v5','9 · Caracterização'],['v6','10 · Utilidade potencial'],['v7','11 · Avaliação — critério e método'],['v8','12 · Resumo e VAV']];
 /* Módulos de trabalho: a mesma verba vista por partes (campo / gabinete) — os dados são os mesmos; o módulo fica fixo ao passar de verba em verba */
-const AL_MODS=[['tudo','Tudo',null],['ident','Identificação e tipo de ativo',['v1','v4']],['loc','Localização',['v2','vL']],['desc','Áreas e quantidades',['va','vaL']],['vis','Vistoria',['v3']],['car','Caracterização',['v5','v6']],['fotos','📷 Fotos',['vf']],['aval','🧮 Avaliação',['v7','v8']]];/* 3.1.5: régua — … Vistoria · Caracterização · Fotos · Avaliação */
+const AL_MODS=[['tudo','Tudo',null],['ident','Identificação e tipo de ativo',['v1','v4']],['loc','Concelho - Local e GPS',['v2','vL']],['desc','Áreas e quantidades',['va','vaL']],['vis','Vistoria',['v3']],['fotos','📷 Fotos',['vf']],['car','Caracterização',['v5','v6']],['aval','🧮 Avaliação',['v7','v8']]];/* 3.12.128: régua pela ordem dos blocos (1–2 · 3+6 · 4+7 · 5 · 8 · 9–10 · 11–12) *//* 3.1.5: régua — … Vistoria · Caracterização · Fotos · Avaliação */
 const alMod=()=>AL_MODS.find(m=>m[0]===(settings.mod==='dados'?'desc':settings.mod))||AL_MODS[0];
-const AL_MOD_CURTO={tudo:'Tudo',ident:'Ident.',vis:'Vistoria',loc:'Local',desc:'Áreas',car:'Caract.',fotos:'📷 Fotos',aval:'🧮 Aval.'};
+const AL_MOD_CURTO={tudo:'Tudo',ident:'Ident.',vis:'Vistoria',loc:'Local/GPS',desc:'Áreas',car:'Caract.',fotos:'📷 Fotos',aval:'🧮 Aval.'};
 const alModBar=()=>`<div class="seg modbar">${AL_MODS.map(([k,l])=>`<button class="${alMod()[0]===k?'on':''}" data-almod="${k}" title="${esc(l)}">${esc(innerWidth<700?AL_MOD_CURTO[k]||l:l)}</button>`).join('')}</div>`;
 /* estado por módulo, para a lista: D dados · F fotos · C caracterização · A avaliação */
 const alVisitada=a=>+a.ov>0||relF(a).length>0||!!String(a.vis?.data||'').trim();
@@ -4031,7 +4031,7 @@ function alModEst(a){const x=a.al,nCar=x.modo==='suc'?Object.values(x.suc||{}).f
  return {D:!!((x.designacao||a.descricao)&&x.tipo&&(a.vis?.gps||x.morada)),F:relF(a).length,C:nCar?(x.atr||x.atv||x.util?2:1):0,A:alNum(x.valor)!=null?2:(alMetOn(x).length?1:0)}}
 function alModChips(a){const e=alModEst(a),c=(t,st,tt)=>`<span style="display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 5px;margin-right:3px;border:1px solid ${st===2?'#81c784':st===1?'#c9a227':'#ccc'};background:${st===2?'#e8f5e9':st===1?'#fff8e1':'#f5f5f5'};color:${st===2?'#1b5e20':st===1?'#8a6d00':'#888'}" title="${tt}">${t}</span>`;
  return c('D'+(e.D?' ✓':' —'),e.D?2:0,'Dados: designação, tipo e localização')+c('F '+e.F,e.F?2:0,'Fotografias no relatório')+c('C'+(e.C===2?' ✓':e.C?' ½':' —'),e.C,'Caracterização e utilidade')+c('A'+(e.A===2?' ✓':e.A?' ½':' —'),e.A,'Avaliação: métodos e valor')}
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-almod]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();settings.mod=b.dataset.almod;const m=alMod();if(m[2])m[2].forEach(k=>S.open[k]=true);await saveSettings();S.scrollTop=S.sub==='ficha'?0:window.scrollY;render()},true);
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-almod]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();settings.mod=b.dataset.almod;const m=alMod();if(m[2])m[2].forEach(k=>S.open[k]=true);await saveSettings();S.scrollTop=S.sub==='ficha'?0:window.scrollY;render();/* 3.12.128: vai sempre ao primeiro bloco do separador escolhido (abaixo da régua) */if(S.sub==='ficha'){const go=()=>{const k=m[2]&&m[2][0],el=k&&document.querySelector(`#app details.sec[data-key="${k}"]`),mb=document.querySelector('.modbar');if(!el){window.scrollTo(0,0);return}const off=(mb?Math.max(mb.getBoundingClientRect().bottom,0):0)+8;window.scrollTo(0,Math.max(0,window.scrollY+el.getBoundingClientRect().top-off))};requestAnimationFrame(go);setTimeout(go,120);setTimeout(go,350)}},true);
 function alTk(on,label,attrs){return tickBox('',on,label,attrs)}
 /* opções de escolha: todas as perguntas têm NAP (não aplicável) e INX (inexistente) — ex.: construção abandonada só com paredes exteriores */
 const INX='INX - Inexistente',AL_SEM_INX=new Set(['ter_conf','morfologia','pdm_igt','aut_func','edc2_estado_execucao','pdm_classe','aglomerado','centralidade','padrao_urbano','envolvente','consolidacao','pdm_cat','infra_q','infra_modo','idade_modo','idade_vis']);
