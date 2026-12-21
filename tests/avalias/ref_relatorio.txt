@@ -386,13 +386,12 @@ Cálculos
 
  - Método comparativo:
 
-Valor de Referência: Moradia.
-RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
+V Ref - Valor de Referência; RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
 
 VAV – Valor de avaliação
 
-Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)  [*]
+Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
+➔  [Valor de Mercado] - (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)  [*]
 
 [*]  VCE – Valor em contexto especial
 
@@ -498,7 +497,7 @@ Identificação
  | Terreno Agrícola
  | Estado produtivo
  | —
- | Regime de edificabilidade
+ | Edificabilidade
  | —
  | Benfeitorias
  |  
@@ -524,12 +523,11 @@ Cálculos
 
  - Método do rendimento, ajustado:
 
-Valor de Referência: Agrícola.
-RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
+V Ref - Valor de Referência; RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
 
 VAV – Valor de avaliação
 
-Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  
 
 VB_004 – Lote
@@ -598,7 +596,7 @@ Identificação
  | Terreno
  | Estado produtivo
  | —
- | Regime de edificabilidade
+ | Edificabilidade
  | —
  | Benfeitorias
  |  
@@ -622,12 +620,11 @@ Cálculos
 
  - Método comparativo:
 
-Valor de Referência: Obra.
 CRC – Custo referencial de construção, IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
 
 VAV – Valor de avaliação
 
-Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  
 
 VB_005 – Carrinha
@@ -688,7 +685,7 @@ KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exter
 
 VAV – Valor de avaliação
 
-Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
+Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  
 
 VB_006 – Móveis e recheio
@@ -703,8 +700,8 @@ Item
  | 
 VAV – Valor de avaliação
 
-Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
-➔  (Arred.) 1 500 €  (Mil e quinhentos euros)  [*]
+Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
+➔  [Valor de Mercado] - (Arred.) 1 500 €  (Mil e quinhentos euros)  [*]
 
 [*]  VCE – Valor em contexto especial
 
