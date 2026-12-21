@@ -214,7 +214,53 @@ input.auto,textarea.auto{color:#1565c0;font-style:italic;background:#eef5ff}
 .cstx:not(.xls) table:not(.dshT) textarea,table.cstx textarea{font-size:13px!important;padding:3px 5px!important}
 .cstx:not(.xls) th,table.cstx th,table.cmt th{font-size:12px;line-height:1.25}
 .cstx:not(.xls) td,table.cstx td,table.cmt td{font-size:13px}
-/* 3.7.3: quadro do método de mercado — tudo centrado */.merT th,.merT td{text-align:center!important}</style>
+/* 3.7.3: quadro do método de mercado — tudo centrado */.merT th,.merT td{text-align:center!important}/* 3.12.145: tabelas do Dashboard mais leves e amigáveis */
+.grTip{flex:1 1 220px;background:#faf6f1;border:1px solid #efe4d6;border-radius:12px;padding:8px 12px;font-size:12.5px;color:#5b4632;line-height:1.35}
+.grCard{padding:14px 14px 10px}
+.grPill{background:#f4ede4;color:#6d4c2f;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
+.grProg{display:inline-block;width:140px;height:8px;border-radius:99px;background:#efe6da;overflow:hidden;vertical-align:middle}.grProg span{display:block;height:100%;background:linear-gradient(90deg,#f0a35e,#5aa469);border-radius:99px}
+.grWrap{overflow:auto;max-height:76vh;border:1px solid #ebe1d4;border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(120,80,40,.06)}
+.grT{border-collapse:separate;border-spacing:0;font-size:12.5px;min-width:100%}
+.grT th,.grT td{border-bottom:1px solid #f1e9df;padding:6px 6px;vertical-align:middle}
+.grT thead th{position:sticky;z-index:4}
+.grT .grCorner{left:0;top:0;z-index:6;background:#faf6f1;text-align:left;min-width:120px;font-size:13px;color:#6d4c2f;border-right:1px solid #ebe1d4}
+.grT .grBlk{top:0;height:26px;text-align:left;white-space:nowrap;font-size:11.5px;font-weight:700;color:#5b4632;border-left:3px solid #fff}
+.grT .grBlk span{padding:0 4px}
+.grT .grHd{top:26px;vertical-align:bottom;padding:6px 3px 8px;border-bottom:2px solid #e6d9c8}
+.grT .grV{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:160px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;color:#4a3a2a;margin:0 auto}
+.grT .grB{border-left:3px solid #fff}
+.grT thead .grB{border-left:3px solid #fff}
+.grT tbody .grB{border-left:3px solid #f4ede4}
+.grT tbody tr:nth-child(even) td{background:#fdfbf8}
+.grT tbody tr:hover td{background:#fff5e9}
+.grT .grName{position:sticky;left:0;z-index:3;background:#fff;white-space:nowrap;border-right:1px solid #ebe1d4;min-width:120px}
+.grT tbody tr:nth-child(even) .grName{background:#fdfbf8}.grT tbody tr:hover .grName{background:#fff5e9}
+.grT .grName a{font-weight:700;color:#a0521d;text-decoration:none}.grT .grName a:hover{text-decoration:underline}
+.grT .grName span{font-size:11px;color:#8b7b6b}
+.grT .grLeft{display:inline-block;margin-left:6px;background:#fdebd3;color:#a0521d!important;border-radius:99px;padding:0 7px;font-weight:700}
+.grT .grOk{display:inline-block;margin-left:6px;color:#2e7d32!important;font-weight:700}
+.grT tr.grCom td{background:#eef7ee!important;border-bottom:2px solid #cfe5cf}
+.grT tr.grCom .grName{background:#e2f1e2!important}.grT tr.grCom .grName b{color:#2e6b34}
+.grT td.grNa{background:repeating-linear-gradient(45deg,#f6f3ef,#f6f3ef 5px,#efebe6 5px,#efebe6 10px)!important}
+.grT select,.grT input,.grT details.grm>summary{font-family:inherit;font-size:12.5px!important;height:30px;border:1px solid #e3d6c6;border-radius:9px;background:#fff;padding:3px 8px!important;box-sizing:border-box;color:#3d2f22;transition:border-color .15s,box-shadow .15s}
+.grT details.grm>summary{display:flex;align-items:center;list-style:none}
+.grT details.grm>summary::-webkit-details-marker{display:none}
+.grT details.grm>summary::after{content:'▾';margin-left:auto;padding-left:6px;color:#a08c78}
+.grT select:hover,.grT input:hover,.grT details.grm>summary:hover{border-color:#d6a56f}
+.grT select:focus,.grT input:focus{outline:none;border-color:#e08a3c;box-shadow:0 0 0 3px rgba(224,138,60,.18)}
+.grT td.grEm select,.grT td.grEm input,.grT td.grEm details.grm>summary{border-style:dashed;border-color:#e6b07a;background:#fffaf3}
+.grT details.grm>div{border-radius:12px!important;padding:8px!important}
+.grLeg{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:#7a6a5a;margin:8px 2px 0}
+.grLeg span{display:inline-flex;align-items:center;gap:6px}
+.grSw{display:inline-block;width:16px;height:12px;border-radius:4px}.grSwE{border:1px dashed #e6b07a;background:#fffaf3}.grSwN{background:repeating-linear-gradient(45deg,#f6f3ef,#f6f3ef 3px,#e8e3dd 3px,#e8e3dd 6px)}
+/* coerência dos valores: linhas alternadas, realce ao passar e moldura arredondada */
+.dshT{border-collapse:separate!important;border-spacing:0}
+.dshT th,.dshT td{border:0!important;border-bottom:1px solid #efe7dc!important}
+.dshT th{background:#faf4ec!important;color:#5b4632;border-bottom:2px solid #e6d9c8!important}
+.dshT tbody tr:nth-child(even) td,.dshT tr:nth-child(even) td{background-color:#fdfbf8}
+.dshT tr:hover td{background-color:#fff5e9}
+.cstx:has(>table.dshT){border:1px solid #ebe1d4;border-radius:14px;overflow:auto;box-shadow:0 2px 10px rgba(120,80,40,.06);background:#fff}
+</style>
 </head>
 <body>
 <div id="top"><div id="hdr"></div><nav id="steps"></nav><div id="sub"></div></div>
@@ -770,7 +816,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.144';const VERSION_DATA='21/12/2026';const VERSION_HORA='18:14';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.145';const VERSION_DATA='21/12/2026';const VERSION_HORA='18:40';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5735,7 +5781,7 @@ const grObj=(a,sc)=>sc==='cg'?cgX(a).v:sc==='al'?a.al:(a.al.car=a.al.car||{});
 const grOpts=(c,a)=>c.al?(c.f[0]==='concelho'?Object.keys(PT_FREG).sort((x,y)=>x.localeCompare(y,'pt')):c.f[0]==='freguesia'?(a&&a.al?.concelho?fregOf(a.al.concelho):[]):null):c.cg?c.f[4]:(c.f[0]==='apLoc'?TER_AP.map(z=>z[0]):alOptsL(c.f[3]));
 const grIsVis=(a,c)=>c.al||c.f[0]==='apLoc'?true:c.cg?grHasCG(a,c.f[0]):grVis(a,c.f);
 function grCtl(idk,c,v,L){const t=c.f[2];
- if(t==='c'){const cur=String(v??'');L=L||[];const O=['',...L,...(cur&&!L.includes(cur)?[cur]:[])];const wch=Math.min(18,Math.max(idk.startsWith('*')?7:5,grShort(cur).length))+4;return `<select data-grc="${idk}" title="${esc(c.f[1])}" style="width:${wch}ch!important;min-width:0;max-width:none;font-size:12px;padding:2px">${O.map(o=>`<option value="${esc(o)}"${o===cur?' selected':''}>${o?esc(grShort(o)):(idk.startsWith('*')?'— igual em todas —':'—')}</option>`).join('')}</select>`}
+ if(t==='c'){const cur=String(v??'');L=L||[];const O=['',...L,...(cur&&!L.includes(cur)?[cur]:[])];const wch=Math.min(20,Math.max(idk.startsWith('*')?8:5,grShort(cur).length))+6;return `<select data-grc="${idk}" title="${esc(c.f[1])}" style="width:${wch}ch!important;min-width:0;max-width:none;font-size:12px;padding:2px">${O.map(o=>`<option value="${esc(o)}"${o===cur?' selected':''}>${o?esc(grShort(o)):(idk.startsWith('*')?'— igual em todas —':'—')}</option>`).join('')}</select>`}
  if(t==='m'){L=L||[];const A=Array.isArray(v)?v:(v?[v]:[]);const sm=A.map(grShort).join('; ');return `<details class="grm"><summary title="${esc(sm||c.f[1])}" style="font-size:12px;min-width:9ch;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer">${A.length?esc(sm):'<span class="muted">— escolher</span>'}</summary><div style="position:absolute;z-index:30;background:#fff;border:1px solid #d9cbb9;border-radius:8px;padding:6px;box-shadow:0 4px 14px rgba(0,0,0,.15);max-height:260px;overflow:auto;min-width:200px">${idk.startsWith('*')?'<div class="muted" style="font-size:11px;margin-bottom:4px">Marcar/desmarcar aqui faz o mesmo em todas as verbas do grupo.</div>':''}${[...L,...A.filter(x=>!L.includes(x))].map(o=>`<label style="display:flex;gap:6px;align-items:center;font-size:12px;margin:2px 0;white-space:nowrap"><input type="checkbox" data-grm="${idk}" value="${esc(o)}"${A.includes(o)?' checked':''} style="width:16px;height:16px">${esc(o)}</label>`).join('')}</div></details>`}
  return `<input data-grc="${idk}" value="${esc(v??'')}" ${t==='n'?'inputmode="decimal" style="width:60px;font-size:12px"':'style="width:130px;font-size:12px"'} title="${esc(c.f[1])}"${idk.startsWith('*')?' placeholder="igual em todas"':''}>`}
 function grCellA(a,c){const sc=grSC(c),v=grObj(a,sc)[c.f[0]];return grCtl(`${a.id}|${sc}|${c.f[0]}`,c,v,grOpts(c,a))}
@@ -5754,14 +5800,15 @@ document.addEventListener('change',e=>{const t=e.target;const p=cur();if(!p)retu
   if(id==='*'){const V=grCurV(p),c=grColOf(p,sc,k);if(!c)return;let n=0;for(const a of V)if(grIsVis(a,c)){tog(a);n++}toast(`«${c.f[1]}»: ${t.checked?'marcado':'desmarcado'} «${grShort(t.value)}» em ${n} verba(s)`);S.grOpen=`*|${sc}|${k}`;grKeep();return}
   const a=p.anomalias.find(q=>q.id===id);if(!a)return;const A=tog(a);const sm=t.closest('details')?.querySelector('summary');if(sm)sm.textContent=A.map(grShort).join('; ')||'— escolher';return}},true);
 function grelhaHTML(p){const LO=(ensureRel(p).dshOrd==='ov'?ovSort(p.anomalias):p.anomalias).filter(a=>!alFora(p,a));const GS=[...new Set(LO.map(alGrp))].filter(g=>g!=='NID');if(!GS.length)return '<div class="card"><p class="muted">Ainda não há verbas com tipo de ativo.</p></div>';const g=GS.includes(S.grG)?S.grG:GS[0],V=LO.filter(a=>alGrp(a)===g),fam=GR_FAM[g]||'out',C=[{al:1,f:['designacao','Designação','t'],gr:'Identificação'},{al:1,f:['concelho','Concelho','c'],gr:'Identificação'},{al:1,f:['freguesia','Freguesia','c'],gr:'Identificação'},{al:1,f:['localidade','Localidade','t'],gr:'Identificação'},...(fam==='ter'?[{f:['apLoc','Classificação (TOF / TAC / com partes)','c'],gr:'Identificação'}]:[]),...grCols(g,V)];S._grC=C;
- const vh=t=>`<div style="writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:170px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;margin:0 auto" title="${esc(t)}">${esc(t)}</div>`;
- const GRP=[];for(const c of C){const l=GRP[GRP.length-1];if(l&&l.gr===c.gr)l.n++;else GRP.push({gr:c.gr,n:1})}
- let h=`<div class="card"><h2>C · Dashboard — preencher em tabela</h2><p class="muted" style="margin-top:0">Um quadro por grupo de ativo: cada linha é uma verba, cada coluna uma variável da caracterização. O que escrever aqui fica gravado na verba (a ficha lê o mesmo valor, e vice-versa). <b>Sistema misto:</b> na linha verde «⇣ Igual em todas» escreve-se uma vez o que é comum (concelho, freguesia, contexto…) — preenche as verbas vazias e pergunta antes de mudar as que já têm outro valor; nas linhas de cada verba, o que varia caso a caso. Células cinzentas = não se aplica a essa verba; ≠ = as verbas têm valores diferentes.</p><div class="seg" style="flex-wrap:wrap">${GS.map(x=>`<button class="${x===g?'on':''}" data-grg="${x}">${esc(x)} <span class="muted" style="font-weight:400">(${LO.filter(a=>alGrp(a)===x).length})</span></button>`).join('')}</div></div>`;
- h+=`<div class="card" style="padding:8px"><h3 style="margin:0 0 6px">${esc(g)} – ${esc(AL_GRUPOS[g]||'')}</h3><div class="grWrap" data-grw="${g}" style="overflow:auto;max-height:78vh"><table class="nofit grT" style="border-collapse:collapse;font-size:12px"><thead><tr><th rowspan="2" style="position:sticky;left:0;top:0;z-index:5;background:#f6efe7;min-width:110px;text-align:left">Verba</th>${GRP.map(x=>`<th colspan="${x.n}" style="position:sticky;top:0;z-index:4;background:#efe3d4;font-size:11px;text-align:left;white-space:nowrap;border-left:2px solid #d9cbb9">${esc(x.gr)}</th>`).join('')}</tr><tr>${C.map((c,i)=>`<th style="position:sticky;top:22px;z-index:4;background:#f6efe7;vertical-align:bottom;padding:4px 2px;${i===0||C[i-1].gr!==c.gr?'border-left:2px solid #d9cbb9':''}">${vh(String(c.f[1]).replace(/\s*\(.*?\)\s*$/,''))}</th>`).join('')}</tr></thead><tbody>`;
- const BL=i=>i===0||C[i-1].gr!==C[i].gr?'border-left:2px solid #d9cbb9;':'';
- h+=`<tr style="background:#eef6ee"><td style="position:sticky;left:0;z-index:2;background:#e3f0e3;white-space:nowrap;font-size:12px"><b>⇣ Igual em todas</b><br><span class="muted" style="font-size:11px">o que é comum ao grupo</span></td>${C.map((c,i)=>`<td style="${BL(i)}">${grCellCom(V,c)}</td>`).join('')}</tr>`;
- for(const a of V){const x=a.al;h+=`<tr><td style="position:sticky;left:0;z-index:2;background:#fff;white-space:nowrap"><a href="#" data-dshgo="${a.id}|v5"><b>${esc(alCode(p,a))}</b></a><br><span class="muted" style="font-size:11px">${esc(String(x.designacao||'').slice(0,22))}</span></td>${C.map((c,i)=>{if(!grIsVis(a,c))return `<td style="${BL(i)}background:#eee"></td>`;const v=grObj(a,grSC(c))[c.f[0]],em=Array.isArray(v)?!v.length:!String(v??'').trim();return `<td style="${BL(i)}${em?'background:#fdf3e6':''}">${grCellA(a,c)}</td>`}).join('')}</tr>`}
- return h+`</tbody></table></div><p class="muted" style="margin:6px 0 0;font-size:12px">${V.length} verba(s) · ${C.length} variáveis · fundo laranja-claro = por preencher.</p></div>`}
+ const vh=t=>`<div class="grV" title="${esc(t)}">${esc(t)}</div>`;
+ const GRP=[];for(const c of C){const l=GRP[GRP.length-1];if(l&&l.gr===c.gr)l.n++;else GRP.push({gr:c.gr,n:1})}const PAL=['#e8f1fb','#eef7ec','#fdf1e4','#f3ecfa','#e9f6f6','#fbeef2','#f6f3e2'],GI={};GRP.forEach((x,i)=>GI[x.gr]=i%PAL.length);const gc=c=>PAL[GI[c.gr]];
+ let h=`<div class="card"><h2>C · Dashboard — preencher em tabela</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 10px"><div class="grTip">🟩 <b>Linha verde</b> — o que é comum ao grupo (concelho, freguesia, contexto…): escreve-se uma vez e preenche as verbas vazias.</div><div class="grTip">✏️ <b>Linhas das verbas</b> — o que varia caso a caso.</div><div class="grTip">🔁 <b>Igual à ficha</b> — o que muda aqui muda na ficha, e vice-versa.</div></div><div class="seg" style="flex-wrap:wrap">${GS.map(x=>`<button class="${x===g?'on':''}" data-grg="${x}">${esc(x)} <span class="muted" style="font-weight:400">(${LO.filter(a=>alGrp(a)===x).length})</span></button>`).join('')}</div></div>`;
+ const nE=V.reduce((t,a)=>t+C.filter(c=>grIsVis(a,c)).filter(c=>{const v=grObj(a,grSC(c))[c.f[0]];return Array.isArray(v)?!v.length:!String(v??'').trim()}).length,0),nT=V.reduce((t,a)=>t+C.filter(c=>grIsVis(a,c)).length,0),pc=nT?Math.round((nT-nE)/nT*100):100;
+ h+=`<div class="card grCard"><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px"><h3 style="margin:0">${esc(g)} – ${esc(AL_GRUPOS[g]||'')}</h3><span class="grPill">${V.length} verba${V.length>1?'s':''}</span><span class="grPill">${C.length} variáveis</span><span style="flex:1"></span><span class="grProg" title="${nT-nE} de ${nT} campos preenchidos"><span style="width:${pc}%"></span></span><b style="font-size:13px;color:${pc===100?'#2e7d32':'#8a5a2b'}">${pc}% preenchido</b></div><div class="grWrap" data-grw="${g}"><table class="nofit grT"><thead><tr><th rowspan="2" class="grCorner">Verba</th>${GRP.map(x=>`<th colspan="${x.n}" class="grBlk" style="background:${PAL[GI[x.gr]]}"><span>${esc(x.gr)}</span></th>`).join('')}</tr><tr>${C.map((c,i)=>`<th class="grHd${i===0||C[i-1].gr!==c.gr?' grB':''}" style="background:${gc(c)}">${vh(String(c.f[1]).replace(/\s*\(.*?\)\s*$/,''))}</th>`).join('')}</tr></thead><tbody>`;
+ const BL=i=>i===0||C[i-1].gr!==C[i].gr?' grB':'';
+ h+=`<tr class="grCom"><td class="grName"><b>⇣ Igual em todas</b><br><span>o que é comum ao grupo</span></td>${C.map((c,i)=>`<td class="${BL(i)}">${grCellCom(V,c)}</td>`).join('')}</tr>`;
+ for(const a of V){const x=a.al,ne=C.filter(c=>grIsVis(a,c)).filter(c=>{const v=grObj(a,grSC(c))[c.f[0]];return Array.isArray(v)?!v.length:!String(v??'').trim()}).length;h+=`<tr><td class="grName"><a href="#" data-dshgo="${a.id}|v5" title="Abrir a ficha da verba">${esc(alCode(p,a))} ›</a><br><span>${esc(String(x.designacao||'').slice(0,22))}</span>${ne?`<span class="grLeft" title="Campos por preencher nesta verba">${ne}</span>`:'<span class="grOk" title="Tudo preenchido">✓</span>'}</td>${C.map((c,i)=>{if(!grIsVis(a,c))return `<td class="grNa${BL(i)}" title="Não se aplica a esta verba"></td>`;const v=grObj(a,grSC(c))[c.f[0]],em=Array.isArray(v)?!v.length:!String(v??'').trim();return `<td class="${em?'grEm':''}${BL(i)}">${grCellA(a,c)}</td>`}).join('')}</tr>`}
+ return h+`</tbody></table></div><div class="grLeg"><span><i class="grSw grSwE"></i>por preencher</span><span><i class="grSw grSwN"></i>não se aplica</span><span><b style="color:#b26a00">≠</b> valores diferentes entre verbas</span><span>Toque no código da verba para abrir a ficha</span></div></div>`}
 document.addEventListener('click',e=>{if(e.target.closest?.('details.grm'))return;for(const d of document.querySelectorAll('details.grm[open]'))d.open=false});
 function vDash(){const p=cur();if(!p)return '';const SW=`<div class="seg" style="margin:0 0 8px"><button class="${S.dshMode==='tab'?'':'on'}" data-dshmode="coer">📈 Coerência dos valores</button><button class="${S.dshMode==='tab'?'on':''}" data-dshmode="tab">📋 Preencher em tabela</button></div>`;if(S.dshMode==='tab')return SW+grelhaHTML(p);const r0=ensureRel(p),dOv=r0.dshOrd?r0.dshOrd==='ov':!!r0.ordVis,LO=dOv?ovSort(p.anomalias):p.anomalias,D=dshRows(p).map((z,i)=>[z,i]).sort((x,y)=>(LO.indexOf(x[0].a)-LO.indexOf(y[0].a))||(x[1]-y[1])).map(x=>x[0]),G=[...new Set(D.map(z=>z.g))],dev=+(settings.dshDev??20),so=S.dshSort||{};
  if(!D.length)return SW+`<div class="card"><h2>C · Dashboard — coerência dos valores</h2><p class="muted">Ainda não há verbas avaliadas pelo método comparativo. Escolha o método nas verbas (D · Vistorias › 11 · Avaliação).</p></div>`;
