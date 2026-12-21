@@ -816,7 +816,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.152';const VERSION_DATA='21/12/2026';const VERSION_HORA='23:50';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.153';const VERSION_DATA='21/12/2026';const VERSION_HORA='23:59';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1312,7 +1312,7 @@ document.addEventListener('focusin',e=>{const el=e.target;if(el.tagName==='INPUT
 document.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('auto')){el.classList.remove('auto');el.removeAttribute('title')}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-autoclr]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const el=document.querySelector(`[data-bind="${CSS.escape(b.dataset.autoclr)}"]`);if(!el)return;el.value='';el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));setTimeout(()=>{S.scrollTop=window.scrollY;render()},0)},true);
 /* no topo: valor da verba aberta e somatório de todas as verbas (vai acompanhando o cálculo) */
-function valStrip(p,a){const V=alAtivas(p);if(!V.length)return '';const tot=V.reduce((t,x)=>t+(alNum(x.al.valor)||0),0),nv=V.filter(x=>alNum(x.al.valor)!=null).length;
+function valStrip(p,a){alSyncAll(p);const V=alAtivas(p);if(!V.length)return '';const tot=V.reduce((t,x)=>t+(alNum(x.al.valor)||0),0),nv=V.filter(x=>alNum(x.al.valor)!=null).length;
  const va=a?alNum(a.al.valor):null;return `<div class="valstrip">${a?`<span>${esc(alCode(p,a))}: <b>${va!=null?esc(alEur(va)):'—'}</b></span>`:''}<span>Σ ${V.length} verba${V.length===1?'':'s'}${nv<V.length?` (${nv} com valor)`:''}: <b>${tot?esc(alEur(tot)):'—'}</b></span></div>`}
 /* 3.7.7: «↩ Voltar» — ao saltar para Definições ou Processos a partir do trabalho, guarda-se o sítio (separador, verba, módulo aberto e posição na página) para voltar lá com um toque */
 function backMark(){if(['proc','vis','dash','anom','rel'].includes(S.view)&&S.pid)S.back={view:S.view,sub:S.sub,pid:S.pid,aid:S.aid,y:window.scrollY,lbl:(()=>{const p=cur(),a=S.sub==='ficha'?curA():null;return p?[p.codigo||'processo',a?anCode(p,a):''].filter(Boolean).join(' › '):'trabalho'})()}}
@@ -4860,7 +4860,7 @@ function appFindScr(q00,quiet){const nr=t=>String(t||'').normalize('NFD').replac
  const app=document.getElementById('app'),M=[],seen=new Set();app.querySelectorAll('input,textarea').forEach(e=>{if(nr(e.value).includes(q)){M.push(e);seen.add(e)}});const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!nr(n.nodeValue).includes(q))continue;const e=n.parentElement;if(e&&!seen.has(e)&&!e.closest('script,style,option,datalist')){seen.add(e);M.push(e)}}
  M.sort((a,b)=>a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING?-1:1);if(!M.length){if(!quiet)toast('Nada encontrado neste ecrã.');return false}S.fi=(S.fi+1)%M.length;const e=M[S.fi];let d=e.closest('details');while(d){d.open=true;d=d.parentElement?.closest('details')}e.scrollIntoView({block:'center'});const o=e.style.outline;e.style.outline='3px solid #f28c28';setTimeout(()=>{e.style.outline=o},1800);toast(`🔍 ${S.fi+1} de ${M.length} neste ecrã`);return true}
 document.addEventListener('click',e=>{if(e.target.closest?.('[data-srch]')){e.preventDefault();appFind()}});
-function vRel(){const p=cur();const box=document.createElement('div');box.innerHTML=vRel_relat();
+function vRel(){const p=cur();alSyncAll(p);const box=document.createElement('div');box.innerHTML=vRel_relat();
  box.querySelectorAll('.card.chk,details[data-key="r1"],details[data-key="r5"],details[data-key="r2"],details[data-key="r3"],details[data-key="r4"],details[data-key="rr2"]').forEach(e=>e.remove());
  const V=p.anomalias,tot=V.reduce((s,a)=>s+(alNum(a.al?.valor)||0),0),nf=V.reduce((s,a)=>s+relF(a).length,0);
  const b=box.querySelector('.blk');if(b)b.insertAdjacentHTML('afterend',capaSecHTML(p)+ordSecHTML(p)+fichaFmtHTML(p)+resAprHTML(p));if(b)b.outerHTML=blk('Resultado',`${V.length} verba(s) · ${V.filter(alCompleta).length} completa(s) · ${nf} foto(s)${tot?' · total '+alEur(tot):''}`)+resTabHTML(p);
@@ -5538,7 +5538,8 @@ function alLivro(p){alP(p);const V=alAtivas(p);p.anomalias.forEach(a=>alValSync(
  const R=alResumoSheet(p);V.forEach((a,i)=>{const r=R.rows[i+1];if(r)r[6]={f:`'${vs[i].name}'!$${vs[i].fin.c}$${vs[i].fin.r}`,v:alNum(a.al.valor)??0,s:7}});
  return alXlsxBook([{...R,name:'Resumo'},...vs])}
 /* resumo dos valores apurados (Excel editável): uma linha por verba, total e % relativa; resumo por grupo */
-function alResumoSheet(p){/* 3.7.23: Verba · OV · Designação · Art.º · Grupo · Utilidade · Valor · Valor atualizado · Obs */const AP=alP(p),V=alAtivas(p),renda=AP.base==='Valor de renda de mercado',ves=AP.base==='Valor Especial',bad=!!AP.bad;
+/* 3.12.153: antes de qualquer resumo, recalcula o valor de todas as verbas (o quadro-resumo deixava de acompanhar as alterações feitas fora da ficha) */function alSyncAll(p){for(const a of (p?.anomalias||[])){try{alA(a);alValSync(a)}catch(_){}}}
+function alResumoSheet(p){/* 3.7.23: Verba · OV · Designação · Art.º · Grupo · Utilidade · Valor · Valor atualizado · Obs */alSyncAll(p);const AP=alP(p),V=alAtivas(p),renda=AP.base==='Valor de renda de mercado',ves=AP.base==='Valor Especial',bad=!!AP.bad;
  const artOf=x=>{const seen=new Set();return (x.artigos||[]).map(r=>String(r.art||'').trim()).filter(Boolean).filter(t=>{const k=t.replace(/^[A-Za-z]+\s*-\s*/,'').replace(/\D/g,'')||t;if(seen.has(k))return false;seen.add(k);return true}).join(', ')};
  const ex=[...(ves?['Valor de mercado (€)']:[]),...(renda?['Renda mensal (€)']:[])],C=i=>String.fromCharCode(65+i),cV='G',cA=C(7+ex.length),cO=C(8+ex.length);
  /* 3.12.16: Verba · OV · Grupo · Art.º · Designação · Utilidade · Valor · Val. atualizado · Obs (só a % de desconto) */const VB=(()=>{try{return objSw('Verba',p)}catch(_){return 'Verba'}})();/* 3.12.18: a coluna VCE só existe com contexto especial */const H=[VB,'OV','Grupo','Art.º','Designação','Utilidade',ves?'Valor especial\n(€)':'VAV\n(€)',...ex.map(t=>t.replace(' (','\n(')),...(bad?[AP.vceCol==='val'?'VCE\n(€)':'Desconto\nVCE (%)']:[])];
