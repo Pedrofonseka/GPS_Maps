@@ -207,7 +207,7 @@ Apreciação geral
 Segue-se a análise específica sistematizada, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
 Análise específica
 VB_001 – Moradia isolada
-[EDC] – Data/Vistoria: 10/12/2026 – OV 1.001 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
+[EDC] – Data/Vistoria: 10-12-2026 – OV 1.001 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Identificação
 Item
  | Apreciação
@@ -364,7 +364,6 @@ Item
  | 
 Avaliação – Critérios de abordagem
 
-A análise é feita na seguinte perspetiva:
 Critério
  | Manter o uso atual.
  | Método
@@ -386,7 +385,6 @@ Critério
 Cálculos
 
  - Método comparativo:
-Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
@@ -440,7 +438,7 @@ Item
  | Não realizada – de acordo com a informação recebida, esta verba não integra o objeto da perícia.
  | 
 VB_003 – Vessada
-[TOF] – Data/Vistoria: 10/12/2026 – OV 1.003 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
+[TOF] – Data/Vistoria: 10-12-2026 – OV 1.003 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Localização
@@ -512,7 +510,6 @@ Identificação
  | 
 Avaliação – Critérios de abordagem
 
-A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
@@ -526,7 +523,6 @@ Valores habituais na região para vessadas de regadio.
 Cálculos
 
  - Método do rendimento, ajustado:
-Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Agrícola.
 RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
@@ -537,7 +533,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  
 
 VB_004 – Lote
-[TAC] – Data/Vistoria: 10/12/2026 – OV 1.004 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
+[TAC] – Data/Vistoria: 10-12-2026 – OV 1.004 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Localização
@@ -614,7 +610,6 @@ Identificação
  | 
 Avaliação – Critérios de abordagem
 
-A análise é feita na seguinte perspetiva:
 Critério
  | —
  | Método
@@ -626,7 +621,6 @@ Critério
 Cálculos
 
  - Método comparativo:
-Ajustando os valores referenciais ao n/ caso, temos:
 
 CRC – Custo referencial de construção: Obra.
 IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
@@ -637,7 +631,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  
 
 VB_005 – Carrinha
-[VEI] – Data/Vistoria: 10/12/2026 – OV 1.005 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
+[VEI] – Data/Vistoria: 10-12-2026 – OV 1.005 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Documentação
@@ -688,7 +682,6 @@ Identificação
 Cálculos
 
  - Método comparativo:
-Ajustando os valores referenciais ao n/ caso, temos:
 
 Valor de Referência: Carrinha.
 KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
@@ -699,7 +692,7 @@ Em função da análise, finalidade e base de valor que foi considerada («Valor
 ➔  
 
 VB_006 – Móveis e recheio
-[MOB] – Data/Vistoria: 10/12/2026 – OV 1.006 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
+[MOB] – Data/Vistoria: 10-12-2026 – OV 1.006 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Identificação
 Item
  | Apreciação
