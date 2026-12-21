@@ -227,7 +227,7 @@ input.auto,textarea.auto{color:#1565c0;font-style:italic;background:#eef5ff}
 .grT .grBlk{top:0;height:26px;text-align:left;white-space:nowrap;font-size:11.5px;font-weight:700;color:#5b4632;border-left:3px solid #fff}
 .grT .grBlk span{padding:0 4px}
 .grT .grHd{top:26px;vertical-align:bottom;padding:6px 3px 8px;border-bottom:2px solid #e6d9c8}
-.grT .grV{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;max-height:160px;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:600;color:#4a3a2a;margin:0 auto}
+.grT .grV{white-space:normal;font-size:12px;font-weight:600;color:#4a3a2a;line-height:1.25;text-align:left;min-width:70px;max-width:170px}/* 3.12.148: títulos na horizontal */
 .grT .grB{border-left:3px solid #fff}
 .grT thead .grB{border-left:3px solid #fff}
 .grT tbody .grB{border-left:3px solid #f4ede4}
@@ -816,7 +816,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.147';const VERSION_DATA='21/12/2026';const VERSION_HORA='22:25';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.148';const VERSION_DATA='21/12/2026';const VERSION_HORA='22:31';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
