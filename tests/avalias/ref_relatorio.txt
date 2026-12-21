@@ -542,7 +542,7 @@ Valor de Referência: Agrícola.
 RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
 
 Resumo sobre o valor calculado
-RCA – Rendimento ajustado (adotado)
+RNC – Rendimento de culturas (adotado)
  | 1 832 €
  | 
 VAV – Valor de avaliação

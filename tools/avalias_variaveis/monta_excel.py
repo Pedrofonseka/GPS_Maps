@@ -11,12 +11,12 @@ def blk(r):
     g=r['grp']
     if r['col']=='VEI' and g in VEIG:return 'Veículos — '+g.lower()
     if g=='Caracterização':return 'Mobiliário / bens' if r['col']=='MOB' else 'Sepulturas'
-    return {'Geral':'Geral — vistoria, áreas e utilidade atual','Contexto de Localização':'Contexto de localização','Contexto de localização urbana':'Contexto de localização',
+    return {'Geral':'Geral — vistoria, áreas e utilidade atual','Contexto de Localização':'Contexto urbanístico','Contexto de localização urbana':'Contexto urbanístico','Contexto de localização':'Contexto urbanístico',
      'Caraterísticas do terreno':'Terreno — características','Terreno — características físicas (TOF)':'Terreno — características',
      'Consulta IGT – Instrumentos de gestão territorial (PDM: plantas de ordenamento e condicionantes, regulamento)':'Instrumentos de gestão territorial (PDM)',
      'Constituição':'Edificado — constituição','Caraterísticas físicas do edificado':'Edificado — características físicas','Estado físico':'Edificado — estado físico',
      'Estado funcional':'Funcionalidade','Elementos de Conforto':'Conforto','Utilidade':'Utilidade e situação potencial','Processo':'Processo','Vistoria':'Geral — vistoria, áreas e utilidade atual','Identificação da verba':'Identificação da verba','Áreas':'Geral — vistoria, áreas e utilidade atual','Aptidão edificativa (terrenos)':'Aptidão edificativa (terrenos)','Avaliação':'Avaliação'}.get(g,g)
-ORD=['Processo','Identificação da verba','Geral — vistoria, áreas e utilidade atual','Contexto de localização','Terreno — características','Instrumentos de gestão territorial (PDM)','Edificado — constituição','Edificado — características físicas','Edificado — estado físico','Funcionalidade','Conforto','Aptidão edificativa (terrenos)','Utilidade e situação potencial','Avaliação','Veículos — identificação do veículo','Veículos — documentação','Veículos — estado','Mobiliário / bens','Sepulturas']
+ORD=['Processo','Identificação da verba','Geral — vistoria, áreas e utilidade atual','Contexto urbanístico','Terreno — características','Instrumentos de gestão territorial (PDM)','Edificado — constituição','Edificado — características físicas','Edificado — estado físico','Funcionalidade','Conforto','Aptidão edificativa (terrenos)','Utilidade e situação potencial','Avaliação','Veículos — identificação do veículo','Veículos — documentação','Veículos — estado','Mobiliário / bens','Sepulturas']
 rows={};order=[]
 # 3.12.101: variável com lista própria nos terrenos (ex.: Configuração, Uso atual) fica em duas linhas
 _TT=('TAC','TOF','TRR');_op={}
@@ -39,7 +39,7 @@ for r in R:
 import os as _os
 ORDEM=json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)),'ordem.json'),encoding='utf-8'))
 _nk=lambda x:_r0.sub(r'\s+',' ',_r0.sub(r'\s*/\s*',' / ',x.strip().lower()))
-OLD2NEW={'Processo':'Processo','Identificação da verba':'Identificação','Geral — vistoria, áreas e utilidade atual':'Geral — vistoria, áreas, quantidades','Contexto de localização':'Contexto de localização','Terreno — características':'Terreno — caraterísticas','Terreno — caraterísticas físicas':'Terreno — caraterísticas','Instrumentos de gestão territorial (PDM)':'Terreno — IGT (instrumentos de gestão territorial)','Edificado — constituição':'Edificado — composição','Edificado — características físicas':'Edificado — caraterísticas físicas','Edificado — estado físico':'Edificado — estado atual','Funcionalidade':'Edificado — funcionalidade','Conforto':'Edificado — conforto','Aptidão edificativa (terrenos)':'Aptidão edificativa (terrenos)','Utilidade e situação potencial':'Utilidade e potencial','Avaliação':'Avaliação'}
+OLD2NEW={'Processo':'Processo','Identificação da verba':'Identificação','Geral — vistoria, áreas e utilidade atual':'Geral — vistoria, áreas, quantidades','Contexto urbanístico':'Contexto urbanístico','Terreno — características':'Terreno — caraterísticas','Terreno — caraterísticas físicas':'Terreno — caraterísticas','Instrumentos de gestão territorial (PDM)':'Terreno — IGT (instrumentos de gestão territorial)','Edificado — constituição':'Edificado — composição','Edificado — características físicas':'Edificado — caraterísticas físicas','Edificado — estado físico':'Edificado — estado atual','Funcionalidade':'Edificado — funcionalidade','Conforto':'Edificado — conforto','Aptidão edificativa (terrenos)':'Aptidão edificativa (terrenos)','Utilidade e situação potencial':'Utilidade e potencial','Avaliação':'Avaliação'}
 _esp=('Veículos','Mobiliário','Sepulturas')
 for k,d in rows.items():
     pos=None
