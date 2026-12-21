@@ -56,39 +56,35 @@ N_Ref: MODELO
 6.1.9	Situação potencial	 PAGEREF _Rel132 \h 
 6.1.10	Avaliação – Critérios de abordagem	 PAGEREF _Rel133 \h 
 6.1.11	Cálculos	 PAGEREF _Rel134 \h 
-6.1.12	Resumo sobre o valor calculado	 PAGEREF _Rel135 \h 
-6.1.13	VAV – Valor de avaliação	 PAGEREF _Rel136 \h 
-6.2	VB_002 – Loja comercial	 PAGEREF _Rel137 \h 
-6.3	VB_003 – Vessada	 PAGEREF _Rel138 \h 
-6.3.1	Caraterização	 PAGEREF _Rel139 \h 
-6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel140 \h 
-6.3.3	Cálculos	 PAGEREF _Rel141 \h 
-6.3.4	Resumo sobre o valor calculado	 PAGEREF _Rel142 \h 
-6.3.5	VAV – Valor de avaliação	 PAGEREF _Rel143 \h 
-6.4	VB_004 – Lote	 PAGEREF _Rel144 \h 
-6.4.1	Caraterização	 PAGEREF _Rel145 \h 
-6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel146 \h 
-6.4.3	Cálculos	 PAGEREF _Rel147 \h 
-6.4.4	Resumo sobre o valor calculado	 PAGEREF _Rel148 \h 
-6.4.5	VAV – Valor de avaliação	 PAGEREF _Rel149 \h 
-6.5	VB_005 – Carrinha	 PAGEREF _Rel150 \h 
-6.5.1	Caraterização	 PAGEREF _Rel151 \h 
-6.5.2	Cálculos	 PAGEREF _Rel152 \h 
-6.5.3	Resumo sobre o valor calculado	 PAGEREF _Rel153 \h 
-6.5.4	VAV – Valor de avaliação	 PAGEREF _Rel154 \h 
-6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel155 \h 
-6.6.1	Identificação	 PAGEREF _Rel156 \h 
-6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel157 \h 
+6.1.12	VAV – Valor de avaliação	 PAGEREF _Rel135 \h 
+6.2	VB_002 – Loja comercial	 PAGEREF _Rel136 \h 
+6.3	VB_003 – Vessada	 PAGEREF _Rel137 \h 
+6.3.1	Caraterização	 PAGEREF _Rel138 \h 
+6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel139 \h 
+6.3.3	Cálculos	 PAGEREF _Rel140 \h 
+6.3.4	VAV – Valor de avaliação	 PAGEREF _Rel141 \h 
+6.4	VB_004 – Lote	 PAGEREF _Rel142 \h 
+6.4.1	Caraterização	 PAGEREF _Rel143 \h 
+6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel144 \h 
+6.4.3	Cálculos	 PAGEREF _Rel145 \h 
+6.4.4	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
+6.5	VB_005 – Carrinha	 PAGEREF _Rel147 \h 
+6.5.1	Caraterização	 PAGEREF _Rel148 \h 
+6.5.2	Cálculos	 PAGEREF _Rel149 \h 
+6.5.3	VAV – Valor de avaliação	 PAGEREF _Rel150 \h 
+6.6	VB_006 – Móveis e recheio	 PAGEREF _Rel151 \h 
+6.6.1	Identificação	 PAGEREF _Rel152 \h 
+6.6.2	VAV – Valor de avaliação	 PAGEREF _Rel153 \h 
 7.	Resumo do valor	 PAGEREF _Rel120 \h 
-8.	Reservas de análise	 PAGEREF _Rel158 \h 
-8.1	Do conteúdo	 PAGEREF _Rel159 \h 
-8.2	Normativos	 PAGEREF _Rel160 \h 
-8.3	Pressupostos gerais	 PAGEREF _Rel161 \h 
-8.4	Limitações	 PAGEREF _Rel162 \h 
-8.5	Exclusões técnicas	 PAGEREF _Rel163 \h 
-9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel164 \h 
-10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel165 \h 
-11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel166 \h 
+8.	Reservas de análise	 PAGEREF _Rel154 \h 
+8.1	Do conteúdo	 PAGEREF _Rel155 \h 
+8.2	Normativos	 PAGEREF _Rel156 \h 
+8.3	Pressupostos gerais	 PAGEREF _Rel157 \h 
+8.4	Limitações	 PAGEREF _Rel158 \h 
+8.5	Exclusões técnicas	 PAGEREF _Rel159 \h 
+9.	Ambiente, sustentabilidade e conformidade de licenciamento	 PAGEREF _Rel160 \h 
+10.	Declaração sobre confidencialidade e conflito de interesse	 PAGEREF _Rel161 \h 
+11.	Termo de encerramento e âmbito de utilização	 PAGEREF _Rel162 \h 
 Compromisso de honra
 
 Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.
@@ -208,10 +204,10 @@ Os valores de referência seguem:
 
 Apreciação geral
 [Falta o resumo da apreciação geral — texto livre do perito, em R · Relatório › Apreciação geral.]
-Segue-se a análise específica, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
+Segue-se a análise específica sistematizada, no final da qual se apresenta o resumo do valor apurado e respetivas considerações.
 Análise específica
 VB_001 – Moradia isolada
-[EDC] – Data/Vistoria: 10/12/2026 – OV 1.001 – por: todos os presentes
+[EDC] – Data/Vistoria: 10/12/2026 – OV 1.001 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Identificação
 Item
  | Apreciação
@@ -395,14 +391,6 @@ Ajustando os valores referenciais ao n/ caso, temos:
 Valor de Referência: Moradia.
 RST - Restrições; LCZ – Localização; CSV – Estado de conservação; IDD – Idade; QLD – Qualidade construtiva; DIM – Dimensão; KAj – Ajustamento
 
-Resumo sobre o valor calculado
-CST – Custo
- | —
- | MER – Comparativo (adotado)
- | 473 044 €
- | Valor calculado
- | 473 044 €
- | 
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
@@ -452,7 +440,7 @@ Item
  | Não realizada – de acordo com a informação recebida, esta verba não integra o objeto da perícia.
  | 
 VB_003 – Vessada
-[TOF] – Data/Vistoria: 10/12/2026 – OV 1.003 – por: todos os presentes
+[TOF] – Data/Vistoria: 10/12/2026 – OV 1.003 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Localização
@@ -479,7 +467,7 @@ Identificação
  | Edificação na envolvente
  | —
  | Condições
- | Pelo exterior e interior
+ | Conforme mostrado
  | Acessos ao local
  | Caminho transitável
  | Quantidades
@@ -510,7 +498,7 @@ Identificação
  | Utilidade atual e potencial
  | Uso atual
  | Terreno Agrícola
- | Aptidão para o uso atual
+ | Estado produtivo
  | —
  | Regime de edificabilidade
  | —
@@ -519,6 +507,8 @@ Identificação
  | Utilidade Potencial
  | Em função da localização e do que se observa na sua envolvente geral, considera-se:
  - Terreno Agrícola.
+ | Aptidão para a utilização potencial
+ | —
  | 
 Avaliação – Critérios de abordagem
 
@@ -541,17 +531,13 @@ Ajustando os valores referenciais ao n/ caso, temos:
 Valor de Referência: Agrícola.
 RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
 
-Resumo sobre o valor calculado
-RNC – Rendimento de culturas (adotado)
- | 1 832 €
- | 
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
 VB_004 – Lote
-[TAC] – Data/Vistoria: 10/12/2026 – OV 1.004 – por: todos os presentes
+[TAC] – Data/Vistoria: 10/12/2026 – OV 1.004 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Localização
@@ -578,7 +564,7 @@ Identificação
  | Edificação na envolvente
  | —
  | Condições
- | Pelo exterior e interior
+ | Conforme mostrado
  | Acessos ao local
  | —
  | Quantidades
@@ -614,7 +600,7 @@ Identificação
  | Utilidade atual e potencial
  | Uso atual
  | Terreno
- | Aptidão para o uso atual
+ | Estado produtivo
  | —
  | Regime de edificabilidade
  | —
@@ -623,6 +609,8 @@ Identificação
  | Utilidade Potencial
  | Por consulta aos IGT, considera-se:
  - Terreno.
+ | Aptidão para a utilização potencial
+ | —
  | 
 Avaliação – Critérios de abordagem
 
@@ -643,17 +631,13 @@ Ajustando os valores referenciais ao n/ caso, temos:
 CRC – Custo referencial de construção: Obra.
 IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
 
-Resumo sobre o valor calculado
-MER – Comparativo (adotado)
- | 9 450 €
- | 
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
 VB_005 – Carrinha
-[VEI] – Data/Vistoria: 10/12/2026 – OV 1.005 – por: todos os presentes
+[VEI] – Data/Vistoria: 10/12/2026 – OV 1.005 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Caraterização
 Identificação
  | Documentação
@@ -690,7 +674,7 @@ Identificação
  | —
  | Vistoria
  | Condições
- | Pelo exterior e interior
+ | Conforme mostrado
  | Descrição
  | —
  | Avaliação
@@ -709,17 +693,13 @@ Ajustando os valores referenciais ao n/ caso, temos:
 Valor de Referência: Carrinha.
 KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
 
-Resumo sobre o valor calculado
-MER – Comparativo (adotado)
- | 6 800 €
- | 
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada («Valor de mercado»), o valor estimado é de:
 ➔  
 
 VB_006 – Móveis e recheio
-[MOB] – Data/Vistoria: 10/12/2026 – OV 1.006 – por: todos os presentes
+[MOB] – Data/Vistoria: 10/12/2026 – OV 1.006 – mostrado por: Exmo. Sr. Graciano de Almeida Cabral
 Identificação
 Item
  | Apreciação
@@ -813,7 +793,8 @@ O presente relatório não constitui nem substitui:
 a)	Perícia técnica de engenharia, arquitetura, estruturas ou construção;
 b)	Diagnóstico de patologias de construção, salubridade, condições de segurança ou estabilidade;
 c)	Estudo ambiental, geotécnico, energético ou de sustentabilidade;
-d)	Auditoria técnica, fiscal ou financeira.
+d)	Valorização do subsolo, mobiliário ou equipamento, salvo menção ou análise específica;
+e)	Auditoria técnica, fiscal ou financeira.
 
 Ambiente, sustentabilidade e conformidade de licenciamento
 A referência a suscetibilidades ou indícios ambientais resulta apenas da observação visual e não constitui uma avaliação de risco ambiental.
