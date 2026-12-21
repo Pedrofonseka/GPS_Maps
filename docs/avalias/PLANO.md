@@ -311,3 +311,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.147 — Consulta IGT/PDM: retirado o campo «Categoria / qualificação» (a «Designação no PDM» já o elucida) — ecrã, tabela, ficha Word e Excel.
 - 3.12.148 — Preencher em tabela: títulos das colunas na horizontal (quebram em duas linhas quando são compridos).
 - 3.12.149 — Capa «Tipográfica»: a referência interna do processo deixa de estar em grande no topo; o título «Relatório de …» passa a abrir a capa e a referência fica discreta no rodapé da capa («Versão … · Ref. interna …», 7 pt, cinzento-claro).
+- 3.12.150 — Capa «Tipográfica» só com texto e sem a referência interna (vai no rodapé): título maior e mais escuro, traço curto verde alinhado à esquerda por baixo do título, objeto em itálico, dados em 2 colunas com etiquetas discretas e versão em baixo.
