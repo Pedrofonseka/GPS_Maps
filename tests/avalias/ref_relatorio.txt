@@ -54,18 +54,18 @@ N_Ref: MODELO
 6.1.7	Elementos de conforto	 PAGEREF _Rel130 \h 
 6.1.8	Funcionalidade	 PAGEREF _Rel131 \h 
 6.1.9	Situação potencial	 PAGEREF _Rel132 \h 
-6.1.10	Avaliação – Critérios de abordagem	 PAGEREF _Rel133 \h 
+6.1.10	Avaliação – Perspetiva de abordagem	 PAGEREF _Rel133 \h 
 6.1.11	Cálculos	 PAGEREF _Rel134 \h 
 6.1.12	VAV – Valor de avaliação	 PAGEREF _Rel135 \h 
 6.2	VB_002 – Loja comercial	 PAGEREF _Rel136 \h 
 6.3	VB_003 – Vessada	 PAGEREF _Rel137 \h 
 6.3.1	Caraterização	 PAGEREF _Rel138 \h 
-6.3.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel139 \h 
+6.3.2	Avaliação – Perspetiva de abordagem	 PAGEREF _Rel139 \h 
 6.3.3	Cálculos	 PAGEREF _Rel140 \h 
 6.3.4	VAV – Valor de avaliação	 PAGEREF _Rel141 \h 
 6.4	VB_004 – Lote	 PAGEREF _Rel142 \h 
 6.4.1	Caraterização	 PAGEREF _Rel143 \h 
-6.4.2	Avaliação – Critérios de abordagem	 PAGEREF _Rel144 \h 
+6.4.2	Avaliação – Perspetiva de abordagem	 PAGEREF _Rel144 \h 
 6.4.3	Cálculos	 PAGEREF _Rel145 \h 
 6.4.4	VAV – Valor de avaliação	 PAGEREF _Rel146 \h 
 6.5	VB_005 – Carrinha	 PAGEREF _Rel147 \h 
@@ -362,7 +362,7 @@ Item
  | Síntese
  | Moradia isolada (moradia), aptidão aceitável para o uso previsto.
  | 
-Avaliação – Critérios de abordagem
+Avaliação – Perspetiva de abordagem
 
 Critério
  | Manter o uso atual.
@@ -508,7 +508,7 @@ Identificação
  | Aptidão para a utilização potencial
  | —
  | 
-Avaliação – Critérios de abordagem
+Avaliação – Perspetiva de abordagem
 
 Critério
  | —
@@ -608,7 +608,7 @@ Identificação
  | Aptidão para a utilização potencial
  | —
  | 
-Avaliação – Critérios de abordagem
+Avaliação – Perspetiva de abordagem
 
 Critério
  | —
