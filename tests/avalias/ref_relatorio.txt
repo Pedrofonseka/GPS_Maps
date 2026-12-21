@@ -622,8 +622,8 @@ Cálculos
 
  - Método comparativo:
 
-CRC – Custo referencial de construção: Obra.
-IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
+Valor de Referência: Obra.
+CRC – Custo referencial de construção, IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
 
 VAV – Valor de avaliação
 
