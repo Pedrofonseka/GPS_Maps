@@ -816,7 +816,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.148';const VERSION_DATA='21/12/2026';const VERSION_HORA='22:31';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.149';const VERSION_DATA='21/12/2026';const VERSION_HORA='22:47';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -2400,7 +2400,7 @@ async function buildRelat0(p){const FN=[];ensureRel(p);alVisCapa(p);p.anomalias.
       const rows=DD.filter(([l,v])=>String(v||'').trim()).map(([l,v])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${dc(LW,cp2(R(String(l).toUpperCase(),{sz:7.5,color:'808080'}),{jc:'right'}))}${dc(VW,cp2(R(String(v),{sz:10.5})),{bl:1})}</w:tr>`).join('');
       const nb=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="nil"/>`).join('');
       const dt=rows?`<w:tbl><w:tblPr><w:tblW w:w="${IW}" w:type="dxa"/><w:tblBorders>${nb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW}"/><w:gridCol w:w="${VW}"/></w:tblGrid>${rows}</w:tbl>`:'';
-      const inner=(RF?cp2(R(RF,{b:true,sz:40,color:'B8DCD9'}),{a:80}):'')+cp2(R(TI,{b:true,sz:26}),{a:160})+sl+(OB?cp2(R(OB,{i:true,sz:13,color:'404040'}),{b:200}):'')+cp2('',{b:1500})+dt+(ver?cp2(R(ver,{sz:8,color:'808080'}),{b:500}):'');
+      /* 3.12.149: a referência interna do processo deixa de ser o destaque — passa, discreta, para o rodapé da capa */const inner=cp2(R(TI,{b:true,sz:28}),{a:160})+sl+(OB?cp2(R(OB,{i:true,sz:13,color:'404040'}),{b:200}):'')+cp2('',{b:1700})+dt+((ver||RF)?cp2(R(ver||'',{sz:8,color:'808080'})+(RF?R((ver?'   ·   ':'')+'Ref. interna '+RF,{sz:7,color:'B0B0B0'}):''),{b:500}):'');
       const lb=`<w:left w:val="single" w:sz="36" w:space="0" w:color="008080"/>`;
       X=frame(`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${lb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="200" w:type="dxa"/><w:left w:w="${PADL}" w:type="dxa"/><w:bottom w:w="200" w:type="dxa"/><w:right w:w="200" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/></w:tcPr>${inner}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc></w:tr></w:tbl>`,'center')}
     if(CM==='classica'){// 12 · Clássica (só texto): título; solicitante, endereço do local, versão e datas em 2 colunas; a meio da página

@@ -310,3 +310,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.146 — Preencher em tabela: as listas de escolha múltipla («— escolher») abriam dentro da tabela e ficavam cortadas/escondidas (sobretudo nas últimas linhas e com a tabela deslizada); passam a abrir por cima, fixas no ecrã, para cima quando não há espaço em baixo.
 - 3.12.147 — Consulta IGT/PDM: retirado o campo «Categoria / qualificação» (a «Designação no PDM» já o elucida) — ecrã, tabela, ficha Word e Excel.
 - 3.12.148 — Preencher em tabela: títulos das colunas na horizontal (quebram em duas linhas quando são compridos).
+- 3.12.149 — Capa «Tipográfica»: a referência interna do processo deixa de estar em grande no topo; o título «Relatório de …» passa a abrir a capa e a referência fica discreta no rodapé da capa («Versão … · Ref. interna …», 7 pt, cinzento-claro).
