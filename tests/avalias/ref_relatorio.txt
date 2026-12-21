@@ -458,7 +458,7 @@ Identificação
  | Localização
  | Artigos
  | —
- | VB_003 – Contexto da envolvente
+ | VB_003 – Contexto urbanístico
  | Descrição
  | —
  | Aglomerado de referência
@@ -510,7 +510,7 @@ Identificação
  | Utilidade atual e potencial
  | Uso atual
  | Terreno Agrícola
- | Estado produtivo
+ | Aptidão para o uso atual
  | —
  | Regime de edificabilidade
  | —
@@ -557,7 +557,7 @@ Identificação
  | Localização
  | Artigos
  | —
- | VB_004 – Contexto da envolvente
+ | VB_004 – Contexto urbanístico
  | Descrição
  | —
  | Aglomerado de referência
@@ -614,7 +614,7 @@ Identificação
  | Utilidade atual e potencial
  | Uso atual
  | Terreno
- | Estado produtivo
+ | Aptidão para o uso atual
  | —
  | Regime de edificabilidade
  | —
