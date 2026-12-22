@@ -317,3 +317,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.153 — Quadro-resumo (ecrã do Relatório, barra de valor e Excel de resumo) recalcula o valor de todas as verbas antes de mostrar — deixava de acompanhar alterações feitas fora da ficha.
 - 3.12.154 — Com métodos marcados, o VAV passa a ser sempre o valor calculado desses métodos (o mesmo dos quadros de cálculo); acaba a divergência entre o texto do VAV, os quadros e o quadro-resumo.
 - 3.12.155 — Arredondamento em casas contadas da direita (1 dezenas, 2 centenas, 3 milhares, 4 dezenas de milhar); por defeito EDC e TAC 2, restantes 1; verbas antigas convertidas sem mudar o valor; Definições do arredondamento repostas.
+- 3.12.156 — Arredondamento por defeito: 2 casas da direita (centenas) para o VAV e restantes valores (VCE, valor atualizado), em todos os grupos; escolhas antigas descartadas.

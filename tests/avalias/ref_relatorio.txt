@@ -391,7 +391,7 @@ V Ref - Valor de Referência; RST - Restrições; LCZ – Localização; CSV –
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
-➔  [Valor de Mercado] - (Arred.) 473 040 €  (Quatrocentos e setenta e três mil e quarenta euros)  [*]
+➔  [Valor de Mercado] - (Arred.) 473 000 €  (Quatrocentos e setenta e três mil euros)  [*]
 
 [*]  VCE – Valor em contexto especial
 
@@ -406,15 +406,15 @@ VAV
  | Fator 1/(1+Tx)^T
  | Redução
  | VCE
- | 473 040 €
+ | 473 000 €
  | CPZ – Curto Prazo
  | 2
  | 3,0 %
  | 0,9426
  | −5,7 %
- | 445 890 €
+ | 445 800 €
  | 
-VCE: (Arred.) 445 890 €  (Quatrocentos e quarenta e cinco mil oitocentos e noventa euros)
+VCE: (Arred.) 445 800 €  (Quatrocentos e quarenta e cinco mil e oitocentos euros)
 Ler resumo de avaliação.
 
 VB_002 – Loja comercial
@@ -528,7 +528,7 @@ V Ref - Valor de Referência; RES - Área restringida ou indisponível; ECP – 
 VAV – Valor de avaliação
 
 Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
-➔  [Valor de Mercado] - (Arred.) 1 830 €  (Mil oitocentos e trinta euros)  [*]
+➔  [Valor de Mercado] - (Arred.) 1 800 €  (Mil e oitocentos euros)  [*]
 [*]  VCE – Valor em contexto especial
 
 O valor especial, deriva do valor de avaliação, nas situações em que o contexto entre interessados assume contornos que extravasam a normalidade, seja pelo relacionamento entre ambos, pelo interesse especial, etc.
@@ -539,12 +539,12 @@ VAV
  | Desconto direto
  | Fator
  | VCE
- | 1 830 €
+ | 1 800 €
  | 10,0 %
  | 0,900
- | 1 650 €
+ | 1 600 €
  | 
-VCE: (Arred.) 1 650 €  (Mil seiscentos e cinquenta euros)
+VCE: (Arred.) 1 600 €  (Mil e seiscentos euros)
 Ler resumo de avaliação.
 
 VB_004 – Lote
@@ -734,9 +734,9 @@ VAV
  | 6 800 €
  | 15,0 %
  | 0,850
- | 5 780 €
+ | 5 800 €
  | 
-VCE: (Arred.) 5 780 €  (Cinco mil setecentos e oitenta euros)
+VCE: (Arred.) 5 800 €  (Cinco mil e oitocentos euros)
 Ler resumo de avaliação.
 
 VB_006 – Móveis e recheio
@@ -767,9 +767,9 @@ VAV
  | 1 500 €
  | 10,0 %
  | 0,900
- | 1 350 €
+ | 1 400 €
  | 
-VCE: (Arred.) 1 350 €  (Mil trezentos e cinquenta euros)
+VCE: (Arred.) 1 400 €  (Mil e quatrocentos euros)
 Ler resumo de avaliação.
 
 Resumo do valor
