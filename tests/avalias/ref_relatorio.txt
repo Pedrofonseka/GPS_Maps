@@ -507,7 +507,6 @@ Identificação
  | —
  | 
 Avaliação – Perspetiva de abordagem
-
 Critério
  | —
  | Método
@@ -517,15 +516,11 @@ Critério
  | Valores habituais, do conhecimento pessoal
 Valores habituais na região para vessadas de regadio.
 
-
 Cálculos
-
  - Método do rendimento, ajustado:
 
 V Ref - Valor de Referência; RES - Área restringida ou indisponível; ECP – Estado de concretização produtiva; LZU – Localização urbana; ACE – Acessos; KAj – Outros ajustes
-
 VAV – Valor de avaliação
-
 Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  [Valor de Mercado] - (Arred.) 1 830 €  (Mil oitocentos e trinta euros)  [*]
 
@@ -623,7 +618,6 @@ Identificação
  | —
  | 
 Avaliação – Perspetiva de abordagem
-
 Critério
  | —
  | Método
@@ -631,15 +625,11 @@ Critério
  | Valores referenciais
  | Prospeção de oferta de semelhantes em mercado
  | 
-
 Cálculos
-
  - Método comparativo:
 
 CRC – Custo referencial de construção, IUS – Índice de utilização do solo (m²/m²); ILZ – Índice de localização; ETR – Encargos de transformação; URB – Aquisição gradual de faculdades urbanísticas; KAj – Coeficiente de ajustamento
-
 VAV – Valor de avaliação
-
 Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  [Valor de Mercado] - (Arred.) 9 450 €  (Nove mil quatrocentos e cinquenta euros)  [*]
 
@@ -710,14 +700,12 @@ Identificação
 
 
 Cálculos
-
  - Método comparativo:
 
 Valor de Referência: Carrinha.
 KLM – Quilometragem (face à média dos anúncios); EXT – Estado geral exterior; INT – Estado geral interior; OPR – Estado operacional; DOC – Documentação e inspeção; KAj – Ajustamento (preço pedido → preço de transação).
 
 VAV – Valor de avaliação
-
 Em função da análise, finalidade e base de valor que foi considerada, o valor estimado é de:
 ➔  [Valor de Mercado] - (Arred.) 6 800 €  (Seis mil e oitocentos euros)  [*]
 

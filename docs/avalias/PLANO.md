@@ -320,3 +320,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.156 — Arredondamento por defeito: 2 casas da direita (centenas) para o VAV e restantes valores (VCE, valor atualizado), em todos os grupos; escolhas antigas descartadas.
 - 3.12.157 — Casas contadas a partir das unidades: 2 casas = dezenas (979 → 980; 473 044 → 473 040), 3 = centenas, 4 = milhares; por defeito 2.
 - 3.12.158 — Afinação pelo Word final do perito (Ptv_2626 VF_01): legenda dos cálculos a 7 pt; linha em branco depois da linha do VAV (antes do [*] VCE); sem linha em branco depois do título [*] VCE nem depois do título VAV (várias verbas).
+- 3.12.159 — Fichas TOF/TAC/veículo como no Word final do perito: sem linha em branco depois dos títulos (Perspetiva, Cálculos, VAV, Apreciação de resumo), nem entre a legenda e o VAV, nem entre o quadro da perspetiva e «Cálculos»; linha em branco depois do ➔ com o mesmo avanço.
