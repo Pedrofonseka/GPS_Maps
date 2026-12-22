@@ -319,3 +319,4 @@ Validar destinos; perguntas de caracterização por tipo; métodos de avaliaçã
 - 3.12.155 — Arredondamento em casas contadas da direita (1 dezenas, 2 centenas, 3 milhares, 4 dezenas de milhar); por defeito EDC e TAC 2, restantes 1; verbas antigas convertidas sem mudar o valor; Definições do arredondamento repostas.
 - 3.12.156 — Arredondamento por defeito: 2 casas da direita (centenas) para o VAV e restantes valores (VCE, valor atualizado), em todos os grupos; escolhas antigas descartadas.
 - 3.12.157 — Casas contadas a partir das unidades: 2 casas = dezenas (979 → 980; 473 044 → 473 040), 3 = centenas, 4 = milhares; por defeito 2.
+- 3.12.158 — Afinação pelo Word final do perito (Ptv_2626 VF_01): legenda dos cálculos a 7 pt; linha em branco depois da linha do VAV (antes do [*] VCE); sem linha em branco depois do título [*] VCE nem depois do título VAV (várias verbas).
