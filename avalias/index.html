@@ -816,7 +816,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.153';const VERSION_DATA='21/12/2026';const VERSION_HORA='23:59';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.154';const VERSION_DATA='22/12/2026';const VERSION_HORA='00:02';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -5618,6 +5618,8 @@ function vrfMig(a){const x=a?.al;if(!x||x._vrf300)return;x._vrf300=1;const VR='V
  for(const q of Object.values(x.pm||{})){if(q?.met?.[VR]){q.met[VR]=false;q.met[MR]=true;q.mer=q.mer||{};if(alNum(q.mer.vref)==null&&alNum(q.rv)!=null){q.mer.vref=q.rv;q.mer.vrF=q.rf||''}if(q.ad===VR)q.ad=MR}}
  if(x.car?.tofM==='vrf')x.car.tofM='mer'}
 function alValSync(a){if(a?.al?.vavModo==='out'){a.al.valAuto='';return}const x=a?.al;if(!x)return;vrfMig(a);if(!x._ar2812){x._ar2812=1;if(x.arPE){const t='Construção ou ampliação não declarada';x.pes=x.pes||[];if(!x.pes.some(y=>String(y.t||'').trim().toLowerCase()===t.toLowerCase()))x.pes.push({t,d:'Considera-se a construção ou ampliação existente no local, ainda que não declarada na documentação fornecida, nos termos da medição efetuada.'});x.arPE=false}const nt=String(x.arNota||'').trim();if(nt){const c=String(x.arCrit||'').trim();if(!c.includes(nt))x.arCrit=c?c.replace(/[.\s]*$/,'.')+' '+nt:nt;x.arNota=''}}try{arSync(a)}catch(_){}const at=alTofArea(a);
+ /* 3.12.154: com métodos marcados, o VAV é sempre o valor calculado desses métodos (o mesmo que sai nos quadros de cálculo) — acabam as divergências texto / tabelas */
+ if(!pmOn(a)&&mConsL(a).length&&(x.valAuto!==''||(x.mCons&&typeof x.mCons==='object')||!String(x.valor||'').trim())){let v=null;try{v=vavCalc(a)}catch(_){}if(v!=null){x.valAuto='met';vSet(a,v);return}}
  if(x.valAuto==='')x.valAdot='';
  if(pmOn(a)&&x.valAuto!==''){const t=pmTot(a);if(t!=null){x.valAuto='met';vSet(a,t+(alBft(a)||0))}return}
  if(x.mAdot&&!x.met?.[x.mAdot])x.mAdot='';
