@@ -844,7 +844,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.167';const VERSION_DATA='23/12/2026';const VERSION_HORA='01:18';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.168';const VERSION_DATA='23/12/2026';const VERSION_HORA='01:29';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -4192,8 +4192,8 @@ function vFicha(){
  const idOpts=fam?AL_IDTIPO[fam]:AL_IDTIPO.imo;
  HS.v1=SM('v1','1 · Identificação',`<div class="row2"><label>Código da verba <span class="muted">(sequencial — aceite ou corrija)</span></label><input data-bind="al.codigo" ${avA(x.codigo,alCodeAuto(p,a))}>${inp('al.designacao','Designação (curta — sai no quadro-resumo)',x.designacao,'ex.: Moradia T3, Ligeiro Renault Clio…')}</div>
   ${fam==='imo'||fam==='ter'?'':`<label>Documentos de identificação <span class="muted">(pode assinalar vários documentos, cada um com o seu número)</span></label><div class="tks sm">${idOpts.map(o=>alTk(o in (x.ids||{}),esc(AL_IDLBL[o]||o),`data-alact="idtog" data-v="${esc(o)}"`)).join('')}</div>${idOpts.map((o,i)=>o in (x.ids||{})?`<div class="inrow" style="margin-top:4px"><b style="min-width:52px">${esc(o.length>8?o.slice(0,8)+'…':o)}</b><input data-bind="alid.${i}" value="${esc(x.ids[o]||'')}" placeholder="${esc(AL_IDPH(o,x))}"></div>`:'').join('')}`}
-  ${txt('a.descricao','Descrição sumária',a.descricao,3)}${fam==='imo'||fam==='ter'?'':discrHTML(a)}`,{cnt:ok(x.designacao||a.descricao)});
-  if(fam==='imo'||fam==='ter'){HS.va=SM('va','4 · Áreas e quantidades — documentos',alPredioHTML(a,'doc'));HS.vaL=SM('vaL','7 · Áreas — confirmação no local',arHTML(a,'loc')+discrHTML(a))}
+  ${txt('a.descricao','Descrição sumária',a.descricao,3)}${fam==='imo'||fam==='ter'||!fam?'':discrHTML(a)}`,{cnt:ok(x.designacao||a.descricao)});
+  /* 3.12.168: o bloco das áreas aparece também antes de se escolher o tipo de ativo (antes só aparecia depois) */if(fam==='imo'||fam==='ter'||!fam){HS.va=SM('va','4 · Áreas e quantidades — documentos',(fam?'':'<p class="muted" style="margin:0 0 6px">Ainda sem tipo de ativo (bloco 2). Pode já descarregar as áreas dos documentos.</p>')+alPredioHTML(a,'doc'));HS.vaL=SM('vaL','7 · Áreas — confirmação no local',arHTML(a,'loc')+discrHTML(a))}
  /* 2 localização */
  
  /* 3.12.42 (hipótese C): documentos antes da vistoria; GPS (localização efetiva) depois */HS.v2=SM('v2','3 · Concelho - Local',`${x.locSug&&x.concelho?`<div class="cmres" style="margin:4px 0;background:#fff8e1;border-color:#e0a800">Concelho e freguesia <b>por defeito do processo</b>: ${esc(x.concelho)}${x.freguesia?' · '+esc(x.freguesia):''}. <button class="green mini" data-alact="locOk">✓ Aceitar</button> <span class="muted">ou corrija abaixo</span></div>`:''}${alLocSel(x)}${inp('al.localidade','Localidade',x.localidade,'ex.: Vila Ruiva')}${inp('al.morada','Endereço',x.morada,'Rua, n.º, lugar / localidade — ou cemitério, parque…')}`,{cnt:ok(x.morada&&x.concelho)});
