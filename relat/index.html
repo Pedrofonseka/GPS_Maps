@@ -755,7 +755,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.54';const VERSION_DATA='2026-12-26';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.55';const VERSION_DATA='2026-12-26',VERSION_HORA='23:19';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.3 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1308,15 +1308,15 @@ async function rotateFoto(f){const i=await loadImg(fd(f));const c=document.creat
 // ---------- Render ----------
 // Ecrãs: home (Processos) · proc (Processo) · anom (Anomalias) · rel (Relatório) · defs (Definições); sub: ficha | imp
 // fases do trabalho (separadores do processo)
-const PSTEPS=[['proc','1','Processo'],['anom','2','Situações'],['insp','3','Inspeção'],['anal','4','Análise'],['orc','5','Custos'],['rel','6','Relatório']];const PVIEWS=PSTEPS.map(x=>x[0]);
+const PSTEPS=[['proc','1','Processo'],['anom','2','Situações'],['insp','3','Visita'],['anal','4','Análise'],['orc','5','Custos'],['rel','6','Relatório']];const PVIEWS=PSTEPS.map(x=>x[0]);
 // estado de cada fase (régua): n.º de coisas por completar
-function stepState(p){const r=ensureRel(p),W=relCheck(p),o={proc:0,anom:0,insp:0,anal:0,orc:0,rel:0};for(const w of W){if(/1 · Processo/.test(w))o.proc++;else if(/3 · Inspeção/.test(w))o.insp++;else if(/2 · Situações/.test(w))o.anom++;else if(/4 · Análise/.test(w))o.anal++;else if(/5 · Custos/.test(w))o.orc++;else o.rel++}
+function stepState(p){const r=ensureRel(p),W=relCheck(p),o={proc:0,anom:0,insp:0,anal:0,orc:0,rel:0};for(const w of W){if(/1 · Processo/.test(w))o.proc++;else if(/3 · Visita/.test(w))o.insp++;else if(/2 · Situações/.test(w))o.anom++;else if(/4 · Análise/.test(w))o.anal++;else if(/5 · Custos/.test(w))o.orc++;else o.rel++}
   const an=ambE(p).an?p.anomalias:[];if(an.some(a=>!String(a.descricao||'').trim()))o.anom++;o.anal+=an.filter(a=>!isDone(a)).length;if(!mtxt(r,'passos')&&r.incPassos!==false)o.anal++;return o}
 function render(){
   document.title=`periText · ${VERSION}`;
   const p=cur();if(!p&&PVIEWS.includes(S.view))S.view='home';
   const crumbs=p&&S.view!=='home'&&S.view!=='defs'?`${esc(p.codigo||'(sem código)')}${S.sub==='ficha'&&curA()?' › '+anCode(p,curA()):''}`:'';
-  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">periText</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}<button class="mini undobtn" data-act="lupa" title="Procurar" aria-label="Procurar">🔍</button><button class="mini menubtn ${bkWarn()?'dot':''}" data-act="menu" aria-label="Menu">☰ Menu</button>`;
+  $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">periText</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')} · ${VERSION_HORA}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}<button class="mini undobtn" data-act="lupa" title="Procurar" aria-label="Procurar">🔍</button><button class="mini menubtn ${bkWarn()?'dot':''}" data-act="menu" aria-label="Menu">☰ Menu</button>`;
   const ST=p&&PVIEWS.includes(S.view)?stepState(p):{};const OPT=v=>{const A=p?ambE(p):{};return v==='orc'?!A.val&&!A.est:v==='anom'&&!A.an};$('#steps').innerHTML=p&&PVIEWS.includes(S.view)?PSTEPS.map(([v,n,t])=>`<button class="${S.view===v?'on':''}" data-act="go" data-v="${v}" ${OPT(v)?'style="opacity:.5"':''} title="${OPT(v)?'fora do âmbito deste trabalho':ST[v]?ST[v]+' por completar':'completo'}"><b>${n} <i class="stp ${OPT(v)?'':ST[v]?'w':'k'}">${OPT(v)?'○':ST[v]?'●':'✓'}</i></b> ${t}</button>`).join(''):'';{const on=document.querySelector('#steps button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'nearest',block:'nearest'})}
   $('#steps').style.display=$('#steps').innerHTML?'':'none';
   let html;
@@ -1389,7 +1389,7 @@ function vProc(){
   ${blk('Identificação do processo','Código, designação e local')}
   ${sec('p1','Dados do processo',`${inp('p.codigo','N_Ref — código interno do processo',p.codigo,'ex.: Trib 2630')}${inp('p.designacao','Tag — etiqueta interna para identificar o processo (não sai no relatório)',p.designacao,'ex.: Casa da Rua X — herdeiros')}${inp('p.local','Local / morada',p.local)}`,{cnt:falta(f1)})}
   ${relProcHTML(p)}
-  ${ambE(p).an?nextBtn('anom','2 · Situações'):nextBtn('insp','3 · Inspeção')}
+  ${ambE(p).an?nextBtn('anom','2 · Situações'):nextBtn('insp','3 · Visita')}
   <div class="btns" style="margin-top:30px"><button class="del" data-act="delProc">Eliminar processo</button></div>`;
 }
 // botão «avançar» para a fase seguinte
@@ -1406,8 +1406,6 @@ function presHTML(p,vi){const v=presV(p,vi)||{},L=presL(v);if(!L.length||(S.prNe
 async function presSet(el){const p=cur(),vi=+el.dataset.v,i=+el.dataset.i,k=el.dataset.k,v=presV(p,vi);if(!v)return;const L=presL(v);while(L.length<=i)L.push({n:'',q:'',t:'',e:''});let x=el.value.trim();
  if(k==='q'&&x==='__new'){x=String(prompt('Qualidade em que intervém:',L[i].q||'')||'').trim();if(!x){render();return}}if(k==='n'){x=x.replace(/\s+[–—-]\s+/g,', ');if(x&&x!==L[i].n){const t=tratAuto(x);if(t)x=t+' '+x}}
  L[i][k]=x;if(!L[i].n&&k!=='n'){toast('Escreva primeiro o nome.',1);render();return}presGrava(v,L);S.prNew=S.prNew||{};if(k==='n')delete S.prNew[vi];await saveProc();S.scrollTop=window.scrollY;render()}
-function secVistoria(p){const v=p.visita;const f2=[v.data,v.presencas,v.gps].filter(x=>!x).length;return `${sec('p2',`${capN(p,'loc')} · Localização (GPS) · data e presenças da visita`,`<label>Data da vistoria</label><div class="inrow"><input data-bind="vis.data" value="${esc(v.data)}" placeholder="dd/mm/aaaa"><button class="secondary" data-act="visCal">📅</button></div>
-    ${presHTML(p,-1)}${gpsBlock(p)}`,{cnt:falta(f2)})}`}
 function secPartes(p){return `${sec('p6','Partes — prefixo da numeração',`<p class="muted">Cada pergunta ou situação é numerada pela sigla da parte que a coloca: <b>A.001</b> Autor · <b>R.001</b> Réu · <b>T.001</b> Tribunal · <b>S.001</b> Solicitante · <b>P.001</b> Perito (constatadas no local). A sigla vem da 1.ª letra do nome da parte; o número à esquerda só define a ordem.</p>
     <div class="rows">${p.partes.map((x,i)=>`<div class="rw"><input data-pn="${i}" value="${x.n}" inputmode="numeric" style="max-width:56px;text-align:center;font-weight:700"><input data-pnome="${i}" value="${esc(x.nome)}" placeholder="Nome da parte"><span class="muted" style="white-space:nowrap">${p.anomalias.filter(a=>parteOf(p,a)==x.n).length}</span><button class="del" data-act="delParte" data-i="${i}">✕</button></div>`).join('')}</div>
     <div class="btns"><button class="secondary mini" data-act="addParte">+ Acrescentar parte</button></div>
@@ -1418,14 +1416,61 @@ function secLogica(p){return `${sec('p5','Lógica da análise',`<p class="muted"
 function secCampos(p){const nUse=settings.fields.filter(f=>fieldOn(p,f)).length;return `${sec('p3','Campos a atender na análise',`<p class="muted">Marque os campos sobre os quais se vai pronunciar. Só esses aparecem em cada ficha. "Imprimir" decide se saem no Word.</p>
     <table class="tb"><tr><th>Campo</th><th class="c">Atender</th><th class="c">Imprimir</th></tr>${settings.fields.map(f=>`<tr><td>${esc(f.label)}</td><td class="c"><input type="checkbox" data-act="tickUse" data-f="${f.id}" ${p.use?.[f.id]?'checked':''}></td><td class="c"><input type="checkbox" data-act="tickPrint" data-f="${f.id}" ${p.print?.[f.id]?'checked':''} ${p.use?.[f.id]?'':'disabled'}></td></tr>`).join('')}</table>
     <div class="btns"><button class="secondary mini" data-act="useAll" data-v="1">Marcar todos</button><button class="secondary mini" data-act="useAll" data-v="0">Desmarcar todos</button></div>`,{cnt:pill(nUse+' campo'+(nUse===1?'':'s'))})}`}
-// ----- 3 · Inspeção (visita) -----
-function vInsp(){const p=cur();
-  return `<h2>3 · Inspeção</h2><p class="muted" style="margin-top:-6px">O dia da visita: localização, data, tempo, presenças, tipo de inspeção e imagens. A morada vem de «1 · Processo».</p>
-  ${secVistoria(p)}
+// ----- 3 · Visita -----
+/* 1.55 (módulo «Visitas» do AvaLias): uma ficha por deslocação — encontro, tempo, presenças, situações vistas (pela ordem de visita) e condições.
+   A 1.ª visita continua em p.visita (e r.hora, r.tempo); as seguintes em r.visitas. a.vn = n.º da visita em que a situação foi vista (por defeito 1; 0 = não observada, com a.nvM = motivo); a.presAus = quem não acompanhou */
+const CV_OPT=[['nor','Normal'],['ie','Pelo exterior e interior'],['gen','Conforme mostrado'],['ext','Pelo exterior'],['par','Com restrição'],['ne','Não efetuada'],['imp','Impedida'],['anu','Anulada']],CV_MOT=['ext','par','ne','imp','anu'],
+ CV_FR={nor:'As condições de vistoria consideram-se adequadas para a finalidade solicitada',ie:'A observação foi feita pelo exterior e pelo interior',gen:'A observação foi feita conforme o que foi mostrado no local',ext:'A observação foi feita apenas pelo exterior',par:'A observação foi feita com restrições',ne:'A visita não se efetuou',imp:'A visita foi impedida',anu:'A visita foi anulada'},
+ CV_MOTS=['não haver autorização','não haver chave','falta de comparência','não haver condições de segurança','não haver condições de acessibilidade adequadas','não haver condições de salubridade','desconhecimento do local','acordo entre as partes','decisão do Tribunal'];
+const vzN=p=>1+(ensureRel(p).visitas||[]).length;
+const vnOf=(p,a)=>a.vn===0?0:Math.min(+a.vn||1,vzN(p));
+const vzOrd=L=>[...L].sort((a,b)=>(+a.ov||1e6)-(+b.ov||1e6)||L.indexOf(a)-L.indexOf(b));
+const vzPor=m=>{const t=String(m||'').trim().replace(/[.\s]+$/,'').replace(/^por\s+/i,'');return t?', por '+t.replace(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ](?=[a-zà-ú])/,c=>c.toLowerCase()):''};
+/* frases das condições (Word) */
+function vzCond(p){const O=[],n=vzN(p),L=x=>x.length>1?x.slice(0,-1).join(', ')+' e '+x[x.length-1]:x[0]||'';for(let k=0;k<n;k++){const v=presV(p,k-1)||{};for(const [c] of CV_OPT)if((v.cv||[]).includes(c)){const f=CV_FR[c]+(CV_MOT.includes(c)?vzPor((v.cvM||{})[c]):'')+'.';O.push(n>1?`${k+1}.ª visita — ${f}`:f)}if(String(v.cvC||'').trim())O.push(...String(v.cvC).trim().split('\n').map(t=>n>1?`${k+1}.ª visita — ${t}`:t))}
+ if(ambE(p).an){const G={};for(const a of p.anomalias)if(vnOf(p,a)===0)(G[vzPor(a.nvM)]=G[vzPor(a.nvM)]||[]).push(anCode(p,a));for(const [m,c] of Object.entries(G))O.push(`Não foi possível observar ${c.length>1?'as situações':'a situação'} ${L(c)}${m}.`)}return O}
+/* quem não acompanhou alguma das situações vistas nessa visita */
+function vzAus(p,k){const v=presV(p,k-1)||{},L=ambE(p).an?p.anomalias.filter(a=>vnOf(p,a)===k):[],J=x=>x.length>1?x.slice(0,-1).join(', ')+' e '+x[x.length-1]:x[0];return presL(v).filter(x=>x.n).map(x=>{const c=L.filter(a=>(a.presAus||[]).includes(presKey(x.n))).map(a=>anCode(p,a));return c.length?`${x.n} não acompanhou a observação ${c.length>1?'das situações':'da situação'} ${J(c)}.`:''}).filter(Boolean)}
+function vzEnc(p,vi,v){const g=String(v.encGps||'').trim()?parseGpsTxt(v.encGps):null,b=vi<0?'vis':'vx.'+vi,q=g?`${g.lat},${g.lng}`:String(v.enc||'').trim()?encodeURIComponent(v.enc.trim()):'',A=(h,t)=>`<a class="btn secondary mini" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+ return `<label>Local de encontro <span class="muted">(se não for no próprio local)</span></label><input data-bind="${b}.enc" value="${esc(v.enc||'')}" placeholder="ex.: junto à Câmara Municipal"><div class="inrow" style="margin-top:4px"><input data-bind="${b}.encGps" value="${esc(v.encGps||'')}" placeholder="Coordenadas ou link do mapa"><button class="secondary" data-vz="gps" data-v="${vi}" title="Posição atual">📍</button></div>${q?`<div class="btns">${A('https://www.google.com/maps/dir/?api=1&destination='+q,'🧭 Google Maps')}${A('https://maps.apple.com/?daddr='+q+'&dirflg=d','🧭 Apple Maps')}${A(g?`https://waze.com/ul?ll=${q}&navigate=yes`:`https://waze.com/ul?q=${q}&navigate=yes`,'🧭 Waze')}</div>`:''}`}
+function vzHTML(p,vi){const r=ensureRel(p),v=presV(p,vi)||{},k=vi+2,b=vi<0?'vis':'vx.'+vi,an=ambE(p).an?vzOrd(ovL(p)):[],MY=an.filter(a=>vnOf(p,a)===k),hora=vi<0?r.hora:v.hora,cv=v.cv||[],P=presL(v).filter(x=>x.n);
+ const tk=(on,l,at)=>tickBox('',on,l,at);
+ const aus=P.length&&MY.length>1?`<label>Quem acompanhou <span class="muted">(por defeito, todos acompanharam todas as situações)</span></label>${P.map(x=>{const key=presKey(x.n),fal=MY.filter(a=>(a.presAus||[]).includes(key)),ab=fal.length||(S.vzA||{})[vi+key];return `<div class="tks sm" style="margin:2px 0">${tk(!ab,`${esc(x.n)} — acompanhou todas`,`data-vz="all" data-v="${vi}" data-k="${esc(key)}"`)}</div>${ab?`<div class="tks sm" style="margin:0 0 6px 14px">${MY.map(a=>tk(!(a.presAus||[]).includes(key),esc(anCode(p,a)),`data-vz="aus" data-id="${a.id}" data-k="${esc(key)}"`)).join('')}</div>`:''}`}).join('')}`:'';
+ return sec('vz'+vi,`${k-0}.ª visita`,`<div class="grid2"><div><label>Data</label><div class="inrow"><input data-bind="${b}.data" value="${esc(v.data||'')}" placeholder="dd/mm/aaaa"><button class="secondary" data-vz="cal" data-v="${vi}">📅</button></div></div><div><label>Hora</label><div class="inrow"><input data-bind="${vi<0?'r.hora':b+'.hora'}" value="${esc(hora||'')}" placeholder="hh:mm"><button class="secondary" data-vz="now" data-v="${vi}" title="Data e hora de agora">🕘 Agora</button></div></div></div>
+  ${vzEnc(p,vi,v)}
+  ${presHTML(p,vi)}${vi>=0?`<div class="btns"><button class="secondary mini" data-vz="cp" data-v="${vi}">⧉ Copiar presenças da visita anterior</button></div>`:''}
+  ${an.length?`<label>Situações vistas nesta visita <span class="muted">(${MY.length}) — pela ordem de visita; ↗ abre a situação</span></label><div class="tks sm">${an.map(a=>{const on=vnOf(p,a)===k;return `<span style="display:inline-flex;align-items:center">${tk(on,`${esc(anCode(p,a))}${on&&+a.ov>0?' · '+ovCod(a.ov):''}${on&&a.dh?.hora?' · '+esc(a.dh.hora):''}`,`data-vz="vb" data-v="${vi}" data-id="${a.id}"`)}<button class="secondary mini" data-vz="ir" data-id="${a.id}" title="Abrir a situação" style="margin:0 6px 0 2px;padding:2px 6px">↗</button></span>`}).join('')}</div>`:''}
+  ${aus}
+  <label>Condições da visita</label><div class="tks sm">${CV_OPT.map(([c,l])=>tk(cv.includes(c),l,`data-vz="cv" data-v="${vi}" data-k="${c}"`)).join('')}</div>${CV_OPT.filter(([c])=>cv.includes(c)&&CV_MOT.includes(c)).map(([c,l])=>`<label>${l} — motivo</label><input data-vzm="${c}" data-v="${vi}" list="dlCvM" value="${esc((v.cvM||{})[c]||'')}" placeholder="por… ex.: não haver chave">`).join('')}<label>Comentário às condições (opcional)</label><textarea data-bind="${b}.cvC" rows="2">${esc(v.cvC||'')}</textarea>
+  ${vi<0?tempoUI(r.tempo,r.tempoTxt,-1):tempoUI(v.tempo,v.tempoTxt,vi)}
+  <label>${vi<0?'Notas da visita (opcional)':'Notas desta visita (opcional)'}</label><textarea data-bind="${b}.obs" rows="2">${esc(v.obs||'')}</textarea>
+  ${vi>=0?`<div class="btns"><button class="del" data-act="rDelVis" data-i="${vi}">Retirar esta visita</button></div>`:''}`,{cnt:v.data?pill([v.data,hora].filter(Boolean).join(' · '),'ok'):pill('sem data','warn'),def:vi===vzN(p)-2})}
+function vInsp(){const p=cur(),r=ensureRel(p),NV=ambE(p).an?ovL(p).filter(a=>vnOf(p,a)===0):[];
+  return `<h2>3 · Visita</h2><p class="muted" style="margin-top:-6px">Uma ficha por deslocação ao local: encontro, presenças, situações vistas e condições. A morada vem de «1 · Processo».</p>
+  ${blk('A · Visitas','uma por dia de visita')}
+  ${Array.from({length:vzN(p)},(_,k)=>vzHTML(p,k-1)).join('')}
+  <datalist id="dlCvM">${CV_MOTS.map(x=>`<option>${x}</option>`).join('')}</datalist>
+  <div class="btns"><button class="secondary" data-act="rAddVis">+ Visita</button></div>
+  ${NV.length?`<div class="card" style="border-left:4px solid #E0A800"><b>Situações não observadas</b><p class="muted" style="margin:2px 0">Não estão marcadas em nenhuma visita. Saem em «Constrangimentos…», com o motivo.</p>${NV.map(a=>`<label>${esc(anCode(p,a))} — motivo</label><input data-vznv="${a.id}" list="dlCvM" value="${esc(a.nvM||'')}" placeholder="por… ex.: não haver chave">`).join('')}</div>`:''}
+  ${blk('B · Local e inspeção','o que vale para todas as visitas')}
+  ${sec('p2',`${capN(p,'loc')} · Localização do objeto (GPS)`,gpsBlock(p),{cnt:p.visita.gps?pill('✓','ok'):pill('sem GPS','warn')})}
   ${relProcHTML(p,'insp')}
   ${sec('ctxF',`${capN(p,'insp')}.5 · Imagens de contextualização`,`<p class="muted" style="margin-top:0">Vistas gerais do edifício, da envolvente e dos acessos — saem no relatório no ponto ${capN(p,'insp')}.5, antes da análise. Seguem a rotina das fotografias (reserva, legendas, marcações, repetidas, máximo por assunto).</p><div data-aid="${CTXID}">${fotosSecHTML(ensureCtx(p),true)}</div>`,{cnt:pill(relF(ensureCtx(p)).length+' 📷',relF(ensureCtx(p)).length?'ok':''),def:true})}
-  ${!ambE(p).an?'':`<div class="card"><b>📷 Fotografias da inspeção</b><p class="muted" style="font-size:12px;margin:4px 0">Tire ou carregue as fotos de todas as situações de seguida, sem sair deste modo.</p><div class="btns"><button class="green" data-act="theme" data-v="fotos">📷 Fotografar todas as situações ▶</button></div></div>`}
+  ${!ambE(p).an?'':`<div class="card"><b>📷 Fotografias da visita</b><p class="muted" style="font-size:12px;margin:4px 0">Tire ou carregue as fotos de todas as situações de seguida, sem sair deste modo.</p><div class="btns"><button class="green" data-act="theme" data-v="fotos">📷 Fotografar todas as situações ▶</button></div></div>`}
   ${nextBtn('anal','4 · Análise')}`}
+async function vzDo(el){const p=cur();if(!p)return;const k=el.dataset.vz,vi=+el.dataset.v,v=presV(p,vi),r=ensureRel(p),z=n=>String(n).padStart(2,'0'),a=el.dataset.id?p.anomalias.find(x=>x.id===el.dataset.id):null;const keep=async()=>{await saveProc();S.scrollTop=window.scrollY;render()};
+ if(k==='cal'){openCalendar(v.data,async d=>{v.data=d;await keep()});return}
+ if(k==='now'){const d=new Date();v.data=`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()}`;const h=`${z(d.getHours())}:${z(d.getMinutes())}`;if(vi<0)r.hora=h;else v.hora=h;return keep()}
+ if(k==='gps'){if(!navigator.geolocation){toast('Este aparelho não dá a localização.',1);return}toast('A obter a posição…');navigator.geolocation.getCurrentPosition(async g=>{v.encGps=`${g.coords.latitude.toFixed(6)}, ${g.coords.longitude.toFixed(6)}`;await keep()},()=>toast('Não foi possível obter a posição — autorize a localização.',1),{enableHighAccuracy:true,timeout:15000});return}
+ if(k==='cp'){const o=presV(p,vi-1);if(!presL(o).length){toast('A visita anterior não tem presenças.',1);return}const L=presL(v),T=new Set(L.map(x=>presKey(x.n)));presGrava(v,[...L,...presL(o).filter(x=>!T.has(presKey(x.n)))]);return keep()}
+ if(k==='ir'){S.view='anal';S.sub=null;S.aid=a.id;S.scrollTop=0;S.sub='ficha';S.openId=false;S.camShots=[];render();return}
+ if(k==='vb'){a.vn=el.checked?vi+2:0;if(el.checked)delete a.nvM;return keep()}
+ if(k==='all'){const key=el.dataset.k;S.vzA=S.vzA||{};if(el.checked){delete S.vzA[vi+key];for(const x of p.anomalias)if(vnOf(p,x)===vi+2&&x.presAus)x.presAus=x.presAus.filter(q=>q!==key)}else S.vzA[vi+key]=1;return keep()}
+ if(k==='aus'){const key=el.dataset.k;a.presAus=(a.presAus||[]).filter(q=>q!==key);if(!el.checked)a.presAus.push(key);return keep()}
+ if(k==='cv'){const c=el.dataset.k;v.cv=(v.cv||[]).filter(x=>x!==c);if(el.checked){const nao=['ne','imp','anu'];v.cv=nao.includes(c)?[c]:v.cv.filter(x=>!nao.includes(x)&&!(c==='nor'&&CV_MOT.includes(x))&&!(CV_MOT.includes(c)&&x==='nor')&&!(c==='ie'&&x==='ext')&&!(c==='ext'&&x==='ie')).concat(c)}return keep()}}
+document.addEventListener('click',e=>{const el=e.target.closest?.('button[data-vz]');if(el){e.preventDefault();e.stopImmediatePropagation();vzDo(el)}},true);
+document.addEventListener('change',e=>{const el=e.target;if(el.matches?.('input[type=checkbox][data-vz]')){e.stopImmediatePropagation();vzDo(el)}},true);
+document.addEventListener('input',e=>{const el=e.target,p=cur();if(!p)return;if(el.dataset?.vzm){const v=presV(p,+el.dataset.v);(v.cvM=v.cvM||{})[el.dataset.vzm]=el.value;saveProcSoon()}else if(el.dataset?.vznv){const a=p.anomalias.find(x=>x.id===el.dataset.vznv);if(a){a.nvM=el.value;saveProcSoon()}}});
 // ----- 4 · Análise — matriz: situações em linhas, classificações em colunas (coerência entre situações) -----
 const MX_ID=[['zona','NUF','catZona'],['piso','Piso','catPiso'],['local','Local',null],['elemento','Elemento','catElem']];
 function mxCols(p){const fs=settings.fields.filter(f=>fieldOn(p,f)&&!['long'].includes(f.type));return [...MX_ID.map(([k,l])=>({k,l,id:true})),...fs.map(f=>({k:f.id,l:f.label,f}))]}
@@ -1530,7 +1575,7 @@ function vAnoms(){
   <div class="list">${(settings.listOv?ovSort(vis):vis).map(a=>anomCard(a,an.indexOf(a),an.length,'analise')).join('')||(an.length?'<p class="muted">Nenhuma anomalia com este filtro.</p>':'<p class="muted">Sem anomalias. Importe a lista fornecida ou acrescente-as uma a uma.</p>')}</div>
   ${an.length>3?addBtns(p,true):''}
   ${isPart(ensureRel(p))?'':secPartes(p)}
-  ${an.length?nextBtn('insp','3 · Inspeção'):''}`;
+  ${an.length?nextBtn('insp','3 · Visita'):''}`;
 }
 function tickBox(name,checked,label,attrs){return `<label class="tk ${checked?'on':''}"><input type="checkbox" ${checked?'checked':''} ${attrs}><span>${label}</span></label>`}
 function fotosSecHTML(a,bare){const max=maxTxtA(a);let h='';const RF=relF(a),RS=resF(a);const th=(f,i,res)=>{const dp=dupPrev(cur(),f);return `<div class="ph ${res?'res':''} ${dp?'dup':''}"><img src="${fdOut(f)}" data-act="zoom" data-i="${i}">${dp?`<div class="dupbar">⚠︎ Repetida — igual a ${esc(dp)}<span><button class="del mini" data-act="pmDel" data-i="${i}">🗑 Apagar</button><button class="secondary mini" data-act="dupOk" data-i="${i}">✓ Aceitar</button></span></div>`:''}<button class="secondary mini mkBtn" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button><div class="cap" data-act="zoom" data-i="${i}"><b>${res?'Reserva':imgCode(cur(),a,i)}</b> ${fZonas(f).map(z=>`<span class="pill">${esc(z)}</span>`).join(' ')}${fZonas(f).length?' ':''}${esc(f.legenda||(res?'':'— sem legenda (toque para editar)'))}</div><button class="phsel ${res?'':'on'}" data-act="selF" data-i="${i}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div>`};
@@ -1815,7 +1860,7 @@ async function lpGo(r){if(dirty)await saveProc();if(S.pid!==r.p.id){S.pid=r.p.id
  else if(P[0]==='val'){views=['orc'];S.cus='val';sel=()=>document.querySelector(P[1]==='rows'?`#app [data-act=valSet][data-i="${P[2]}"][data-k="${P[3]}"]`:`#app [data-act=valSet][data-k="${P[1]}"]:not([data-i])`)}
  else if(P[0]==='orc'){views=['orc'];S.cus='est';S.orcV='med';sel=()=>document.querySelector(P[1]==='caps'?`#app [data-act=orcSet][data-c="${P[2]}"]${P[3]==='arts'?`[data-a="${P[4]}"]`:':not([data-a])'}[data-k="${k}"]`:`#app [data-act=orcSet][data-k="${P[1]}"]:not([data-c])`)}
  else if(P[0]==='ctxA'){views=['insp'];sel=()=>document.querySelector('#app details.sec[data-key=ctxF]')}
- else if(P[0]==='visita'||P[1]==='visitas'){views=['insp'];const vi=P[0]==='visita'?-1:P[2];sel=()=>(P[P.length-1]==='presencas'||P.includes('presC'))?document.querySelector(`#app [data-act=prSet][data-v="${vi}"]`):document.querySelector(`#app [data-bind="${vi<0?'vis.'+P[1]:`vx.${vi}.${P[3]}`}"]`)}
+ else if(P[0]==='visita'||P[1]==='visitas'){views=['insp'];const vi=P[0]==='visita'?-1:P[2];S.open['vz'+vi]=true;sel=()=>(P[P.length-1]==='presencas'||P.includes('presC'))?document.querySelector(`#app [data-act=prSet][data-v="${vi}"]`):document.querySelector(`#app [data-bind="${vi<0?'vis.'+P[1]:`vx.${vi}.${P[3]}`}"]`)}
  else{const b=P[0]==='rel'?(P[1]==='quesitos'?[`q.${P[2]}.${P.slice(3).join('.')}`]:P[1]==='peritos'?[`pe.${P[2]}.${P[3]}`]:['r.'+P[1]]):['p.'+P[0]];views=P[1]==='quesitos'&&P[3]!=='txt'&&P[3]!=='autor'?['anal','rel','proc']:['proc','insp','anal','rel'];sel=()=>b.map(x=>document.querySelector(`#app [data-bind="${x}"]`)).find(Boolean)}
  let el=null;for(const v of views){S.view=v;S.scrollTop=0;render();el=sel();if(el)break}if(!el){S.view=views[0];render();toast('Abri a página onde está este texto.');return}
  for(let d=el.closest('details');d;d=d.parentElement?.closest('details')){d.open=true;if(d.dataset.key)S.open[d.dataset.key]=true}
@@ -2185,8 +2230,8 @@ function relFileName(p){const r=ensureRel(p);const cl=t=>String(t||'').normalize
 /* 1.53: todos os ficheiros do processo começam pelo mesmo: <N_Ref>_Proc_<processo> */
 const docStem=p=>{const f=relFileName(p),i=f.search(/-?Relatorio_/);return i>0?f.slice(0,i):'Processo'};
 const aditNome=(p,A)=>`${relFileName(p).replace(/(_DRAFT)?\.docx$/i,'')}_Aditamento${parseInt(A.n)||1}`;
-// visitas ao local: a 1.ª vem de «3 · Inspeção» (data, presenças); as seguintes do 3 · Inspeção
-function visList(p){const r=ensureRel(p),v0=p.visita||{};return [{data:v0.data||'',hora:r.hora||'',presencas:v0.presencas||'',tempo:r.tempo||{},tempoTxt:r.tempoTxt||''},...(r.visitas||[])].filter((v,i)=>i===0||v.data||v.presencas||v.obs)}
+// visitas ao local: a 1.ª vem de «3 · Visita» (data, presenças); as seguintes do 3 · Visita
+function visList(p){const r=ensureRel(p),v0=p.visita||{};return [{...v0,data:v0.data||'',hora:r.hora||'',presencas:v0.presencas||'',tempo:r.tempo||{},tempoTxt:r.tempoTxt||''},...(r.visitas||[])].map((v,i)=>({...v,n:i+1})).filter((v,i)=>i===0||v.data||v.presencas||v.obs||(v.cv||[]).length)}
 // ====================== Apoio de análise de fotografias (IA, opcional) ======================
 // Sugestão para o perito validar: sinais visíveis, tipos, gravidade/urgência/tendência prováveis, causas a verificar.
 // Só corre quando o perito pede, com chave própria (fica só neste aparelho) e consentimento; nada é aplicado sem o perito tocar em «Aplicar».
@@ -2253,8 +2298,8 @@ function reviewTexts(p){const r=ensureRel(p),part=isPart(r),L=[];const add=(sec,
   add('1. Objeto da perícia','Frase de abertura',r.objIntro,RP('objIntro','rp3'));add('1. Objeto da perícia','Objetivo do relatório',r.objetivo,RP('objetivo','rp3'));
   r.quesitos.forEach((q,i)=>add('1. Objeto da perícia',`Questão ${i+1}`,q.txt,{view:'proc',open:'rp3',bind:`q.${i}.txt`}));
   add('2. Elementos de apoio','Outros elementos',r.docsOutros,RP('docsOutros','rp4'));add('2. Elementos de apoio','Comentários',r.docsCom,RP('docsCom','rp4'));
-  (r.visitas||[]).forEach((v,i)=>{add('3. Inspeção',`${i+2}.ª visita — presenças`,v.presencas,{view:'proc',open:'rp5',bind:`vx.${i}.presencas`});add('3. Inspeção',`${i+2}.ª visita — notas`,v.obs,{view:'proc',open:'rp5',bind:`vx.${i}.obs`})});
-  add('3. Inspeção','Estado do tempo — texto complementar',r.tempoTxt,RP('tempoTxt','rp5'));(r.visitas||[]).forEach((v,i)=>add('3. Inspeção',`${i+2}.ª visita — estado do tempo`,v.tempoTxt,{view:'proc',open:'rp5',bind:`vx.${i}.tempoTxt`}));
+  (r.visitas||[]).forEach((v,i)=>{add('3. Inspeção',`${i+2}.ª visita — presenças`,v.presencas,{view:'insp',open:'vz'+i,bind:`vx.${i}.presencas`});add('3. Inspeção',`${i+2}.ª visita — notas`,v.obs,{view:'insp',open:'vz'+i,bind:`vx.${i}.obs`})});
+  add('3. Inspeção','Estado do tempo — texto complementar',r.tempoTxt,RP('tempoTxt','rp5'));(r.visitas||[]).forEach((v,i)=>add('3. Inspeção',`${i+2}.ª visita — estado do tempo`,v.tempoTxt,{view:'insp',open:'vz'+i,bind:`vx.${i}.tempoTxt`}));
   add('3. Inspeção','Outros intervenientes',r.interv,RP('interv','rp5'));add('3. Inspeção','Decurso da inspeção',r.decurso,RP('decurso','rp5'));add('3. Inspeção','Constrangimentos',r.constrang,RP('constrang','rp5'));
   if(part)add('1. Objeto da perícia','Outras questões ou situações',r.outrasTxt,RR('outrasTxt','rrC'));else add('4. Situações a analisar','Nota de contextualização',r.ctxNota,RR('ctxNota','rrC'));
   const lF=printFields(p,settings).filter(f=>f.type==='long');
@@ -2384,9 +2429,11 @@ function relCheck(p){const r=ensureRel(p),col=isCol(r),part=isPart(r),w=[];const
   if(!v(r.entidade))w.push((part?'Solicitante':'Tribunal / entidade')+' por preencher — 1 · Processo › R2');
   if(!part&&!v(r.procJud))w.push('N.º do processo (tribunal) por preencher — 1 · Processo › R2');
   if(!part&&(!v(r.parte1)||!v(r.parte2)))w.push('Parte 1 / Parte 2 por preencher — 1 · Processo › R2');
-  if(!p.visita?.data)w.push('Data da visita por preencher — 3 · Inspeção');
-  if(!TEMPO_R.some(k=>r.tempo?.[k])&&!String(r.tempoTxt||'').trim())w.push('Estado do tempo da visita por indicar — 3 · Inspeção');
-  if(!p.visita?.gps&&(r.capa||'fotosLoc')==='fotosLoc')w.push('Sem coordenadas GPS: a capa sai sem mapa — 3 · Inspeção');
+  (r.visitas||[]).forEach((x,i)=>{if(!v(x.data))w.push(`${i+2}.ª visita sem data — 3 · Visita`)});for(let k=0;k<vzN(p);k++){const x=presV(p,k-1)||{},f=(x.cv||[]).filter(c=>CV_MOT.includes(c)&&!v((x.cvM||{})[c]));if(f.length)w.push(`${k+1}.ª visita: falta o motivo de «${CV_OPT.find(c=>c[0]===f[0])[1]}» — 3 · Visita`)}
+  if(ambE(p).an){const n=p.anomalias.filter(a=>vnOf(p,a)===0&&!v(a.nvM)).length;if(n)w.push(`${n} situação(ões) não observada(s) sem motivo — 3 · Visita`)}
+  if(!p.visita?.data)w.push('Data da visita por preencher — 3 · Visita');
+  if(!TEMPO_R.some(k=>r.tempo?.[k])&&!String(r.tempoTxt||'').trim())w.push('Estado do tempo da visita por indicar — 3 · Visita');
+  if(!p.visita?.gps&&(r.capa||'fotosLoc')==='fotosLoc')w.push('Sem coordenadas GPS: a capa sai sem mapa — 3 · Visita');
   if(!r.quesitos.length)w.push((part?'Sem queixas':'Sem quesitos')+' — 1 · Processo › R3');
   const sr=r.quesitos.filter(q=>!v(q.resp)&&!(col&&r.peritos.some((_,j)=>v(q.rp?.[j])))).length;if(sr)w.push(`${sr} quesito(s) sem resposta — 4 · Análise › Resposta ao solicitado`);
   if(col){if(r.peritos.length<2)w.push('Peritagem colegial com menos de 2 peritos — 1 · Processo › R1');if(r.peritos.some(x=>!v(x.nome)))w.push('Há peritos sem nome — 1 · Processo › R1');
@@ -2728,12 +2775,10 @@ function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPa
     <p class="muted">Word: cada alínea (a), b)…, 1., 2.…) ou parágrafo passa a um quesito. Excel: 1.ª coluna da 1.ª folha (ignora a linha de títulos se disser «quesito»). Pode editar e reordenar depois.</p>${part?FZH(capN(p,'obj')+'.2 Por outros')+ZB('outrasTxt',r.outrasTxt,'Texto quando não há situações constatadas pelo perito (as que registar com origem P saem aqui, em lista)',2,'Nada a acrescentar.'):''}`;
   const nd=DOCS_R.filter(d=>r.docs[d]).length;
   const t4=`${FZH(capN(p,'ele')+'.1 Lista de documentos fornecidos')}${ZY('Documentos (cumulativos)',`<div class="tks col">${DOCS_R.map(d=>tickBox('',!!r.docs[d],d,`data-act="rDoc" data-k="${esc(d)}"`)).join('')}</div>${r.docs['Outros']||String(r.docsOutros||'').trim()?ZB('docsOutros',r.docsOutros,'Outros: (um por linha)',2,'Ex.: Relatório de HST da empresa…'):''}`)}${FZH(capN(p,'ele')+'.2 Outros elementos ou fundamentos')}${ZB('docsCom',r.docsCom,'Texto livre',2,'Nada a considerar.')}`;
-  const t5=`${FZH(capN(p,'insp')+'.1 Data, estado do tempo e presenças')}${RL('hora','Hora (1.ª visita)',r.hora,'ex.: 14:30')}<p class="muted">A data e «Compareceram e acompanharam» da 1.ª visita vêm do bloco acima. Uma peritagem pode ter várias visitas: acrescente as seguintes aqui.</p>${tempoUI(r.tempo,r.tempoTxt,-1)}
-    <label>Outras visitas</label><div class="rows">${(r.visitas||[]).map((v,i)=>`<div class="qbox"><div class="qhd"><b>${i+2}.ª visita</b><span class="grow"></span><button class="del" data-act="rDelVis" data-i="${i}">✕</button></div><div class="grid2"><div><label>Data</label><input data-bind="vx.${i}.data" value="${esc(v.data||'')}" placeholder="dd/mm/aaaa"></div><div><label>Hora</label><input data-bind="vx.${i}.hora" value="${esc(v.hora||'')}" placeholder="ex.: 10:00"></div></div>${presHTML(p,i)}<label>Notas desta visita (opcional)</label><textarea data-bind="vx.${i}.obs" rows="2">${esc(v.obs||'')}</textarea>${tempoUI(v.tempo,v.tempoTxt,i)}</div>`).join('')||'<p class="muted">Só a 1.ª visita.</p>'}</div><div class="btns"><button class="secondary mini" data-act="rAddVis">+ Visita</button></div>
-${FZH(capN(p,'insp')+'.2 Outros intervenientes e suas funções')}${ZB('interv',r.interv,'Texto livre',2,'Não houve.')}
+  const t5=`${FZH(capN(p,'insp')+'.2 Outros intervenientes e suas funções')}${ZB('interv',r.interv,'Texto livre',2,'Não houve.')}
 ${FZH(capN(p,'insp')+'.3 Tipo de inspeção')}${ZM('decurso',r.decurso,'Percurso da inspeção')}${ZY('Meios utilizados (cumulativos) — a frase acima continua automaticamente com «…, com recurso a:» e a lista',`<div class="tks col">${RECURSOS_R.map(d=>tickBox('',!!r.recursos?.[d],d,`data-act="rRec" data-k="${esc(d)}"`)).join('')}</div>${r.recursos?.Outros?ZB('recursosOutros',r.recursosOutros,'Outros meios (um por linha)',2):''}`)}
 ${FZH(capN(p,'insp')+'.4 Constrangimentos, impedimentos ou dúvidas relevantes')}${ZB('constrang',r.constrang,'Texto livre',2,'Nada a considerar.')}`;
-  if(which==='insp')return `${FZLEG}${sec('rp5',`${capN(p,'insp')} · Inspeção (${capN(p,'insp')}.1–${capN(p,'insp')}.4)`,t5,{def:true})}`;
+  if(which==='insp')return `${FZLEG}${sec('rp5',`${capN(p,'insp')} · Inspeção (${capN(p,'insp')}.2–${capN(p,'insp')}.4)`,t5,{def:true})}`;
   return `${blk('Relatório — identificação','Tipo de peritagem, capa, objeto e documentos')}
   ${sec('rp1','R1 · Tipo de relatório e gabinete',t1,{cnt:pill((r.ambito==='particular'?'Particular':'Institucional')+' · '+(col?'Colegial':'Singular')+' · '+(GABS_R.find(g=>g[0]===r.gab)||['',''])[1].split(' ')[0])})}
   ${sec('rp2','R2 · Identificação (dados da capa)',t2,{cnt:falta([r.entidade,r.parte1].filter(x=>!String(x||'').trim()).length),def:false})}
@@ -3004,15 +3049,17 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
       const t=(px.match(/<w:t[^>]*>[^<]*<\/w:t>/g)||[]).map(x=>x.replace(/<[^>]+>/g,'')).join('');if(!t.trim()&&!/<w:sdt>/.test(px)){if(!pb)h+=0.42;pb=true;continue}pb=false;const hd=/Cabealho1/.test(px)?0.5:/Cabealho2/.test(px)?0.2:0;h+=Math.max(1,Math.ceil(t.length/100))*0.45+hd+0.06}return h};
   const PAGE_H=PAGE_HU,usedH=estH(body)%PAGE_H,restH=PAGE_H-usedH-1.6-(String(p.local||'').trim()?0.6:0)-(g?0.6:0)-1.0;let locH=Math.max(5,Math.min(8,restH));
   if(g&&restH<5){body+=BRK;locH=8}
-  body+=E()+H1('Localização');if(String(p.local||'').trim())body+=P(R('Morada / local:')+'<w:r><w:tab/></w:r>'+R(String(p.local).trim()),{sp:[60,60]});if(!g&&!String(p.local||'').trim())body+=T('[Localização por preencher — morada em 1 · Processo e GPS em 3 · Inspeção]',{i:true,color:'C00000'});
+  body+=E()+H1('Localização');if(String(p.local||'').trim())body+=P(R('Morada / local:')+'<w:r><w:tab/></w:r>'+R(String(p.local).trim()),{sp:[60,60]});if(!g&&!String(p.local||'').trim())body+=T('[Localização por preencher — morada em 1 · Processo e GPS em 3 · Visita]',{i:true,color:'C00000'});
   if(g){let mL=mapData;if(!mL){mL=await googleMapData(g,1600,Math.round(1600*9.2/16.9));if(!mL){try{if(await ensureMap(p,true))mL=fotoCache.get(p.visita.map.id)}catch(e){}}}
     if(mL)body+=`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:keepNext/><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr>${imgRun(await cropTo(mL,16.9/locH,1600),16.9,locH,'Localização')}</w:p>`;
     body+=P(R(`${mL?'':'Coordenadas: '}${g.lat.toFixed(6)}°, ${g.lon.toFixed(6)}°`,{sz:8,color:'404040'}),{sp:[20,60],jc:mL?'center':undefined})}
   body+=await anexIn('loc',2);body+=E()+H1('Inspeção')+H2('Data, estado do tempo e presenças')+E();
-  VIS.forEach((v,k)=>{if(VIS.length>1)body+=P(R(`${k+1}.ª visita`,{b:true}),{sp:[k?160:40,40],keep:1});
+  VIS.forEach((v,k)=>{if(VIS.length>1)body+=P(R(`${v.n}.ª visita`,{b:true}),{sp:[k?160:40,40],keep:1});
     body+=P(R('Data:')+'<w:r><w:tab/></w:r>'+R(v.data||'—'))+(v.hora?P(R('Hora:')+'<w:r><w:tab/></w:r>'+R(v.hora)):'');
     {const tf=tempoFrase(v.tempo).replace(/\.$/,''),tt=String(v.tempoTxt||'').trim();if(tf||tt)body+=P(R('Meteorologia:')+'<w:r><w:tab/></w:r>'+R(tf||tt))+(tf&&tt?T(tt,{jc:'both'}):'')}
-    const pres=String(v.presencas||'').trim();if(pres)body+=E()+P(R('Compareceram e acompanharam:'))+T(pres);
+    const pres=String(v.presencas||'').trim();if(String(v.enc||'').trim())body+=P(R('Local de encontro:')+'<w:r><w:tab/></w:r>'+R(String(v.enc).trim()));const nao=(v.cv||[]).some(c=>['ne','imp','anu'].includes(c)),AU=vzAus(p,v.n);
+    if(pres)body+=E()+P(R(nao?'Compareceram:':'Compareceram e acompanharam:'))+T(pres)+AU.map(t=>T(t,{jc:'both'})).join('');
+    if(AB.an&&VIS.length>1&&!nao&&p.anomalias.some(a=>a.vn!=null)){const c=vzOrd(o.anoms.filter(a=>vnOf(p,a)===v.n)).map(a=>a._code);if(c.length)body+=E()+T(`Situações observadas: ${c.join(', ')}.`,{jc:'both'})}
     if(String(v.obs||'').trim())body+=T(v.obs,{jc:'both'})});
   body+=H2('Outros intervenientes e suas funções')+T(String(r.interv||'').trim()||'Não houve.');
   {const rc=RECURSOS_R.filter(x=>x!=='Outros'&&r.recursos?.[x]).concat(String(r.recursosOutros||'').split('\n').map(x=>x.trim()).filter(Boolean));
@@ -3021,7 +3068,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
    let dt=mtxt(r,'decurso')||DECURSO_INTRO+' '+DECURSO_DEF;
    dt=dt.replace(/[\s.:;,]+$/,'')+(rc.length?', '+(String(r.recursosIntro||'').trim()||RECURSOS_INTRO):'.');
    body+=H2('Tipo de inspeção')+T(dt,{jc:'both'})+rc.map(x=>CHK(true,x)).join('')}
-  body+=H2('Constrangimentos, impedimentos ou dúvidas relevantes')+T(String(r.constrang||'').trim()||'Nada a considerar.')+E();
+  body+=H2('Constrangimentos, impedimentos ou dúvidas relevantes')+(()=>{const C=vzCond(p),t=String(r.constrang||'').trim();return C.map(x=>T(x,{jc:'both'})).join('')+(t||!C.length?T(t||'Nada a considerar.'):'')})()+E();
   // 3.5 imagens de contextualização (2 por linha, 4:3, com código e legenda)
   {const CF=relF(p.ctxA||{fotos:[]}).filter(f=>fd(f));if(CF.length){body+=H2('Imagens de contextualização');const W2=Math.floor(TW/2),pw=8.3,ph=6.22;
     const cell=c=>`<w:tc><w:tcPr><w:tcW w:w="${W2}" w:type="dxa"/></w:tcPr>${c}</w:tc>`,cp=(runs,o='')=>`<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="${o?60:0}"/><w:jc w:val="left"/></w:pPr>${runs}</w:p>`;
@@ -3556,8 +3603,8 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
       if(!ex){settings.conseqExtra=[...(settings.conseqExtra||[]),t];await saveSettings()}r.conseq=r.conseq||{};r.conseq[ex||t]=true;await saveProc();toast(ex?'Já existia na lista — ficou marcada.':'Acrescentada à lista e marcada.');S.scrollTop=window.scrollY;break}
     case 'consDel':{const k=el.dataset.k;if(!confirm(`Retirar «${k}» da lista de consequências? (nos processos onde estava marcada deixa de sair)`))return;settings.conseqExtra=(settings.conseqExtra||[]).filter(x=>x!==k);await saveSettings();S.scrollTop=window.scrollY;break}
     case 'rTempo':{const r=ensureRel(p),vi=+el.dataset.v,o=vi<0?(r.tempo=r.tempo||{}):(r.visitas[vi].tempo=r.visitas[vi].tempo||{});o[el.dataset.k]=!o[el.dataset.k];await saveProc();S.scrollTop=window.scrollY;break}
-    case 'rAddVis':{const r=ensureRel(p);(r.visitas=r.visitas||[]).push({data:'',hora:'',presencas:'',obs:'',tempo:{},tempoTxt:''});await saveProc();S.scrollTop=window.scrollY;break}
-    case 'rDelVis':{const r=ensureRel(p);const i=+el.dataset.i;if(!await ask(`Retirar a ${i+2}.ª visita?`,['Cancelar','Retirar'],true))return;r.visitas.splice(i,1);await saveProc();S.scrollTop=window.scrollY;break}
+    case 'rAddVis':{const r=ensureRel(p);(r.visitas=r.visitas||[]).push({data:'',hora:'',presencas:'',obs:'',tempo:{},tempoTxt:''});S.open['vz'+(r.visitas.length-1)]=true;await saveProc();S.scrollTop=window.scrollY;break}
+    case 'rDelVis':{const r=ensureRel(p);const i=+el.dataset.i;if(!await ask(`Retirar a ${i+2}.ª visita? As situações vistas nela passam para a 1.ª.`,['Cancelar','Retirar'],true))return;r.visitas.splice(i,1);for(const x of p.anomalias){if(+x.vn===i+2)x.vn=1;else if(+x.vn>i+2)x.vn--}await saveProc();S.scrollTop=window.scrollY;break}
     case 'rTkB':{const r=ensureRel(p),k=el.dataset.k;r[k]=!r[k];await saveProc();S.scrollTop=window.scrollY;break}
     case 'rAprDoc':{const r=ensureRel(p);r.aprDocs=r.aprDocs||{};r.aprDocs[el.dataset.k]=!r.aprDocs[el.dataset.k];await saveProc();S.scrollTop=window.scrollY;break}
     case 'rTk':{const r=ensureRel(p),k=el.dataset.k;r[k]=r[k]===false;await saveProc();S.scrollTop=window.scrollY;break}
@@ -3598,7 +3645,7 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
     case 'ovClr':ovSet(ovL(p),a,0);await saveProc();S.scrollTop=window.scrollY;break;
     case 'ovOkAll':p.anomalias.forEach(ovAccept);await saveProc();S.scrollTop=window.scrollY;break;
     case 'ovList':settings.listOv=el.dataset.v==='1';await saveSettings();S.scrollTop=window.scrollY;break;
-    case 'dhNow':{const d=new Date(),z=n=>String(n).padStart(2,'0');a.dh={data:`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()}`,hora:`${z(d.getHours())}:${z(d.getMinutes())}`,sug:1};ovTouch(ovL(p),a);await saveProc();S.scrollTop=window.scrollY;break}
+    case 'dhNow':{const d=new Date(),z=n=>String(n).padStart(2,'0');a.dh={data:`${z(d.getDate())}/${z(d.getMonth()+1)}/${d.getFullYear()}`,hora:`${z(d.getHours())}:${z(d.getMinutes())}`,sug:1};ovTouch(ovL(p),a);/* a situação fica na visita de hoje */{const h=a.dh.data,r=ensureRel(p);let k=-1;const D=[p.visita,...(r.visitas||[])];k=D.findIndex(v=>v.data===h);if(k<0&&!String(D[0].data||'').trim()){D[0].data=h;if(!r.hora)r.hora=a.dh.hora;k=0}if(k<0&&await ask(`Não há visita registada com a data de hoje (${h}). Criar a ${D.length+1}.ª visita?`,['Não','Criar visita'])===1){(r.visitas=r.visitas||[]).push({data:h,hora:a.dh.hora,presencas:'',obs:'',tempo:{},tempoTxt:''});k=D.length}if(k>=0){a.vn=k+1;delete a.nvM}}await saveProc();S.scrollTop=window.scrollY;break}
     case 'dhOk':if(a.dh)a.dh.sug=0;ovAccept(a);await saveProc();S.scrollTop=window.scrollY;break;
     case 'dhNo':a.dh={};if(a.ovSug)ovSet(ovL(p),a,0);toast('Registo anulado nesta situação — abra a situação certa e carregue em «Data-hora».');await saveProc();S.scrollTop=window.scrollY;break;
     case 'dupA':{const c=JSON.parse(JSON.stringify(a));c.id=uid();c.ref='';c.fotos=[];c.num=p.lockNum?nextNum(p,parteOf(p,a)):undefined;c.parte=parteOf(p,a);c.createdAt=Date.now();p.anomalias.splice(p.anomalias.indexOf(a)+1,0,c);S.aid=c.id;S.openId=true;S.open.f1=true;S.scrollTop=0;await saveProc();toast(`Duplicada como ${anCode(p,c)} (sem fotografias).`);break}
