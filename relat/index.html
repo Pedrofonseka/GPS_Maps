@@ -381,10 +381,10 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
   // cabeçalho e rodapé a 0,5 cm. Largura útil = 17 cm (9637 twips); altura útil ≈ 23,3 cm (descontando o rodapé).
   // Grelha com divisões que servem ao cabeçalho (código | Item | Zona | Elemento) e às fotos em 1, 2 ou 3 colunas.
   const G=[1124,1124,964,1607,1607,3211];const AVH=23.3;const TW=G.reduce((x,y)=>x+y,0);const sum=(i,n)=>G.slice(i,i+n).reduce((x,y)=>x+y,0);
-  const cols=[1,2,3,4].includes(+photoCols)?+photoCols:2;
-  const MAX0={1:[16.0,10.7],2:[7.9,5.9],3:[5.1,3.9],4:[3.8,2.9]}[cols].map(v=>v*360000);let MAX=MAX0;
+  /* 1.47: a grelha (2 ou 3 colunas) escolhe-se em cada situação (a.gCols); sem escolha, a geral */
+  let cols,MAX0,MAX,PCELLS;
   /* 1.38: 4 colunas — tabela própria com 4 colunas iguais (a grelha G não as tem) */
-  const G4=[2409,2409,2409,TW-3*2409];const PCELLS={1:[[0,6]],2:[[0,4],[4,2]],3:[[0,3],[3,2],[5,1]],4:[[0,1],[1,1],[2,1],[3,1]]}[cols];const pcW=k=>cols===4?G4[k]:sum(...PCELLS[k]);
+  const G4=[2409,2409,2409,TW-3*2409];const setGr=n=>{cols=[1,2,3,4].includes(+n)?+n:2;MAX0={1:[16.0,10.7],2:[7.9,5.9],3:[5.1,3.9],4:[3.8,2.9]}[cols].map(v=>v*360000);MAX=MAX0;PCELLS={1:[[0,6]],2:[[0,4],[4,2]],3:[[0,3],[3,2],[5,1]],4:[[0,1],[1,1],[2,1],[3,1]]}[cols]};setGr(photoCols);const pcW=k=>cols===4?G4[k]:sum(...PCELLS[k]);
   const rPr=o=>{let s='';if(o.b)s+='<w:b/>';if(o.i)s+='<w:i/>';if(o.u)s+='<w:u w:val="single"/>';if(o.color)s+=`<w:color w:val="${o.color}"/>`;if(o.sz)s+=`<w:sz w:val="${o.sz*2}"/><w:szCs w:val="${o.sz*2}"/>`;return s?`<w:rPr>${s}</w:rPr>`:''};
   const run=(text,o={})=>String(text??'').split('\n').map((ln,i)=>`<w:r>${rPr(o)}${i?'<w:br/>':''}<w:t xml:space="preserve">${xesc(ln)}</w:t></w:r>`).join('');
   const para=(runs,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}${o.bdrB?'<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="808080"/></w:pBdr>':''}${o.tabs||''}<w:spacing w:before="${o.before||0}" w:after="${o.after||0}"${o.line?` w:line="${o.line}" w:lineRule="auto"`:''}/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}${o.jc?`<w:jc w:val="${o.jc}"/>`:''}${o.ol!=null?`<w:outlineLvl w:val="${o.ol}"/>`:''}</w:pPr>${runs}</w:p>`;
@@ -441,7 +441,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
     body+=para('<w:r><w:fldChar w:fldCharType="end"/></w:r>');
     body+=BR+H1(secT,'_RA_h1');
   }
-  anoms.forEach((a,ix)=>{
+  anoms.forEach((a,ix)=>{setGr(a.gCols||photoCols);
     if(IDX&&ix===0){}else if(ix>0||(ix===0&&body&&onePerPage))body+=onePerPage?'<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r></w:p>':para('',{after:200});
     if(gStart[ix])body+=HX&&TXT?HX.h2(a._grp):GH(a._grp,ix);
     let rows='';
@@ -488,7 +488,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
         tx+=LH(10)+2+(String(a.comentario||'').trim()?pars(a.comentario,10,W2)+9:15);
         for(const f of longF){const t=fieldValueText(f,a.vals?.[f.id],settings,a.vals);if(t)tx+=LH(10)+2+pars(t,10,W2)+8}
       }
-      const pagePt=(16838-1984-1100)/20-(IDX&&ix===0?LH(13)+10:0)-(gStart[ix]?LH(11)+6+3:0);
+      const pagePt=(16838-1984-1100)/20-(IDX&&ix===0?LH(13)+10:0)-(gStart[ix]?LH(11)+6+3:0)-(HX?(ix===0?80:30):0); /* 1.47: conta com os títulos do capítulo, para as fotos ficarem na mesma página */
       const avail=(fitPage?pagePt-tx:pagePt)-9; // margem de segurança mínima (9 pt)
       const nr=Math.ceil(fotos.length/cols);const capW=(PCELLS[0]?pcW(0):TW)/20-8.5;
       const rowsNat=[],rowsOv=[];for(let r=0;r<nr;r++){const g=fotos.slice(r*cols,r*cols+cols);
@@ -661,8 +661,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
   // parágrafo com quebra de página entre linhas
   const paraT=(t,f,s,c,o={})=>{const x=X0+(o.ind||0),mw=W-(o.ind||0);const ls=wrap(t,f,s,mw);for(const l of ls){need(LH(s));if(l.t){let wsp=0;if(!l.last&&(l.plen||0)>=170){const n=(l.t.match(/ /g)||[]).length;if(n)wsp=(mw-tw(l.t,f,s))/n}text(l.t,x,y+s*0.9,f,s,c,wsp)}y+=LH(s)+(l.last?(o.after??4):0)}};
   const hgt=(t,f,s,mw,after=4)=>{const ls=wrap(t,f,s,mw);return ls.length*LH(s)+ls.filter(l=>l.last).length*after};
-  const cols=[1,2,3].includes(+photoCols)?+photoCols:2;const GAP=8;const cw=(W-(cols-1)*GAP)/cols;
-  const MAXH={1:10.7,2:5.9,3:3.9}[cols]*CM,MAXW={1:16.0,2:7.9,3:5.1}[cols]*CM;
+  const GAP=8;let cols,cw,MAXH,MAXW;const setGr=n=>{cols=[1,2,3].includes(+n)?+n:2;cw=(W-(cols-1)*GAP)/cols;MAXH={1:10.7,2:5.9,3:3.9}[cols]*CM;MAXW={1:16.0,2:7.9,3:5.1}[cols]*CM};setGr(photoCols);
   const secT=/^quest/i.test(lblD(proc))?'Questões a responder':'Situações a analisar';
   const pf=printFields(proc,settings);const shortF=pf.filter(f=>f.type!=='long'),longF=pf.filter(f=>f.type==='long');
   const zonaOf=a=>[a.zona,a.piso,a.local].filter(Boolean).filter((v,i,arr)=>arr.indexOf(v)===i).join(' · ');
@@ -681,7 +680,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
   if(IDX){const nEnt=1+anoms.length+(nSt?1:0)+(hasR?1:0)+anoms.filter((a,i)=>a._grp&&(i===0||a._grp!==anoms[i-1]._grp)).length;const per=Math.floor((BOT-TOP-40)/14);const np=Math.max(1,Math.ceil(nEnt/per));for(let i=0;i<np;i++){newPage();idxPages.push(pg)}}
   let hN=0;const H1=(t)=>{need(30);const pIdx=pages.length;text(`${++hN}.  ${t}`,X0,y+13,'b',13);y+=26;ents.push({lvl:1,t:`${hN}.  ${t}`,page:pIdx,y:y-26})};
   // ---------- fichas ----------
-  anoms.forEach((a,ix)=>{
+  anoms.forEach((a,ix)=>{setGr(a.gCols||photoCols);
     if(ix===0||onePerPage!==false)newPage();else{y+=14;need(80)}
     if(ix===0&&IDX)H1(secT);
     if(a._grp&&(ix===0||a._grp!==anoms[ix-1]._grp)){need(40);ents.push({lvl:2,grp:1,t:String(a._grp).slice(0,95),page:pages.length,y});text(a._grp,X0,y+11,'b',11,'404040');y+=LH(11)+2;hline(X0,X0+W,y,false,'808080',0.6);y+=7}
@@ -773,7 +772,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.46';const VERSION_DATA='2026-12-08';/* data da release: atualizar sempre com VERSION */
+const VERSION='1.47';const VERSION_DATA='2026-12-26';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -840,7 +839,7 @@ const CTXID='__ctx';const ensureCtx=p=>p.ctxA||(p.ctxA={id:CTXID,fotos:[],vals:{
 const holders=p=>[...(p.anomalias||[]),...(p.ctxA?[p.ctxA]:[])]; // todos os conjuntos de fotos do processo
 const anCode=(p,a)=>a&&a.id===CTXID?'C':`${parteSig(p,parteOf(p,a))}.${String(numOf(p,a)).padStart(3,'0')}`;
 /* FOTOGRAFIAS DA CAPA: sugeridas de TODAS as verbas (uma de cada por volta); cada lugar pode ser aceite (✓) ou trocado (↻) por outra fotografia; «🔀 Nova sugestão» baralha as não fixadas */
-const CAPA_N={fotosLoc:6,imgMapa:6,fotos:9,destaque:1,titulo:1,colunas:6,ficha:3,faixa:1,mosaico:3,carimbo:1,classica:1,tipo:0,nenhuma:0};
+const CAPA_N={fotosLoc:6,imgMapa:6,fotos:9,destaque:1,titulo:1,colunas:6,ficha:3,faixa:1,mosaico:3,carimbo:1,classica:1,tipo:0,nenhuma:0,esq:0,esqf:3};
 const capaGrp=p=>{const c=relF(p.ctxA||{fotos:[]});return [...(c.length?[{a:null,L:c}]:[]),...p.anomalias.map(a=>({a,L:relF(a)}))]};
 const capaPoolF=p=>capaGrp(p).flatMap(g=>g.L.map(f=>({f,a:g.a})));
 function capaRR(p){const c=relF(p.ctxA||{fotos:[]});const G=(c.length?[c]:shuffleR(p.anomalias).map(a=>relF(a))).map(L=>{return [...shuffleR(L.filter(f=>f.capa)),...shuffleR(L.filter(f=>!f.capa))]}).filter(L=>L.length);const o=[];for(let i=0;G.some(L=>L[i]);i++)for(const L of G)if(L[i])o.push(L[i]);return o}
@@ -885,7 +884,7 @@ const CATS=[['catZona','NUF – Núcleo Funcional','zona'],['catPiso','Piso','pi
 const COMP_SINGULAR_DEF='Pedro Jorge Fernandes Fonseca, engenheiro, perito-avaliador da Lista Oficial do Ministério da Justiça e do Ministério das Finanças, com formação em avaliação imobiliária e expropriações pelo Centro de Estudos Judiciários do Ministério da Justiça, inscrito na Associação Nacional de Avaliadores Imobiliários sob o número 336 e na CMVM sob o registo PAI 2011 0005, ao serviço da empresa Proficis serviços de engenharia Lda, pessoa coletiva com o número 503 759 813, jura por sua honra desempenhar as funções que lhe foram atribuídas, com lealdade e proficiência.';
 /* 1.36.1: títulos por baixo do nome nos relatórios particulares (por defeito; editáveis em Definições) */
 const PERITO_TIT_DEF='Perito-averiguador de danos reais\nEspecialização em Ciências da Construção';
-const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:200,_okb:1,peritoTit:PERITO_TIT_DEF,_ptit:1,peritoNome:'Pedro Fonseca, Eng.º',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:true,layout:'grelha',txtPhotos:true};
+const DEF_SETTINGS={fields:DEF_FIELDS,catalog:DEF_CATALOG,catZona:DEF_ZONA,catPiso:DEF_PISO,catLocal:DEF_LOCAL,catLocalEsc:DEF_LOCAL_ESC,catElem:DEF_ELEM,printStyle:'both',photoKB:150,maxFotos:6,outKB:200,_okb:1,peritoTit:PERITO_TIT_DEF,_ptit:1,peritoNome:'Pedro Fonseca, Eng.º',compSingular:COMP_SINGULAR_DEF,photoCols:2,onePerPage:true,fitPage:true,dateCom:false,layout:'grelha',txtPhotos:true};
 
 let db,settings,procs=[];
 const S={view:'home',open:{},sub:null,filt:{st:'all',zona:''},openId:false,gpsMsg:'',pid:null,aid:null,imp:null,camShots:[],openCfg:false};
@@ -1156,6 +1155,7 @@ function migrateSettings(s){
   if(!s.mig0165){const c=s.fields.find(f=>f.id==='conf');if(c&&Array.isArray(c.opts)&&!c.opts.some(o=>o[0]==='NCF')){const at=c.opts.findIndex(o=>o[0]==='CFM');c.opts.splice(at>=0?at+1:c.opts.length,0,['NCF','Não confirmado'])}s.mig0165=true}
   if(!s.mig0163){const c=s.fields.find(f=>f.id==='conf');if(c&&Array.isArray(c.opts)){const ks=c.opts.map(o=>o[0]);const add=[['EEX','Em execução'],['STB','Em stand-by']].filter(o=>!ks.includes(o[0]));if(add.length){const at=ks.indexOf('RES');c.opts.splice(at>=0?at+1:c.opts.length,0,...add)}}s.mig0163=true}
   if(!s.mig060){const c=s.fields.find(f=>f.id==='conf');if(c&&c.opts&&c.opts.map(o=>o[0]).join()==='CON,NID'){c.opts=clone(DEF_FIELDS[0].opts);if(c.label==='Confirmação')c.label='Status'}if(s.maxFotos===4)s.maxFotos=9;s.mig060=true}
+  if(!s.mig147){s.dateCom=false;s.mig147=true} /* 1.47: a data deixa de sair antes da «Análise» de cada situação */
   return s;
 }
 const saveSettings=()=>{S.prevStale=true;return kvSet('settings',settings)};
@@ -1242,18 +1242,18 @@ async function rotateFoto(f){const i=await loadImg(fd(f));const c=document.creat
 // fases do trabalho (separadores do processo)
 const PSTEPS=[['proc','1','Processo'],['anom','2','Situações'],['insp','3','Inspeção'],['anal','4','Análise'],['orc','5','Custos'],['rel','6','Relatório']];const PVIEWS=PSTEPS.map(x=>x[0]);
 // estado de cada fase (régua): n.º de coisas por completar
-function stepState(p){const r=ensureRel(p),W=relCheck(p),o={proc:0,anom:0,insp:0,anal:0,orc:0,rel:0};for(const w of W){if(/1 · Processo/.test(w))o.proc++;else if(/3 · Inspeção/.test(w))o.insp++;else if(/2 · Situações/.test(w))o.anom++;else if(/4 · Análise/.test(w))o.anal++;else o.rel++}
-  const an=p.anomalias;if(an.some(a=>!String(a.descricao||'').trim()))o.anom++;o.anal+=an.filter(a=>!isDone(a)).length;if(!mtxt(r,'passos')&&r.incPassos!==false)o.anal++;return o}
+function stepState(p){const r=ensureRel(p),W=relCheck(p),o={proc:0,anom:0,insp:0,anal:0,orc:0,rel:0};for(const w of W){if(/1 · Processo/.test(w))o.proc++;else if(/3 · Inspeção/.test(w))o.insp++;else if(/2 · Situações/.test(w))o.anom++;else if(/4 · Análise/.test(w))o.anal++;else if(/5 · Custos/.test(w))o.orc++;else o.rel++}
+  const an=ambE(p).an?p.anomalias:[];if(an.some(a=>!String(a.descricao||'').trim()))o.anom++;o.anal+=an.filter(a=>!isDone(a)).length;if(!mtxt(r,'passos')&&r.incPassos!==false)o.anal++;return o}
 function render(){
   document.title=`periText · ${VERSION}`;
   const p=cur();if(!p&&PVIEWS.includes(S.view))S.view='home';
   const crumbs=p&&S.view!=='home'&&S.view!=='defs'?`${esc(p.codigo||'(sem código)')}${S.sub==='ficha'&&curA()?' › '+anCode(p,curA()):''}`:'';
   $('#hdr').innerHTML=`<h1 data-act="go" data-v="home">periText</h1><span class="ver">v${VERSION} · ${VERSION_DATA.split('-').reverse().join('/')}</span><div class="crumbs">${crumbs}</div>${p&&S.view!=='home'&&S.view!=='defs'?`<button class="mini undobtn" data-act="undo" title="Desfazer (Ctrl/⌘+Z)" aria-label="Desfazer" ${hk(p).u.length?'':'disabled'}>↶</button><button class="mini undobtn" data-act="redo" title="Refazer (Ctrl/⌘+Y)" aria-label="Refazer" ${hk(p).r.length?'':'disabled'}>↷</button>`:''}<button class="mini menubtn ${bkWarn()?'dot':''}" data-act="menu" aria-label="Menu">☰ Menu</button>`;
-  const ST=p&&PVIEWS.includes(S.view)?stepState(p):{};const OPT=v=>v==='orc'&&!orcHas(p);$('#steps').innerHTML=p&&PVIEWS.includes(S.view)?PSTEPS.map(([v,n,t])=>`<button class="${S.view===v?'on':''}" data-act="go" data-v="${v}" title="${ST[v]?ST[v]+' por completar':'completo'}"><b>${n} <i class="stp ${OPT(v)?'':ST[v]?'w':'k'}">${OPT(v)?'○':ST[v]?'●':'✓'}</i></b> ${t}</button>`).join(''):'';{const on=document.querySelector('#steps button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'nearest',block:'nearest'})}
+  const ST=p&&PVIEWS.includes(S.view)?stepState(p):{};const OPT=v=>{const A=p?ambE(p):{};return v==='orc'?!A.val&&!A.est:v==='anom'&&!A.an};$('#steps').innerHTML=p&&PVIEWS.includes(S.view)?PSTEPS.map(([v,n,t])=>`<button class="${S.view===v?'on':''}" data-act="go" data-v="${v}" ${OPT(v)?'style="opacity:.5"':''} title="${OPT(v)?'fora do âmbito deste trabalho':ST[v]?ST[v]+' por completar':'completo'}"><b>${n} <i class="stp ${OPT(v)?'':ST[v]?'w':'k'}">${OPT(v)?'○':ST[v]?'●':'✓'}</i></b> ${t}</button>`).join(''):'';{const on=document.querySelector('#steps button.on');if(on&&on.scrollIntoView)on.scrollIntoView({inline:'nearest',block:'nearest'})}
   $('#steps').style.display=$('#steps').innerHTML?'':'none';
   let html;
   if(S.sub==='ficha'&&curA())html=vFicha();else if(S.sub==='imp'&&p)html=vImport();
-  else{S.sub=null;html=({home:vHome,proc:vProc,anom:vAnoms,insp:vInsp,anal:vAnal,orc:vOrc,rel:vRel,defs:vDefs,bk:vBk}[S.view]||vHome)()}
+  else{S.sub=null;html=({home:vHome,proc:vProc,anom:vAnoms,insp:vInsp,anal:vAnal,orc:vCustos,rel:vRel,defs:vDefs,bk:vBk}[S.view]||vHome)()}
   $('#sub').innerHTML=S.sub==='ficha'?(S.subNav||''):'';$('#sub').style.display=S.sub==='ficha'?'':'none';
   document.body.classList.toggle('wide',(S.view==='orc'||S.view==='anal'&&S.theme==='mx')&&S.sub!=='ficha');
   $('#app').innerHTML=html;{let b=document.getElementById('rvbarBox');if(!b){b=document.createElement('div');b.id='rvbarBox';document.body.appendChild(b)}b.innerHTML=rvBarHTML()}
@@ -1314,12 +1314,13 @@ function vProc(){
   const f1=[p.codigo,p.local].filter(x=>!String(x||'').trim()).length;
   const r=ensureRel(p);
   return `<h2>1 · Processo</h2><p class="muted" style="margin-top:-6px">Quem pede, o quê, onde — dados que não mudam durante o trabalho.</p>${blk('Tipo de trabalho','Decida primeiro: que relatório e de onde vêm as situações')}
+  ${sec('pamb','Âmbito do trabalho',`<label>O que se pede <span class="muted">(cumulativo — marque uma ou mais)</span></label><div class="tks col">${AMB.map(([k,t,d])=>tickBox('',!!ambE(p)[k],`<b>${t}</b> <span class="muted">— ${d}</span>`,`data-act="ambTk" data-k="${k}"`)).join('')}</div>`,{cnt:pill(ambTxt(p),'ok'),def:true})}
   ${sec('p0','Título e abordagem',`<label>Título do trabalho <span class="muted">(1.ª linha da capa e topo da 1.ª página do texto)</span></label><div class="tks col">${[...TITULOS,'Outro'].map(t=>tickBox('',(r.titulo||'Relatório de Peritagem')===t,t,`data-act="rTitulo" data-v="${esc(t)}"`)).join('')}</div>${r.titulo==='Outro'?RL('tituloOutro','Título (outro)',r.tituloOutro,'ex.: Relatório de vistoria técnica'):''}
-    <label>Abordagem — de onde vêm as situações</label><div class="seg">${MODOS.map(([k,t])=>`<button class="${(p.modo||'misto')===k?'on':''}" data-act="setModo" data-v="${k}">${t}</button>`).join('')}</div><p class="muted">${MODOS.find(m=>m[0]===(p.modo||'misto'))[2]}</p>`,{cnt:pill(relTitulo(r)+' · '+MODOS.find(m=>m[0]===(p.modo||'misto'))[1])})}
+    ${ambE(p).an?'':'<p class="muted">Sem análise de anomalias no âmbito, a abordagem abaixo não se aplica.</p>'}<label>Abordagem — de onde vêm as situações</label><div class="seg">${MODOS.map(([k,t])=>`<button class="${(p.modo||'misto')===k?'on':''}" data-act="setModo" data-v="${k}">${t}</button>`).join('')}</div><p class="muted">${MODOS.find(m=>m[0]===(p.modo||'misto'))[2]}</p>`,{cnt:pill(relTitulo(r)+' · '+MODOS.find(m=>m[0]===(p.modo||'misto'))[1])})}
   ${blk('Identificação do processo','Código, designação e local')}
   ${sec('p1','Dados do processo',`${inp('p.codigo','N_Ref — código interno do processo',p.codigo,'ex.: Trib 2630')}${inp('p.designacao','Tag — etiqueta interna para identificar o processo (não sai no relatório)',p.designacao,'ex.: Casa da Rua X — herdeiros')}${inp('p.local','Local / morada',p.local)}`,{cnt:falta(f1)})}
   ${relProcHTML(p)}
-  ${nextBtn('anom','2 · Situações')}
+  ${ambE(p).an?nextBtn('anom','2 · Situações'):nextBtn('insp','3 · Inspeção')}
   <div class="btns" style="margin-top:30px"><button class="del" data-act="delProc">Eliminar processo</button></div>`;
 }
 // botão «avançar» para a fase seguinte
@@ -1342,7 +1343,7 @@ function vInsp(){const p=cur();
   ${secVistoria(p)}
   ${relProcHTML(p,'insp')}
   ${sec('ctxF',`${capN(p,'insp')}.5 · Imagens de contextualização`,`<p class="muted" style="margin-top:0">Vistas gerais do edifício, da envolvente e dos acessos — saem no relatório no ponto ${capN(p,'insp')}.5, antes da análise. Seguem a rotina das fotografias (reserva, legendas, marcações, repetidas, máximo por assunto).</p><div data-aid="${CTXID}">${fotosSecHTML(ensureCtx(p),true)}</div>`,{cnt:pill(relF(ensureCtx(p)).length+' 📷',relF(ensureCtx(p)).length?'ok':''),def:true})}
-  <div class="card"><b>📷 Fotografias da inspeção</b><p class="muted" style="font-size:12px;margin:4px 0">Tire ou carregue as fotos de todas as situações de seguida, sem sair deste modo.</p><div class="btns"><button class="green" data-act="theme" data-v="fotos">📷 Fotografar todas as situações ▶</button></div></div>
+  ${!ambE(p).an?'':`<div class="card"><b>📷 Fotografias da inspeção</b><p class="muted" style="font-size:12px;margin:4px 0">Tire ou carregue as fotos de todas as situações de seguida, sem sair deste modo.</p><div class="btns"><button class="green" data-act="theme" data-v="fotos">📷 Fotografar todas as situações ▶</button></div></div>`}
   ${nextBtn('anal','4 · Análise')}`}
 // ----- 4 · Análise — matriz: situações em linhas, classificações em colunas (coerência entre situações) -----
 const MX_ID=[['zona','NUF','catZona'],['piso','Piso','catPiso'],['local','Local',null],['elemento','Elemento','catElem']];
@@ -1378,8 +1379,8 @@ function vAnal(){const p=cur(),an=p.anomalias,done=an.filter(isDone).length;cons
     body=an.map(a=>{const hh=[a.zona,a.piso,a.local,a.elemento].filter(Boolean).map(esc).join(' / ');
       const inner=S.theme==='fotos'?fotosSecHTML(a,true):S.theme==='com'?txt('a.comentario','',a.comentario,3):f?(f.id==='conf'&&a.origem==='local'?'<p class="muted">Sem status — constatada pelo perito.</p>':fieldUI(f,a)):'';
       return `<div class="card thc" data-aid="${a.id}"><div class="thh"><b>${anCode(p,a)}</b> <span class="muted">${hh}</span><button class="secondary mini" data-act="openAnom" data-id="${a.id}" style="float:right">ficha ›</button>${a.descricao?`<div class="muted clamp">${esc(a.descricao)}</div>`:''}</div>${inner}</div>`}).join('')}
-  return head+body+`<details class="sec" data-key="aCfg" ${S.open.aCfg?'open':''}><summary>⚙ Configuração da análise (campos a atender e títulos)</summary><div class="body">${secCampos(p)}${secLogica(p)}</div></details>`
-    +blk('Conclusões','Apreciação geral e passos seguintes')+relRelHTML(p,'anal')+nextBtn('orc','5 · Custos')}
+  const AN0=ambE(p).an;return (AN0?head+body:'<h2>4 · Análise</h2>'+ambAviso(p,'an'))+(!AN0?'':`<details class="sec" data-key="aCfg" ${S.open.aCfg?'open':''}><summary>⚙ Configuração da análise (campos a atender e títulos)</summary><div class="body">${secCampos(p)}${secLogica(p)}</div></details>`)
+    +blk('Conclusões','Apreciação geral e passos seguintes')+relRelHTML(p,'anal')+(ambE(p).val||ambE(p).est?nextBtn('orc','5 · Custos'):nextBtn('rel','6 · Relatório'))}
 /* @comum:visita v1.0 — Ordem de visita (OV_xxx): ordem real no terreno, separada do código do processo. O primeiro registo no local (foto tirada na app, GPS, «visitado hoje») sugere o número seguinte; o utilizador aceita ou corrige; os outros reajustam-se sem repetidos. Regra: docs/regras/visita.md */
 const ovCod=n=>(+n>0)?'OV_'+String(+n).padStart(3,'0'):'';
 const ovNext=L=>Math.max(0,...L.map(x=>+x.ov||0))+1;
@@ -1409,7 +1410,7 @@ document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset?.o
 function anomCard(a,i,n,mode){
   const p=cur();const st=isDone(a)?pill('✓ analisada','ok'):pill('por analisar','warn');
   const vals=[];if(useK(p,'conf')&&a.vals?.conf)vals.push(esc(a.vals.conf));if(useK(p,'cons')&&a.vals?.cons?.length)vals.push(esc(a.vals.cons.filter(x=>x!=='OUT').join(', ')));if(useK(p,'tipo')&&a.vals?.tipo?.length)vals.push(esc(a.vals.tipo.join(', ')));
-  return `<div class="card ${a.id===S.aid?'active':''}"><div class="cardrow"><div class="grow" data-act="openAnom" data-id="${a.id}">${ovChip(a)}<b>${anCode(p,a)}</b> <span class="muted">${esc((parteNome(p,parteOf(p,a))||'').replace(/\s*\(.*\)$/,''))}${a.ref?' · Item '+esc(a.ref):''}</span> · ${esc(zonaTxt(a))} · <i>${esc(a.elemento||'')}</i>${uEd(a.updatedAt)}
+  return `<div class="card ${a.id===S.aid?'active':''}"><div class="cardrow"><div class="grow" data-act="openAnom" data-id="${a.id}">${ovChip(a)}<b>${anCode(p,a)}</b> <span class="muted">${esc((parteNome(p,parteOf(p,a))||'').replace(/\s*\(.*\)$/,''))}${a.ref?' · Item '+esc(a.ref):''}</span> · ${esc(zonaTxt(a))} · <i>${esc(a.elemento||'')}</i>
   <div class="muted clamp">${esc(a.descricao||'')}</div><div style="margin-top:4px">${mode==='analise'?st:''}${a.origem==='local'?pill('constatada pelo perito','bad'):''}${vals.length?pill(vals.join(' · ')):''}${pill('📷 '+relF(a).length+(resF(a).length?` (+${resF(a).length})`:''))}</div></div>
   ${S.view==='anom'&&!settings.listOv?`<div class="mv"><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="1" ${i<n-1?'':'disabled'}>▼</button><button class="del" data-act="delA" data-id="${a.id}">🗑</button></div>`:''}</div></div>`;
 }
@@ -1445,7 +1446,7 @@ function vAnoms(){
 }
 function tickBox(name,checked,label,attrs){return `<label class="tk ${checked?'on':''}"><input type="checkbox" ${checked?'checked':''} ${attrs}><span>${label}</span></label>`}
 function fotosSecHTML(a,bare){const max=maxTxtA(a);let h='';const RF=relF(a),RS=resF(a);const th=(f,i,res)=>{const dp=dupPrev(cur(),f);return `<div class="ph ${res?'res':''} ${dp?'dup':''}"><img src="${fdOut(f)}" data-act="zoom" data-i="${i}">${dp?`<div class="dupbar">⚠︎ Repetida — igual a ${esc(dp)}<span><button class="del mini" data-act="pmDel" data-i="${i}">🗑 Apagar</button><button class="secondary mini" data-act="dupOk" data-i="${i}">✓ Aceitar</button></span></div>`:''}<button class="secondary mini mkBtn" data-act="markF" data-i="${i}">✏️ Marcar${f.marks?.length?` (${f.marks.length})`:''}</button><div class="cap" data-act="zoom" data-i="${i}"><b>${res?'Reserva':imgCode(cur(),a,i)}</b> ${fZonas(f).map(z=>`<span class="pill">${esc(z)}</span>`).join(' ')}${fZonas(f).length?' ':''}${esc(f.legenda||(res?'':'— sem legenda (toque para editar)'))}</div><button class="phsel ${res?'':'on'}" data-act="selF" data-i="${i}" title="${res?'Passar para o relatório':'Retirar do relatório (fica em reserva)'}">${res?'＋ Usar':'✓ No relatório'}</button></div>`};
-    const B=`<div class="mrow"><span class="lb">Máx. no relatório</span>${[['','Padrão '+maxTxt()],...MAXOPT().map(v=>[String(v),v?String(v):'Sem limite'])].map(([v,t])=>`<button class="${String(a.maxF??'')===v?'green':'secondary'}" data-act="maxFa" data-v="${v}">${t}</button>`).join('')}</div><div class="mrow">${RF.length>1?`<button class="secondary mini" data-act="ordZona">↕ Ordenar por piso / zona</button>`:''}<span class="lb" style="margin-left:auto">Colunas</span>${[1,2,3,4].map(n=>`<button class="${(+settings.photoCols||2)===n?'green':'secondary'}" data-act="setCols" data-v="${n}">${n}</button>`).join('')}</div><p class="muted" style="margin-top:0">${RF.length}/${max} no relatório${RS.length?` · ${RS.length} em reserva`:''}. Pode carregar mais fotos do que o limite: as que excedem ficam em reserva e escolhe depois as melhores.</p>
+    const B=`<div class="mrow"><span class="lb">Máx. no relatório</span>${[['','Padrão '+maxTxt()],...MAXOPT().map(v=>[String(v),v?String(v):'Sem limite'])].map(([v,t])=>`<button class="${String(a.maxF??'')===v?'green':'secondary'}" data-act="maxFa" data-v="${v}">${t}</button>`).join('')}</div><div class="mrow">${RF.length>1?`<button class="secondary mini" data-act="ordZona">↕ Ordenar por piso / zona</button>`:''}${a.id===CTXID?'':`<span class="lb" style="margin-left:auto">Grelha desta situação</span>${[2,3].map(n=>`<button class="${(+(a.gCols||settings.photoCols)||2)===n?'green':'secondary'}" data-act="gCols" data-v="${n}">${n} colunas</button>`).join('')}`}</div><p class="muted" style="margin-top:0">${RF.length}/${max} no relatório${RS.length?` · ${RS.length} em reserva`:''}. Pode carregar mais fotos do que o limite: as que excedem ficam em reserva e escolhe depois as melhores.</p>
       <div class="photos">${RF.map((f,i)=>th(f,i,false)).join('')}</div>
       ${RS.length?`<label style="margin-top:12px">Reserva — não vai para o relatório (${RS.length})</label><div class="photos">${RS.map((f,k)=>th(f,RF.length+k,true)).join('')}</div>`:''}
       ${a.fotos.length<MAXALL?`<div class="btns"><label class="btn green">📷 Tirar fotografia<input type="file" accept="image/*" capture="environment" data-act="addCam" hidden></label><label class="btn green">🖼 Escolher da fototeca<input type="file" accept="image/*" multiple data-act="addLib" hidden></label></div>`:`<p class="muted">Máximo de ${MAXALL} fotos guardadas nesta anomalia (relatório + reserva). Elimine algumas da reserva para juntar mais.</p>`}
@@ -1532,7 +1533,7 @@ function barChart(t){const R=t.rows.filter(r=>typeof r[1]==='number');if(!R.leng
   return {data:c.toDataURL('image/jpeg',0.92),w:W,h:H,wcm:12,hcm:12*H/W}}
 function statsHTML(T){return (T[0]?.text?`<p style="font-size:13px">${esc(T[0].text)}</p>`:'')+T.map((t,ti)=>{const mx=Math.max(1,...t.rows.map(r=>+r[1]||0));return `<table class="st"><tr><th>${esc(t.title)}</th><th class="n">N.º</th></tr>${t.rows.map(([l,n])=>`<tr><td>${esc(l)}${ti&&typeof n==='number'?`<div style="height:7px;margin-top:3px;max-width:60%"><div style="height:7px;width:${Math.round(100*n/mx)}%;background:#e4e4e4;border:1px solid #8a8a8a;box-sizing:border-box"></div></div>`:''}</td><td class="n">${esc(n)}</td></tr>`).join('')}</table>`}).join('')}
 function vRel(){const p=cur();const nf=p.anomalias.reduce((s,a)=>s+relF(a).length,0),done=p.anomalias.filter(isDone).length;
-  const an=p.anomalias,W=[];const todo=an.filter(a=>!isDone(a)),semF=an.filter(a=>!relF(a).length),semL=an.reduce((s,a)=>s+relF(a).filter(f=>!String(f.legenda||'').trim()).length,0),semD=an.filter(a=>!String(a.descricao||'').trim());
+  const an=ambE(p).an?p.anomalias:[],W=[];const todo=an.filter(a=>!isDone(a)),semF=an.filter(a=>!relF(a).length),semL=an.reduce((s,a)=>s+relF(a).filter(f=>!String(f.legenda||'').trim()).length,0),semD=an.filter(a=>!String(a.descricao||'').trim());
   if(todo.length)W.push([`${todo.length} situação(ões) por analisar`,'chkTodo',todo.slice(0,6).map(a=>anCode(p,a)).join(', ')+(todo.length>6?'…':'')]);
   if(semD.length)W.push([`${semD.length} situação(ões) sem «${lblD(p)}»`,'chkGo:'+semD[0].id,semD.slice(0,6).map(a=>anCode(p,a)).join(', ')]);
   if(semF.length)W.push([`${semF.length} situação(ões) sem fotografias`,'chkGo:'+semF[0].id,semF.slice(0,6).map(a=>anCode(p,a)).join(', ')+(semF.length>6?'…':'')]);
@@ -1561,18 +1562,18 @@ function vRel(){const p=cur();const nf=p.anomalias.reduce((s,a)=>s+relF(a).lengt
     ${tamHTML(p)}<label>Relatório completo</label><div class="exp"><button class="secondary" data-act="relPrev">👁 Pré-visualizar</button><button class="green" data-act="relWord">📘 Word</button><button class="green" data-act="relPdf">📕 PDF</button></div>
     <label>Só as fichas das situações <span class="muted">(uma ficha por situação, em grelha, com fotos)</span></label><div class="exp"><button class="secondary" data-act="fichasWord">📄 Word</button><button class="secondary" data-act="fichasPdf">📕 PDF</button></div>
     <label>Dados</label>
-    <div class="exp"><button class="secondary" data-act="exportXlsx">📊 Excel — dados das situações</button>${orcHas(p)?'<button class="secondary" data-act="orcXlsx">📊 Excel — medição e orçamento</button>':''}<button class="secondary" data-act="gpsKml" ${p.visita?.gps?'':'disabled'}>🌍 KML — localização</button></div>
+    <div class="exp"><button class="secondary" data-act="exportXlsx">📊 Excel — dados das situações</button>${orcOn(p)?'<button class="secondary" data-act="orcXlsx">📊 Excel — medição e orçamento</button>':''}${valOn(p)?'<button class="secondary" data-act="valXlsx">📊 Excel — validação de custos</button>':''}<button class="secondary" data-act="gpsKml" ${p.visita?.gps?'':'disabled'}>🌍 KML — localização</button></div>
     <label>Pasta completa (.zip) — leva</label><div class="tks col">${ZIPK.map(([k,t,d])=>tickBox('',d===false?settings[k]===true:settings[k]!==false,t,`data-act="tkExp" data-k="${k}"`)).join('')}</div>
     <div class="exp"><button class="secondary" data-act="exportZip">📁 Pasta completa (.zip)</button><span class="muted">${(()=>{const e=zipEstimate(p);return `≈ ${fmtMB(e.mb)} · ${e.nF} foto(s)${outKB()?` até ${outKB()} KB`:' como foram gravadas'}`})()}</span></div>
     <div class="exp"><button class="secondary" data-act="copyTxt">📋 Copiar a análise (texto)</button><span class="muted">Para colar onde quiser.</span></div>`)}`}
 window.addEventListener('resize',()=>{if(Math.abs(window.innerWidth-pvLastW)<2)return;pvLastW=window.innerWidth;if(S.view==='rel'&&!S.sub)fitDocxPreview()});
 const txHTML=t=>String(t||'').split('\n').filter((x,i,a)=>x||a.length>1).map(x=>`<div class="tx ${jcFor(x)==='both'?'j':''}">${esc(x)||'&nbsp;'}</div>`).join('');
 function paperHTML(p){
-  const pf=printFields(p,settings);const sF=pf.filter(f=>f.type!=='long'),lF=pf.filter(f=>f.type==='long');const v=p.visita||{};const C=[1,2,3].includes(+settings.photoCols)?+settings.photoCols:2;
+  const pf=printFields(p,settings);const sF=pf.filter(f=>f.type!=='long'),lF=pf.filter(f=>f.type==='long');const v=p.visita||{};
   let h='';
   if(p.printVistoria){const g=v.gps;h+=`<div class="vis">${v.data?`<div><b>Data da vistoria:</b> ${esc(v.data)}</div>`:''}${v.presencas?`<div><b>Presenças:</b> ${esc(v.presencas).replace(/\n/g,'<br>')}</div>`:''}${g?`<div><b>Localização GPS:</b> ${g.lat.toFixed(6)}, ${g.lon.toFixed(6)}</div>`:''}</div>`}
   if(p.printMap!==false&&mapOk(p))h+=`<div class="vis"><img src="${fotoCache.get(p.visita.map.id)}" style="width:9cm;max-width:100%;display:block"><i style="font-size:9px;color:#666">${esc(mapAttr(p.visita.map.mode))}</i></div>`;
-  h+=ordAnoms(p,p.anomalias).map((a,ix,L)=>{const gh=a._grp&&(ix===0||L[ix-1]._grp!==a._grp)?`<div style="font-weight:700;color:#404040;border-bottom:1px solid #888;margin:16px 0 6px;padding-bottom:2px">${esc(a._grp)}</div>`:'';
+  h+=ordAnoms(p,p.anomalias).map((a,ix,L)=>{const C0=+(a.gCols||settings.photoCols),C=[1,2,3].includes(C0)?C0:2;const gh=a._grp&&(ix===0||L[ix-1]._grp!==a._grp)?`<div style="font-weight:700;color:#404040;border-bottom:1px solid #888;margin:16px 0 6px;padding-bottom:2px">${esc(a._grp)}</div>`:'';
     const car=[];for(const f of sF){if(f.id==='conf'&&a.origem==='local')continue;const t=fieldValueText(f,a.vals?.[f.id],settings,a.vals);if(t)car.push(`<b class="lb">${esc(f.label)}:</b><br>${esc(t)}`)}
     let carH='';if(a.origem==='local')carH+=`<tr class="c"><td colspan="4"><i class="red">Anomalia acrescentada no local</i></td></tr>`;
     if(car.length){carH+=`<tr class="c"><td colspan="4" style="padding:0"><table class="c3">`;for(let i=0;i<car.length;i+=3)carH+=`<tr>${[0,1,2].map(k=>`<td>${car[i+k]||''}</td>`).join('')}</tr>`;carH+='</table></td></tr>'}
@@ -1822,7 +1823,7 @@ function migrateProc(p){(p.anomalias||[]).forEach(a=>{if(a.vals&&a.vals.conf==='
   if(!p.partes){p.partes=clone(DEF_PARTES);p.parteLocal=4;const lock=p.lockNum;for(const a of p.anomalias||[]){a.parte=a.origem==='local'?4:1}
     if(lock){const c={};for(const a of p.anomalias||[]){c[a.parte]=(c[a.parte]||0)+1;a.num=c[a.parte]}}}
   p.visita=p.visita||{data:p.data||'',presencas:'',gps:null};if(p.printVistoria===undefined)p.printVistoria=false;return p}
-function newProc(){const p={id:uid(),partes:clone(DEF_PARTES),parteLocal:4,codigo:'',designacao:'',local:'',visita:{data:'',presencas:'',gps:null},printVistoria:false,use:{},print:{},resumo:'',printResumo:false,anomalias:[],createdAt:Date.now(),updatedAt:Date.now()};
+function newProc(){const p={id:uid(),partes:clone(DEF_PARTES),parteLocal:4,codigo:'',designacao:'',local:'',visita:{data:'',presencas:'',gps:null},printVistoria:false,use:{},print:{},resumo:'',printResumo:false,amb:{an:true,val:false,est:false},anomalias:[],createdAt:Date.now(),updatedAt:Date.now()};
   for(const f of settings.fields){p.use[f.id]=!!f.on;p.print[f.id]=!!f.print}return p}
 const nextNum=(p,pt)=>Math.max(0,...p.anomalias.filter(a=>parteOf(p,a)==pt).map(a=>a.num||0))+1;
 function renumParte(p,pt){if(!p.lockNum)return;let k=0;for(const x of p.anomalias)if(parteOf(p,x)==pt)x.num=++k}
@@ -2135,7 +2136,9 @@ function relCheck(p){const r=ensureRel(p),col=isCol(r),part=isPart(r),w=[];const
   const sr=r.quesitos.filter(q=>!v(q.resp)&&!(col&&r.peritos.some((_,j)=>v(q.rp?.[j])))).length;if(sr)w.push(`${sr} quesito(s) sem resposta — 4 · Análise › Resposta ao solicitado`);
   if(col){if(r.peritos.length<2)w.push('Peritagem colegial com menos de 2 peritos — 1 · Processo › R1');if(r.peritos.some(x=>!v(x.nome)))w.push('Há peritos sem nome — 1 · Processo › R1');
     const semC=r.quesitos.filter(q=>!v(q.resp)).length;if(semC&&r.quesitos.length)w.push(`${semC} quesito(s) sem resposta de consenso (saem as respostas de cada perito)`);if(!r.unan&&!v(r.discord))w.push('Posições discordantes por descrever — 6 · Relatório › Termo')}
-  if(!p.anomalias.length)w.push('Sem situações registadas — 2 · Situações');
+  if(ambE(p).an&&!p.anomalias.length)w.push('Sem situações registadas — 2 · Situações');
+  if(ambE(p).val){if(!valHas(p))w.push('Validação de custos sem listagem — 5 · Custos');else{const T=valTot(p);if(T.np)w.push(`${T.np} linha(s) da listagem por apreciar — 5 · Custos`);const m=valE(p).rows.filter(y=>!y.h&&['NE','NV','PA'].includes(y.st)&&vz(y.com)).length;if(m)w.push(`${m} linha(s) não aceites na totalidade sem fundamentação — 5 · Custos`)}}
+  if(ambE(p).est){if(!orcHas(p))w.push('Estimativa de custos sem artigos — 5 · Custos');else if((orcE(p).modo||'orc')!=='med'){const m=orcE(p).caps.reduce((n,c)=>n+c.arts.filter(a=>!numPT(a.pu)||!numPT(a.q)).length,0);if(m)w.push(`${m} artigo(s) da estimativa sem quantidade ou preço — 5 · Custos`)}}
   return w}
 const isCol=r=>r.modo==='colegial',isPart=r=>r.ambito==='particular';
 // quem o perito representa (termo de encerramento e respostas): «Perito nomeado pelo Tribunal» / «Perito indicado pela Parte 1 — <nome>»
@@ -2249,7 +2252,90 @@ const qfmt=v=>n2(v);
 const artT=a=>Math.round(numPT(a.q)*numPT(a.pu)*100)/100,capT=c=>c.arts.reduce((t,a)=>t+artT(a),0);
 function orcTot(p){const o=orcE(p),sub=o.caps.reduce((t,c)=>t+capT(c),0),iva=Math.round(sub*(+o.iva||0))/100;return {sub,iva,tot:sub+iva}}
 const orcHas=p=>!!(p.orc&&p.orc.caps.some(c=>c.arts.length));
+/* 1.47: âmbito do trabalho — cumulativo: análise de anomalias · validação de custos de obras realizadas · estimativa de custo de reparação. Desligar um âmbito não apaga os registos: só deixa de sair no relatório */
+const AMB=[['an','Análise de anomalias','situações, inspeção, causas e consequências','analisar as anomalias ou situações identificadas, as suas causas prováveis e consequências'],['val','Validação de custos realizados','apreciar uma listagem de obras já executadas ou faturadas','validar os custos das obras realizadas, em função da listagem apresentada e do que foi possível constatar'],['est','Estimativa de custos de reparação','medir e orçamentar os trabalhos a realizar','estimar o custo dos trabalhos de reparação']];
+const ambE=p=>p.amb||(p.amb={an:true,val:!!(p.val&&p.val.rows&&p.val.rows.length),est:!!(p.orc&&p.orc.caps.some(c=>c.arts.length))});
+const ambTxt=p=>AMB.filter(x=>ambE(p)[x[0]]).map(x=>x[1]).join(' + ');
+const ambAviso=(p,k)=>ambE(p)[k]?'':`<div class="card" style="border-left:4px solid #E0A800"><b>«${AMB.find(x=>x[0]===k)[1]}» não faz parte do âmbito deste trabalho.</b> <span class="muted">O que aqui estiver registado guarda-se, mas não sai no relatório.</span><div class="btns"><button class="green mini" data-act="ambTk" data-k="${k}">+ Incluir no âmbito</button></div></div>`;
+async function ambToggle(p,k){const A=ambE(p);if(A[k]&&AMB.filter(x=>A[x[0]]).length===1){toast('O trabalho tem de ter pelo menos um âmbito.',1);return}A[k]=!A[k];const tem=k==='an'?p.anomalias.length:k==='val'?valHas(p):orcHas(p);await saveProc();if(!A[k]&&tem)toast('Os registos guardam-se, mas deixam de sair no relatório.')}
+const pfmt=v=>{const t=String(+(+v).toFixed(4)).split('.');return (t[1]||'').length>2?t.join(','):n2(v)};
+const orcOn=p=>!!ambE(p).est&&orcHas(p);
+/* ---- validação de custos realizados: listagem apresentada (o que foi declarado) × apreciação do perito ---- */
+const VAL_ST=[['EX','Executado'],['PA','Executado em parte'],['NE','Não executado'],['NV','Não verificável']],VAL_STN=k=>(VAL_ST.find(x=>x[0]===k)||['','Por apreciar'])[1];
+const VAL_INTRO='Com base na listagem apresentada e no que foi possível constatar no local, apreciaram-se os trabalhos e os respetivos custos.';
+const VAL_NOTA='Os trabalhos não verificáveis são os que, por estarem ocultos ou por falta de elementos, não puderam ser confirmados; o seu valor não foi incluído no valor aceite, sem que isso signifique que não foram realizados.';
+const valE=p=>p.val||(p.val={rows:[],iva:23,ivaInc:'sem',out:'misto',doc:'',intro:VAL_INTRO,nota:VAL_NOTA});
+const r2v=v=>Math.round((v+(v<0?-1e-9:1e-9))*100)/100,vz=v=>String(v??'').trim()==='';
+const valHas=p=>!!(p.val&&p.val.rows.some(y=>!y.h)),valOn=p=>!!ambE(p).val&&valHas(p);
+const valQ=y=>vz(y.q)?(vz(y.pu)&&vz(y.tot)?0:1):numPT(y.q);
+const valPu=y=>!vz(y.pu)?numPT(y.pu):!vz(y.tot)&&valQ(y)?numPT(y.tot)/valQ(y):0;
+const valDv=y=>vz(y.tot)?r2v(valQ(y)*valPu(y)):r2v(numPT(y.tot));
+const valPend=y=>!y.st||(y.st==='PA'&&vz(y.qv));
+const valQv=y=>valPend(y)||y.st==='NE'||y.st==='NV'?0:vz(y.qv)?valQ(y):numPT(y.qv);
+const valPv=y=>vz(y.pv)?valPu(y):numPT(y.pv);
+const valAv=y=>r2v(valQv(y)*valPv(y));
+/* decomposição da diferença, linha a linha: a soma das parcelas é sempre igual a declarado − aceite */
+function valTot(p){const T={dv:0,av:0,pend:0,ne:0,nv:0,qt:0,pr:0,ar:0,n:0,np:0};for(const y of valE(p).rows){if(y.h)continue;T.n++;const d=valDv(y),a=valAv(y),df=r2v(d-a);T.dv+=d;T.av+=a;
+  if(valPend(y)){T.pend+=df;T.np++}else if(y.st==='NE')T.ne+=df;else if(y.st==='NV')T.nv+=df;else{const ar=r2v(d-r2v(valQ(y)*valPu(y))),qt=r2v((valQ(y)-valQv(y))*valPu(y));T.ar+=ar;T.qt+=qt;T.pr+=r2v(df-ar-qt)}}
+ for(const k in T)T[k]=r2v(T[k]);T.df=r2v(T.dv-T.av);return T}
+const valArt=(p,i)=>{const R=valE(p).rows,y=R[i];if(!vz(y.ref))return String(y.ref);return y.h?'':String(R.slice(0,i+1).filter(x=>!x.h).length)};
+const valSit=(p,y)=>(y.sit||[]).map(id=>p.anomalias.find(a=>a.id===id)).filter(Boolean).map(a=>anCode(p,a));
+// ---- importar a listagem: Excel, Word (tabelas) ou texto colado
+const VAL_COL=[['ref',/^(art|item|ref|n\.?\s*[ºo°]|num|cod|pos)/i],['d',/descri|designa|trabalho|servi|obra|artigo/i],['un',/^un\b|^un\.|unid/i],['q',/quant|^qtd|^qt\b|^qt\./i],['pu',/pre[cç]o|p\.?\s*unit|unit[aá]rio|custo unit/i],['tot',/total|valor|import[aâ]ncia|montante|custo/i]];
+function valParse(rows,raw){const c=(r,j)=>j===undefined?'':String(r[j]??'').trim();let hd=-1,m={};
+  for(let i=0;i<Math.min(rows.length,40);i++){const r=(rows[i]||[]).map(x=>String(x??'').trim()),mm={},us=new Set();for(const [k,re] of VAL_COL){const j=r.findIndex((x,jj)=>x&&x.length<40&&!us.has(jj)&&re.test(x));if(j>=0){mm[k]=j;us.add(j)}}if(mm.d===undefined&&mm.ref!==undefined&&/^art(igo)?s?$/i.test(r[mm.ref])){mm.d=mm.ref;delete mm.ref}
+    if(mm.d!==undefined&&(mm.q!==undefined||mm.pu!==undefined||mm.tot!==undefined)){hd=i;m=mm;break}}
+  const nraw=v=>raw&&/^-?\d+(\.\d+)?(e[-+]?\d+)?$/i.test(v)?String(+(+v).toFixed(4)).replace('.',','):v.replace(/\s*€\s*$/,'');const isN=v=>/^-?[\d\s.,\u00a0]+(€)?$/.test(v)&&/\d/.test(v);
+  if(hd<0){const f=rows.find(r=>(r||[]).filter(x=>String(x??'').trim()).length>1)||rows[0]||[];const o=/^[A-Za-z]?\d+([.\-]\d+)*\.?$/.test(c(f,0))?1:0;const nc=Math.max(0,...rows.map(r=>r.length))-o;m=nc===2?{d:o,tot:o+1}:{d:o,un:o+1,q:o+2,pu:o+3,tot:o+4};if(o)m.ref=0}
+  const out=[];for(let i=hd+1;i<rows.length;i++){const r=rows[i]||[];const d=c(r,m.d),y={id:uid(),ref:c(r,m.ref),d,un:c(r,m.un),q:nraw(c(r,m.q)),pu:nraw(c(r,m.pu)),tot:nraw(c(r,m.tot)),st:'',sit:[]};
+    if(/^(sub-?\s?total|total|iva\b|i\.v\.a|soma|a transportar|transporte$)/i.test(d||y.ref||r.map(x=>String(x??'').trim()).find(Boolean)||''))continue;
+    for(const k of ['q','pu','tot'])if(y[k]&&!isN(y[k]))y[k]='';if(!d)continue;if(!y.q&&!y.pu&&!y.tot){out.push({id:y.id,h:1,ref:y.ref,d});continue}
+    if(!y.un)y.un=y.q?'un':'vg';if(y.tot&&y.q&&y.pu&&Math.abs(numPT(y.tot)-r2v(numPT(y.q)*numPT(y.pu)))<=.011)y.tot='';out.push(y)}
+  return out}
+async function valImport(file){const u8=new Uint8Array(await file.arrayBuffer());let S0=[];
+  if(/\.docx$/i.test(file.name)){const z=await unzip(u8),x=await z.text('word/document.xml');if(!x)throw new Error('não é um Word (.docx)');S0=[...x.matchAll(/<w:tbl>[\s\S]*?<\/w:tbl>/g)].map((t,i)=>({name:`tabela ${i+1}`,raw:0,rows:[...t[0].matchAll(/<w:tr[ >][\s\S]*?<\/w:tr>/g)].map(r=>[...r[0].matchAll(/<w:tc>[\s\S]*?<\/w:tc>/g)].map(c=>[...c[0].matchAll(/<w:p[ >][\s\S]*?<\/w:p>/g)].map(q=>docxText(q[0])).join(' ').trim()))}))}
+  else S0=(await readXlsx(u8)).map(x=>({...x,raw:1}));
+  const L=S0.map(x=>({name:x.name,rows:valParse(x.rows,x.raw)})).filter(x=>x.rows.some(y=>!y.h));if(!L.length)return null;return L.sort((a,b)=>b.rows.length-a.rows.length)[0]}
+async function valJunta(p,R,orig){const v=valE(p),n=R.filter(y=>!y.h).length;if(!n){toast('Não encontrei linhas com quantidades ou valores.',1);return}
+  if(v.rows.length){const k=await ask(`Já há ${v.rows.filter(y=>!y.h).length} linha(s) na listagem. O que fazer às ${n} novas?`,['Cancelar','Acrescentar','Substituir']);if(!k)return;if(k===2)v.rows=[]}
+  v.rows.push(...R);await saveProc();toast(`${n} linha(s) lida(s)${orig?' — '+orig:''}. Confirme as colunas e os valores.`)}
+// ---- folhas de cálculo (com fórmulas): quadro de valores e resumo
+function valSheet(p,from=0,to=1e9,full){const R=valE(p).rows,rows=[],H=v=>({v,s:2}),Tb=v=>({v,s:1}),N=v=>({v,s:3});
+  rows.push([H('Art.'),H('Descrição'),H('Un'),H('Qtd'),H('Preço'),H('Declarado (€)'),H('Qtd aceite'),H('Preço aceite'),H('Aceite (€)'),...(full?[H('Diferença (€)'),H('Apreciação'),H('Situações'),H('Fundamentação')]:[])]);const x=full?4:0;
+  R.forEach((y,i)=>{if(i<from||i>=to)return;const r=rows.length+1;if(y.h){rows.push([Tb(valArt(p,i)),Tb(y.d||''),...Array(7+x).fill('')]);return}
+    rows.push([valArt(p,i),y.d||'',y.un||'',N(valQ(y)),N(valPu(y)),vz(y.tot)?{f:`ROUND(D${r}*E${r},2)`,v:valDv(y),s:3}:N(valDv(y)),N(valQv(y)),N(valPv(y)),{f:`ROUND(G${r}*H${r},2)`,v:valAv(y),s:3},...(full?[{f:`F${r}-I${r}`,v:r2v(valDv(y)-valAv(y)),s:3},VAL_STN(valPend(y)?'':y.st),valSit(p,y).join(', '),y.com||'']:[])])});
+  const e=rows.length,sub=R.slice(from,to).filter(y=>!y.h),S1=(k,f)=>({f:`SUM(${k}2:${k}${e})`,v:r2v(sub.reduce((t,y)=>t+f(y),0)),s:4}),parc=from>0||to<R.length;
+  rows.push([Tb(parc?'Total deste quadro':'Total'),'','','','',S1('F',valDv),'','',S1('I',valAv),...(full?[S1('J',y=>valDv(y)-valAv(y)),'','','']:[])]);
+  return {name:'Validação de custos',cols:full?[6,60,5,9,10,13,10,12,12,11,18,14,50]:[5,15,4,8,9,12,10,11,10],rows}}
+function valResumo(p){const v=valE(p),T=valTot(p),rows=[],Tb=x=>({v:x,s:1}),L=(t,x,b)=>rows.push([b?Tb(t):t,{v:x,s:b?4:3}]);rows.push([{v:'Resumo da validação de custos',s:2},{v:'Valor (€)',s:2}]);const sf=v.ivaInc==='inc'?' (IVA incluído)':' (sem IVA)';
+  L('Valor declarado'+sf,T.dv,1);const a=rows.length+1;for(const [t,x] of [['Trabalhos não executados',T.ne],['Trabalhos não verificáveis',T.nv],['Acerto de quantidades',T.qt],['Acerto de preços',T.pr],['Erros de cálculo na listagem',T.ar],['Linhas ainda por apreciar',T.pend]])if(x)L('A deduzir – '+t.charAt(0).toLowerCase()+t.slice(1),x);const b=rows.length;
+  rows.push([Tb('Valor aceite'+sf),{f:b>=a?`B2-SUM(B${a}:B${b})`:'B2',v:T.av,s:4}]);const c=rows.length;
+  if(v.ivaInc!=='inc'&&+v.iva){const iv=r2v(T.av*(+v.iva)/100);rows.push([`IVA (${+v.iva} %)`,{f:`ROUND(B${c}*${+v.iva}/100,2)`,v:iv,s:3}]);rows.push([Tb('Valor aceite (com IVA)'),{f:`B${c}+B${c+1}`,v:r2v(T.av+iv),s:4}])}
+  return {name:'Resumo',cols:[66,18],rows}}
+const valXlsx=p=>alXlsx(gridSheet(valSheet(p,0,1e9,1)));
+function vVal(p){const v=valE(p),T=valTot(p),A=ambE(p).an?p.anomalias:[];const nI=(i,k,w,h='')=>`<input inputmode="decimal" data-act="valSet" data-i="${i}" data-k="${k}" ${h||`value="${esc(v.rows[i][k]??'')}"`} style="width:${w}px;min-width:0">`;
+  const row=(y,i)=>y.h?`<tr><td><input data-act="valSet" data-i="${i}" data-k="ref" value="${esc(y.ref||'')}" style="width:52px;min-width:0"></td><td colspan="${A.length?12:11}"><input data-act="valSet" data-i="${i}" data-k="d" value="${esc(y.d||'')}" placeholder="Título do capítulo" style="font-weight:700;min-width:320px"></td><td><button class="del mini" data-act="valDel" data-i="${i}">✕</button></td></tr>`
+   :`<tr><td><input data-act="valSet" data-i="${i}" data-k="ref" ${avA(y.ref,valArt(p,i))} style="width:52px;min-width:0"></td><td><textarea rows="2" data-act="valSet" data-i="${i}" data-k="d" placeholder="Trabalho declarado">${esc(y.d||'')}</textarea></td><td><input data-act="valSet" data-i="${i}" data-k="un" value="${esc(y.un||'')}" style="width:44px;min-width:0"></td><td>${nI(i,'q',70)}</td><td>${nI(i,'pu',80)}</td><td>${nI(i,'tot',90,avA(y.tot,n2(valDv(y))))}</td>
+    <td><select data-act="valSet" data-i="${i}" data-k="st" ${y.st?'':'style="background:#FFF2CC"'}><option value="">Por apreciar</option>${VAL_ST.map(([k,t])=>`<option value="${k}" ${y.st===k?'selected':''}>${t}</option>`).join('')}</select></td>
+    <td>${y.st==='EX'||y.st==='PA'?nI(i,'qv',70,y.st==='PA'?`value="${esc(y.qv??'')}" placeholder="indicar"`:avA(y.qv,pfmt(valQ(y)))):'—'}</td><td style="white-space:nowrap">${y.st==='EX'||y.st==='PA'?nI(i,'pv',80,avA(y.pv,pfmt(valPu(y))))+` <button class="secondary mini" data-bpv="${i}" title="Preço da base de preços">📚</button>`:'—'}</td><td class="orcv">${valPend(y)?'—':eur(valAv(y))}</td><td class="orcv" ${!valPend(y)&&valDv(y)-valAv(y)>.005?'style="color:#B00020"':''}>${valPend(y)?'—':eur(valDv(y)-valAv(y))}</td>
+    ${A.length?`<td><div class="mxch">${(y.sit||[]).map(id=>{const a=A.find(x=>x.id===id);return a?`<span class="mxc" data-act="valSitX" data-i="${i}" data-id="${id}" title="tirar">${anCode(p,a)} ✕</span>`:''}).join('')}<select data-act="valSit" data-i="${i}" class="mxadd"><option value="">＋</option>${A.filter(a=>!(y.sit||[]).includes(a.id)).map(a=>`<option value="${a.id}">${anCode(p,a)} ${esc(String(a.descricao||'').slice(0,40))}</option>`).join('')}</select></div></td>`:''}<td><textarea rows="2" data-act="valSet" data-i="${i}" data-k="com" placeholder="Fundamentação">${esc(y.com||'')}</textarea></td><td><button class="del mini" data-act="valDel" data-i="${i}">✕</button></td></tr>`;
+  const D=[['não executado',T.ne],['não verificável',T.nv],['quantidades',T.qt],['preços',T.pr],['erros de cálculo',T.ar],['por apreciar',T.pend]].filter(x=>x[1]);
+  return `<div class="card"><label>Documento apreciado <span class="muted">(listagem, orçamento, faturas…)</span></label><input data-act="valSet" data-k="doc" value="${esc(v.doc||'')}" placeholder="ex.: Listagem de trabalhos do empreiteiro, de março de 2026">
+    <div class="btns"><label class="btn secondary mini">📂 Importar Excel ou Word<input type="file" accept=".xlsx,.docx" data-act="valFile" hidden></label><button class="secondary mini" data-act="valColar">📋 Colar do Excel</button><button class="green mini" data-act="valAdd">+ Linha</button><button class="secondary mini" data-act="valAddH">+ Capítulo</button><button class="secondary mini" data-bpg="1">📚 Base de preços</button></div>
+    ${S.valP?`<textarea id="valBox" rows="6" placeholder="Cole aqui as células copiadas. Com ou sem títulos: Art. · Descrição · Un · Quantidade · Preço · Total"></textarea><div class="btns"><button class="green mini" data-act="valColarOk">Ler texto colado</button><button class="secondary mini" data-act="valColar">Cancelar</button></div>`:''}</div>
+  ${!v.rows.length?'<p class="muted">Ainda não há listagem — importe-a, cole-a ou acrescente linhas.</p>':`<p class="muted">À esquerda, o que foi declarado; depois da «Apreciação», o que o perito aceita. Os valores a azul são assumidos (iguais aos declarados): deixe ou corrija.</p><div class="mxw orcw"><table class="mx orc"><thead><tr>${['Art.','Descrição','Un','Qtd','Preço (€)','Declarado (€)','Apreciação','Qtd aceite','Preço aceite','Aceite','Diferença',...(A.length?['Situações']:[]),'Fundamentação',''].map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${v.rows.map(row).join('')}</tbody></table></div>
+   ${T.np?`<div class="btns"><button class="secondary mini" data-act="valResto">✓ Marcar as ${v.rows.filter(y=>!y.h&&!y.st).length} por apreciar como «Executado»</button></div>`:''}
+   <table class="orcres"><tr><th colspan="2">Resumo</th></tr><tr class="st"><td>Valor declarado</td><td>${eur(T.dv)}</td></tr>${D.map(([t,x])=>`<tr><td>− ${t}</td><td>${eur(x)}</td></tr>`).join('')}<tr class="tt"><td>Valor aceite</td><td>${eur(T.av)}</td></tr>${v.ivaInc!=='inc'&&+v.iva?`<tr><td>Com IVA a ${+v.iva} %</td><td>${eur(r2v(T.av*(1+v.iva/100)))}</td></tr>`:''}</table>`}
+  ${blk('No relatório','O que sai e onde')}<div class="card"><label>Valores da listagem</label>${segR('valIvaI',[['sem','Sem IVA'],['inc','IVA incluído']],v.ivaInc||'sem')}${v.ivaInc==='inc'?'':`<label>IVA</label>${segR('valIva',[['0','0 %'],['6','6 %'],['13','13 %'],['23','23 %']],String(+v.iva||0))}`}
+   <label>Onde</label>${segR('valOut',[['misto','Resumo no relatório, quadros em anexo'],['cap','Tudo num capítulo'],['anexo','Tudo em anexo'],['nao','Não sai']],v.out||'misto')}
+   <label>Frase de abertura</label><textarea rows="2" data-act="valSet" data-k="intro">${esc(v.intro||'')}</textarea><label>Conclusão da validação</label><textarea rows="3" data-act="valSet" data-k="conc" placeholder="Apreciação global dos custos">${esc(v.conc||'')}</textarea><label>Nota (por baixo do resumo; só sai se houver trabalhos não verificáveis)</label><textarea rows="2" data-act="valSet" data-k="nota">${esc(v.nota||'')}</textarea>
+   <div class="btns">${valHas(p)?'<button class="secondary" data-act="valXlsx">📊 Excel (com fórmulas)</button>':''}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-bpv]');if(!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.bpv,p=cur();if(!p)return;BP.escolher('OBR',y=>{const a=valE(p).rows[i];if(!a)return;a.pv=String(y.v);const f=[y.c,y.d].filter(Boolean).join(', ');if(f&&vz(a.com))a.com=`Preço de referência: ${f}.`;saveProc();S.scrollTop=window.scrollY;render()})},true);
 // ===== 5 · Custos: descrição dos trabalhos sugeridos · medição · estimativa de custo =====
+function vCustos(){const p=cur(),A=ambE(p),k=A.val&&A.est?(S.cus==='est'?'est':'val'):A.val?'val':'est';
+  const sg=A.val&&A.est?segR('cusV',[['val','Validação de custos realizados'],['est','Estimativa de reparação']],k):'';
+  if(k==='val')return `<h2>5 · Custos</h2>${sg}${blk('Validação de custos realizados','Listagem apresentada × apreciação do perito')}${vVal(p)}${nextBtn('rel','6 · Relatório')}`;
+  return vOrc().replace('</h2>','</h2>'+sg+(A.est?'':ambAviso(p,'val')+ambAviso(p,'est')))}
 function vOrc(){const p=cur(),o=orcE(p),T=orcTot(p),V=S.orcV||'med';
   const sols=p.anomalias.filter(a=>String(a.vals?.medidas||'').trim()).length;
   const tabs=[['med','📐 Medição'],['est','💶 Estimativa de custo'],['res','Σ Resumo']];
@@ -2310,7 +2396,7 @@ function orcXlsx(p){const o=orcE(p);const cn=colName;const X=xesc;let r=1;const 
     {name:'xl/worksheets/sheet1.xml',data:E(sh1)},{name:'xl/worksheets/sheet2.xml',data:E(sh2)},{name:'xl/styles.xml',data:E(st)}])}
 // tipos de capa (todos com o quadro de identificação por baixo)
 const CAPA_PART=['nenhuma','titulo','colunas','tipo','classica'];
-const CAPAS=[['fotosLoc','1 · Mapa + fotos','mapa à largura e 3 ou 6 fotos; quadro de identificação'],['destaque','2 · Uma imagem grande','a vista principal a toda a largura; quadro de identificação'],['fotos','3 · Grelha de fotos','até 9 fotos (3 × 3); quadro de identificação'],['nenhuma','4 · Só texto','só o quadro de identificação, no terço inferior da página'],['titulo','5 · Título em destaque','título grande, uma imagem e os dados por baixo, centrados na página'],['colunas','6 · Fotografias e dados lado a lado','até 6 miniaturas à esquerda, dados à direita; bloco centrado na página'],['ficha','7 · Ficha técnica','faixa com o título, dados em caixas e 3 fotos, num caixilho centrado na página'],['faixa','8 · Faixa lateral','faixa vertical na cor do gabinete com a referência ao alto; fotografia, título com traço curto e dados'],['mosaico','9 · Mosaico','uma fotografia grande e duas pequenas; título em destaque, filete e dados em 2 colunas; centrado na página'],['carimbo','10 · Carimbo técnico','folha de desenho com margem; título e fotografia em cima, carimbo com os dados no canto inferior direito'],['tipo','11 · Tipográfica (só texto)','só texto: filete vertical na cor do gabinete, referência em grande, título forte e dados alinhados em 2 colunas'],['classica','12 · Imagem e quadro','imagem grande com moldura (localização ou 1.ª fotografia) e, por baixo, quadro: título, solicitante, endereço do local, versão e datas (visita e relatório)']];
+const CAPAS=[['fotosLoc','1 · Mapa + fotos','mapa à largura e 3 ou 6 fotos; quadro de identificação'],['destaque','2 · Uma imagem grande','a vista principal a toda a largura; quadro de identificação'],['fotos','3 · Grelha de fotos','até 9 fotos (3 × 3); quadro de identificação'],['nenhuma','4 · Só texto','só o quadro de identificação, no terço inferior da página'],['titulo','5 · Título em destaque','título grande, uma imagem e os dados por baixo, centrados na página'],['colunas','6 · Fotografias e dados lado a lado','até 6 miniaturas à esquerda, dados à direita; bloco centrado na página'],['ficha','7 · Ficha técnica','faixa com o título, dados em caixas e 3 fotos, num caixilho centrado na página'],['faixa','8 · Faixa lateral','faixa vertical na cor do gabinete com a referência ao alto; fotografia, título com traço curto e dados'],['mosaico','9 · Mosaico','uma fotografia grande e duas pequenas; título em destaque, filete e dados em 2 colunas; centrado na página'],['carimbo','10 · Carimbo técnico','folha de desenho com margem; título e fotografia em cima, carimbo com os dados no canto inferior direito'],['tipo','11 · Tipográfica (só texto)','só texto: filete vertical na cor do gabinete, título forte, objeto e dados alinhados em 2 colunas; a referência interna fica no rodapé'],['classica','12 · Imagem e quadro','imagem grande com moldura (localização ou 1.ª fotografia) e, por baixo, quadro: título, solicitante, endereço do local, versão e datas (visita e relatório)'],['esq','13 · ESF – Esquadria sem fotos','esquadria com faixa de título (processo a cor, entidade, título e objeto) e quadro de dados em 2 colunas: contexto, data da visita, versão | local, partes; observações'],['esqf','14 · ECF – Esquadria com fotos','como a 13 e, logo por baixo da esquadria, até 3 fotografias em mosaico (a largura da esquadria em 3 partes iguais, encostadas); centrada na página']];
 // REGRA FIXA (docs/regras/pagina.md): página igual em todos os documentos e gabinetes — A4; margem superior 3,5 cm; cabeçalho a 0,5 cm do papel (o conteúdo do cabeçalho cabe nos 3,0 cm entre os dois); esquerda 2,5 · direita 1,5 · inferior 1,5 · rodapé 0,5 cm
 const MTOP=g=>1984; // twips: 3,5 cm (todos os gabinetes)
 const PAGE_HU=23.7; // altura útil de texto estimada (cm): 29,7 − 3,5 − 1,5 − 1,0 de rodapé e folga
@@ -2323,7 +2409,7 @@ function relCapaHTML(p){const r=ensureRel(p),part=isPart(r);const nm=(CAPAS.find
     ${capaFotosHTML(p)}<label>Tipo de capa <span class="muted">(imagens de contextualização; se não houver, usa as das situações)</span></label>${(()=>{const one=([k,t,d])=>`<div class="capa ${(r.capa||'fotosLoc')===k?'on':''}"><button class="capasel" data-act="rCapa" data-v="${k}"><b>${(r.capa||'fotosLoc')===k?'● ':'○ '}${t}</b><small>${d}</small></button><button class="secondary mini" data-act="capaPrev" data-v="${k}">👁 Ver</button></div>`;
      /* 1.36.3: capas por âmbito — particulares 4, 5, 6, 11, 12 (a 4 é comum); as restantes, em princípio, para relatórios institucionais / outras finalidades */
      const PT=CAPAS.filter(c=>CAPA_PART.includes(c[0])),IN=CAPAS.filter(c=>!CAPA_PART.includes(c[0])||c[0]==='nenhuma');const G=part?[['Capas para relatórios particulares',PT],['Outras capas — em princípio, para outras finalidades',CAPAS.filter(c=>!CAPA_PART.includes(c[0]))]]:[['Capas para relatórios institucionais',IN],['Capas para relatórios particulares',PT.filter(c=>c[0]!=='nenhuma')]];
-     return G.map(([h,L],gi)=>{const sel=L.find(c=>(r.capa||'fotosLoc')===c[0]);return `<details class="capg" data-cg="${gi}" ${(S.capG||{})[gi]?'open':''} style="margin:8px 0 4px"><summary style="font-weight:600;cursor:pointer">${h} <span class="muted" style="font-weight:400">(${L.length})${sel?' · escolhida: '+sel[1]:''}</span></summary><div class="capas" style="margin-top:6px">${L.map(one).join('')}</div></details>`}).join('')})()}`,{cnt:pill(nm,'ok'),def:false})}
+     return G.map(([h,L],gi)=>{const sel=L.find(c=>(r.capa||'fotosLoc')===c[0]);return `<details class="capg" data-cg="${gi}" ${(S.capG||{})[gi]?'open':''} style="margin:8px 0 4px"><summary style="font-weight:600;cursor:pointer">${h} <span class="muted" style="font-weight:400">(${L.length})${sel?' · escolhida: '+sel[1]:''}</span></summary><div class="capas" style="margin-top:6px">${L.map(one).join('')}</div></details>`}).join('')})()}${['esq','esqf'].includes(r.capa)?`<label>Observações (quadro «Obs» da capa)</label><textarea data-bind="r.capaObs" rows="2" placeholder="Opcional">${esc(r.capaObs||'')}</textarea>`:''}`,{cnt:pill(nm,'ok'),def:false})}
 function relProcHTML(p,which='proc'){const r=ensureRel(p),col=isCol(r),part=isPart(r),hd=hdrDefaults(p);
   const rec=AMB_GAB[r.ambito]||[];
   const t1=`<label>Âmbito</label>${segR('rAmb',[['institucional','Institucional (judicial)'],['particular','Particular']],r.ambito)}
@@ -2434,7 +2520,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   const TW=9638,CW=3212;const g=p.visita?.gps;const allF0=()=>p.anomalias.flatMap(a=>relF(a)).filter(f=>fd(f)).length;
   let mapData=null;if(g&&['fotosLoc','imgMapa','colunas','faixa','mosaico','carimbo','classica'].includes(r.capa||'fotosLoc')){mapData=await googleMapData(g,1600,Math.round(1600*(allF0()<6?9.2:5.0)/16.9));if(!mapData){try{if(await ensureMap(p,true))mapData=fotoCache.get(p.visita.map.id)}catch(e){}}}
   const ctxF=relF(p.ctxA||{fotos:[]}).filter(f=>fd(f));const allF=capaOrdem(p).filter(f=>fd(f)); /* fotografias da capa: escolhidas + sugeridas */
-  const CM=r.capa==='imgMapa'?'fotosLoc':(r.capa||'fotosLoc');const nF=CM==='fotos'?Math.min(9,allF.length):(['nenhuma','destaque','titulo','colunas','ficha','faixa','mosaico','carimbo','tipo','classica'].includes(CM))?0:(allF.length>=6?6:Math.min(3,allF.length));const big=nF<6;
+  const CM=r.capa==='imgMapa'?'fotosLoc':(r.capa||'fotosLoc');const nF=CM==='fotos'?Math.min(9,allF.length):(['nenhuma','destaque','titulo','colunas','ficha','faixa','mosaico','carimbo','tipo','classica','esq','esqf'].includes(CM))?0:(allF.length>=6?6:Math.min(3,allF.length));const big=nF<6;
   const mapH=big?9.2:5.0,phW=5.55,phH=4.16;
   const cellM=(content,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}<w:vAlign w:val="center"/></w:tcPr>${content}</w:tc>`;
   const cpara=runs=>`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr>${runs}</w:p>`;
@@ -2471,7 +2557,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   // «Só texto»: o quadro fica no terço inferior da página (por cima, o espaço onde estariam as imagens)
   if(CM==='nenhuma')body=frame(idTbl,'bottom')+BRK;else body+=idTbl+BRK;
     // ---- capas de desenho próprio (os mesmos dados, outra composição) ----
-  if(['titulo','colunas','ficha','faixa','mosaico','carimbo','tipo','classica'].includes(CM)){const D=[];const pt=r.procJud?`Proc. ${r.procJud}`:'';D.push([part?'Solicitante':'Entidade',[r.entidade,pt].filter(x=>String(x||'').trim()).join(' · ')]);
+  if(['titulo','colunas','ficha','faixa','mosaico','carimbo','tipo','classica','esq','esqf'].includes(CM)){const D=[];const pt=r.procJud?`Proc. ${r.procJud}`:'';D.push([part?'Solicitante':'Entidade',[r.entidade,pt].filter(x=>String(x||'').trim()).join(' · ')]);
     if(p.local)D.push(['Local',p.local]);if(r.contexto)D.push(['Contexto / finalidade',r.contexto]);if(!part){D.push(['Parte 1',r.parte1||'']);D.push(['Parte 2',r.parte2||''])}if(dlAll)D.push([VIS.filter(v=>v.data).length>1?'Datas das visitas':'Data da visita',dlAll]);
     /* capas em 2 colunas: à esquerda o processo (entidade, contexto, data), à direita o local e as partes */
     const D2=(()=>{const g=l=>D.find(d=>d[0]===l),Lc=[D[0],g('Contexto processual'),g('Data da visita')].filter(Boolean),Rc=[g('Local'),g('Parte 1'),g('Parte 2')].filter(Boolean),o=[];for(let i=0;i<Math.max(Lc.length,Rc.length);i++){o.push(Lc[i]||['',''],Rc[i]||['',''])}const rest=D.filter(d=>!Lc.includes(d)&&!Rc.includes(d));return [...o,...rest]})();
@@ -2521,14 +2607,14 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
       const bx=['top','left','bottom','right'].map(k=>`<w:${k} w:val="single" w:sz="12" w:space="0" w:color="404040"/>`).join('');
       const end='<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>';
       X=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bx}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${FM}" w:type="dxa"/><w:left w:w="${FM}" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="${FM}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${H1}" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/><w:vAlign w:val="top"/></w:tcPr>${top}${end}</w:tc></w:tr><w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="${H2}" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/><w:tcMar><w:top w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar><w:vAlign w:val="bottom"/></w:tcPr>${stamp}${end}</w:tc></w:tr></w:tbl>`}
-    if(CM==='tipo'){// 11 · Tipográfica (só texto): filete vertical na cor do gabinete, referência em grande e esbatida, título forte com traço curto, dados alinhados em 2 colunas
+    if(CM==='tipo'){// 11 · Tipográfica (só texto): filete vertical na cor do gabinete, título forte com traço curto, objeto, dados alinhados em 2 colunas e versão (a referência interna vai só no rodapé)
       const PADL=520,IW=TW-PADL-200,LW=2600,VW=IW-LW;const RF=String(p.codigo||'').trim(),TI=titulo,OB=String(r.objeto||'').trim(),DD=D;
-      const sl=`<w:tbl><w:tblPr><w:tblW w:w="1400" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="36" w:space="0" w:color="008080"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="1400"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="40" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="1400" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc></w:tr></w:tbl>`;
+      const sl=`<w:tbl><w:tblPr><w:tblW w:w="1100" w:type="dxa"/><w:jc w:val="left"/><w:tblInd w:w="0" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="24" w:space="0" w:color="008080"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="1100"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="40" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="1100" w:type="dxa"/></w:tcPr><w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc></w:tr></w:tbl>`;
       const dc=(w,c,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.bl?`<w:tcBorders><w:left w:val="single" w:sz="4" w:space="0" w:color="008080"/></w:tcBorders>`:''}<w:tcMar><w:top w:w="50" w:type="dxa"/><w:left w:w="${o.bl?200:0}" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="${o.bl?0:200}" w:type="dxa"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>${c}</w:tc>`;
-      const rows=DD.filter(([l,v])=>String(v||'').trim()).map(([l,v])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${dc(LW,cp2(R(String(l).toUpperCase(),{sz:7.5,color:'808080'}),{jc:'right'}))}${dc(VW,cp2(R(String(v),{sz:10.5})),{bl:1})}</w:tr>`).join('');
+      const rows=DD.filter(([l,v])=>String(v||'').trim()).map(([l,v])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${dc(LW,cp2(R(String(l).toUpperCase(),{sz:7.5,color:'8A9A9A'}),{jc:'right'}))}${dc(VW,cp2(R(String(v),{sz:10.5,color:'263238'})),{bl:1})}</w:tr>`).join('');
       const nb=['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="nil"/>`).join('');
       const dt=rows?`<w:tbl><w:tblPr><w:tblW w:w="${IW}" w:type="dxa"/><w:tblBorders>${nb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW}"/><w:gridCol w:w="${VW}"/></w:tblGrid>${rows}</w:tbl>`:'';
-      const inner=(RF?cp2(R(RF,{b:true,sz:40,color:'B8DCD9'}),{a:80}):'')+cp2(R(TI,{b:true,sz:26}),{a:160})+sl+(OB?cp2(R(OB,{i:true,sz:13,color:'404040'}),{b:200}):'')+cp2('',{b:1500})+dt+(ver?cp2(R(ver,{sz:8,color:'808080'}),{b:500}):'');
+      /* 3.12.150: só texto — sem a referência interna (vai no rodapé); título forte, traço curto alinhado à esquerda, objeto em itálico, dados e versão */const inner=cp2(R(TI,{b:true,sz:30,color:'1F2B2B'}),{a:140})+sl+(OB?cp2(R(OB,{i:true,sz:13.5,color:'4A5A5A'}),{b:260}):'')+cp2('',{b:1600})+dt+(ver?cp2(R(ver,{sz:8,color:'8A9A9A'}),{b:600}):'');
       const lb=`<w:left w:val="single" w:sz="36" w:space="0" w:color="008080"/>`;
       X=frame(`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${lb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="200" w:type="dxa"/><w:left w:w="${PADL}" w:type="dxa"/><w:bottom w:w="200" w:type="dxa"/><w:right w:w="200" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/></w:tcPr>${inner}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc></w:tr></w:tbl>`,'center')}
     if(CM==='classica'){// 12 · Clássica (só texto): título; solicitante, endereço do local, versão e datas em 2 colunas; a meio da página
@@ -2549,10 +2635,33 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
       const q=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${LW2}"/><w:gridCol w:w="${VW2}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${kc(TW,cp2(RC(TIT),{b:60,a:60}),{span:1})}</w:tr>${qr('Solicitante:',SOL)}${qr('Endereço do local:',LOC)}${qr(`Relatório ${VER} / Datas:`,`Visita aos locais – ${VIS_||'—'}\nRelatório – ${dRel}`)}</w:tbl>`;
       const ib=im?`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/></w:tcPr>${cp2(im,{jc:'center'})}</w:tc></w:tr></w:tbl>`+cp2('',{b:600}):'';
       X=frame(ib+q,'center')}
+    /* 13 · ESF e 14 · ECF — esquadria: faixa de título (processo a cor | entidade, título, objeto), [3 fotografias], quadro de dados em 2 colunas e observações */
+    if(CM==='esq'||CM==='esqf'){const FM=220,FW=TW-2*FM,WL=Math.round(FW*0.31),WR=FW-WL,LN='2F4F4F',AC='5FAFAA',AD='3D8A85',BG='EEF3F3',GL='C9D6D5';
+      const verM=`V_${r.versao||'1.00'} – ${mesAnoRel(r.dataEnc)}`;
+      const sub=String(r.objeto||'').trim();
+      const procT=r.procJud?`Proc. ${r.procJud}`:String(p.codigo||'');
+      const bot=`<w:tcBorders><w:bottom w:val="single" w:sz="12" w:space="0" w:color="${LN}"/></w:tcBorders>`;
+      const hc=(w,c,fill)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="${fill}"/>${bot}<w:vAlign w:val="top"/></w:tcPr>${c}</w:tc>`;
+      let F=tb([WL,WR],`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="1050"/></w:trPr>${hc(WL,cp2(R('PROCESSO',{sz:7,color:'E6F2F1'}),{b:40,a:20})+cp2(R(procT.replace(/^Proc\.\s*/,''),{b:true,sz:12,color:'FFFFFF'}),{}),AC)}${hc(WR,cp2(R(r.entidade||'',{sz:11,color:'404040'}),{b:40,a:40})+`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="left"/></w:pPr>${R(titulo,{b:true,sz:18,color:LN})}</w:p><w:p><w:pPr><w:spacing w:before="0" w:after="120" w:line="120" w:lineRule="exact"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="1" w:color="${AC}"/></w:pBdr><w:ind w:right="${Math.round(WR*0.8)}"/><w:rPr><w:sz w:val="4"/></w:rPr></w:pPr></w:p>`+cp2(R(sub,{i:true,sz:11,color:AD}),{jc:'right',a:20}),BG)}</w:tr>`,{m:100,w:FW});
+      F+=cp2('',{a:180});
+      const gc=(w,l,v,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:''}<w:tcBorders>${['top','left','bottom','right'].map(k=>`<w:${k} w:val="single" w:sz="4" w:color="${GL}"/>`).join('')}</w:tcBorders><w:vAlign w:val="top"/></w:tcPr>${cp2(R(l.toUpperCase(),{sz:6.5,color:AD}),{b:10})}${cp2(R(v||'',{sz:10.5,color:'262626'}),{a:10})}</w:tc>`;
+      const R1=part?[['Local',p.local],['Solicitante',r.entidade],['','']]:[['Local',p.local],['Parte 1',r.parte1],['Parte 2',r.parte2]];
+      const L1c=[['Contexto / finalidade',r.contexto],[VIS.filter(v=>v.data).length>1?'Datas das visitas':'Data da visita',dlAll],['Versão – data',verM]];
+      let rows='';for(let k=0;k<3;k++)rows+=`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="480"/></w:trPr>${gc(WL,L1c[k][0],L1c[k][1])}${gc(WR,R1[k][0],R1[k][1])}</w:tr>`;
+      rows+=`<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="520"/></w:trPr>${gc(FW,'Obs',r.capaObs||'',{span:2})}</w:tr>`;
+      F+=tb([WL,WR],rows,{m:50,w:FW});
+      const hasMos=CM==='esqf'&&allF.length>0;const fb=['top','left','right'].map(k=>`<w:${k} w:val="single" w:sz="8" w:space="0" w:color="${LN}"/>`).join('')+`<w:bottom w:val="single" w:sz="${hasMos?8:18}" w:space="0" w:color="${LN}"/>`;
+      const box=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${fb}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="${FM}" w:type="dxa"/><w:left w:w="${FM}" w:type="dxa"/><w:bottom w:w="${FM}" w:type="dxa"/><w:right w:w="${FM}" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="${TW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${TW}" w:type="dxa"/></w:tcPr>${F}<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p></w:tc></w:tr></w:tbl>`;
+      /* ECF: fotografias por baixo da esquadria, em mosaico — a largura da esquadria em 3 partes iguais, encostadas */
+      let mos='';if(CM==='esqf'){const sel=allF.slice(0,3);if(sel.length){const C3=[Math.floor(TW/3),Math.floor(TW/3),TW-2*Math.floor(TW/3)],ph=((C3[0]-12)/567)*3/4;let cells='';for(let k=0;k<3;k++){const f2=sel[k];cells+=`<w:tc><w:tcPr><w:tcW w:w="${C3[k]}" w:type="dxa"/></w:tcPr>${f2?`<w:p><w:pPr><w:spacing w:before="0" w:after="0"/><w:jc w:val="center"/></w:pPr>${imgRun(await cropTo(fdOut(f2),4/3,900),(C3[k]-12)/567,ph,'Foto')}</w:p>`:'<w:p/>'}</w:tc>`}
+        mos=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="single" w:sz="8" w:space="0" w:color="${LN}"/><w:bottom w:val="single" w:sz="18" w:space="0" w:color="${LN}"/><w:right w:val="single" w:sz="8" w:space="0" w:color="${LN}"/><w:insideH w:val="nil"/><w:insideV w:val="single" w:sz="12" w:space="0" w:color="FFFFFF"/></w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${C3.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr></w:tbl>`}}
+      X=frame(box+(mos?`<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>`+mos:''),CM==='esqf'?'center':'bottom')}
     if(CM==='ficha'){const FM=200,FW=TW-2*FM,W2=Math.floor(FW/2),CF=Math.floor(FW/3),pw=(CF-40)/567,ph=pw*3/4;let F='';
-      F+=tb([1700,FW-1700],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(1700,cp2(R(String(p.codigo||''),{b:true,sz:10,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-1700,cp2(R(titulo,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
-      const lb2=(d)=>d[0]?lbv(d[0],d[1]):'<w:p/>';let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',ver),{bd:1})}</w:tr>`}
-      if(D2.length%2===0)rr+=`<w:tr>${tc(FW,lbv('Versão',ver),{bd:1,span:2})}</w:tr>`;F+=tb([W2,FW-W2],rr,{m:80,w:FW});
+      /* 2.6.5: célula azul mais larga com o n.º do relatório (da versão: 1.00 → Relatório_01) */const tipoT=(t=>t.charAt(0).toUpperCase()+t.slice(1))(titulo.replace(/^Relatório (de |do |da )?/i,'')||titulo),HW=3000,nRelT=`Relatório_${String(parseInt(String(r.versao||'1'))||1).padStart(2,'0')}`;
+      /* 3.12.29: célula verde com o tipo («Peritagem»); ao lado «Relatório 01» e o objeto; versão com o n.º do relatório e mês por extenso */const nRelS=nRelT.replace('_',' '),verF=`${nRelT} - ${ver.replace(/ – (\S)/,(m,c)=>' – '+c.toUpperCase())}`;F+=tb([HW,FW-HW],`<w:tr><w:trPr><w:trHeight w:val="620"/></w:trPr>${tc(HW,cp2(R(tipoT,{b:true,sz:tipoT.length>14?11:15,color:'FFFFFF'}),{jc:'center'}),{sh:'008080',v:'center'})}${tc(FW-HW,cp2(R(nRelS,{b:true,sz:15}),{})+cp2(R(r.objeto||'',{i:true,sz:11}),{}),{sh:'EAF4F4',v:'center'})}</w:tr>`,{m:60,w:FW})+cp2('',{a:120});
+      /* entidade (ou solicitante) na 1.ª linha e o n.º do processo na 2.ª */const ENT=[r.entidade,r.procJud?`Proc. ${r.procJud}`:''].filter(x=>String(x||'').trim());
+      const lb2=(d)=>{if(d&&d[0]==='Data da visita'&&/^\d{4}-\d{2}-\d{2}$/.test(String(d[1])))d=[d[0],String(d[1]).split('-').reverse().join('/')];return lb2o(d)},lb2o=(d)=>!d[0]?'<w:p/>':(d===D[0]&&ENT.length>1?cp2(R(d[0].toUpperCase(),{sz:7,color:'808080'}),{b:60})+ENT.map((t,k)=>cp2(R(t,{sz:10.5}),{a:k===ENT.length-1?40:0})).join(''):lbv(d[0],d[1]));let rr='';for(let k=0;k<D2.length;k+=2){rr+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(W2,lb2(D2[k]),{bd:1})}${D2[k+1]?tc(FW-W2,lb2(D2[k+1]),{bd:1}):tc(FW-W2,lbv('Versão',verF),{bd:1})}</w:tr>`}
+      if(D2.length%2===0)rr+=`<w:tr>${tc(FW,lbv('Versão',verF),{bd:1,span:2})}</w:tr>`;F+=tb([W2,FW-W2],rr,{m:80,w:FW});
       const sel=allF.slice(0,3);if(sel.length){let cells='';for(let c=0;c<3;c++){const f=sel[c];cells+=tc(c<2?CF:FW-2*CF,cp2(f?imgRun(await cropTo(fdOut(f),4/3,900),pw,ph,'Foto'):'',{jc:'center'}))}F+=cp2('',{a:160})+tb([CF,CF,FW-2*CF],`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cells}</w:tr>`,{m:20,w:FW})}
       // caixilho a envolver todo o bloco
       const fb=['top','left','bottom','right'].map(k=>`<w:${k} w:val="single" w:sz="12" w:space="0" w:color="008080"/>`).join('');
@@ -2567,14 +2676,16 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   // corpo das situações (Regi) preparado antes, para o ponto 1 do particular poder listar as situações por ordem
   const anLay=r.anLay==='grelha'?'grelha':'texto'; // análise no relatório: texto corrido ou fichas (grelha)
   const o=await docOpts(p,anLay,'.docx');
+  const AB=ambE(p);if(!AB.an){o.anoms=[];o.stats=null}
   const A=buildDocx({...o,hd:part&&anLay!=='grelha'?{h2:t=>`@@H2@@${xesc(t)}@@/H@@`,h3:t=>`@@H3@@${xesc(t)}@@/H@@`}:null,bodyOnly:true,withIndex:false,stats:null,withResumo:false,withVistoria:false,mapImg:null,onePerPage:anLay==='grelha'&&!!r.anOnePage,layout:anLay});
   const topLine=x=>{const z=zonaTxt(x);return P(R(`${x._code}  –  ${[x.ref?'Item '+x.ref:'',z,x.elemento].filter(Boolean).join(' · ')}`),{sp:[20,20]})};
   const B0=body.length; // início do texto (1.ª página a seguir ao índice, com o título do trabalho)
   body+=H1(part?'Objeto de análise':'Objeto da perícia')+E();
-  {const ob=mtxt(r,'objetivo');if(ob)body+=T(ob,{jc:'both'})+E();else if(String(r.contexto||'').trim())body+=GT(OBJ_INTRO,r.contexto)+E();else if(part)body+=objPartDef(p).split('\n').map(t=>T(t,{jc:'both'})).join('')+E()}
+  {const ob=mtxt(r,'objetivo');if(ob)body+=T(ob,{jc:'both'})+E();else if(String(r.contexto||'').trim())body+=GT(OBJ_INTRO,r.contexto)+E();else if(part&&AB.an)body+=objPartDef(p).split('\n').map(t=>T(t,{jc:'both'})).join('')+E()
+   if(AB.val||AB.est){const jaAn=part&&AB.an&&!mtxt(r,'objetivo')&&!String(r.contexto||'').trim(),L=AMB.filter(x=>AB[x[0]]&&!(jaAn&&x[0]==='an'));body+=T(jaAn?'O trabalho compreende ainda:':L.length>1?'O trabalho compreende, cumulativamente:':'O trabalho pretende:')+L.map((x,k)=>T(`- ${x[3]}${k<L.length-1?';':'.'}`,{jc:'both'})).join('')+E()}}
   if(part){const AL=o.anoms.filter(x=>x.origem!=='local'),OU=o.anoms.filter(x=>x.origem==='local'),QT=r.quesitos.map(q=>String(q.txt||'').trim()).filter(Boolean);
     // «Pelo solicitante»: as questões tal como foram escritas (numeradas «1- …»); sem elas, a lista das situações alegadas
-    const ps=H2('Situações')+(QT.length?QT.map((t,k)=>T(/^\s*(\d+\s*[-.)–]|[-–•])/.test(t)?t:`${k+1}- ${t}`,{jc:'both'})).join(''):(AL.map(topLine).join('')||T('Não foram apresentadas.')))+E()
+    const ps=!AB.an?(QT.length?H2('Questões colocadas')+QT.map((t,k)=>T(/^\s*(\d+\s*[-.)–]|[-–•])/.test(t)?t:`${k+1}- ${t}`,{jc:'both'})).join('')+E():''):H2('Situações')+(QT.length?QT.map((t,k)=>T(/^\s*(\d+\s*[-.)–]|[-–•])/.test(t)?t:`${k+1}- ${t}`,{jc:'both'})).join(''):(AL.map(topLine).join('')||T('Não foram apresentadas.')))+E()
       +H2('Outras situações')+(OU.length?T('Constatadas no local pelo perito:')+OU.map(topLine).join(''):T(String(r.outrasTxt||'').trim()||'Nada a acrescentar.'))+E();
     body+=ps} // particular: 1.1 situações colocadas pelo solicitante · 1.2 outras questões (preenchido mais abaixo)
   else{const AU=[];for(const q of r.quesitos){const a=String(q.autor||'').trim();if(!AU.includes(a))AU.push(a)}
@@ -2615,11 +2726,12 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
     const noB2=['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="nil"/>`).join('');
     body+=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${noB2}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${W2}"/><w:gridCol w:w="${W2}"/></w:tblGrid>${rows}</w:tbl>`+E()}}
   // 5 — situações (corpo do Regi, texto corrido, sem índice próprio)
-  if(!part){
+  if(!part&&!AB.an&&mtxt(r,'ctxNota'))body+=await anexIn('ins',2)+H1('Contextualização')+T(mtxt(r,'ctxNota'),{jc:'both'})+E();
+  if(!part&&AB.an){
     body+=await anexIn('ins',2);body+=H1('Situações a analisar')+H2('Nota de contextualização')+E()+(mtxt(r,'ctxNota')?T(mtxt(r,'ctxNota'),{jc:'both'}):T('[Nota de contextualização por preencher — separador Relatório]',{i:true,color:'C00000'}))+E()+H2('Tópicos')+E()+T('A análise segue os seguintes tópicos:');
     let gPrev=null;for(const x of o.anoms){if(x._grp&&x._grp!==gPrev){gPrev=x._grp;body+=P(R(x._grp,{b:true}),{sp:[120,40],keep:1})}body+=topLine(x)}body+=E();
   }
-  body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1(part?'Análise':'Análise específica')+gabStyle(A.body.replace(/@@H2@@([\s\S]*?)@@\/H@@/g,(m,t)=>H2(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))).replace(/@@H3@@([\s\S]*?)@@\/H@@/g,(m,t)=>H3(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))));media.push(...A.media);
+  if(AB.an)body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1(part?'Análise':'Análise específica')+gabStyle(A.body.replace(/@@H2@@([\s\S]*?)@@\/H@@/g,(m,t)=>H2(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))).replace(/@@H3@@([\s\S]*?)@@\/H@@/g,(m,t)=>H3(t.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>'))));media.push(...A.media);
   // 6 — resumo
   {const hasS=!!(p.printStats&&o.stats),hasN=!!String(r.nota||'').trim();
    if(hasS||hasN){body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1('Resumo de análise')+E(); // o ponto «Resumo de análise» começa em página nova
@@ -2679,6 +2791,16 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
     {const cc=iCo?[ct,String(r.conseqComp||'').trim()].filter(Boolean).join('\n'):'';if(cs.length||cc){body+=H2('Consequências');if(cs.length)body+=(String(r.conseqIntro||'').trim()?T(r.conseqIntro,{jc:'both'}):'')+cs.map((x,k)=>T(`- ${x}${k<cs.length-1?';':'.'}`)).join('');if(cc)body+=(cs.length?E():'')+T(cc,{jc:'both'});body+=E()}} // tópicos marcados primeiro; o texto complementar vem sempre depois
     if(apr)body+=H2(ctx||cau||ct||cs.length?'Outras considerações':'Comentários e conclusões')+T(apr,{jc:'both'})+E();
     if(ad.length)body+=P(R('Documentos juntos (em anexo):',{b:true}))+ad.map(([x,i])=>CHK(true,anexLbl(x,i))).join('')+E()}}
+  // validação de custos realizados: resumo, apreciação linha a linha (texto) e quadro de valores (folhas Excel embutidas, até 36 linhas cada)
+  const vOut=valOn(p)?(valE(p).out||'misto'):'nao';
+  const valRes=()=>{const v=valE(p),T0=valTot(p);return (vz(v.intro)?'':T(v.intro,{jc:'both'})+E())+(vz(v.doc)?'':P(R('Documento apreciado: ',{b:true})+R(String(v.doc).trim()))+E())+alOlePara(valResumo(p),oleParts)+(vz(v.conc)?'':T(v.conc,{jc:'both'})+E())+(T0.nv&&!vz(v.nota)?P(R('Nota:',{b:true}))+T(v.nota,{jc:'both'})+E():'')};
+  const valDet=()=>{const v=valE(p),cs=[850,4000,1500,TW-6350],bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(k=>`<w:${k} w:val="single" w:sz="4" w:space="0" w:color="auto"/>`).join('')+'</w:tblBorders>';
+    const tc=(w,t,o2={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o2.span?`<w:gridSpan w:val="${o2.span}"/>`:''}${o2.sh?`<w:shd w:val="clear" w:color="auto" w:fill="${o2.sh}"/>`:''}</w:tcPr><w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:shd w:val="clear" w:color="auto" w:fill="auto"/><w:spacing w:before="20" w:after="20"/><w:jc w:val="${o2.c?'center':'left'}"/></w:pPr>${R(t,{sz:8.5,b:o2.b})}</w:p></w:tc>`;
+    let rw=`<w:tr><w:trPr><w:cantSplit/><w:tblHeader/></w:trPr>${['Art.','Trabalho declarado','Apreciação','Fundamentação'].map((h,j)=>tc(cs[j],h,{b:true,sh:'D9D9D9',c:j===0||j===2})).join('')}</w:tr>`;
+    v.rows.forEach((y,i)=>{rw+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(cs[0],valArt(p,i),{c:1,b:y.h,sh:y.h?'F2F2F2':''})}${y.h?tc(TW-cs[0],y.d||'',{span:3,b:true,sh:'F2F2F2'}):tc(cs[1],y.d||'')+tc(cs[2],VAL_STN(valPend(y)?'':y.st),{c:1})+tc(cs[3],[String(y.com||'').trim(),AB.an&&valSit(p,y).length?`Ver ${valSit(p,y).join(', ')}.`:''].filter(Boolean).join(' ')||'—')}</w:tr>`});
+    let x=P(R('Apreciação dos trabalhos',{b:true}),{sp:[120,60],keep:1})+`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="center"/>${bd}<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${cs.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rw}</w:tbl>`+E()+P(R('Quadro de valores',{b:true}),{sp:[120,60],keep:1});
+    for(let i=0;i<v.rows.length;i+=36)x+=alOlePara(valSheet(p,i,Math.min(i+36,v.rows.length)),oleParts);return x};
+  if(vOut==='cap'||vOut==='misto')body+='<w:p><w:r><w:br w:type="page"/></w:r></w:p>'+H1('Validação de custos realizados')+valRes()+(vOut==='cap'?valDet():T('A apreciação de cada trabalho e o quadro de valores constam em anexo.')+E());
   // 7 — resposta ao solicitado (particular: só se houver alguma apreciação escrita)
   const temResp=r.quesitos.some(q=>String(q.resp||'').trim()||Object.values(q.rp||{}).some(t=>String(t||'').trim()));
   if(!part){body+=E()+H1('Resposta ao solicitado');
@@ -2711,18 +2833,19 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
      return (String(o.intro||'').trim()?T(o.intro,{jc:'both'})+E():'')+DS+H2('Medição e estimativa de custo')+ole+(String(o.nota||'').trim()?T(o.nota,{jc:'both',i:true,sz:9}):'')+E()}
     if(MED){const it=o.intro==='Para a execução dos trabalhos de reparação propostos, estima-se o seguinte custo:'?'Os trabalhos sugeridos e as respetivas quantidades são os seguintes:':o.intro;return (String(it||'').trim()?T(it,{jc:'both'})+E():'')+DS+H2('Medição')+tb+E()}
     return (String(o.intro||'').trim()?T(o.intro,{jc:'both'})+E():'')+DS+H2('Medição e estimativa de custo')+tb+E()+H2('Resumo por capítulos')+tr+(String(o.nota||'').trim()?E()+T(o.nota,{jc:'both',i:true,sz:9}):'')+E()};
-  if(orcHas(p)&&orcE(p).out==='cap')body+=E()+H1((orcE(p).modo||'orc')==='med'?'Trabalhos sugeridos e medição':'Estimativa de custos')+orcXml();
+  if(orcOn(p)&&orcE(p).out==='cap')body+=E()+H1((orcE(p).modo||'orc')==='med'?'Trabalhos sugeridos e medição':'Estimativa de custos')+orcXml();
   // todos os relatórios: termo de encerramento logo a seguir aos passos seguintes; o que vem depois (reservas, ambiente, anexos) é opcional
   body+=H1('Termo de encerramento')+E()+T(String(r.termoTxt||'').trim()||TERMO_TXT_R,{jc:'both'})+E()+(col?T(r.unan?'O presente relatório foi elaborado por unanimidade dos peritos.':'O presente relatório não reúne unanimidade, manifestando-se as seguintes posições discordantes:',{jc:'both'})+(!r.unan&&String(r.discord||'').trim()?T(r.discord,{jc:'both'}):'')+E():'')+T('Terminado em:')+T(dEnc)+sign()+E();
   // 8, 9
   if(r.incReservas!==false){body+=H1('Âmbito de utilização – reservas de análise');for(const l of semConteudo(r.reservas||RESERVAS_R).split('\n'))body+=/^\d+\.\s/.test(l)?H2(l.replace(/^\d+\.\s*/,'')):T(l,{jc:'both'})}
   if(r.incAmbiente!==false){body+=H1('Ambiente, sustentabilidade e conformidade de licenciamento')+T(String(r.ambiente||AMBIENTE_R),{jc:'both'})}
   // 11, 12
-  const axO=String(r.anexosOutros||'').split('\n').map(x=>x.trim()).filter(Boolean);const orcAx=orcHas(p)&&orcE(p).out==='anexo';const ax=(orcAx?CHK(true,(orcE(p).modo||'orc')==='med'?'Anexo – Medições':'Anexo – Medições e orçamento (estimativa de custos)'):'')+ANEX_R.filter(d=>r.anexos[d]&&!(d==='Outros anexos'&&axO.length)).map(d=>CHK(true,d)).join('')+axO.map(x=>CHK(true,x)).join('')+anexFim(r).map((a,i)=>CHK(true,anexLbl(a,i))).join('');
+  const axO=String(r.anexosOutros||'').split('\n').map(x=>x.trim()).filter(Boolean);const orcAx=orcOn(p)&&orcE(p).out==='anexo',valAx=vOut==='anexo'||vOut==='misto';const ax=(valAx?CHK(true,'Anexo – Validação de custos realizados'):'')+(orcAx?CHK(true,(orcE(p).modo||'orc')==='med'?'Anexo – Medições':'Anexo – Medições e orçamento (estimativa de custos)'):'')+ANEX_R.filter(d=>r.anexos[d]&&!(d==='Outros anexos'&&axO.length)).map(d=>CHK(true,d)).join('')+axO.map(x=>CHK(true,x)).join('')+anexFim(r).map((a,i)=>CHK(true,anexLbl(a,i))).join('');
   if(ax)body+=H1('Em anexo')+ax;
   // conteúdo dos anexos (PDF/imagens convertidos em páginas): cada anexo em página nova, título e páginas centradas na página (largura escolhida; por defeito 21 − 2 = 19 cm)
   // página de separação «Anexos» antes do conteúdo dos anexos
   if(ax)body+=BRK+'<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/><w:spacing w:before="0" w:after="0" w:line="5600" w:lineRule="exact"/></w:pPr></w:p>'+P(R('ANEXOS',{b:true,sz:28}),{jc:'center',sp:[0,0]});
+  if(valAx)body+=BRK+H2('Anexo – Validação de custos realizados')+(vOut==='anexo'?valRes():'')+valDet();
   if(orcAx)body+=BRK+H2((orcE(p).modo||'orc')==='med'?'Anexo – Medições':'Anexo – Medições e orçamento (estimativa de custos)')+orcXml();
   for(const [i,a] of anexFim(r).entries()){if(a.inc===false||!anexKind(a))continue;body+=await anexXml(a,anexLbl(a,i),2)}
   // ---- índice (campo TOC pré-preenchido; o Word atualiza os n.os de página) ----
@@ -2732,6 +2855,8 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   const TIT1=P(R(relTitulo(r),{b:true,sz:13}),{jc:'center',sp:[0,240]}); // título do trabalho no topo da 1.ª página do texto (a seguir ao índice)
   body=body.replace(/(<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"\/><\/w:pPr><\/w:p>){2,}/g,'$1');
   let full=coverXml+'<!--CAPA_FIM-->'+idx+TIT1+body+'<w:p><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:p>';
+  /* 1.47 (rotina do AvaLias 3.12.46): a quebra passa a «quebra de página antes» do parágrafo seguinte — não ficam páginas em branco */
+  {const EMP='<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"/></w:pPr></w:p>';let o='',rest=full,i;while((i=rest.indexOf(BRK))>=0){o+=rest.slice(0,i);rest=rest.slice(i+BRK.length);while(rest.startsWith(EMP)||rest.startsWith(BRK))rest=rest.slice(rest.startsWith(EMP)?EMP.length:BRK.length);if(rest.startsWith('<w:p><w:pPr>'))rest=rest.replace(/^<w:p><w:pPr>((?:<w:pStyle [^>]*\/>)?(?:<w:keepNext\/>)?(?:<w:keepLines\/>)?)/,'<w:p><w:pPr>$1<w:pageBreakBefore/>');else o+=BRK}full=o+rest}
   // dentro das tabelas, o parágrafo não leva o fundo branco do estilo do gabinete (senão fica uma moldura à volta do texto nas células com fundo)
   {let d=0;full=full.replace(/<w:tbl>|<\/w:tbl>|(<w:pPr><w:pStyle w:val="1-periTextogeral"\/>(?:<w:keepNext\/>|<w:keepLines\/>|<w:pageBreakBefore\/>|<w:widowControl\/>)*)(?!<w:pBdr|<w:shd)/g,(m,g)=>{if(m==='<w:tbl>'){d++;return m}if(m==='</w:tbl>'){d--;return m}return d>0?g+'<w:shd w:val="clear" w:color="auto" w:fill="auto"/>':m})}
   // cada imagem vai dentro de um controlo de conteúdo «Imagem» (Programador): um clique sobre ela permite trocá-la no Word
@@ -3021,6 +3146,7 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
     case 'backList':if(dirty)await saveProc();S.sub=null;if(!['anom','anal'].includes(S.view)){S.view='anom'}S.scrollTop=S.listScroll||0;break;
     case 'toAnal':if(dirty)await saveProc();S.view='anal';S.theme='';S.sub='ficha';S.scrollTop=0;break;
     case 'theme':if(dirty)await saveProc();S.theme=el.dataset.v||'';S.view='anal';S.sub=null;S.scrollTop=0;break;
+    case 'gCols':if(!a)return;a.gCols=+el.dataset.v;await saveProc();S.scrollTop=window.scrollY;break;
     case 'maxFa':{const v=el.dataset.v;a.maxF=v===''?null:+v;const m=maxFa(a),R=relF(a);if(R.length>m){R.slice(m).forEach(f=>f.sel=false);toast(`${R.length-m} foto(s) passaram para a reserva.`)}else{const RS=resF(a),k=Math.min(RS.length,(Number.isFinite(m)?m:999)-R.length);if(k>0&&await ask(`Passar ${k} foto(s) da reserva para o relatório?`,['Não','Passar']))RS.slice(0,k).forEach(f=>f.sel=true)}normFotos(a);S.prevStale=true;await saveProc();S.scrollTop=window.scrollY;break}
     case 'ordZona':{const Z=zonasF(),ix=f=>{const L=fZonas(f);if(!L.length)return Z.length+1;return Math.min(...L.map(z=>{const j=Z.indexOf(z);return j<0?Z.length:j}))};const R=relF(a).map((f,i)=>[f,i]).sort((x,y)=>ix(x[0])-ix(y[0])||x[1]-y[1]).map(x=>x[0]);a.fotos=[...R,...resF(a)];S.prevStale=true;await saveProc();toast('Fotos ordenadas por piso / zona (as sem zona ficam no fim).');S.scrollTop=window.scrollY;break}
     case 'pmZona':{const i=+el.dataset.i,f=a.fotos[i];if(!f)return;const v=el.dataset.v,Z=fZonas(f);f.zonas=Z.includes(v)?Z.filter(z=>z!==v):[...Z,v];const O=zonasF();f.zonas.sort((x,y)=>(O.indexOf(x)<0?999:O.indexOf(x))-(O.indexOf(y)<0?999:O.indexOf(y)));f.zona=f.zonas.join(', ');S.prevStale=true;await saveProc();openPhotoModal(i);return}
@@ -3058,6 +3184,17 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
       if(!G.size)return toast('Nenhuma situação tem «Solução proposta» preenchida.',1);const L=[...G.values()].map((g,i,arr)=>` - ${g.c.join(', ')} – ${g.t}${i<arr.length-1?';':'.'}`);
       const cur0=mtxt(r,'passos');if(cur0&&!await ask('Os passos seguintes já têm texto. Acrescentar a lista das soluções no fim?',['Cancelar','Acrescentar']))return;
       r.passos=(cur0?String(r.passos).replace(/\s+$/,'')+'\n':ZDEF.passos)+L.join('\n');await saveProc();toast(`${G.size} solução(ões) juntada(s) — ${p.anomalias.filter(x=>String(x.vals?.medidas||'').trim()).length} situação(ões).`);S.scrollTop=window.scrollY;break}
+    case 'ambTk':await ambToggle(p,el.dataset.k);S.scrollTop=window.scrollY;break;
+    case 'cusV':S.cus=el.dataset.v;S.scrollTop=window.scrollY;break;
+    case 'valIva':case 'valIvaI':case 'valOut':valE(p)[{valIva:'iva',valIvaI:'ivaInc',valOut:'out'}[act]]=act==='valIva'?+el.dataset.v:el.dataset.v;await saveProc();S.scrollTop=window.scrollY;break;
+    case 'valAdd':valE(p).rows.push({id:uid(),d:'',un:'un',q:'',pu:'',tot:'',st:'',sit:[]});await saveProc();S.scrollTop=window.scrollY;break;
+    case 'valAddH':valE(p).rows.push({id:uid(),h:1,ref:'',d:''});await saveProc();S.scrollTop=window.scrollY;break;
+    case 'valDel':valE(p).rows.splice(+el.dataset.i,1);await saveProc();S.scrollTop=window.scrollY;break;
+    case 'valSitX':{const y=valE(p).rows[+el.dataset.i];y.sit=(y.sit||[]).filter(x=>x!==el.dataset.id);await saveProc();S.scrollTop=window.scrollY;break}
+    case 'valResto':for(const y of valE(p).rows)if(!y.h&&!y.st)y.st='EX';await saveProc();S.scrollTop=window.scrollY;break;
+    case 'valColar':S.valP=!S.valP;S.scrollTop=window.scrollY;break;
+    case 'valColarOk':{const t=document.getElementById('valBox')?.value||'';if(!t.trim())return toast('Cole primeiro o texto.',1);S.valP=false;await valJunta(p,valParse(parseTSV(t)),'');S.scrollTop=window.scrollY;break}
+    case 'valXlsx':{try{await saveBlob(new Blob([valXlsx(p)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),`${safeName(p.codigo)}_Validacao_Custos.xlsx`)}catch(err){toast('Erro ao gerar o Excel: '+err.message,1)}return}
     case 'orcV':S.orcV=el.dataset.v;S.scrollTop=window.scrollY;break;
     case 'orcFromSol':{const o=orcE(p);const G=new Map();for(const x of p.anomalias){const t=String(x.vals?.medidas||'').trim().replace(/[.;]+$/,'');if(!t)continue;const k=t.toLowerCase();if(!G.has(k))G.set(k,{t,c:[]});G.get(k).c.push(anCode(p,x))}
       const ex=new Set(o.caps.map(c=>String(c.t||'').toLowerCase()));let n=0;for(const g of G.values()){if(ex.has(g.t.toLowerCase()))continue;o.caps.push({id:uid(),t:g.t,arts:[{id:uid(),d:'',un:'m²',q:'',pu:'',sit:g.c.join(', ')}]});n++}
@@ -3179,7 +3316,8 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
           base=d.name.replace(/\.docx$/i,'');if(on('zipWord'))files.unshift({name:`#/${d.name}`,data:new Uint8Array(await d.blob.arrayBuffer())})}
         busy(true,'A preparar a pasta…');
         if(settings.zipFichas===true)files.push({name:`#/${safeName(p.codigo)}_Fichas_Situacoes.docx`,data:await docxFor(p,'grelha')});
-        if(on('zipOrc')&&orcHas(p))files.push({name:`#/${safeName(p.codigo)}_Medicoes_Orcamento.xlsx`,data:orcXlsx(p)});
+        if(on('zipOrc')&&valOn(p))files.push({name:`#/${safeName(p.codigo)}_Validacao_Custos.xlsx`,data:valXlsx(p)});
+        if(on('zipOrc')&&orcOn(p))files.push({name:`#/${safeName(p.codigo)}_Medicoes_Orcamento.xlsx`,data:orcXlsx(p)});
         if(on('zipXlsx'))files.push({name:`#/${safeName(p.codigo)}_Dados_Situacoes.xlsx`,data:xlsxFor(p)});
         const g=p.visita?.gps;if(on('zipKml')&&g)files.push({name:`#/${safeName(p.codigo)}_Localizacao.kml`,data:kmlContent(g.lat,g.lon,`${p.codigo||'Processo'}${p.designacao?' – '+p.designacao:''}`)});
         if(on('zipFotos')){await loadFotos(p);for(const a of holders(p)){const c=a.id===CTXID?'Contextualizacao':anCode(p,a);const nR=relF(a).length;for(const [i,f] of a.fotos.entries()){const d=fd(f);if(!d)continue;files.push({name:inRel(f)?`#/Fotos/${c}/${imgCode(p,a,i).replace(' ','_')}.jpg`:`#/Fotos/${c}/Reserva/Reserva_${c}_${i-nR+1}.jpg`,data:b64ToU8(await outData(d,'foto',f.id))})}}}
@@ -3255,9 +3393,13 @@ document.addEventListener('change',async e=>{{const _x=e.target.closest&&e.targe
     bindSet(p,a,b,cur0.trim()?cur0.replace(/\s+$/,'')+(/[:\n]$/.test(cur0.trim())?'\n':'\n')+t:t);await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='orcSet'){const o=orcE(p),k=el.dataset.k;let tgt=o;if(el.dataset.c!==undefined){tgt=o.caps[+el.dataset.c];if(el.dataset.a!==undefined)tgt=tgt.arts[+el.dataset.a]}
     tgt[k]=k==='iva'?+el.value:el.value;await saveProc();S.scrollTop=window.scrollY;const sx=[...document.querySelectorAll('.orcw')].map(w=>w.scrollLeft);render();document.querySelectorAll('.orcw').forEach((w,i)=>w.scrollLeft=sx[i]||0);return}
+  if(act==='valSet'||act==='valSit'){const v=valE(p),y=el.dataset.i!==undefined?v.rows[+el.dataset.i]:v;if(!y)return;if(act==='valSit'){if(el.value)y.sit=[...(y.sit||[]),el.value]}else y[el.dataset.k]=el.value;
+    await saveProc();S.scrollTop=window.scrollY;const sx=[...document.querySelectorAll('.orcw')].map(w=>w.scrollLeft);render();document.querySelectorAll('.orcw').forEach((w,i)=>w.scrollLeft=sx[i]||0);return}
+  if(act==='valFile'){const f=el.files[0];el.value='';if(!f)return;try{const L=await valImport(f);if(!L)toast('Não encontrei uma listagem com quantidades ou valores neste ficheiro.',1);else await valJunta(p,L.rows,`«${L.name}»`)}catch(err){toast('Não foi possível ler: '+err.message,1)}S.scrollTop=window.scrollY;render();return}
   if(act==='orcXl'){orcE(p).xl=el.dataset.v;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='orcOut'){orcE(p).out=el.dataset.v;orcE(p).outSet=1;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='orcMode'){orcE(p).modo=el.dataset.v;await saveProc();S.scrollTop=window.scrollY;render();return}
+  if(act==='ambTk'){await ambToggle(p,el.dataset.k);S.scrollTop=window.scrollY;render();return}
   if(act==='rTitulo'){const r=ensureRel(p);r.titulo=el.dataset.v;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='mxSet'||act==='mxGut'||act==='mxAll'){let v=el.value;if(v==='')return;
     const C=mxCols(p),c=C.find(x=>x.k===el.dataset.k);
