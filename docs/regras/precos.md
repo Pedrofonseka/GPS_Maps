@@ -1,4 +1,4 @@
-# Base de preços partilhada — v1.2 (2026-12-08)
+# Base de preços partilhada — v1.3 (2026-12-26)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
@@ -35,6 +35,12 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 
 ## Motor
 `comum/precos.js` (objeto `BP`: `rows`, `add`, `remove`, `merge`, `ler`, `guardar`, `gerir(grupo)`, `escolher(grupo, fn)`), copiado para as apps com `tools/sync_comum.py`.
+
+## Excel e grupos (v1.3)
+- «Guardar em Excel»: folha «Base de preços» (uma linha por valor) e folha «Grupos».
+- «Ler do Excel»: junta as linhas novas e atualiza o valor das iguais; nunca apaga. Ler duas vezes o mesmo ficheiro não muda nada. Grupo desconhecido passa a DIV, com aviso.
+- «+ Grupo»: grupos novos criados pelo utilizador, guardados com a base.
+- Aplicada no periText 1.52.
 
 ## Onde está aplicada
 | App | Versão |
