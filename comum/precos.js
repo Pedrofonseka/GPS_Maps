@@ -1,4 +1,4 @@
-/* @comum:precos v1.4 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
+/* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
  /* v1.1: unidade esperada por grupo — vem preenchida; aceita-se ou corrige-se */
@@ -10,7 +10,7 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
  const key=y=>[y.g,y.u,y.un,y.v,y.d,y.c].map(nk).join('|');
  const hoje=()=>{const t=new Date();return `${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`};
  const AV=t=>typeof uiAlert==='function'?uiAlert(t):alert(t);
- /* v1.4: código do valor — CUD custo direto (leva indiretos e margem) · PRF preço de referência (já é preço final); vazio = por classificar */
+ /* v1.4: código do valor — CUD custo direto (leva indiretos e margem) · PRF preço de referência (já inclui indiretos e margem); vazio = por classificar */
  const KS={CUD:'custo direto',PRF:'preço de referência'};
  let D=load();applyGrp();
  function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');return {rows:Array.isArray(o.rows)?o.rows:[],del:o.del&&typeof o.del==='object'?o.del:{},grp:o.grp&&typeof o.grp==='object'?o.grp:{}}}catch(e){return {rows:[],del:{},grp:{}}}}
@@ -60,7 +60,7 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
   <input data-bpq="1" value="${E(st.q)}" placeholder="Procurar descrição ou fonte…" style="width:100%;box-sizing:border-box;margin:2px 0 6px">
   ${nS?`<div class="w">⚠ ${nS} linha(s) com valores muito idênticos (mesmo grupo, descrição e unidade, diferença até 2 %). Reveja e elimine as que estiverem a mais.</div>`:''}
   <div class="bpt"><table><tr><th>Grupo</th><th>Descrição</th><th>Unid.</th><th>Valor</th><th>Data</th><th>Fonte</th><th>Código</th><th></th></tr>${rows||`<tr><td colspan="8" class="m">Sem valores${st.g?' neste grupo':''}. ${D.rows.length?'':'Use «Ler a base de preços» para trazer o ficheiro do iCloud Drive.'}</td></tr>`}</table></div>
-  <p class="m">Ordenado por grupo e descrição (alfabeticamente) e, na mesma descrição, do mais recente para o mais antigo. Fonte e data são obrigatórias. Código: <b>CUD</b> custo direto (soma indiretos e margem) · <b>PRF</b> preço de referência (já é o preço final).</p></div>`}
+  <p class="m">Ordenado por grupo e descrição (alfabeticamente) e, na mesma descrição, do mais recente para o mais antigo. Fonte e data são obrigatórias. Código: <b>CUD</b> custo direto (soma indiretos e margem) · <b>PRF</b> preço de referência (já inclui indiretos e margem). Valores sempre <b>sem IVA</b>.</p></div>`}
  function draw(){let o=document.getElementById('bpOv');if(!o){css();o=document.createElement('div');o.id='bpOv';document.body.appendChild(o);
    o.addEventListener('click',e=>{const b=e.target.closest('[data-bp]');if(!b){if(e.target===o)close();return}e.preventDefault();const k=b.dataset.bp,i=+b.dataset.i;
     if(k==='close')return close();if(k==='g')st.g=b.dataset.g;else if(k==='ler')return ler(draw);else if(k==='guardar')return guardar();else if(k==='xg')return xlsGuardar();else if(k==='xl')return xlsLer(draw);else if(k==='add'){add({g:st.g||'DIV',u:'',un:UN[st.g]||'€/m²',v:'',d:hoje(),c:''});st.q=''}else if(k==='addg'){const sg=prompt('Sigla do grupo novo (2 a 4 letras, ex.: TER):');if(!sg)return;const n=prompt(`Designação do grupo ${String(sg).trim().toUpperCase()} (ex.: Terrenos):`);if(!n)return;const un=prompt('Unidade habitual deste grupo:','€/m²');try{st.g=addGrp(sg,n,un||'€/un')}catch(e){AV('Não foi possível: '+e.message)}}
