@@ -805,7 +805,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.72';const VERSION_DATA='2026-12-27',VERSION_HORA='23:42';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.73';const VERSION_DATA='2026-12-27',VERSION_HORA='23:49';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1473,7 +1473,7 @@ function presHTML(p,vi){const v=presV(p,vi)||{},L=presL(v);if(!L.length||(S.prNe
 async function presSet(el){const p=cur(),vi=+el.dataset.v,i=+el.dataset.i,k=el.dataset.k,v=presV(p,vi);if(!v)return;const L=presL(v);while(L.length<=i)L.push({n:'',q:'',t:'',e:''});let x=el.value.trim();
  if(k==='q'&&x==='__new'){x=String(prompt('Qualidade em que intervém:',L[i].q||'')||'').trim();if(!x){render();return}}if(k==='n'){x=x.replace(/\s+[–—-]\s+/g,', ');if(x&&x!==L[i].n){const t=tratAuto(x);if(t)x=t+' '+x}}
  L[i][k]=x;if(!L[i].n&&k!=='n'){toast('Escreva primeiro o nome.',1);render();return}presGrava(v,L);S.prNew=S.prNew||{};if(k==='n')delete S.prNew[vi];await saveProc();S.scrollTop=window.scrollY;render()}
-function secPartes(p){return `${sec('p6','Partes — prefixo da numeração',`<p class="muted">Cada pergunta ou situação é numerada pela sigla da parte que a coloca: <b>A.001</b> Autor · <b>R.001</b> Réu · <b>T.001</b> Tribunal · <b>S.001</b> Solicitante · <b>P.001</b> Perito (constatadas no local). A sigla vem da 1.ª letra do nome da parte; o número à esquerda só define a ordem.</p>
+function secPartes(p){return `${sec('p6','Quem coloca as questões e situações (partes e siglas)',`<p class="muted">Cada pergunta ou situação é numerada pela sigla da parte que a coloca: <b>A.001</b> Autor · <b>R.001</b> Réu · <b>T.001</b> Tribunal · <b>S.001</b> Solicitante · <b>P.001</b> Perito (constatadas no local). A sigla vem da 1.ª letra do nome da parte; o número à esquerda só define a ordem.</p>
     <div class="rows">${p.partes.map((x,i)=>`<div class="rw"><input data-pn="${i}" value="${x.n}" inputmode="numeric" style="max-width:56px;text-align:center;font-weight:700"><input data-pnome="${i}" value="${esc(x.nome)}" placeholder="Nome da parte"><span class="muted" style="white-space:nowrap">${p.anomalias.filter(a=>parteOf(p,a)==x.n).length}</span><button class="del" data-act="delParte" data-i="${i}">✕</button></div>`).join('')}</div>
     <div class="btns"><button class="secondary mini" data-act="addParte">+ Acrescentar parte</button></div>
     <label>Situações constatadas pelo perito ficam na parte</label><select data-act="parteLocal">${p.partes.map(x=>`<option value="${x.n}" ${x.n==(p.parteLocal??4)?'selected':''}>${parteSig(p,x.n)} – ${esc(x.nome)}</option>`).join('')}</select>`,{cnt:pill(p.partes.map(x=>parteSig(p,x.n)).join(' · ')),def:false})}`}
@@ -1651,6 +1651,7 @@ function vAnoms(){
   return `<h2>2 · Questões / situações</h2>
   <p class="muted" style="margin-top:-6px">Entra aqui tudo o que é perguntado, alegado ou apresentado. A apreciação faz-se em 4 · Análise.</p>
   ${secTipo(p)}
+  ${isPart(ensureRel(p))?'':secPartes(p)}
   ${blk('Questões colocadas','O que se pretende e perguntas a responder')}
   ${relProcHTML(p,'quest')}
   ${blk('Situações colocadas',p.modo==='livre'?'Opcional: as que detetar no local acrescentam-se em 4 · Análise':'Anomalias, defeitos ou trabalhos com custos')}
@@ -1673,7 +1674,6 @@ function vAnoms(){
   ${an.length?`<div class="lockrow"><span><span class="lpr on" style="display:inline-block;padding:0 7px">€</span> Verde: a situação tem análise de preço em 5 · Custos. Cinzento: não tem. Toque no € de cada uma para mudar.</span>${cusFora(p).length>1?`<button class="secondary mini" data-cstb="prtodas">€ em todas as colocadas</button>`:''}</div>`:''}
   <div class="list">${vis.map(a=>anomCard(a,an.indexOf(a),an.length)).join('')||(an.length?'<p class="muted">Nenhuma situação com este filtro.</p>':'<p class="muted">Sem situações. Importe a lista fornecida ou acrescente-as uma a uma.</p>')}</div>
   ${an.length>3?addBtns(p,true):''}
-  ${isPart(ensureRel(p))?'':secPartes(p)}
   ${nextBtn('insp','3 · Visita')}`;
 }
 function tickBox(name,checked,label,attrs){return `<label class="tk ${checked?'on':''}"><input type="checkbox" ${checked?'checked':''} ${attrs}><span>${label}</span></label>`}
@@ -2685,7 +2685,7 @@ const MODO_N={confirma:'Situações colocadas',livre:'Situações detetadas pelo
 const tpTxt=p=>{const t=tpE(p);return [t.an&&'anomalias',t.def&&'defeitos'].filter(Boolean).join(' + ')||'só preços'};
 function secTipo(p){const t=tpE(p),m=p.modo||'misto';return sec('pamb','Tipo de peritagem',`<label>De onde vêm as situações</label><div class="seg">${MODOS.map(([k])=>`<button class="${m===k?'on':''}" data-act="setModo" data-v="${k}">${MODO_N[k]}</button>`).join('')}</div><p class="muted" style="margin:4px 0 8px">${MODOS.find(x=>x[0]===m)[2]}</p>
   <label>O que se analisa</label><div class="tks">${tickBox('',t.an,'<b>Anomalias</b>','data-act="tpTk" data-k="an"')}${tickBox('',t.def,'<b>Defeitos</b>','data-act="tpTk" data-k="def"')}</div>
-  <p class="muted" style="margin:6px 0 0">Os preços não se escolhem aqui: apuram-se em 5 · Custos, para as situações que precisarem.</p>`,{cnt:pill(MODO_N[m]+' · '+tpTxt(p),'ok'),def:!p.anomalias.length&&!ensureRel(p).quesitos.length})}
+  <p class="muted" style="margin:6px 0 0">A análise de preço escolhe-se situação a situação, no € da lista.</p>`,{cnt:pill(MODO_N[m]+' · '+tpTxt(p),'ok'),def:!p.anomalias.length&&!ensureRel(p).quesitos.length})}
 /* preço unitário: 2 casas; a 3.ª só aparece quando existe (0,088) */
 const pfmt=v=>{const t=Math.round(Math.abs(+v||0)*1000+1e-7);return t%10?((+v<0?'-':'')+n2(Math.floor(t/1000)).slice(0,-3)+','+String(t%1000).padStart(3,'0')):n2(v)},eurP=v=>pfmt(v)+'\u00a0€';
 /* escrito numa célula de preço: ponto ou vírgula são casas decimais, como nas quantidades; fica com 3 casas no máximo */
