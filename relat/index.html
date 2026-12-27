@@ -33,6 +33,7 @@ h2{font-size:18px;margin:10px 0 8px;color:var(--pri)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0}
 .card.active{border-color:var(--ok);background:var(--okbg)}
 .list .card{cursor:pointer}
+.list:has(.lrow){background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0}.lrow{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:0 6px 0 0}.lrow:last-child{border-bottom:0}.lrow.active{background:var(--okbg)}.lgo{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:0 4px 0 9px;min-height:42px;cursor:pointer}.ldot{flex:none;width:8px;height:8px;border-radius:50%;background:#E08A00}.ldot.ok{background:#2e9e4f}.lcod{flex:none;font-size:13px}.ltx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.lp{flex:none;font-size:12.5px;white-space:nowrap}.lpend{color:var(--warn)}.lw{flex:none;display:none}.lrow>button{flex:none;width:34px;min-height:34px;padding:0;margin:0;font-size:12px}@media(min-width:760px){.lw{display:block}.lw .pill{margin:0 0 0 4px}}
 .cardrow{display:flex;gap:8px}.mv{display:flex;flex-direction:column;gap:5px}.grow{flex:1;min-width:0}.center{text-align:center}
 label{display:block;font-size:12.5px;color:var(--mute);margin:10px 0 4px}
 input:not([type=checkbox]),select,textarea{width:100%;font:inherit;font-size:16px;padding:8px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink)}
@@ -787,7 +788,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.61';const VERSION_DATA='2026-12-27',VERSION_HORA='12:24';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.62';const VERSION_DATA='2026-12-27',VERSION_HORA='12:49';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.3 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1605,19 +1606,17 @@ document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset?.o
 /* 1.59: 2 · Situações = o que foi apresentado; 4 · Análise = o que o perito aprecia — cada cartão mostra só o do seu passo */
 const faltaCp=n=>n===1?'falta 1 campo':`faltam ${n} campos`;
 const idFalta=a=>(apOn(a)?[['descricao','descrição']]:[['zona','NUF'],['local','Local'],['elemento','Elemento'],['descricao','descrição']]).filter(([k])=>!String(a[k]||'').trim()).map(x=>x[1]);
+/* 1.62: a lista são linhas (uma por situação), não cartões: ponto de estado · código · texto numa só linha · o essencial · setas da ordem. O pormenor (.lw) só aparece em ecrã largo; eliminar é na ficha */
 function anomCard(a,i,n,mode){
-  const p=cur(),an=mode==='analise',P=[];
-  if(an){const nF=faltamA(p,a);P.push(isDone(a)?(nF?pill(`analisada, ${faltaCp(nF)}`,'warn'):pill('✓ analisada','ok')):pill('por analisar'+(nF?` · ${faltaCp(nF)}`:''),'warn'));
-   const vals=[];if(useK(p,'conf')&&a.vals?.conf)vals.push(esc(a.vals.conf));if(useK(p,'cons')&&a.vals?.cons?.length)vals.push(esc(a.vals.cons.filter(x=>x!=='OUT').join(', ')));if(useK(p,'tipo')&&a.vals?.tipo?.length)vals.push(esc(a.vals.tipo.join(', ')));if(vals.length)P.push(pill(vals.join(' · ')));
-   if(!vnOf(p,a))P.push(pill('não observada','warn'));
-   if(ambE(p).est&&medE(a).length)P.push(pill((apOn(a)?'a reparar ':'estimativa ')+eur(r2v(medE(a).reduce((t,m)=>t+medV(m),0)))));
-   if(apOn(a)&&ambE(p).val)P.push(pill(valPend(a)?eur(valDv(a))+' · por decidir':'aceite '+eur(valAv(a)),valPend(a)?'warn':'ok'));
-   P.push(pill('📷 '+relF(a).length+(resF(a).length?` (+${resF(a).length})`:'')))}
-  else{const M=idFalta(a);if(M.length)P.push(pill('falta: '+M.join(', '),'warn'));if(a.origem==='local')P.push(pill('constatada pelo perito','bad'));if(apOn(a)&&ambE(p).val)P.push(pill('apresentado '+eur(valDv(a))))}
-  const z=[zonaTxt(a)?esc(zonaTxt(a)):'',a.elemento?`<i>${esc(a.elemento)}</i>`:''].filter(Boolean).join(' · ');
-  return `<div class="card ${a.id===S.aid?'active':''}"><div class="cardrow"><div class="grow" data-act="openAnom" data-id="${a.id}">${an?ovChip(a):''}<b>${anCode(p,a)}</b>${an?'':` <span class="muted">${esc((parteNome(p,parteOf(p,a))||'').replace(/\s*\(.*\)$/,''))}${a.ref?' · Item '+esc(a.ref):''}</span>`}${z?' · '+z:''}
-  <div class="muted clamp">${esc(a.descricao||'')}</div><div style="margin-top:4px">${P.join('')}</div></div>
-  ${an?'':`<div class="mv"><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="-1" ${i?'':'disabled'}>▲</button><button class="secondary mini" data-act="mvA" data-id="${a.id}" data-d="1" ${i<n-1?'':'disabled'}>▼</button><button class="del" data-act="delA" data-id="${a.id}">🗑</button></div>`}</div></div>`;
+  const p=cur(),an=mode==='analise',A=ambE(p),P=[],W=[],M=an?[]:idFalta(a);let ok=!M.length,tt=M.length?'falta: '+M.join(', '):'identificada';
+  if(an){const nF=faltamA(p,a),d=isDone(a);ok=d&&!nF;tt=(d?'analisada':'por analisar')+(nF?', '+faltaCp(nF):'');
+   if(!ok)W.push(pill(tt,'warn'));if(!vnOf(p,a))W.push(pill('não observada','warn'));
+   if(useK(p,'conf')&&a.vals?.conf)P.push(`<b>${esc(a.vals.conf)}</b>`);
+   if(apOn(a)&&A.val)P.push(`<span class="${valPend(a)?'lpend':''}" title="${valPend(a)?'valor por decidir':'valor aceite'}">${eur(valPend(a)?valDv(a):valAv(a))}</span>`);else if(A.est&&medE(a).length)P.push(`<span title="estimativa">${eur(r2v(medE(a).reduce((t,m)=>t+medV(m),0)))}</span>`);
+   const f=relF(a).length;P.push(`<span class="muted" title="fotografias no relatório">📷${f}</span>`)}
+  else{if(M.length)W.push(pill(tt,'warn'));if(a.origem==='local')W.push(pill('constatada pelo perito'));if(a.ref)W.push(pill('Item '+esc(a.ref)));if(apOn(a)&&A.val)P.push(`<span title="valor apresentado">${eur(valDv(a))}</span>`)}
+  const z=[zonaTxt(a),a.elemento].filter(Boolean).join(' · '),d=String(a.tit||a.descricao||'').trim().replace(/\s+/g,' ');
+  return `<div class="lrow ${a.id===S.aid?'active':''}"><div class="lgo" data-act="openAnom" data-id="${a.id}" title="${esc([d,z].filter(Boolean).join(' · '))}"><i class="ldot ${ok?'ok':''}" title="${esc(tt)}"></i>${an?ovChip(a):''}<b class="lcod">${anCode(p,a)}</b><span class="ltx">${esc(d)||(z?'':'<i class="muted">(sem descrição)</i>')}${z?`<span class="muted">${d?' · ':''}${esc(z)}</span>`:''}</span>${W.length?`<span class="lw">${W.join('')}</span>`:''}${P.length?`<span class="lp">${P.join(' ')}</span>`:''}</div>${an?'':`<button class="secondary" data-act="mvA" data-id="${a.id}" data-d="-1" title="Subir" ${i?'':'disabled'}>▲</button><button class="secondary" data-act="mvA" data-id="${a.id}" data-d="1" title="Descer" ${i<n-1?'':'disabled'}>▼</button>`}</div>`;
 }
 /* ficha da Análise: o local e a descrição já estão no cabeçalho fixo; aqui só o que lá não está e «✎ Corrigir», que abre os campos ali mesmo */
 function idResumo(p,a){const M=idFalta(a),L=[a.ref?'Item '+esc(a.ref):'',apOn(a)&&ambE(p).val?'Apresentado '+eur(valDv(a)):''].filter(Boolean);
