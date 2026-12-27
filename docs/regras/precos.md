@@ -1,9 +1,9 @@
-# Base de preços partilhada — v1.3 (2026-12-26)
+# Base de preços partilhada — v1.4 (2026-12-27)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
 ## Modelo de dados
-Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data e fonte obrigatórias).
+Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data e fonte obrigatórias) e, desde a v1.4, o **código** (campo `k`): **CUD** custo direto (soma indiretos e margem) ou **PRF** preço de referência (já é o preço final); vazio = por classificar. No Excel é a última coluna, «Código». As apps com motor anterior ignoram o campo.
 
 | Grupo | Significado |
 |---|---|
@@ -47,4 +47,4 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 |---|---|
 | AvaLias | 3.4.1 |
 | ExPropria | 0.30 |
-| periText | 1.46 |
+| periText | 1.46 (v1.4 na 1.68) |
