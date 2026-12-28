@@ -1,6 +1,6 @@
 // Relatório de Peritagem — service worker: guarda a app no aparelho para funcionar sem rede.
 // Estratégia "rede primeiro": com rede, vai sempre buscar a versão mais recente; sem rede, usa a cópia guardada.
-const CACHE = 'peritext-teste-v1';
+const CACHE = 'peritext-teste-v2';
 const ASSETS = ['./', 'index.html', '../relat/lib/jszip.min.js', '../relat/lib/docx-preview.min.js', '../relat/lib/html2canvas.min.js', '../relat/lib/fontes-calibri.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
