@@ -178,6 +178,9 @@ table.xl td:nth-child(2):not([colspan]),table.xl thead th:nth-child(2){position:
 @media(max-width:620px){table.xl td:first-child,table.xl th:first-child{position:static}table.xl td:nth-child(2):not([colspan]),table.xl thead th:nth-child(2){position:sticky;left:0;z-index:1}table.xl thead th:nth-child(2){z-index:3;background:#E9EBEE}}
 table.mx tr.csh td{background:#F3EFE2;border-top:2px solid #D8C68A}table.mx tr.cst td{background:#FAFAFA}table.fx td button.mini{margin:0;padding:4px 9px;min-height:0}.cbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cbar select{width:auto!important;max-width:260px}table.mx tr.cdm td{background:#FCFBF6}label.crp{display:inline-flex;gap:5px;align-items:center;font-size:12px;margin:0;white-space:nowrap}label.crp input{width:auto!important;margin:0}
 .prq{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}.prq label{margin:0;font-weight:400;font-size:14px;display:flex;align-items:center;gap:6px;color:inherit}.lpr,.lrow>button.lpr{background:#ECECEC;color:#999;border:1px solid #D5D5D5;border-radius:7px;font-weight:700;font-size:15px}.lpr.on,.lrow>button.lpr.on{background:#2e7d32;color:#fff;border-color:#2e7d32}table.xl td.xall{text-align:right!important;color:#555;font-size:11.5px}table.xl .xrp{color:#1F4E5F;text-decoration:underline;padding:0 3px}
+/* 1.76: matriz de análise */
+.matg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}.mato{display:flex;gap:10px;align-items:flex-start;margin:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-weight:400;cursor:pointer;color:inherit}.mato.on{background:#FFF6DC;border-color:#E3AE1F}.mato small{display:block;color:#666;font-size:12.5px}.mato input{margin-top:3px}
+table.matt td{padding:2px 8px}table.matt input{margin:2px}table.matt tr:not(.on) td:first-child{color:#8a8a8a}.matb{display:flex;gap:10px;align-items:center;font-size:13.5px;margin:0 0 10px}.matb .grow{flex:1}.matb button{flex:none}
 /* 1.71: A · situações e B · trabalhos de reparação */
 .cab{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px}@media(max-width:700px){.cab{grid-template-columns:1fr}}.cab .muted{display:block;font-size:13px}.cab .btns{margin:6px 0 0}.cab select{width:auto;max-width:100%}
 table.mx tr.cab1 td{background:#1F4E5F;color:#fff}.xgt{display:flex;align-items:center;gap:8px}table.xl .xgt input{flex:1 1 auto;width:auto!important;min-width:180px;font-weight:700}.xsb{flex:none;color:#1F4E5F;white-space:nowrap}.xsv{color:#A15C00}.xsl{display:flex;flex-wrap:wrap;gap:4px 16px;padding:6px 8px;max-width:min(900px,86vw)}.xsl label{margin:0;font-weight:400;font-size:12.5px;display:flex;align-items:center;gap:5px}
@@ -805,7 +808,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.75';const VERSION_DATA='2026-12-28',VERSION_HORA='17:06';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.76';const VERSION_DATA='2026-12-28',VERSION_HORA='17:24';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -930,6 +933,7 @@ const DEF_FIELDS=[
   {id:'rep',label:'Indícios de reparação',type:'choice',opts:[['Sim','Sim'],['Não','Não'],['Parcial','Parcial']],on:true,print:true},
   {id:'repData',label:'Data de reparação',type:'text',ph:'mm/aaaa',on:true,print:true},
   {id:'causas',label:'Causas hipotéticas',type:'long',on:false,print:true},
+  {id:'consq',label:'Consequências',type:'long',on:false,print:true,ph:'O que a situação já provocou ou pode vir a provocar: segurança, uso, salubridade, degradação…'},
   {id:'sondagens',label:'Medições e sondagens',type:'long',on:true,print:true,ph:'Ex.: humidímetro — 28 % na base da parede; termografia — ponte térmica no alinhamento da viga…'},
   {id:'medidas',label:'Solução proposta',type:'long',on:true,print:true},
   {id:'obs',label:'Observações / outras anomalias',type:'long',on:true,print:true},
@@ -1243,7 +1247,7 @@ function migrateSettings(s){
   s=Object.assign(clone(DEF_SETTINGS),s||{});
   if(!s.migFracao){if(Array.isArray(s.catZona)&&!s.catZona.includes('Fração'))s.catZona.splice(1,0,'Fração');s.migFracao=true}
   if(!s.mig158){for(const [k,L] of [['catElem',['Muros e vedações','Telhado']],['catLocal',['Cobertura']],['catLocalEsc',['Cobertura']]])if(Array.isArray(s[k]))for(const x of L)if(!s[k].some(y=>String(y).toLowerCase()===x.toLowerCase()))s[k].push(x);s.mig158=true} /* 1.58: também nos aparelhos com a lista já guardada */
-  for(const df of DEF_FIELDS)if(!s.fields.find(f=>f.id===df.id)&&!(s.removed||[]).includes(df.id))s.fields.push(clone(df));
+  for(const df of DEF_FIELDS)if(!s.fields.find(f=>f.id===df.id)&&!(s.removed||[]).includes(df.id)){const c=s.fields.findIndex(f=>f.id==='causas');df.id==='consq'&&c>=0?s.fields.splice(c+1,0,clone(df)):s.fields.push(clone(df))}
   {const g=s.fields.find(f=>f.id==='gut');if(g&&g.label==='Prioridade GUT')g.label='Prioridade'}
   if(!s._okb){if(!+s.outKB)s.outKB=200;s._okb=1}
   if(typeof s.peritoTit==='string'&&s.peritoTit.includes('Pós graduação em Ciências da Construção'))s.peritoTit=s.peritoTit.replace('Pós graduação em Ciências da Construção','Especialização em Ciências da Construção'); /* 1.36.5 */
@@ -1402,7 +1406,7 @@ function render(){
 const useK=(p,k)=>!p?.use||!!p.use[String(k).split('__')[0]];
 const isDone=a=>{const p=cur();return Object.entries(a.vals||{}).some(([k,v])=>useK(p,k)&&(Array.isArray(v)?v.length:v))||a.fotos.length>0};
 /* 1.56: a etiqueta de confirmação (sigla) está sempre disponível quando há custos a validar */
-const ANOM_F=['tipo','estado','cons','tend','urg','gut','rep','repData','causas','sondagens','medidas'];/* sem análise de anomalias no âmbito, estes campos não se pedem nem contam */
+const ANOM_F=['tipo','estado','cons','tend','urg','gut','rep','repData','causas','consq','sondagens','medidas'];/* sem análise de anomalias no âmbito, estes campos não se pedem nem contam */
 function fieldOn(p,f){const A=ambE(p);if(!A.an&&ANOM_F.includes(f.id))return false;return !!p.use?.[f.id]||(f.id==='conf'&&!!A.val)}
 function inp(bind,label,val,ph=''){return `<label>${esc(label)}</label><input data-bind="${bind}" value="${esc(val)}" placeholder="${esc(ph)}">`}
 function txt(bind,label,val,rows=3,fav){return `${label?`<label>${esc(label)}</label>`:''}<textarea data-bind="${bind}" rows="${rows}">${esc(val)}</textarea>${fav?favBar(fav,bind):''}`}
@@ -1480,9 +1484,25 @@ function secPartes(p){return `${sec('p6','Quem coloca as questões e situações
 function secLogica(p){return `${sec('p5','Lógica da análise',`<p class="muted">Escolha o par de títulos que sai em cada ficha do Word.</p>
     <div class="seg"><button class="${aeOn(p)?'on':''}" data-act="setAE">A–E (Apresentado · Análise · Ilustração · Validação · Quantidades)</button>${[['Descrição sumária','Análise'],['Situação','Análise'],['Questão','Resposta']].map(([d,c])=>`<button class="${!aeOn(p)&&lblD(p)===d&&lblC(p)===c?'on':''}" data-act="setPair" data-d="${d}" data-c="${c}">${d} / ${c}</button>`).join('')}</div>
     <p class="muted">Personalizar (opcional):</p><div class="grid2"><div><label>1.º título</label><input data-bind="p.lblDesc" ${avA(p.lblDesc,lblD(p))}></div><div><label>2.º título</label><input data-bind="p.lblCom" ${avA(p.lblCom,lblC(p))}></div></div>`,{cnt:pill(aeOn(p)?'A–E':lblD(p)+' / '+lblC(p)),def:false})}`}
-function secCampos(p){const nUse=settings.fields.filter(f=>fieldOn(p,f)).length;return `${sec('p3','Campos a atender na análise',`<p class="muted">Marque os campos sobre os quais se vai pronunciar. Só esses aparecem em cada ficha. "Imprimir" decide se saem no Word.</p>
-    <table class="tb"><tr><th>Campo</th><th class="c">Atender</th><th class="c">Imprimir</th></tr>${settings.fields.map(f=>`<tr><td>${esc(f.label)}</td><td class="c"><input type="checkbox" data-act="tickUse" data-f="${f.id}" ${p.use?.[f.id]?'checked':''}></td><td class="c"><input type="checkbox" data-act="tickPrint" data-f="${f.id}" ${p.print?.[f.id]?'checked':''} ${p.use?.[f.id]?'':'disabled'}></td></tr>`).join('')}</table>
-    <div class="btns"><button class="secondary mini" data-act="useAll" data-v="1">Marcar todos</button><button class="secondary mini" data-act="useAll" data-v="0">Desmarcar todos</button></div>`,{cnt:pill(nUse+' campo'+(nUse===1?'':'s'))})}`}
+/* 1.76: MATRIZ DE ANÁLISE — sobre o que o perito se pronuncia, em função do que se pretende no processo. Define-se em 2, logo a seguir ao tipo de peritagem.
+   p.mat = objetivos escolhidos (somam-se); cada um marca os seus tópicos, que se ajustam um a um (p.use / p.print). Sem p.mat (processos anteriores) mantém-se o que lá estava. */
+const MAT=[['const','Constatar','confirmar se existe o que é alegado',['conf','tipo','obs']],
+ ['causas','Causas e responsabilidades','explicar porquê, desde quando e com que efeitos',['conf','tipo','estado','cons','tend','rep','repData','causas','consq','sondagens','obs']],
+ ['repar','Reparação','o que é preciso fazer e com que urgência',['conf','tipo','cons','urg','causas','medidas','obs']],
+ ['preco','Só preços','apreciar trabalhos e valores',['conf','obs']]];
+const MAT_IDS=[...new Set(MAT.flatMap(m=>m[3])),'gut'],matDe=(p,k)=>(p.mat||[]).map(o=>MAT.find(m=>m[0]===o)).filter(m=>m&&m[3].includes(k)).map(m=>m[1]);
+const matUniao=L=>new Set(MAT.filter(m=>L.includes(m[0])).flatMap(m=>m[3]));
+function matToggle(p,k){const A=p.mat||[],on=!A.includes(k);p.use=p.use||{};p.mat=on?[...A,k]:A.filter(x=>x!==k);const U=matUniao(p.mat);for(const id of MAT.find(m=>m[0]===k)[3]){if(on)p.use[id]=true;else if(!U.has(id))p.use[id]=false}}
+const matPor=(p,m)=>{p.mat=[...(m.mat||[])];for(const f of settings.fields){if(f.id in (m.use||{}))p.use[f.id]=!!m.use[f.id];if(f.id in (m.print||{}))p.print[f.id]=!!m.print[f.id]}};
+const matTx=p=>{const L=(p.mat||[]).map(k=>MAT.find(m=>m[0]===k)?.[1]).filter(Boolean);return L.length?L.join(' + '):'personalizada'};
+const matCampos=p=>settings.fields.filter(f=>fieldOn(p,f)).map(f=>f.label);
+function secMatriz(p){const M=settings.mats||[],n=matCampos(p).length,dados=id=>p.anomalias.some(a=>{const v=a.vals?.[id];return Array.isArray(v)?v.length:v&&(typeof v!=='object'||Object.values(v).some(Boolean))});
+ return sec('mat','Matriz de análise',`<label style="margin-top:0">O que se pretende neste processo <span class="muted">(pode escolher vários; os tópicos somam-se)</span></label>
+  <div class="matg">${MAT.map(([k,t,d])=>`<label class="mato ${(p.mat||[]).includes(k)?'on':''}"><input type="checkbox" data-act="matTk" data-k="${k}" ${(p.mat||[]).includes(k)?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')}</div>
+  <label>Tópicos sobre os quais se pronuncia</label>
+  <table class="tb matt"><tr><th>Tópico</th><th class="c">Pronúncia</th><th class="c">Sai no Word</th></tr>${settings.fields.map(f=>{const u=!!p.use?.[f.id],q=matDe(p,f.id);return `<tr class="${u?'on':''}"><td>${esc(f.label)}${u&&!q.length&&(p.mat||[]).length?' <span class="muted">· acrescentado por si</span>':!u&&q.length?' <span class="muted">· retirado por si</span>':''}${!u&&dados(f.id)?' <span class="pill warn">com dados guardados</span>':''}</td><td class="c"><input type="checkbox" data-act="tickUse" data-f="${f.id}" aria-label="Pronúncia sobre ${esc(f.label)}" ${u?'checked':''}></td><td class="c"><input type="checkbox" data-act="tickPrint" data-f="${f.id}" aria-label="${esc(f.label)} no Word" ${p.print?.[f.id]?'checked':''} ${u?'':'disabled'}></td></tr>`}).join('')}</table>
+  <p class="muted" style="margin:6px 0">O comentário livre existe sempre. Só os tópicos marcados aparecem nas fichas, contam como «por preencher» e entram na frase «O que se pretende». Desligar um tópico não apaga o que já escreveu.</p>
+  <div class="btns" style="margin-bottom:0">${M.length?`<select data-act="matUsa" style="flex:1 1 220px;min-width:0"><option value="">📚 Usar uma matriz guardada…</option>${M.map((m,i)=>`<option value="${i}">${esc(m.nome)}${settings.matDef===m.nome?' (usada nos processos novos)':''}</option>`).join('')}<option value="gerir">✎ Eliminar uma matriz guardada…</option></select>`:''}<button class="secondary mini" data-act="matGuarda">💾 Guardar esta matriz</button></div>`,{cnt:pill(`${matTx(p)} · ${n} tópico${n===1?'':'s'}`,n?'ok':'warn'),def:!p.anomalias.length})}
 // ----- 3 · Visita -----
 /* 1.55 (módulo «Visitas» do AvaLias): uma ficha por deslocação — encontro, tempo, presenças, situações vistas (pela ordem de visita) e condições.
    A 1.ª visita continua em p.visita (e r.hora, r.tempo); as seguintes em r.visitas. a.vn = n.º da visita em que a situação foi vista (por defeito 1; 0 = não observada, com a.nvM = motivo); a.presAus = quem não acompanhou */
@@ -1572,9 +1592,10 @@ function matrixHTML(p){const C=mxCols(p),on=C.filter(c=>mxOn(p,c)),an=p.anomalia
    <div class="mxw"><table class="mx"><thead><tr><th>Situação</th>${on.map(c=>`<th>${esc(c.l)}</th>`).join('')}</tr></thead>
    <tbody>${an.length>1?`<tr class="eq"><td><b class="eqd">⇣ Igual em todas</b></td>${on.map(c=>`<td>${mxEqCell(p,c)}</td>`).join('')}</tr>`:''}${an.map(a=>`<tr data-aid="${a.id}"><td><b data-act="openAnom" data-id="${a.id}" class="mxcode">${anCode(p,a)}</b><div class="mxd">${esc(String(a.descricao||'').slice(0,60))}</div></td>${on.map(c=>`<td class="${(c.id?!String(a[c.k]||'').trim():!(c.k==='conf'&&a.origem==='local')&&mxVz(a,c.k))?'vz':''}">${mxCell(p,a,c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 // ----- 4 · Análise -----
-function themesOf(p){const fs=settings.fields.filter(f=>fieldOn(p,f)&&f.type!=='long');return [['','📋 Ficha a ficha'],['mx','▦ Matriz'],['fotos','📷 Fotografias'],...fs.map(f=>[f.id,f.label]),['com','💬 Comentário']]}
+function themesOf(p){const fs=settings.fields.filter(f=>fieldOn(p,f)&&f.type!=='long');return [['','📋 Ficha a ficha'],['mx','▦ Quadro geral'],['fotos','📷 Fotografias'],...fs.map(f=>[f.id,f.label]),['com','💬 Comentário']]}
+const matBar=p=>`<div class="matb"><span class="grow"><b>Matriz de análise:</b> ${esc(matCampos(p).join(' · '))||'nenhum tópico'}</span><button class="secondary mini" data-act="matVer">Alterar ›</button></div>`;
 function vAnal(){const p=cur(),an=p.anomalias,done=an.filter(isDone).length;const T=S.theme||'';const TH=themesOf(p);if(!TH.some(t=>t[0]===T))S.theme='';
-  const head=`<h2>4 · Análise</h2><div class="card"><div class="bar"><i style="width:${an.length?Math.round(100*done/an.length):0}%"></i></div><b>${done}/${an.length}</b> analisadas
+  const head=`<h2>4 · Análise</h2>${matBar(p)}<div class="card"><div class="bar"><i style="width:${an.length?Math.round(100*done/an.length):0}%"></i></div><b>${done}/${an.length}</b> analisadas
     <div class="btns" style="margin:8px 0 0"><button class="green" data-act="newAnom" data-o="local">+ Situação detetada no local</button></div>
     <label style="margin-top:8px">Preencher por tema — o mesmo campo em todas as situações, de seguida</label><div class="seg wrap">${TH.map(([k,t])=>`<button class="${(S.theme||'')===k?'on':''}" data-act="theme" data-v="${k}">${esc(t)}</button>`).join('')}</div></div>`;
   let body='';
@@ -1585,7 +1606,7 @@ function vAnal(){const p=cur(),an=p.anomalias,done=an.filter(isDone).length;cons
     body=an.map(a=>{const hh=[a.zona,a.piso,a.local,a.elemento].filter(Boolean).map(esc).join(' / ');
       const inner=S.theme==='fotos'?fotosSecHTML(a,true):S.theme==='com'?txt('a.comentario','',a.comentario,3):f?(f.id==='conf'&&a.origem==='local'?'<p class="muted">Sem status — constatada pelo perito.</p>':fieldUI(f,a)):'';
       return `<div class="card thc" data-aid="${a.id}"><div class="thh"><b>${anCode(p,a)}</b> <span class="muted">${hh}</span><button class="secondary mini" data-act="openAnom" data-id="${a.id}" style="float:right">ficha ›</button>${a.descricao?`<div class="muted clamp">${esc(a.descricao)}</div>`:''}</div>${inner}</div>`}).join('')}
-  const AN0=anOn(p);return (AN0?head+body:'<h2>4 · Análise</h2>'+`<p class="muted">Este trabalho só apura preços. Para analisar situações, marque «Anomalias» ou «Defeitos» em 2 · Questões / situações.</p>`)+(!AN0?'':`<details class="sec" data-key="aCfg" ${S.open.aCfg?'open':''}><summary>⚙ Configuração da análise (campos a atender e títulos)</summary><div class="body">${secCampos(p)}${secLogica(p)}</div></details>`)
+  const AN0=anOn(p);return (AN0?head+body:'<h2>4 · Análise</h2>'+`<p class="muted">Este trabalho só apura preços. Para analisar situações, marque «Anomalias» ou «Defeitos» em 2 · Questões / situações.</p>`)+(!AN0?'':`<details class="sec" data-key="aCfg" ${S.open.aCfg?'open':''}><summary>⚙ Títulos da análise no Word</summary><div class="body">${secLogica(p)}</div></details>`)
     +blk('Conclusões','Apreciação geral e passos seguintes')+relRelHTML(p,'anal')+nextBtn('orc','5 · Custos')}
 /* @comum:visita v1.0 — Ordem de visita (OV_xxx): ordem real no terreno, separada do código do processo. O primeiro registo no local (foto tirada na app, GPS, «visitado hoje») sugere o número seguinte; o utilizador aceita ou corrige; os outros reajustam-se sem repetidos. Regra: docs/regras/visita.md */
 const ovCod=n=>(+n>0)?'OV_'+String(+n).padStart(3,'0'):'';
@@ -1651,6 +1672,7 @@ function vAnoms(){
   return `<h2>2 · Questões / situações</h2>
   <p class="muted" style="margin-top:-6px">Entra aqui tudo o que é perguntado, alegado ou apresentado. A apreciação faz-se em 4 · Análise.</p>
   ${secTipo(p)}
+  ${secMatriz(p)}
   ${isPart(ensureRel(p))?'':secPartes(p)}
   ${blk('Questões colocadas','O que se pretende e perguntas a responder')}
   ${relProcHTML(p,'quest')}
@@ -1711,7 +1733,7 @@ function vFicha(){
   if(ctx==='sit')h+=cstHTML(p,a)+`<div class="btns"><button class="secondary" data-act="toAnal">Analisar esta situação (4 · Análise) ▶</button></div>`;
   if(ctx==='an'){
     const prev=p.anomalias[idx-1];const prevHas=prev&&Object.entries(prev.vals||{}).some(([k,v])=>useK(p,k)&&(Array.isArray(v)?v.length:v));
-    h+=sec('f2','2 · Pronúncia',(prevHas?`<div class="btns" style="margin-top:0"><button class="secondary mini" data-act="copyPrev">⧉ Copiar a pronúncia de ${anCode(p,prev)}</button></div>`:'')+(fs.length?`<p class="reqnote">Os campos a verde são os definidos para este processo (4 · Análise › Configuração) e precisam de resposta.</p>`+(()=>{const fU=f=>{const v=a.vals?.[f.id],na=f.id==='conf'&&a.origem==='local',ok=Array.isArray(v)?v.length:v;return na?fieldUI(f,a):`<div class="req ${ok?'done':''}">${fieldUI(f,a)}</div>`};return fs.filter(f=>f.type!=='long').map(fU).join('')+`<div class="cmpbox"><div class="cmphd">💬 Comentário aos tópicos marcados acima</div><div class="muted" style="font-size:12px">Texto complementar da ${esc(lblC(p).toLowerCase())}: reforca e explica o que foi etiquetado. No relatório sai a seguir à caracterização, por baixo de «${esc(lblC(p))}:».</div>${txt('a.comentario','',a.comentario,4,'com')}</div>${cfcFld(a)}${txt('a.consid','Validação — em função do que foi visto e ouvido, considera-se: (uma linha por ponto)',a.consid,3)}`+fs.filter(f=>f.type==='long').map(fU).join('')})():'<p class="muted">Nenhum campo a atender — escolha-os em 4 · Análise › Configuração da análise.</p>'+txt('a.comentario',`Comentários complementares (opcional) — por baixo do título «${lblC(p)}:»`,a.comentario,3)+cfcFld(a)+txt('a.consid','Validação — em função do que foi visto e ouvido, considera-se: (uma linha por ponto)',a.consid,3)),{cnt:pill(`${nFilled}/${fsC.length}`,nFilled===fsC.length&&fsC.length?'ok':'warn')});
+    h+=sec('f2','2 · Pronúncia',(prevHas?`<div class="btns" style="margin-top:0"><button class="secondary mini" data-act="copyPrev">⧉ Copiar a pronúncia de ${anCode(p,prev)}</button></div>`:'')+(fs.length?`<p class="reqnote">Os campos a verde são os definidos para este processo (2 · Questões / situações › Matriz de análise) e precisam de resposta.</p>`+(()=>{const fU=f=>{const v=a.vals?.[f.id],na=f.id==='conf'&&a.origem==='local',ok=Array.isArray(v)?v.length:v;return na?fieldUI(f,a):`<div class="req ${ok?'done':''}">${fieldUI(f,a)}</div>`};return fs.filter(f=>f.type!=='long').map(fU).join('')+`<div class="cmpbox"><div class="cmphd">💬 Comentário aos tópicos marcados acima</div><div class="muted" style="font-size:12px">Texto complementar da ${esc(lblC(p).toLowerCase())}: reforca e explica o que foi etiquetado. No relatório sai a seguir à caracterização, por baixo de «${esc(lblC(p))}:».</div>${txt('a.comentario','',a.comentario,4,'com')}</div>${cfcFld(a)}${txt('a.consid','Validação — em função do que foi visto e ouvido, considera-se: (uma linha por ponto)',a.consid,3)}`+fs.filter(f=>f.type==='long').map(fU).join('')})():'<p class="muted">Nenhum campo a atender — escolha-os em 4 · Análise › Configuração da análise.</p>'+txt('a.comentario',`Comentários complementares (opcional) — por baixo do título «${lblC(p)}:»`,a.comentario,3)+cfcFld(a)+txt('a.consid','Validação — em função do que foi visto e ouvido, considera-se: (uma linha por ponto)',a.consid,3)),{cnt:pill(`${nFilled}/${fsC.length}`,nFilled===fsC.length&&fsC.length?'ok':'warn')});
     h+=fotosSecHTML(a)+cstHTML(p,a)+(aeOn(p)?`<div class="card"><label style="margin-top:0">Formato desta situação no relatório</label>${segR('aLay',[['','Como no relatório ('+((ensureRel(p).anLay||'texto')==='grelha'?'tabela':'texto corrido')+')'],['texto','Texto corrido'],['grelha','Tabela']],a.lay||'')}</div>`:'');
   }
   h+=`<div class="btns"><button class="green" data-act="stepA" data-d="1" ${idx<n-1?'':'disabled'}>Situação seguinte ▶</button><span class="grow"></span><button class="secondary mini" data-act="dupA">⧉ Duplicar</button>${ctx==='sit'?'<button class="del" data-act="delAnom">Eliminar</button>':''}</div>`;
@@ -1996,7 +2018,7 @@ function vDefs(){
   const fieldSec=(f,i)=>sec('df_'+f.id,`${esc(f.label)}`,`<label>Nome do campo</label><input data-sf="${i}" data-k="label" value="${esc(f.label)}">
     ${f.type==='choice'||f.type==='multi'?`<label>Opções — uma por linha: CÓDIGO = Texto${f.free?` (a opção ${esc(f.free)} pede rótulo livre na ficha)`:''}</label><textarea data-sf="${i}" data-k="opts">${esc(f.opts.map(([c,t])=>c&&c!==t?`${c} = ${t}`:t).join('\n'))}</textarea>`:''}
     ${f.type==='catalog'?'<p class="muted">Os valores estão na base de dados "Tipo de anomalia", acima.</p>':''}
-    <div class="tks">${tickBox('',f.on,'Atender por defeito',`data-sf="${i}" data-k="on"`)}${tickBox('',f.print,'Imprimir por defeito',`data-sf="${i}" data-k="print"`)}</div>
+    <div class="tks">${MAT_IDS.includes(f.id)?'<span class="muted" style="align-self:center">Pronúncia: define-se na Matriz de análise</span>':tickBox('',f.on,'Atender por defeito',`data-sf="${i}" data-k="on"`)}${tickBox('',f.print,'Imprimir por defeito',`data-sf="${i}" data-k="print"`)}</div>
     <div class="btns"><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="-1" ${i?'':'disabled'}>▲ Subir</button><button class="secondary mini" data-act="mvField" data-i="${i}" data-d="1" ${i<settings.fields.length-1?'':'disabled'}>▼ Descer</button><span class="grow"></span><button class="del" data-act="delField" data-i="${i}">Eliminar campo</button></div>`,{cnt:pill(TY[f.type]||f.type),def:false});
   return `<h2>Definições</h2>
   ${blk('R · Relatório','Dados do perito, modelos e mapa da capa')}${relDefsHTML()}${modDefsHTML()}${favDefsHTML()}${gmapsDefsHTML()}
@@ -2170,7 +2192,8 @@ function migrateProc(p){(p.anomalias||[]).forEach(a=>{if(a.vals&&a.vals.conf==='
     if(lock){const c={};for(const a of p.anomalias||[]){c[a.parte]=(c[a.parte]||0)+1;a.num=c[a.parte]}}}
   valMig(p);mig71(p);p.visita=p.visita||{data:p.data||'',presencas:'',gps:null};if(p.printVistoria===undefined)p.printVistoria=false;return p}
 function newProc(){const p={id:uid(),partes:clone(DEF_PARTES),parteLocal:4,codigo:'',designacao:'',local:'',visita:{data:'',presencas:'',gps:null},printVistoria:false,use:{},print:{},resumo:'',printResumo:false,amb:{an:true},fx71:1,anomalias:[],createdAt:Date.now(),updatedAt:Date.now()};
-  for(const f of settings.fields){p.use[f.id]=!!f.on;p.print[f.id]=!!f.print}return p}
+  for(const f of settings.fields){p.use[f.id]=!!f.on;p.print[f.id]=!!f.print}
+  const md=(settings.mats||[]).find(m=>m.nome===settings.matDef);if(md)matPor(p,md);else{p.mat=['causas'];const U=matUniao(p.mat);for(const f of settings.fields)if(MAT_IDS.includes(f.id))p.use[f.id]=U.has(f.id)}return p}
 const nextNum=(p,pt)=>Math.max(0,...p.anomalias.filter(a=>parteOf(p,a)==pt).map(a=>a.num||0))+1;
 function renumParte(p,pt){if(!p.lockNum)return;let k=0;for(const x of p.anomalias)if(parteOf(p,x)==pt)x.num=++k}
 function seqOk(p){if(!p.lockNum)return true;const c={};for(const x of p.anomalias){const pt=parteOf(p,x);c[pt]=(c[pt]||0)+1;if(x.num!==c[pt])return false}return true}
@@ -2196,7 +2219,7 @@ const CONSEQ_INTRO_OLD=['Sob pena de outras considerações que possam vir a suc
 // textos introdutórios por defeito (verde no modelo): sem «:» no fim, continuam na mesma frase o texto livre que se segue
 const OBJ_INTRO='Em função do que é solicitado, o presente relatório pretende';
 /* 1.36: texto do objeto nos relatórios particulares (por defeito; editável em «Objeto da análise») */
-const objPartDef=p=>`Em função do que é solicitado, o presente relatório pretende analisar um conjunto de situações de engenharia e construção, que se manifestam ${(p&&p.uso)==='esc'?'numa fração destinada a escritórios':'numa habitação'}.\nA análise pretende interpretar o tipo de problemas, bem como, as suas causas prováveis, à luz do conhecimento técnico na área de patologia de edifícios e regras de construção.`;
+const objPartDef=p=>`Em função do que é solicitado, o presente relatório pretende analisar um conjunto de situações de engenharia e construção, que se manifestam ${(p&&p.uso)==='esc'?'numa fração destinada a escritórios':'numa habitação'}.\nA análise pretende interpretar o tipo de problemas, ${p&&p.mat&&!p.use?.causas?'':'bem como, as suas causas prováveis, '}à luz do conhecimento técnico na área de patologia de edifícios e regras de construção.`;
 const DECURSO_INTRO='Para efeitos de análise e caraterização, foi percorrido';
 const DECURSO_DEF='o interior da fração e o exterior do edifício';
 const CTX_INTRO='Trata-se de';
@@ -2679,7 +2702,10 @@ const AMB=[['an','Análise de anomalias','situações, inspeção, causas e cons
 const ambE=p=>{const s=p.amb||(p.amb={});if(s.an===undefined)s.an=true;return {get an(){return s.an},set an(v){s.an=v},get val(){return valHas(p)},get est(){return orcHas(p)}}};
 /* 1.64: o que é colocado — anomalias e/ou defeitos (âmbito «an»); custos alegados (val) e custos de reparação (est) são o bloco de custos */
 const tpE=p=>{const A=ambE(p);if(!p.tp||(!!(p.tp.an||p.tp.def))!==!!A.an)p.tp={an:!!A.an,def:false};return p.tp};
-const ambFr=(p,x)=>{const t=tpE(p);if(x[0]==='val'){const R=valR(p),c=R.some(a=>!semAl(a)),z=R.some(semAl);return c?x[3]+(z?', e apurar o preço das restantes situações indicadas':''):'apurar o preço das situações indicadas, em função do que foi possível constatar'}return x[0]!=='an'||!t.def?x[3]:`analisar ${t.an?'as anomalias e os defeitos':'os defeitos'} identificados, as suas causas prováveis e consequências`};
+const anFr=(p,t)=>{const u=k=>{const f=settings.fields.find(z=>z.id===k);return !!f&&fieldOn(p,f)},nm=t.def?(t.an?'as anomalias e os defeitos identificados':'os defeitos identificados'):'as anomalias ou situações identificadas';if(!p.mat)return '';
+ const cs=u('causas'),cq=u('consq')||u('cons'),L=[nm,cs&&(cq?(u('tend')?'as suas causas prováveis':'as suas causas prováveis e consequências'):'as suas causas prováveis'),cq&&(!cs||u('tend'))&&(cs?'consequências':'as suas consequências'),u('tend')&&(cs||cq?'tendência de evolução':'a sua tendência de evolução')].filter(Boolean);
+ const fim=u('medidas')?', com indicação da solução proposta para a reparação':'';if(L.length===1)return `verificar ${nm}, em função do que foi possível constatar${fim}`;const k=L.length;return 'analisar '+(/ e consequências$/.test(L[k-1])?L.join(', '):k===2?L.join(' e '):L.slice(0,-1).join(', ')+' e '+L[k-1])+fim};
+const ambFr=(p,x)=>{const t=tpE(p);if(x[0]==='an'){const z=anFr(p,t);if(z)return z}if(x[0]==='val'){const R=valR(p),c=R.some(a=>!semAl(a)),z=R.some(semAl);return c?x[3]+(z?', e apurar o preço das restantes situações indicadas':''):'apurar o preço das situações indicadas, em função do que foi possível constatar'}return x[0]!=='an'||!t.def?x[3]:`analisar ${t.an?'as anomalias e os defeitos':'os defeitos'} identificados, as suas causas prováveis e consequências`};
 async function tpToggle(p,k){const A=ambE(p),t=tpE(p);t[k]=!t[k];const an=t.an||t.def;if(!an&&!A.val&&!A.est){t[k]=true;toast('Só se podem desligar as duas quando já houver preços em 5 · Custos.',1);return}A.an=an;await saveProc();if(!an&&p.anomalias.length)toast('Os registos guardam-se, mas deixam de sair no relatório.')}
 const MODO_N={confirma:'Situações colocadas',livre:'Situações detetadas pelo perito',misto:'Ambas'};
 const tpTxt=p=>{const t=tpE(p);return [t.an&&'anomalias',t.def&&'defeitos'].filter(Boolean).join(' + ')||'só preços'};
@@ -4021,7 +4047,8 @@ document.addEventListener('click',async e=>{{const _x=e.target.closest&&e.target
     case 'addParte':{const n=Math.max(0,...p.partes.map(x=>+x.n))+1;p.partes.push({n,nome:'Parte '+n});await saveProc();S.scrollTop=window.scrollY;break}
     case 'delParte':{const x=p.partes[+el.dataset.i];const k=p.anomalias.filter(a=>parteOf(p,a)==x.n).length;if(k)return toast(`A parte ${x.n} tem ${k} anomalia(s) — mude-as primeiro de parte.`,1);if(p.partes.length<2)return;p.partes.splice(+el.dataset.i,1);await saveProc();S.scrollTop=window.scrollY;break}
     case 'sortParte':{const order=new Map(p.anomalias.map((a,i)=>[a,i]));p.anomalias.sort((x,y)=>parteOf(p,x)-parteOf(p,y)||(p.lockNum?(x.num||0)-(y.num||0):order.get(x)-order.get(y)));await saveProc();toast('Lista ordenada por parte e número.');break}
-    case 'useAll':{for(const f of settings.fields){p.use[f.id]=el.dataset.v==='1'}await saveProc();S.scrollTop=window.scrollY;break}
+    case 'matVer':if(dirty)await saveProc();S.view='anom';S.sub=null;S.open.mat=true;S.keepSec='mat';S.keepOff=130;render();return;
+    case 'matGuarda':{const nm=String(prompt('Nome desta matriz (ex.: Vícios de construção):','')||'').trim();if(!nm)return;const m={nome:nm,mat:[...(p.mat||[])],use:{...p.use},print:{...p.print}};settings.mats=settings.mats||[];const k=settings.mats.findIndex(x=>x.nome.toLowerCase()===nm.toLowerCase());if(k>=0){if(!await ask(`Já existe «${settings.mats[k].nome}». Substituir?`,['Cancelar','Substituir']))return;if(settings.matDef===settings.mats[k].nome)settings.matDef=nm;settings.mats[k]=m}else settings.mats.push(m);const d=await ask(`Usar «${nm}» em todos os processos novos?`,['Não','Sim']);if(d)settings.matDef=nm;else if(settings.matDef===nm)delete settings.matDef;await saveSettings();toast('Matriz guardada.');S.scrollTop=window.scrollY;break}
     case 'dupProc':{if(dirty)await saveProc();const src=procs.find(x=>x.id===el.dataset.id);if(!src)return;
       const c=await ask(`Duplicar o processo ${src.codigo||''}:`,['Cancelar','Só a configuração (sem situações, fotos nem dados do caso)','Tudo (situações, fotos e anexos)']);if(!c)return;
       busy(true,'A duplicar…');try{const np=await dupProcess(src,c===2);procs.push(np);await dbPut(np);S.pid=np.id;S.aid=null;S.view='proc';S.sub=null;S.open.p1=true;S.scrollTop=0;toast('Processo duplicado — altere o N_Ref.')}finally{busy(false)}break}
@@ -4171,7 +4198,9 @@ document.addEventListener('change',async e=>{{const _x=e.target.closest&&e.targe
   if(act==='rAprDoc'){const r=ensureRel(p);r.aprDocs=r.aprDocs||{};r.aprDocs[el.dataset.k]=el.checked;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='tickTpl'){settings.useTpl=el.checked;await saveSettings();S.scrollTop=window.scrollY;render();return}
   if(act==='tplIn'){const f=el.files[0];el.value='';if(!f)return;try{const u=new Uint8Array(await f.arrayBuffer());const z=await unzip(u);if(!(await z.text('word/document.xml')))throw new Error('não é um .docx');tplBytes=u;settings.tplName=f.name;settings.useTpl=true;await kvSet('tpl',u);await saveSettings();toast('Modelo carregado e ativo.');render()}catch(err){toast('Modelo inválido: '+err.message,1)}return}
-  if(act==='tickUse'){p.use[el.dataset.f]=el.checked;await saveProc();S.scrollTop=window.scrollY;render();return}
+  if(act==='matTk'){matToggle(p,el.dataset.k);await saveProc();S.scrollTop=window.scrollY;render();return}
+  if(act==='matUsa'){const v=el.value;el.value='';if(v==='')return;const M=settings.mats||[];if(v==='gerir'){const i=await ask('Que matriz quer eliminar?',['Cancelar',...M.map(m=>m.nome)]);if(!i)return;if(settings.matDef===M[i-1].nome)delete settings.matDef;M.splice(i-1,1);await saveSettings();toast('Matriz eliminada. Os processos que a usaram não mudam.')}else{matPor(p,M[+v]);await saveProc();toast(`Matriz «${M[+v].nome}» aplicada.`)}S.scrollTop=window.scrollY;render();return}
+  if(act==='tickUse'){if(!p.mat)p.mat=[];p.use[el.dataset.f]=el.checked;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='tickPrint'){p.print[el.dataset.f]=el.checked;await saveProc();return}
   if(act==='tickResumo'){p.printResumo=el.checked;await saveProc();S.scrollTop=window.scrollY;render();return}
   if(act==='tickVis'){p.printVistoria=el.checked;await saveProc();S.scrollTop=window.scrollY;render();return}
