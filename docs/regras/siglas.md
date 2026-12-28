@@ -36,4 +36,4 @@ Biblioteca comum às apps (periText, AvaLias, ExPropria e as que vierem a usá-l
 |---|---|
 | — (biblioteca criada; ainda não ligada às apps) | — |
 
-**CFC — texto-tipo (27/12/2026, periText 1.60):** nas situações com valor e validação CFC sai, logo a seguir à sigla: «Considerando que se desconhece exatamente o estado anterior e o que foi incorporado para chegar a este estado, o valor apurado incorpora apenas as operações descritas no apuramento do preço, em função do que foi visto e ouvido.» Alterável ou apagável em cada situação; sem valor associado não sai texto automático.
+**CFC — texto-tipo (27/12/2026, periText 1.60):** nas situações com valor e validação CFC sai, logo a seguir à sigla: «Considerando que se desconhece exatamente o estado anterior e o que foi incorporado para chegar a este estado, o valor calculado incorpora apenas as operações descritas no cálculo do preço, em função do que foi visto e ouvido.» Alterável ou apagável em cada situação; sem valor associado não sai texto automático.
