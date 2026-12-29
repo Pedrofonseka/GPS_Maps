@@ -844,7 +844,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: AvaLias =====
-const VERSION='3.12.170';const VERSION_DATA='23/12/2026';const VERSION_HORA='02:20';/* data da release: atualizar sempre com VERSION */
+const VERSION='3.12.171';const VERSION_DATA='29/12/2026';const VERSION_HORA='14:12';/* data da release: atualizar sempre com VERSION */
 /* @comum:precos v1.1 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3153,6 +3153,8 @@ async function avaDocxLib() { if (!(window.docx && window.docx.renderAsync)) awa
 // Depois de mostrar o Word em páginas: numerar os títulos, paginar (o visualizador não reparte o texto por páginas),
 // refazer o índice com as páginas certas e pôr «n/N» no rodapé
 function avaPdfPost(wrapper) {
+  /* 3.12.171 (como no periText 1.87): fundo branco dos trechos passa a transparente — no PDF, um trecho que muda de linha tapava o que vinha antes (ex.: «Preço:») e deixava caixas brancas nas células cinzentas */
+  for (const x of wrapper.querySelectorAll('section.docx p, section.docx span')) if (getComputedStyle(x).backgroundColor === 'rgb(255, 255, 255)') x.style.setProperty('background-color', 'transparent', 'important');
   const pt = v => parseFloat(v) * (String(v).endsWith('pt') ? 96 / 72 : 1);
   // 0) cabeçalho e rodapé: as tabulações (esquerda · centro · direita) ficam como no Word
   wrapper.querySelectorAll('section.docx > header p, section.docx > footer p').forEach(q => { if (!q.querySelector('.docx-tab-stop')) return;
