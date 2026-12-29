@@ -846,7 +846,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.87';const VERSION_DATA='2026-12-29',VERSION_HORA='10:56';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.88';const VERSION_DATA='2026-12-29',VERSION_HORA='11:05';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -1909,7 +1909,8 @@ function computeStats(p){
 // o que sai no resumo estatístico do relatório (configurável por processo)
 /* 1.87: cada situação sai por extenso uma só vez (na análise) e fecha no quadro da resposta. qOwn = questão que é a própria situação analisada, sem resposta escrita à parte; qdOn = o relatório leva o quadro de valores */
 const qTem=q=>!!String(q.resp||'').trim()||Object.values(q.rp||{}).some(t=>String(t||'').trim()),qOwn=(p,q)=>{if(p.rel?.ambito==='particular'||qTem(q)||!anOn(p))return false;const a=p.anomalias.find(x=>x.id===q.aid);return !!a&&!a.semAn};
-const qdOn=p=>valOn(p)&&alHas(p)&&!['nao','anexo'].includes(valE(p).out||'misto');
+/* 1.88: só quando todas as situações analisadas têm preço; havendo outras (ex.: detetadas pelo perito), o «Resumo de análise» mantém-se */
+const qdOn=p=>valOn(p)&&alHas(p)&&anL(p).every(a=>apOn(a))&&!['nao','anexo'].includes(valE(p).out||'misto');
 const statOn=(p,k)=>!(p.statsOff||[]).includes(k)&&(!['qtd','hier'].includes(k)||!qdOn(p)||(p.statsOn||[]).includes(k));
 function statsFor(p){const T=computeStats(p);const out=T.filter(t=>statOn(p,t.key)).map(t=>({...t}));if(out[0]?.key!=='sintese'&&statOn(p,'texto')&&T[0].text)out.unshift({key:'sintese',title:'',rows:[],text:T[0].text,noTable:true});
   if(out[0]?.key==='sintese'&&!statOn(p,'texto'))delete out[0].text;return out}
@@ -1931,7 +1932,7 @@ async function aditImport(p,f){const r=ensureRel(p),kind=/\.pdf$/i.test(f.name)?
  busy(true,'A ler o relatório entregue…');try{const lm=new Date(f.lastModified||Date.now()),A={fid:'adt_'+uid(),nome:f.name,kind,base:aditMes(`${lm.getFullYear()}-${String(lm.getMonth()+1).padStart(2,'0')}-01`),dt:aditMes(''),mot:'',conc:'',n:1,ids:[],rs:false,val:false,est:false};
   await fotoPut(A.fid,await new Promise((ok,no)=>{const q=new FileReader();q.onload=()=>ok(q.result);q.onerror=()=>no(q.error);q.readAsDataURL(f)}));let t;try{t=await aditTxt(A)}catch(e){await fotoDel(A.fid);throw e}
   const ns=[...t.matchAll(/Aditamento n\.º\s*(\d+)/g)].map(m=>+m[1]);if(ns.length)A.n=Math.max(...ns)+1;
-  if(anOn(p))for(const a of anL(p))if(!t.includes(anCode(p,a)))A.ids.push(a.id);A.rs=!!A.ids.length&&!!p.printStats;A.val=valOn(p)&&!/validação de custos/i.test(t);A.est=orcOn(p)&&!/Estimativa de custo/i.test(t);
+  if(anOn(p))for(const a of anL(p))if(!t.includes(anCode(p,a)))A.ids.push(a.id);A.rs=!!A.ids.length&&!!p.printStats;A.val=valOn(p)&&!/validação de custos|quadro de valores/i.test(t);A.est=orcOn(p)&&!/Estimativa de custo/i.test(t);
   if(r.adit?.fid)try{await fotoDel(r.adit.fid)}catch(_){}r.adit=A;S.open.radit=true;await saveProc();toast(`Relatório entregue importado. ${A.ids.length} situação(ões) que não estavam lá.`)}catch(e){toast('Não foi possível ler: '+e.message,1)}finally{busy(false)}S.scrollTop=window.scrollY;render()}
 function aditHTML(p){const r=ensureRel(p),A=r.adit,B=(k,l,ph)=>`<label>${l}</label><input data-bind="ad.${k}" value="${esc(A?.[k]??'')}" placeholder="${esc(ph||'')}">`;
  return sec('radit','Aditamento a um relatório já entregue',`<p class="muted" style="margin-top:0">Para completar um relatório que já seguiu. Importa-se o relatório <b>tal como foi entregue</b> (Word ou PDF) e a app junta-lhe o «Aditamento n.º …» com o que escolher. O texto entregue não se altera: só leva uma nota de versão consolidada e, nos capítulos atualizados, a remissão para o aditamento.</p>
@@ -1946,7 +1947,7 @@ function aditHTML(p){const r=ensureRel(p),A=r.adit,B=(k,l,ph)=>`<label>${l}</lab
   <div class="btns"><button class="green" data-act="adGo">📄 Gerar versão consolidada</button></div><p class="muted">Nome do ficheiro: <b>${esc(aditNome(p,A)+'.'+A.kind)}</b></p>`:''}`,{cnt:A?pill('Aditamento n.º '+(A.n||1),'ok'):'',def:false})}
 async function aditGerar(p){const r=ensureRel(p),A=r.adit;if(!A?.fid)return toast('Importe primeiro o relatório entregue.',1);const ids=A.ids.filter(id=>p.anomalias.some(a=>a.id===id)),val=!!A.val&&valHas(p),est=!!A.est&&orcHas(p);const esc2=(A.esc||[]).filter(x=>String(x.txt||'').trim());if(!ids.length&&!val&&!est&&!A.rs&&!esc2.length)return toast('Escolha o que entra no aditamento.',1);if(!await verGuard())return;
  const base=await anexData({id:A.fid});if(!base)return toast('O relatório entregue já não está neste aparelho — importe-o de novo.',1);
- const nm=aditNome(p,A),q={...p,amb:{...ambE(p),an:ids.length||A.rs?true:ambE(p).an},printStats:A.rs?true:p.printStats};let o;
+ const nm=aditNome(p,A),q={...p,amb:{...ambE(p),an:ids.length||A.rs?true:ambE(p).an},printStats:A.rs?true:p.printStats,statsOn:A.rs?['qtd','hier']:p.statsOn};let o;
  busy(true,'A gerar o aditamento…');try{window.__ADIT={pdf:A.kind==='pdf',nome:nm+'.'+A.kind,ids,n:parseInt(A.n)||1,dt:String(A.dt||'').trim()||aditMes(''),base:String(A.base||'').trim(),mot:String(A.mot||'').trim(),conc:String(A.conc||'').trim(),rs:!!A.rs,val,est,ped:String(A.ped||'').trim(),esc:esc2};o=await buildRelat(q)}finally{window.__ADIT=null;busy(false)}
  if(!await chkAsk(o.chk))return;const A2={...A,n:parseInt(A.n)||1,dt:String(A.dt||'').trim()||aditMes(''),val,est,arq:nm+'.docx'};
  if(A.kind==='docx'){let out;busy(true,'A juntar ao relatório entregue…');try{out=await aditMerge(await dataURLtoBlob(base),new Blob([o.bytes]),A2)}finally{busy(false)}await saveBlob(out,nm+'.docx');toast('Versão consolidada pronta. Ao abrir no Word, aceite a atualização do índice.')}
@@ -3652,7 +3653,7 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
     body+=await fotoGrid(hF);
     if(ad.length)body+=P(R('Documentos juntos (em anexo):',{b:true}))+ad.map(([x,i])=>CHK(true,anexLbl(x,i))).join('')+E()}return body};
   /* 1.78: capítulos escolhidos em 6 · Relatório — saem entre os fixos, pela ordem de r.ord */
-  const qdRespX=()=>!part&&AN&&qdOn(p)&&!QS.length&&QO.every(q=>apOn(p.anomalias.find(a=>a.id===q.aid)));
+  const qdRespX=()=>!part&&AN&&valOn(p)&&alHas(p)&&!['nao','anexo'].includes(valE(p).out||'misto')&&QO.length>0&&!QS.length&&QO.every(q=>apOn(p.anomalias.find(a=>a.id===q.aid)));
   let ordI=0;const capAte=async k=>{const n=k?r.ord.indexOf(k):r.ord.length;let x='';for(;ordI<n;ordI++){const c=r.ord[ordI];if(c==='apr')x+=await aprXml();
    else if(c==='ctx'){if(ctxOk)x+=E()+H1('Contextualização')+await ctxCap();}
    else if(c==='resp'){if(!part&&(QS.length||QO.length)&&!qdRespX()){x+=(ordI>r.ord.indexOf('AN')?BRK:E())+H1('Resposta ao solicitado')+E()+(QS.length?QBLK(true):'');
