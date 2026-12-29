@@ -854,7 +854,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.94';const VERSION_DATA='2026-12-29',VERSION_HORA='15:29';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.95';const VERSION_DATA='2026-12-29',VERSION_HORA='15:42';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3884,7 +3884,8 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   {const cod=new Set(o.anoms.map(a=>a._code)),HD=[...full.matchAll(/<w:p(?: [^>]*)?><w:pPr><w:pStyle w:val="Cabealho[1-4]"\/>(?:(?!<\/w:p>)[\s\S])*<\/w:p>/g)],tx=x=>(x.match(/<w:t(?: [^>]*)?>[^<]*/g)||[]).map(t=>t.replace(/<w:t[^>]*>/,'')).join(''),KN=x=>x.replace(/<w:p( [^>]*)?>(<w:pPr>(?:<w:pStyle [^>]*\/>)?)?(<w:keepNext\/>)?/g,(m,at,pp,k)=>k?m:`<w:p${at||''}>`+(pp?pp+'<w:keepNext/>':'<w:pPr><w:keepNext/></w:pPr>'));
    let out='',pos=0;HD.forEach((h,i)=>{const c=tx(h[0]).split(' – ')[0].trim();if(!cod.has(c))return;const fim=HD[i+1]?HD[i+1].index:full.length;let seg=full.slice(h.index,fim),cauda='',m;const pb=seg.search(/<w:br w:type="page"\/>|<w:pageBreakBefore\/>/);if(pb>0){const q=Math.max(seg.lastIndexOf('<w:p>',pb),seg.lastIndexOf('<w:p ',pb));if(q>0){cauda=seg.slice(q);seg=seg.slice(0,q)}}
      while((m=/<w:p(?: [^>]*)?>(?:<w:pPr>(?:(?!<\/w:pPr>)[\s\S])*<\/w:pPr>)?<\/w:p>$/.exec(seg))){cauda=m[0]+cauda;seg=seg.slice(0,m.index)}
-     if(HD[i+1]||cauda){out+=full.slice(pos,h.index)+KN(seg)+cauda;pos=fim}});full=out+full.slice(pos)}
+     if(HD[i+1]||cauda){out+=full.slice(pos,h.index)+(wAlt(seg)<=640?KN(seg).replace(/<w:cantSplit\/>/g,''):KN(seg))+cauda;pos=fim}});full=out+full.slice(pos);
+   full=wJuntos(full,x=>cod.has(tx(x).split(' – ')[0].trim()),KN)}
   // dentro das tabelas, o parágrafo não leva o fundo branco do estilo do gabinete (senão fica uma moldura à volta do texto nas células com fundo)
   {let d=0;full=full.replace(/<w:tbl>|<\/w:tbl>|(<w:pPr><w:pStyle w:val="1-periTextogeral"\/>(?:<w:keepNext\/>|<w:keepLines\/>|<w:pageBreakBefore\/>|<w:widowControl\/>)*)(?!<w:pBdr|<w:shd|<w:keepNext|<w:keepLines|<w:pageBreakBefore|<w:widowControl)/g,(m,g)=>{if(m==='<w:tbl>'){d++;return m}if(m==='</w:tbl>'){d--;return m}return d>0?g+'<w:shd w:val="clear" w:color="auto" w:fill="auto"/>':m})}
   // cada imagem vai dentro de um controlo de conteúdo «Imagem» (Programador): um clique sobre ela permite trocá-la no Word
@@ -4036,6 +4037,20 @@ function avaPdfPost(wrapper) {
   wrapper._avaToc = tocLinks;
   return avaPdfPaginate(wrapper);
 }
+/* 1.95: quadros, tabelas e blocos de texto relacionado que não caibam na página ativa começam na seguinte.
+   Bloco = o tópico inteiro (título e conteúdo), se couber numa página; senão, cada conjunto seguido (até à linha em branco), com o seu título. No Word: «manter com o seguinte» */
+function wElems(full){const L=[],re=/<w:p(?=[ >\/])[^>]*?(\/?)>|<\/w:p>|<w:tbl>|<\/w:tbl>|<w:sectPr/g;let d=0,i=0,m;while((m=re.exec(full))){const t=m[0];if(t==='<w:sectPr'){if(!d)L.push({s:m.index,e:m.index,fim:1});continue}if(m[1]==='/')continue;if(t[1]==='/'){d--;if(!d)L.push({s:i,e:re.lastIndex})}else{if(!d)i=m.index;d++}}
+ for(const x of L){x.x=full.slice(x.s,x.e);x.cab=/^<w:p[^>]*><w:pPr>(?:<w:pStyle w:val="Cabealho[1-4]"\/>)/.test(x.x);x.tb=x.x.startsWith('<w:tbl>');x.vz=!x.tb&&!/<w:t[ >]|<w:drawing|<w:object|<w:pict|<w:sym/.test(x.x);x.pb=/<w:br w:type="page"\/>|<w:pageBreakBefore\/>/.test(x.x);x.nd=/<w:pStyle w:val="[^"]*ndice/.test(x.x)}return L}
+/* altura aproximada, em pontos */
+function wAlt(x,W=9638){if(x.startsWith('<w:tbl>')){let h=0;for(const r of x.split(/<w:tr[ >]/).slice(1)){let m=0;for(const c of r.split(/<w:tc>/).slice(1)){const w=+(c.match(/<w:tcW w:w="(\d+)" w:type="dxa"/)||[])[1]||W/2;m=Math.max(m,wAlt(c,w))}h+=m+3}return h}
+ let h=0;for(const p of x.split(/<w:p(?=[ >])/).slice(1)){const o=p.match(/style="width:[\d.]+pt;height:([\d.]+)pt"/),im=[...p.matchAll(/<wp:extent cx="\d+" cy="(\d+)"/g)].reduce((t,m)=>Math.max(t,m[1]/12700),0),t=(p.match(/<w:t(?: [^>]*)?>[^<]*/g)||[]).join('').replace(/<w:t[^>]*>/g,''),sp=p.match(/<w:spacing [^>]*\/>/)?.[0]||'',n=k=>+(sp.match(new RegExp('w:'+k+'="(\\d+)"'))||[])[1]||0;
+  h+=(o?+o[1]:im||13.5*Math.max(1,Math.ceil(t.length/(W/92))))+(sp?(n('before')+n('after'))/20:4)}return h}
+function wJuntos(full,ficha,KN){const L=wElems(full),ini=L.findIndex(x=>x.cab),CAP=610;if(ini<0)return full;const K=new Set(),alt=(a,b)=>{let h=0;for(let i=a;i<b;i++)h+=wAlt(L[i].x);return h},junta=(a,b)=>{while(b>a&&L[b-1].vz)b--;for(let i=a;i<b;i++)if(!L[i].vz||i>a)K.add(i)};
+ for(let i=ini;i<L.length;){let a=i;while(i<L.length&&(L[i].cab||L[i].vz&&i>a)&&!(i>a&&L[i].pb))i++;if(i===a)i++;let b=i;while(b<L.length&&!L[b].cab&&!L[b].pb&&!L[b].fim&&!L[b].nd)b++;
+  const cabs=[];for(let j=a;j<i;j++)if(L[j].cab)cabs.push(j);const uc=cabs[cabs.length-1];
+  if(!(uc!=null&&ficha(L[uc].x))){let f=b;while(f>i&&L[f-1].vz)f--;if(alt(a,f)<=CAP)junta(a,b);else for(let j=i,c=a;j<b;){while(j<b&&L[j].vz)j++;let q=j;while(q<b&&!L[q].vz)q++;if(alt(c<i?c:j,q)<=CAP)junta(c<i?c:j,q);c=i;j=q}}
+  i=Math.max(b,a+1);while(i<L.length&&(L[i].fim||L[i].nd))i++}
+ let o='',p=0;L.forEach((x,i)=>{if(!K.has(i))return;o+=full.slice(p,x.s)+KN(x.x).replace(/<w:cantSplit\/>/g,'');p=x.e});return o+full.slice(p)}
 function avaPdfPaginate(wrapper) {
   const pt = v => parseFloat(v) * (String(v).endsWith('pt') ? 96 / 72 : 1);
   const tocLinks = wrapper._avaToc || [];
@@ -4061,6 +4076,15 @@ function avaPdfPaginate(wrapper) {
     }
     /* 1.91: a ficha de análise que não cabe no resto da página passa inteira para a seguinte, com o título do capítulo se vier logo antes */
     let fich = false; { const vazio = x => !x.textContent.trim() && !x.querySelector('img,svg,canvas,table') && x.tagName !== 'TABLE'; while (moveFrom < kids.length - 1 && vazio(kids[moveFrom])) moveFrom++; const cab = x => x.tagName === 'P' && /docx_cabe/i.test(x.className); let f = moveFrom; while (f > 0 && !cab(kids[f])) f--; if (cab(kids[f]) && /^\s*(?:[\d.]+\s*)?[A-Z]{1,3}\.\d{3}\s+–\s/.test(kids[f].textContent)) { while (f > 0 && (cab(kids[f - 1]) || !kids[f - 1].textContent.trim() && !kids[f - 1].querySelector('img,svg,canvas'))) f--; if (f > 0 && kids.slice(0, f).some(x => x.textContent.trim() || x.querySelector('img,svg,canvas'))) { moveFrom = f; splitTable = null; fich = true; } } if (!fich) moveFrom = k; }
+    /* 1.95: a mesma regra para tudo — o tópico inteiro, se couber numa página; senão, o conjunto seguido onde a página acaba, com o seu título */
+    if (!fich) { const vz = x => x.tagName !== 'TABLE' && !x.textContent.trim() && !x.querySelector('img,svg,canvas,object'), cab = x => x.tagName === 'P' && /docx_cabe/i.test(x.className), nd = x => /ndice/i.test(x.className), cheio = n => kids.slice(0, n).some(x => !vz(x)), bot = x => x.offsetTop + x.offsetHeight;
+      let m = k; while (m < kids.length - 1 && vz(kids[m])) m++;
+      if (!vz(kids[m]) && !nd(kids[m])) {
+        let a = m; while (a > 0 && !cab(kids[a])) a--; let e = m + 1; while (e < kids.length && !cab(kids[e])) e++; while (e > m + 1 && vz(kids[e - 1])) e--;
+        let top = a; if (cab(kids[a])) while (top > 0 && (cab(kids[top - 1]) || vz(kids[top - 1]) && kids.slice(0, top - 1).some(cab) && (() => { let q = top - 1; while (q > 0 && vz(kids[q])) q--; return cab(kids[q]); })())) top--;
+        if (cab(kids[a]) && cheio(top) && bot(kids[e - 1]) - kids[top].offsetTop <= H) { moveFrom = top; splitTable = null; fich = true; }
+        else { let b = m; while (b > 0 && !vz(kids[b - 1]) && !cab(kids[b - 1])) b--; let q = m + 1; while (q < kids.length && !vz(kids[q]) && !cab(kids[q])) q++; let t = b; while (t > 0 && isHead(kids[t - 1])) t--;
+          if (cheio(t) && bot(kids[q - 1]) - kids[t].offsetTop <= H) { moveFrom = t; splitTable = null; fich = true; } } } }
     if (!splitTable && !fich) { while (moveFrom > 0 && isHead(kids[moveFrom - 1])) moveFrom--; if (moveFrom === 0) { if (kids.length < 2) continue; moveFrom = Math.max(1, k); } }
     const ns = sec.cloneNode(false); ns.style.minHeight = sec.style.minHeight;
     const hd = sec.querySelector(':scope > header'), ft = sec.querySelector(':scope > footer');
