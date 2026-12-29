@@ -514,8 +514,10 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
     const fotos=PH?(a.fotos||[]):[];
     const AEX=aeOn(proc),aeT=(a.lay||layout)!=='texto',ae={tit:'',B:[]};
     if(AEX){const B=ae.B,V=ambE(proc).val,loc=[zona,a.elemento].filter(Boolean).join(' — '),d=String(a.descricao||'').trim(),ap=V?aeAp(a):'';ae.tit=sitTit(a);const Ln=t=>String(t).split('\n').filter(x=>x.trim()).map(t=>({t}));
-      {const x=[];if(d&&d!==ae.tit)x.push(...Ln(d));if(ap)x.push({t:ap});if(!x.length&&d)x.push(...Ln(d));if(x.length)B.push({t:a.origem==='local'?'Constatado no local pelo perito':'Apresentado',p:x})}
-      {const x=[];if(loc&&ae.tit!==[a.zona,a.piso,a.local].filter(Boolean).filter((v,i,z)=>z.indexOf(v)===i).concat(a.elemento||[]).filter(Boolean).join(' · '))x.push({t:'Local: '+loc});const it=items.filter(z=>z[0]!==(shortF.find(f=>f.id==='conf')||{}).label);for(let i=0;i<it.length;i+=3)x.push({t:it.slice(i,i+3).map(z=>z.join(': ')).join('    ·    ')});if(String(a.comentario||'').trim())x.push(...Ln(a.comentario));
+      /* 1.91: A = o que é alegado, o valor e o local; B = só a apreciação do perito (aspetos e comentário). Os concluídos antes mantêm a disposição que tinham */
+      const vA=proc.fim&&!proc.cm1,locL=loc&&ae.tit!==[a.zona,a.piso,a.local].filter(Boolean).filter((v,i,z)=>z.indexOf(v)===i).concat(a.elemento||[]).filter(Boolean).join(' · ')?{t:'Local: '+loc}:null;
+      {const x=[];if(d&&d!==ae.tit)x.push(...Ln(d));if(!vA&&locL)x.push(locL);if(ap)x.push({t:(vA?'':'Valor alegado: ')+ap});if(!x.length&&d)x.push(...Ln(d));if(x.length)B.push({t:a.origem==='local'?'Constatado no local pelo perito':'Apresentado',p:x})}
+      {const x=[];if(vA&&locL)x.push(locL);const it=items.filter(z=>z[0]!==(shortF.find(f=>f.id==='conf')||{}).label);for(let i=0;i<it.length;i+=3)x.push({t:it.slice(i,i+3).map(z=>z.join(': ')).join('    ·    ')});if(String(a.comentario||'').trim())x.push(...Ln(a.comentario));
        for(const f of longF)if(f.id!=='medidas'){const t=fieldValueText(f,a.vals?.[f.id],settings,a.vals);if(t)x.push({t:f.label+':',b:1},...Ln(t))}if(x.length)B.push({t:'Análise',p:x})}
       if(fotos.length)B.push({t:'Ilustração',fotos:1});
       {const x=[],st=a.origem==='local'?'':vSt(a),cs=aeCons(a);if(st&&(V||proc.print?.conf))x.push({t:VAL_STN(st),b:1});if(cfcTx(a))x.push(...Ln(cfcTx(a)));if(cs)x.push({t:AE_VAL},...Ln(cs).map(z=>({t:/^\s*[-–•]/.test(z.t)?z.t.trim():'- '+z.t.trim()})));if(x.length)B.push({t:'Validação',p:x})}
@@ -850,7 +852,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='1.90';const VERSION_DATA='2026-12-29',VERSION_HORA='12:56';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='1.91';const VERSION_DATA='2026-12-29',VERSION_HORA='13:46';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.5 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3851,8 +3853,13 @@ async function buildRelat(p){ensureRel(p);const r=p.rel,col=isCol(r),part=isPart
   /* 1.60 (regra de espaçamento): uma linha em branco antes de cada título; nenhuma entre o título e o que vem a seguir (texto ou subtítulo) */
   {const VZ='<w:p><w:pPr><w:pStyle w:val="1-periTextogeral"\\/>(?:<w:spacing [^>]*\\/>)?<\\/w:pPr><\\/w:p>',HD='<w:p><w:pPr><w:pStyle w:val="Cabealho[123]"\\/>';
    full=full.replace(new RegExp(`(${HD}(?:(?!<\\/w:p>)[\\s\\S])*<\\/w:p>)(?:${VZ})+`,'g'),'$1').replace(new RegExp(`(?:${VZ})+(?=${HD})`,'g'),BL)}
+  /* 1.91: uma ficha de análise que não caiba no resto da página começa na seguinte: todos os seus parágrafos e linhas de tabela ficam «manter com o seguinte» */
+  {const cod=new Set(o.anoms.map(a=>a._code)),HD=[...full.matchAll(/<w:p(?: [^>]*)?><w:pPr><w:pStyle w:val="Cabealho[1-4]"\/>(?:(?!<\/w:p>)[\s\S])*<\/w:p>/g)],tx=x=>(x.match(/<w:t(?: [^>]*)?>[^<]*/g)||[]).map(t=>t.replace(/<w:t[^>]*>/,'')).join(''),KN=x=>x.replace(/<w:p( [^>]*)?>(<w:pPr>(?:<w:pStyle [^>]*\/>)?)?(<w:keepNext\/>)?/g,(m,at,pp,k)=>k?m:`<w:p${at||''}>`+(pp?pp+'<w:keepNext/>':'<w:pPr><w:keepNext/></w:pPr>'));
+   let out='',pos=0;HD.forEach((h,i)=>{const c=tx(h[0]).split(' – ')[0].trim();if(!cod.has(c))return;const fim=HD[i+1]?HD[i+1].index:full.length;let seg=full.slice(h.index,fim),cauda='',m;const pb=seg.search(/<w:br w:type="page"\/>|<w:pageBreakBefore\/>/);if(pb>0){const q=Math.max(seg.lastIndexOf('<w:p>',pb),seg.lastIndexOf('<w:p ',pb));if(q>0){cauda=seg.slice(q);seg=seg.slice(0,q)}}
+     while((m=/<w:p(?: [^>]*)?>(?:<w:pPr>(?:(?!<\/w:pPr>)[\s\S])*<\/w:pPr>)?<\/w:p>$/.exec(seg))){cauda=m[0]+cauda;seg=seg.slice(0,m.index)}
+     if(HD[i+1]||cauda){out+=full.slice(pos,h.index)+KN(seg)+cauda;pos=fim}});full=out+full.slice(pos)}
   // dentro das tabelas, o parágrafo não leva o fundo branco do estilo do gabinete (senão fica uma moldura à volta do texto nas células com fundo)
-  {let d=0;full=full.replace(/<w:tbl>|<\/w:tbl>|(<w:pPr><w:pStyle w:val="1-periTextogeral"\/>(?:<w:keepNext\/>|<w:keepLines\/>|<w:pageBreakBefore\/>|<w:widowControl\/>)*)(?!<w:pBdr|<w:shd)/g,(m,g)=>{if(m==='<w:tbl>'){d++;return m}if(m==='</w:tbl>'){d--;return m}return d>0?g+'<w:shd w:val="clear" w:color="auto" w:fill="auto"/>':m})}
+  {let d=0;full=full.replace(/<w:tbl>|<\/w:tbl>|(<w:pPr><w:pStyle w:val="1-periTextogeral"\/>(?:<w:keepNext\/>|<w:keepLines\/>|<w:pageBreakBefore\/>|<w:widowControl\/>)*)(?!<w:pBdr|<w:shd|<w:keepNext|<w:keepLines|<w:pageBreakBefore|<w:widowControl)/g,(m,g)=>{if(m==='<w:tbl>'){d++;return m}if(m==='</w:tbl>'){d--;return m}return d>0?g+'<w:shd w:val="clear" w:color="auto" w:fill="auto"/>':m})}
   // cada imagem vai dentro de um controlo de conteúdo «Imagem» (Programador): um clique sobre ela permite trocá-la no Word
   let sdtN=70000;full=full.replace(/<w:r>(?:<w:rPr>(?:(?!<\/w:rPr>)[\s\S])*<\/w:rPr>)?<w:drawing>[\s\S]*?<\/w:drawing><\/w:r>/g,m=>`<w:sdt><w:sdtPr><w:alias w:val="Imagem"/><w:id w:val="${++sdtN}"/><w:picture/></w:sdtPr><w:sdtContent>${m}</w:sdtContent></w:sdt>`);
   await relProg('A montar o Word…',.85);
@@ -4025,7 +4032,9 @@ function avaPdfPaginate(wrapper) {
       const rows = [...c.querySelectorAll(':scope > tbody > tr, :scope > tr')]; const r = rows.findIndex(tr => c.offsetTop + tr.offsetTop + tr.offsetHeight > H);
       if (r > 0) splitTable = {table: c, rows: rows.slice(r)};
     }
-    if (!splitTable) { while (moveFrom > 0 && isHead(kids[moveFrom - 1])) moveFrom--; if (moveFrom === 0) { if (kids.length < 2) continue; moveFrom = Math.max(1, k); } }
+    /* 1.91: a ficha de análise que não cabe no resto da página passa inteira para a seguinte, com o título do capítulo se vier logo antes */
+    let fich = false; { const vazio = x => !x.textContent.trim() && !x.querySelector('img,svg,canvas,table') && x.tagName !== 'TABLE'; while (moveFrom < kids.length - 1 && vazio(kids[moveFrom])) moveFrom++; const cab = x => x.tagName === 'P' && /docx_cabe/i.test(x.className); let f = moveFrom; while (f > 0 && !cab(kids[f])) f--; if (cab(kids[f]) && /^\s*(?:[\d.]+\s*)?[A-Z]{1,3}\.\d{3}\s+–\s/.test(kids[f].textContent)) { while (f > 0 && (cab(kids[f - 1]) || !kids[f - 1].textContent.trim() && !kids[f - 1].querySelector('img,svg,canvas'))) f--; if (f > 0 && kids.slice(0, f).some(x => x.textContent.trim() || x.querySelector('img,svg,canvas'))) { moveFrom = f; splitTable = null; fich = true; } } if (!fich) moveFrom = k; }
+    if (!splitTable && !fich) { while (moveFrom > 0 && isHead(kids[moveFrom - 1])) moveFrom--; if (moveFrom === 0) { if (kids.length < 2) continue; moveFrom = Math.max(1, k); } }
     const ns = sec.cloneNode(false); ns.style.minHeight = sec.style.minHeight;
     const hd = sec.querySelector(':scope > header'), ft = sec.querySelector(':scope > footer');
     if (hd) ns.appendChild(hd.cloneNode(true));
