@@ -1,4 +1,4 @@
-# Base de preços partilhada — v1.5 (2026-12-27)
+# Base de preços partilhada — v1.6 (2026-12-29)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
@@ -38,6 +38,9 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 ## Motor
 `comum/precos.js` (objeto `BP`: `rows`, `add`, `remove`, `merge`, `ler`, `guardar`, `gerir(grupo)`, `escolher(grupo, fn)`), copiado para as apps com `tools/sync_comum.py`.
 
+## Ligação da fonte (v1.6)
+- A fonte pode levar a ligação no mesmo campo: «Nome https://…». Mostra-se ↗ para a abrir. O modelo de dados não muda, por isso as apps com motor anterior continuam a ler o ficheiro.
+
 ## Excel e grupos (v1.3)
 - «Guardar em Excel»: folha «Base de preços» (uma linha por valor) e folha «Grupos».
 - «Ler do Excel»: junta as linhas novas e atualiza o valor das iguais; nunca apaga. Ler duas vezes o mesmo ficheiro não muda nada. Grupo desconhecido passa a DIV, com aviso.
@@ -49,4 +52,4 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 |---|---|
 | AvaLias | 3.4.1 |
 | ExPropria | 0.30 |
-| periText | 1.46 (v1.5 na 1.69) |
+| periText | 1.46 (v1.5 na 1.69; v1.6 na 1.98) |
