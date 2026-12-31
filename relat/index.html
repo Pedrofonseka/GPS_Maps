@@ -230,6 +230,88 @@ table.orc td textarea{min-width:220px;font-size:12px}
 input.auto,textarea.auto{color:#1565c0;font-style:italic;background:#eef5ff}
 .capf{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.capfi{width:104px;border:2px solid #ddd;border-radius:8px;padding:4px;background:#fff}.capfi.on{border-color:#2e7d32}.capfi img,.capfp img{width:100%;height:70px;object-fit:cover;border-radius:5px;display:block}.capfi small{display:block;font-size:11px;color:#666;margin:2px 0}.capfi .btns{margin:2px 0 0;gap:4px}.capfp{width:96px;padding:2px;border:1px solid #ccc;border-radius:6px;background:#fff}
 .mrow{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:2px 0}.mrow::-webkit-scrollbar{display:none}.mrow .lb{font-size:12px;color:#666;white-space:nowrap}.mrow button{padding:2px 9px!important;min-height:26px!important;height:26px;font-size:12.5px!important;border-radius:6px;white-space:nowrap;flex:0 0 auto;margin:0!important}
+/* 2.07 */@media(max-width:620px){
+.orcw:has(> table.xl[data-fx="cu"]){max-height:none;overflow:visible;border:0;background:none;border-radius:0}
+table.xl[data-fx="cu"]{display:block;width:100%!important;border:0;background:none;font-size:15px}
+table.xl[data-fx="cu"] colgroup,table.xl[data-fx="cu"] thead{display:none}
+table.xl[data-fx="cu"] tbody{display:block}
+table.xl[data-fx="cu"] tr{display:flex;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid #D5D8DC;border-top:0}
+table.xl[data-fx="cu"] tr td,table.xl[data-fx="cu"] tr td:nth-child(2):not([colspan]),table.xl[data-fx="cu"] tr.cst td{display:block;position:static;flex:1 1 100%;width:auto;height:auto;border:0;background:none;overflow:visible;box-sizing:border-box;min-width:0;padding:0}
+table.xl[data-fx="cu"] tr td:empty,table.xl[data-fx="cu"] tr:not([data-rk^="l:"]):not([data-rk^="h:"]):not([data-rk^="gh:"]) td.xcd{display:none}
+table.xl[data-fx="cu"] tr td input:not([type=checkbox]),table.xl[data-fx="cu"] tr td select:not([data-k=tp]),table.xl[data-fx="cu"] tr td textarea{font-size:16px;height:36px;padding:4px 6px;min-height:0}
+table.xl[data-fx="cu"] tr td textarea{height:auto;padding:8px 6px}
+table.xl[data-fx="cu"] tr td .xbt{font-size:15px;min-height:34px;min-width:28px;padding:4px 5px}
+table.xl[data-fx="cu"] tr td .xts{font-size:13px;padding:8px 9px}
+table.xl[data-fx="cu"] tr[data-rk^="l:"],table.xl[data-fx="cu"] tr[data-rk^="fi:"]{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px 6px;padding:4px 8px 8px}
+table.xl[data-fx="cu"] tr[data-rk^="l:"]{border-top:1px solid #B9BEC4;margin-top:8px;border-radius:8px 8px 0 0}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xcd{grid-area:1/1/2/4;font-size:13px;text-align:left;align-self:center;color:#7a5a00;font-weight:700}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(2):not([colspan]){grid-area:1/4/2/12}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(2):not([colspan]){grid-area:1/1/2/10}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(2) input{padding-left:6px!important}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(11),table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(11){grid-area:1/12/2/13;text-align:right}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(3){grid-area:2/1/3/3}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(4){grid-area:2/3/3/7}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(6){grid-area:2/7/3/13}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(9){grid-area:3/9/4/13}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(3){grid-area:2/1/3/3}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(4){grid-area:2/3/3/6}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(5){grid-area:2/6/3/8}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(6){grid-area:2/8/3/13}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(9){grid-area:3/9/4/13}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(7),table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(7){grid-area:3/1/4/4;text-align:left!important;align-self:center}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(8),table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(8){grid-area:3/4/4/9;align-self:center}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(10){grid-area:1/10/2/12;text-align:right!important;font-size:12.5px;align-self:center}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(3)::before,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(4)::before,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(5)::before,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(6)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(3)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(4)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(5)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(6)::before{display:block;font-size:11px;font-weight:400;color:#6b6f76;text-align:center;line-height:1.3}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(3)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(3)::before{content:"Un"}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(4)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(4)::before{content:"Qtd"}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(5)::before{content:"Desp."}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(6)::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(6)::before{content:"Pr_Un"}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(9):not(:empty)::before{content:"Parcial "}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(9):not(:empty)::before{content:"Custo "}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(3) input,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(4) input,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(5) input,table.xl[data-fx="cu"] tr[data-rk^="l:"] td:nth-child(6) input,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(3) input,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(4) input,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(5) input,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td:nth-child(6) input{border:1px solid #C9CDD2;border-radius:6px;background:#fff}
+table.xl[data-fx="cu"] tr td.xq{line-height:36px;font-size:15px}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xq,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td.xq{text-align:right;align-self:center;white-space:nowrap}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xq::before,table.xl[data-fx="cu"] tr[data-rk^="fi:"] td.xq::before{font-size:11px;font-weight:400;color:#6b6f76}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xua,table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xua input{background:none}
+table.xl[data-fx="cu"] tr[data-rk^="l:"] td.xua input{border-color:#E0A100;background:#FFF6DC}
+table.xl[data-fx="cu"] tr.xnv:not(:focus-within):not(.abr) td:nth-child(n+3),table.xl[data-fx="cu"] tr.xni:not(:focus-within):not(.abr) td:nth-child(n+3){display:none}
+table.xl[data-fx="cu"] tr[data-rk^="fi:"]{background:#FBFAF5;border-top:1px dashed #D8CFB0;padding-left:14px}
+table.xl[data-fx="cu"] tr.csh{display:grid;grid-template-columns:62px minmax(0,1fr) auto;margin-top:16px;border:1px solid #D8CFB0;border-radius:8px;background:#F3EEDF;padding:4px 8px}
+table.xl[data-fx="cu"] tr.csh td.xcd{grid-area:1/1/2/2;background:none;font-size:13px}
+table.xl[data-fx="cu"] tr.csh td:nth-child(2),table.xl[data-fx="cu"] tr.csh td:nth-child(2):not([colspan]){grid-area:1/2/2/3}
+table.xl[data-fx="cu"] tr.csh td:last-child{grid-area:1/3/2/4;white-space:nowrap}
+table.xl[data-fx="cu"] tr[data-rk^="h:"] td:nth-child(3){grid-area:2/1/3/4}
+table.xl[data-fx="cu"] tr[data-rk^="h:"] td:nth-child(4){grid-area:3/1/4/4}
+table.xl[data-fx="cu"] tr[data-rk^="gh:"] td:nth-child(3){grid-area:2/1/3/4}
+table.xl[data-fx="cu"] .xgt{position:static;width:auto;max-width:none}
+table.xl[data-fx="cu"] .xhd{font-size:14px;padding:2px 0}
+table.xl[data-fx="cu"] .xhd:empty{display:none}
+table.xl[data-fx="cu"] .xhd label{font-size:14px}
+table.xl[data-fx="cu"] .xhd input{width:110px!important}
+table.xl[data-fx="cu"] .xhc b{font-size:16px}
+table.xl[data-fx="cu"] tr.xqr,table.xl[data-fx="cu"] tr.cdm{padding:6px 8px}
+table.xl[data-fx="cu"] tr.xqr{background:#F5F8FC}
+table.xl[data-fx="cu"] tr.cdm{background:#FBFAF5}
+table.xl[data-fx="cu"] tr.cdm.xqr{background:#F5F8FC}
+table.xl[data-fx="cu"] tr[data-rk^="q:"] td:nth-child(2):not([colspan]){flex:1 1 auto;text-align:left;font-weight:700;order:1}
+table.xl[data-fx="cu"] tr[data-rk^="q:"] td:nth-child(7){flex:0 0 auto;order:2}
+table.xl[data-fx="cu"] tr[data-rk^="q:"] td:nth-child(3){order:3}
+table.xl[data-fx="cu"] tr[data-rk^="q:"] td:nth-child(4){order:4;text-align:right;font-size:15px}
+table.xl[data-fx="cu"] .xqd{padding:4px 0;gap:4px}
+table.xl[data-fx="cu"] .xqd label{flex:1 1 0;flex-direction:column;gap:1px;font-size:12px;min-width:0}
+table.xl[data-fx="cu"] .xqd input{width:100%!important}
+table.xl[data-fx="cu"] .xfq{max-width:none}
+table.xl[data-fx="cu"] .xfq select,table.xl[data-fx="cu"] .xfq select.xfb0{max-width:none;height:38px}
+table.xl[data-fx="cu"] tr.cst{flex-wrap:nowrap;gap:8px;padding:5px 8px;background:#F3F6F3}
+table.xl[data-fx="cu"] tr.cst.xpv{background:#EAF3EC}
+table.xl[data-fx="cu"] tr.cst td.xtx{flex:1 1 auto;font-size:14px;text-align:left!important}
+table.xl[data-fx="cu"] tr.cst td.xq{flex:0 0 auto;line-height:1.3;min-width:78px;text-align:right}
+table.xl[data-fx="cu"] tr.cst td.cc:not(.xq){flex:0 0 auto;font-size:12.5px}
+table.xl[data-fx="cu"] td .xst{position:static!important;display:block;width:auto;max-width:none}
+table.xl[data-fx="cu"] td .xst .xmv{display:none}
+table.xl[data-fx="cu"] tr[data-rk^="mm:"],table.xl[data-fx="cu"] tr[data-rk^="zt"],table.xl[data-fx="cu"] tr[data-rk^="zu"],table.xl[data-fx="cu"] tr[data-rk^="c:"],table.xl[data-fx="cu"] tr[data-rk^="gs:"]{padding:6px 8px}
+table.xl[data-fx="cu"] tr[data-rk^="zt"],table.xl[data-fx="cu"] tr[data-rk^="zu"],table.xl[data-fx="cu"] tr[data-rk="zv0"],table.xl[data-fx="cu"] tr[data-rk="zo0"]{margin-top:14px;border-top:1px solid #D5D8DC}
+}
 </style>
 </head>
 <body>
@@ -818,7 +900,7 @@ function buildPdf({proc,settings,anoms,layout,withPhotos,photoCols,dateCom,withV
 }
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='2.06';const VERSION_DATA='2026-12-31',VERSION_HORA='14:30';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='2.07';const VERSION_DATA='2026-12-31',VERSION_HORA='15:09';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.7 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
@@ -3213,7 +3295,7 @@ const cstKey=e=>{const d=e?.dataset;return d&&(d.cst||d.act==='orcSet')?'[data-'
 /* enquanto se escreve não se redesenha a página (teclado do iPhone): atualizam-se só as células calculadas e os resumos, deixando intacta a célula com o foco */
 function cusMorph(){const f=document.activeElement,fi=f?.closest?.('table.xl')?.dataset.fx;if(!fi||f.type==='checkbox'||!/^(INPUT|TEXTAREA)$/.test(f.tagName))return false;const T=document.createElement('div');T.innerHTML=vCustos();const app=$('#app'),q=`table[data-fx="${fi}"]`,A=app.querySelector(q)?.tBodies[0],B=T.querySelector(q)?.tBodies[0],tr=f.closest('tr');if(!A||!B||app.querySelector(q).querySelectorAll('col').length!==T.querySelector(q).querySelectorAll('col').length)return false;
  const N=[...B.rows],K=new Map([...A.rows].map(x=>[x.dataset.rk,x])),fn=N.find(x=>x.dataset.rk===tr.dataset.rk);if(!fn||fn.cells.length!==tr.cells.length)return false;const Q=new Set(N.map(x=>x.dataset.rk));[...A.rows].forEach(x=>{if(!Q.has(x.dataset.rk))x.remove()});let cu=A.firstElementChild;
- for(const n of N){const o=K.get(n.dataset.rk);let x=n;if(o&&o.cells.length===n.cells.length){x=o;o.className=n.className;[...o.cells].forEach((c,j)=>{const y=n.cells[j];if(c.contains(f)||(c.className=y.className,false));if(!c.contains(f)&&(c.innerHTML!==y.innerHTML||[...c.querySelectorAll('input')].some(z=>z.type!=='checkbox'&&z.value!==z.defaultValue))){c.innerHTML=y.innerHTML;c.className=y.className}})}else if(o){if(cu===o)cu=o.nextElementSibling;o.remove()}
+ for(const n of N){const o=K.get(n.dataset.rk);let x=n;if(o&&o.cells.length===n.cells.length){x=o;o.className=n.className+(o.classList.contains('abr')?' abr':'');[...o.cells].forEach((c,j)=>{const y=n.cells[j];if(c.contains(f)||(c.className=y.className,false));if(!c.contains(f)&&(c.innerHTML!==y.innerHTML||[...c.querySelectorAll('input')].some(z=>z.type!=='checkbox'&&z.value!==z.defaultValue))){c.innerHTML=y.innerHTML;c.className=y.className}})}else if(o){if(cu===o)cu=o.nextElementSibling;o.remove()}
   if(x===cu)cu=cu.nextElementSibling;else A.insertBefore(x,cu)}
  A.querySelectorAll('textarea').forEach(autosize);if(fi==='pv'){const a1=app.querySelector('table[data-fx="cu"]'),b1=T.querySelector('table[data-fx="cu"]');if(a1&&b1&&a1.outerHTML!==b1.outerHTML){a1.replaceWith(b1);b1.querySelectorAll('textarea').forEach(autosize)}}for(const z of fi==='pv'?['bts','abas','ci']:['bts','res','abas','ci']){const ra=app.querySelector(`[data-m="${z}"]`),rb=T.querySelector(`[data-m="${z}"]`);if(ra&&rb&&ra.innerHTML!==rb.innerHTML)ra.innerHTML=rb.innerHTML}return true}
 function cusRender(forca){if(!forca&&cusMorph())return;S.scrollTop=window.scrollY;const W=()=>[...document.querySelectorAll('.orcw')],sx=W().map(w=>[w.scrollLeft,w.scrollTop]),f=document.activeElement,k=cstKey(f),v=k&&f.type!=='checkbox'&&f.value!==f.defaultValue&&f.tagName!=='SELECT'?f.value:null;if(forca&&k)f.blur();render();W().forEach((w,i)=>{if(sx[i]){w.scrollLeft=sx[i][0];w.scrollTop=sx[i][1]}});const n=k&&document.querySelector(k);if(n){n.focus({preventScroll:true});if(v!=null)n.value=v;else if(n.tagName==='INPUT'&&n.type!=='checkbox')try{n.select()}catch(e){}}}
@@ -3351,6 +3433,7 @@ function pvSheet(p){const o=pvContas(p),v=o.v,H=x=>({v:x,s:2}),Tb=x=>({v:x,s:1})
  return {name:'Custos e formação do preço',cols:[11,58,6,7,11,12,14,13,15],rows:[...rows,...L]}}
 /* abre a linha vazia no fim de um trabalho (kx = m:id ou g:n) e põe lá o cursor; se ninguém escrever, desaparece */
 async function xlAbre(kx,el){S.xnv=kx;if(el&&el.value!==el.defaultValue)await cstSet(el);S.xnv=kx;if(!cusMorph())cusRender(1);const [t,...z]=kx.split(':'),q=z.join(':'),L=[...document.querySelectorAll(`table[data-fx="cu"] tr.xnv [data-cst="${t}"][data-k="d"]`)].find(x=>(t==='g'?x.dataset.c:x.dataset.id)===q);if(L){L.focus({preventScroll:true});L.closest('tr').scrollIntoView({block:'nearest'})}}
+document.addEventListener('focusin',e=>e.target.closest?.('table[data-fx="cu"] tr.xnv,table[data-fx="cu"] tr.xni')?.classList.add('abr'));
 document.addEventListener('focusout',e=>{const tr=e.target.closest?.('tr.xnv');if(tr&&S.xnv&&!tr.contains(e.relatedTarget)&&document.contains(tr))S.xnv=null});
 /* 1.84: cada preço abre e fecha no código; fechado, fica só a linha principal. Guarda-se neste aparelho, por processo (não altera o processo) */
 const fdK=p=>'pt_fold_'+p.id,fdG=p=>{if(S.fd?.id!==p.id){let o={};try{o=JSON.parse(localStorage.getItem(fdK(p))||'{}')||{}}catch(e){}S.fd={id:p.id,o}}return S.fd.o},fdS=p=>{try{localStorage.setItem(fdK(p),JSON.stringify(fdG(p)))}catch(e){}},fdAbre=(p,k)=>{if(k&&fdG(p)[k]){delete fdG(p)[k];fdS(p)}};
