@@ -1,4 +1,4 @@
-/* @comum:precos v1.6 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
+/* @comum:precos v1.7 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
  /* v1.1: unidade esperada por grupo — vem preenchida; aceita-se ou corrige-se */
@@ -24,7 +24,8 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
  function add(y){D.rows.push(norm(y));save();return D.rows.length-1}
  const ord=()=>D.rows.map((y,i)=>i).sort((i,j)=>{const a=D.rows[i],b=D.rows[j];return String(a.g).localeCompare(String(b.g))||nk(a.u).localeCompare(nk(b.u),'pt',{numeric:true})||dk(b.d)-dk(a.d)});
  const sim=i=>{const y=D.rows[i],v=num(y.v);if(v==null)return 0;return D.rows.filter((z,j)=>{if(j===i)return false;const w=num(z.v);return w!=null&&z.g===y.g&&nk(z.u)===nk(y.u)&&nk(z.un)===nk(y.un)&&Math.abs(v-w)/Math.max(Math.abs(v),Math.abs(w),1e-9)<=0.02}).length};
- async function guardar(){const name='Base_de_precos.json',txt=JSON.stringify({kind:'BASE_PRECOS',v:1,at:new Date().toISOString(),grp:D.grp||{},rows:D.rows,del:D.del},null,1),blob=new Blob([txt],{type:'application/json'});
+ const txt=()=>JSON.stringify({kind:'BASE_PRECOS',v:1,at:new Date().toISOString(),grp:D.grp||{},rows:D.rows,del:D.del},null,1),junta=o=>{if(!o||!Array.isArray(o.rows))return null;if(o.grp&&typeof o.grp==='object'){D.grp={...(D.grp||{}),...o.grp};applyGrp()}return merge(o.rows)};
+ async function guardar(){const name='Base_de_precos.json',blob=new Blob([txt()],{type:'application/json'});
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});return true}}catch(e){if(e&&e.name==='AbortError')return false}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000);return true}
  function ler(cb){const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.style.display='none';document.body.appendChild(i);i.onchange=async()=>{const f=i.files[0];i.remove();if(!f)return;try{const o=JSON.parse(await f.text());let rows=null,del=null;if(o&&o.kind==='BASE_PRECOS'){rows=o.rows;del=o.del;if(o.grp&&typeof o.grp==='object'){D.grp={...(D.grp||{}),...o.grp};applyGrp()}}else if(o&&Array.isArray(o.vrf)){rows=o.vrf}else if(o&&o.bases&&Array.isArray(o.bases.vrf)){rows=o.bases.vrf}if(!rows)throw new Error('não é um ficheiro da base de preços');const r=merge(rows,del);AV(`Base de preços lida: ${r.novos} valor(es) novo(s)${r.retirados?`, ${r.retirados} retirado(s)`:''}. Total: ${D.rows.length}.`);cb&&cb()}catch(e){AV('Não foi possível ler: '+e.message)}};i.click()}
@@ -73,7 +74,7 @@ const BP=(()=>{const KEY='gpsmaps_base_precos';
    o.addEventListener('change',e=>{if(e.target.dataset.bpe){save();if(/\.(g|u|un|v)$/.test(e.target.dataset.bpe))draw()}});}
   o.innerHTML=html()}
  function close(){const o=document.getElementById('bpOv');if(o)o.remove();st.pick=null;try{BP.onclose&&BP.onclose()}catch(_){}}
- return {G,UN,KS,rows:()=>D.rows,save,merge,remove,add,sim,ord,num,guardar,ler,reload:()=>{D=load();applyGrp()},addGrp,xls,xlsJunta,
+ return {G,UN,KS,txt,junta,rows:()=>D.rows,save,merge,remove,add,sim,ord,num,guardar,ler,reload:()=>{D=load();applyGrp()},addGrp,xls,xlsJunta,
   gerir(g){st={g:g||'',q:'',pick:null};draw()},
   escolher(g,fn){st={g:g||'',q:'',pick:fn};draw()}}})();
 /* @fim:precos */

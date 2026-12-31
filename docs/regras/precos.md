@@ -1,4 +1,4 @@
-# Base de preços partilhada — v1.6 (2026-12-29)
+# Base de preços partilhada — v1.7 (2026-12-31)
 
 **Princípio:** um valor de referência é um **indicador** (não um método). Ajustado por coeficientes, traduz o valor de mercado. A base de preços é uma só para todas as apps.
 
@@ -37,6 +37,9 @@ Cada linha: **grupo · descrição · unidade · valor · data · fonte** (data 
 
 ## Motor
 `comum/precos.js` (objeto `BP`: `rows`, `add`, `remove`, `merge`, `ler`, `guardar`, `gerir(grupo)`, `escolher(grupo, fn)`), copiado para as apps com `tools/sync_comum.py`.
+
+## Cópia de segurança (v1.7)
+- `BP.txt()` dá o texto do ficheiro da base e `BP.junta(o)` junta-o sem apagar nada. A cópia de segurança da app leva sempre a base de preços.
 
 ## Ligação da fonte (v1.6)
 - A fonte pode levar a ligação no mesmo campo: «Nome https://…». Mostra-se ↗ para a abrir. O modelo de dados não muda, por isso as apps com motor anterior continuam a ler o ficheiro.
