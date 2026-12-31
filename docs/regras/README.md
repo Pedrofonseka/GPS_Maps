@@ -139,6 +139,7 @@ Regras próprias de uma só app ficam na pasta da app (ex.: AvaLias — [../aval
 | **Draft de orçamento e medições** (periText 2.14: `draftFolhas`) | livro Excel ligado: Medições e Fichas de custo alimentam o Orçamento; CI, MLR e IVA no topo. Uso do perito (mostra a margem). | — | periText |
 | **Ícones de uma só cor** (periText 2.14: letra `periIc`) | os sinais dos botões saem numa letra própria, a uma cor (Noto Emoji, OFL), sem mudar o texto. | — | periText |
 | **Escolher a unidade** (periText 2.15: `unSol`) | ao entrar na caixa, esvazia-se e a lista mostra todas as unidades; sem escolha, volta a anterior. | — | periText |
+| **Vistoria com lista de verificação** (periText 2.16: `p.vt`, `vVt`) | inspeção física por pontos (estado, importância, comentário, fotografias pela rotina comum), controlo documental, áreas e contextualização; um ponto pode passar a situação. Sai em capítulo próprio. | — | periText |
 | **App leve** (JSZip, docx-preview, html2canvas e letra Calibri em `lib/`, carregados só quando fazem falta e guardados pelo `sw.js` para uso sem rede) e **barra de progresso** com o passo em curso — AvaLias, periText 1.52 | — | 1.0 |
 | **PDF da app: paginação** (páginas sem nada escrito não saem; um subtítulo curto a negrito não fica sozinho no fundo da página) — periText 1.52; por aplicar no AvaLias | — | 1.0 |
 | **Títulos de nível 3** (seguem a numeração do capítulo onde estão, com `numPr` explícito; antes saía sempre 5.1.n) — periText 1.52 | — | 1.0 |
