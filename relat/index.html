@@ -639,7 +639,7 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
       {const x=[],st=a.origem==='local'?'':vSt(a),cs=aeCons(a);const PV=V||proc.print?.conf;if(st&&PV)x.push({t:VAL_STN(st),b:1});if(PV&&a.origem!=='local'&&ptL(a).length){x.push(...ptTx(a).map(t=>({t})));if(ptCalc(a))x.push({t:ptCalc(a)})}if(cfcTx(a))x.push(...Ln(cfcTx(a)));if(cs)x.push({t:AE_VAL},...Ln(cs).map(z=>({t:/^\s*[-–•]/.test(z.t)?z.t.trim():'- '+z.t.trim()})));if(x.length)B.push({t:'Apreciação',p:x})}
       {const L=qtRel(a),L2=soTrab(repL(proc,a)),q=(t,M)=>{if(!M.length)return;if(aeT&&qtdCol(proc)){B.push({t,M,p:[]});return}const sh=OLE&&qtdCol(proc)?qtdSheet(proc,a,M):null;B.push(sh&&rowsN(sh.rows)<=40?{t,sh,p:[]}:{t,p:M.map(m=>({t:'- '+medTxt(m)}))})};q('Quantidades',L);if(proc.fim&&!proc.ap227){const pe=pEst(proc,a);if(pe)B.push({t:alHas(proc)?'Preço calculado':'Preço estimado',p:[{t:pe}]})}q('Quantidades a reparar',L2);const W=orcE(proc).out==='nao'?[]:repOf(proc,a).filter(([c])=>!capAll(c)&&c.arts.length);if(W.length)B.push({t:'Reparação',p:W.map(([c,i])=>({t:`Ver o trabalho ${capCod(i)}${capTit(proc,c)?' – '+capTit(proc,c):''}.`}))})}
       {const f=longF.find(f=>f.id==='medidas'),t=f&&fieldValueText(f,a.vals?.medidas,settings,a.vals);if(t)B.push({t:f.label,p:Ln(t)})}
-      if(!proc.fim||proc.ap227){if(ap&&pApr(proc))B.push({t:'Preço apresentado',p:[{t:ap}]});const pe=pEst(proc,a);if(pe)B.push({t:alHas(proc)?'Preço calculado':'Preço estimado',p:[{t:pe}]})}
+      if(!proc.fim||proc.ap227){if(ap&&pApr(proc))B.push({t:'Preço apresentado',p:[{t:ap}]});const pn=pPend(proc,a),pe=pn?P_PEND:pEst(proc,a);if(pe)B.push({t:alHas(proc)?'Preço calculado':'Preço estimado',p:[{t:pe,b:pn,cl:pn?'C00000':''}]})}
       if(a._pos?.length)B.push({t:'Posição dos peritos',p:a._pos.flatMap(([n,t])=>[{t:n,b:1},...Ln(t)])})}
     if(AEX&&aeT)MAX0={1:[16.0,10.7],2:[8.2,6.15],3:[5.42,4.07],4:[4.0,3.0]}[cols].map(v=>v*360000);
     MAX=MAX0;
@@ -695,14 +695,14 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
           if(b.ev){rw+=row(ce(lb(b.t,{after:30}),0,TW,t,nil));evR.forEach((x,i)=>{const z=i===evR.length-1&&!evF?u:nil;rw+=row(x.length<2?ce(x[0],0,TW,nil,z):ce(x[0],0,HF,nil,z)+ce(x[1],HF,TW,nil,z))});if(evF)rw+=row(ce(evF,0,TW,nil,u));return}
           if(b.fotos){rw+=row(ce(lb(b.t,{after:30}),0,TW,t,nil));const nr=Math.ceil(fotos.length/cols);
             for(let q=0;q<nr;q++){let x=0;rw+=row(cw.map((w,c)=>{const f=fotos[q*cols+c],y=c===cw.length-1?TW:x+w,h=f?para(img(f),{jc:'left',keep:1,after:40})+para(run(`IMG ${code}.${q*cols+c+1}`+(fCap(f)?` – ${fCap(f)}`:''),{i:true,sz:8.5}),{jc:'left',keep:1,after:q===nr-1?90:110}):para('',{keep:1});const z=ce(h,x,y,nil,q===nr-1?u:nil);x=y;return z}).join(''))}return}
-          const cont=b.M?aqT(b.M,TW-LW,{run,para},LC,TC):b.p.map((x,i)=>tpara(x.t,{sz:10,b:x.b},{keep:1,before:i?0:70,after:i===b.p.length-1?70:30})).join('');
+          const cont=b.M?aqT(b.M,TW-LW,{run,para},LC,TC):b.p.map((x,i)=>tpara(x.t,{sz:10,b:x.b,...(x.cl?{color:x.cl}:{})},{keep:1,before:i?0:70,after:i===b.p.length-1?70:30})).join('');
           rw+=row(ce(lb(b.t),0,LW,t,u)+ce(cont,LW,TW,t,u))});
         const o=`<w:tbl><w:tblPr><w:tblW w:w="${TW}" w:type="dxa"/><w:jc w:val="left"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="115" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${bd.map((v,i)=>`<w:gridCol w:w="${v-(bd[i-1]||0)}"/>`).join('')}</w:tblGrid>${rw}</w:tbl>`;
         body+=tb+o+para('',{after:160});return}
       const kF=ae.B.findIndex(b=>b.fotos),kp=k=>k<kF&&ae.B.slice(0,kF).reduce((t,b)=>t+(b.p||[]).reduce((u,x)=>u+x.t.length,0),0)<1800;
       ae.B.forEach((b,k)=>{const L=TT(`${'ABCDEFGH'[k]} – ${b.t}:`);if(b.ev){tb+=para(L,{keep:1,before:k?120:0,after:30})+evTb();return}if(b.fotos){tb+=para(L,{keep:1,before:k?100:0,after:60})+tblP(prow)+para('',{after:0});return}
         if(b.sh){tb+=para(L,{keep:1,before:k&&!ae.B[k-1].fotos&&!ae.B[k-1].ev?120:k?60:0,after:30})+OLE(b.sh);return}
-        tb+=para(L,{keep:1,before:k&&!ae.B[k-1].fotos&&!ae.B[k-1].ev?120:k?60:0,after:30});b.p.forEach((x,i)=>{const u=i===b.p.length-1;tb+=x.r?para(x.r,{keep:u?0:1,after:20}):tpara(x.t,{sz:10,b:x.b},{keep:u&&!kp(k)?0:1,after:20})})});
+        tb+=para(L,{keep:1,before:k&&!ae.B[k-1].fotos&&!ae.B[k-1].ev?120:k?60:0,after:30});b.p.forEach((x,i)=>{const u=i===b.p.length-1;tb+=x.r?para(x.r,{keep:u?0:1,after:20}):tpara(x.t,{sz:10,b:x.b,...(x.cl?{color:x.cl}:{})},{keep:u&&!kp(k)?0:1,after:20})})});
       body+=tb+para('',{after:120});return;
     }
     if(TXT){ // ---- layout em texto corrido: sem grelha nem sombreados ----
@@ -757,6 +757,8 @@ function buildDocx({proc,settings,anoms,onePerPage,withResumo,withVistoria,bodyO
 }
 /* 1.90: F · Preço estimado — o do cálculo do perito, com indicação do IVA; em 6 · Relatório › Custos escolhe-se se sai em cada situação ou só no resumo. O alegado adotado não é cálculo e não sai aqui */
 const pApr=p=>p.rel?.pApr!==false;
+/* 2.28: com o visto ligado e o preço por calcular, a linha sai na mesma, sem valor, como alerta */
+const pPend=(p,a)=>{if(p.fim||p.rel?.pEst===false||(p.val?.out||'')==='nao'||!ambE(p).val)return false;const h=emH(a)||a;return apOn(h)&&!valNao(h)&&(valPend(h)||!acE(h)&&!valAv(h))},P_PEND='por calcular';
 const pEst=(p,a)=>{if(p.fim&&!p.cm1||p.rel?.pEst===false||(p.val?.out||'')==='nao')return '';{const h=emH(a)||a;if(jtL(h).length)return !apOn(h)||valPend(h)||valNao(h)?'':`${eur(valAv(h))}${ivaCu(p)} (um só preço para ${jtC(p,h)})`}if(!apOn(a)||valNao(a)||valPend(a)||acE(a)==='prop')return '';return eur(valAv(a))+ivaCu(p)};
 const AE_VAL='Em função do que foi visto e ouvido, considera-se:';
 const aeAp=a=>{const c=a.c;if(!apOn(a)||!valDv(a))return '';const q=valQ(a);return `${Number.isInteger(q)?q:n2(q)} ${String(c.un||'un').trim().replace(/^Un$/,'un')} x ${eurP(valPu(a))} = ${eur(valDv(a))}`};
@@ -768,7 +770,7 @@ const aeCons=a=>String(a.consid||'').trim();
 const cfcTx=a=>{const t=cfcTx0(a),w=ptWho(a,x=>x.st==='CFC');return t&&w.length&&w.length<ptL(a).length?`Quanto a ${ptE(w)}: ${t[0].toLowerCase()+t.slice(1)}`:t};
 const cfcTx0=a=>vSt(a)!=='CFC'&&!ptL(a).some(x=>x.st==='CFC')?'':a.cfcT!=null&&![CFC_LIN,CFC_OLD,CFC_SC].includes(String(a.cfcT).trim())?String(a.cfcT).trim():apOn(a)&&!/desconhece exatamente o estado anterior/i.test(`${a.consid||''} ${a.comentario||''}`)?(medTem(a)&&!acE(a)?CFC_LIN:CFC_SC):'';
 /* nas fichas em grelha e nos esquemas antigos, a validação e as quantidades seguem no comentário */
-const aeCompl=(p,a)=>{const V=ambE(p).val,x=[],ap=V?aeAp(a):'',cs=aeCons(a),L=[...qtRel(a),...soTrab(repL(p,a))];const pF=!p.fim||p.ap227;if(ap&&!pF)x.push('Preço apresentado: '+ap);if(a.origem!=='local'&&ptL(a).length&&(V||p.print?.conf))x.push([...ptTx(a),ptCalc(a)].filter(Boolean).join('\n'));if(cfcTx(a))x.push(cfcTx(a));if(cs)x.push(AE_VAL+'\n'+cs);if(L.length)x.push('Quantidades:\n'+L.map(m=>'- '+medTxt(m)).join('\n'));{if(ap&&pF&&pApr(p))x.push('Preço apresentado: '+ap);const pe=pEst(p,a);if(pe)x.push((alHas(p)?'Preço calculado: ':'Preço estimado: ')+pe)}if(a._pos?.length)x.push('Posição dos peritos:\n'+a._pos.map(([n,t])=>`- ${n}: ${t}`).join('\n'));return x.length?{...a,comentario:[String(a.comentario||'').trim(),...x].filter(Boolean).join('\n')}:a};
+const aeCompl=(p,a)=>{const V=ambE(p).val,x=[],ap=V?aeAp(a):'',cs=aeCons(a),L=[...qtRel(a),...soTrab(repL(p,a))];const pF=!p.fim||p.ap227;if(ap&&!pF)x.push('Preço apresentado: '+ap);if(a.origem!=='local'&&ptL(a).length&&(V||p.print?.conf))x.push([...ptTx(a),ptCalc(a)].filter(Boolean).join('\n'));if(cfcTx(a))x.push(cfcTx(a));if(cs)x.push(AE_VAL+'\n'+cs);if(L.length)x.push('Quantidades:\n'+L.map(m=>'- '+medTxt(m)).join('\n'));{if(ap&&pF&&pApr(p))x.push('Preço apresentado: '+ap);const pe=pPend(p,a)?P_PEND:pEst(p,a);if(pe)x.push((alHas(p)?'Preço calculado: ':'Preço estimado: ')+pe)}if(a._pos?.length)x.push('Posição dos peritos:\n'+a._pos.map(([n,t])=>`- ${n}: ${t}`).join('\n'));return x.length?{...a,comentario:[String(a.comentario||'').trim(),...x].filter(Boolean).join('\n')}:a};
 // Preenche um modelo .docx do utilizador: fichas no lugar de {{FICHAS}} (ou no fim do documento);
 // {{PROCESSO}} {{DESIGNACAO}} {{LOCAL}} {{DATA}} {{DATA_HOJE}} são substituídos no corpo, cabeçalhos e rodapés.
 async function buildDocxTpl(opts,tpl){
@@ -824,7 +826,7 @@ function jpegInfo(u){let i=2;while(i<u.length){if(u[i]!==0xFF){i++;continue}cons
 
 
 // ===== App: periText (antes «Relatório de Peritagem») =====
-const VERSION='2.27';const VERSION_DATA='2027-01-01',VERSION_HORA='17:02';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
+const VERSION='2.28';const VERSION_DATA='2027-01-01',VERSION_HORA='21:16';/* data e hora da release (Lisboa): atualizar sempre com VERSION */
 /* @comum:precos v1.7 — base de preços partilhada (grupo · descrição · unidade · valor · data · fonte), comum ao AvaLias, ExPropria e periText; fica no aparelho e passa pelo ficheiro «Base_de_precos.json» (iCloud Drive) — ver docs/regras/precos.md */
 const BP=(()=>{const KEY='gpsmaps_base_precos';
  const G={AGR:'Agrícolas',ARV:'Árvores',BFT:'Benfeitorias',DIV:'Diversos',FLO:'Florestais',IMO:'Imobiliário',MEQ:'Máquinas e equipamentos',OBR:'Obras'};
